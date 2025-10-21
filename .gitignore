@@ -1,0 +1,87 @@
+# ===============================================
+# DEPENDENCIES
+# ===============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===============================================
+# BUILD OUTPUTS
+# ===============================================
+# TypeScript
+dist/
+build/
+*.tsbuildinfo
+
+# Angular specific
+/tmp
+/out-tsc
+/bazel-out
+
+# ===============================================
+# ANGULAR CLI
+# ===============================================
+/.angular
+.cache/
+
+# ===============================================
+# ENVIRONMENT VARIABLES
+# ===============================================
+.env
+.env.*
+!.env.example
+
+# ===============================================
+# LOGS
+# ===============================================
+logs/
+*.log
+testem.log
+/libpeerconnection.log
+
+# ===============================================
+# CODE COVERAGE
+# ===============================================
+coverage/
+/coverage
+
+# ===============================================
+# SYSTEM FILES
+# ===============================================
+.DS_Store
+Thumbs.db
+
+# ===============================================
+# IDE AND EDITOR FILES
+# ===============================================
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+
+# Other editors
+*.swp
+*.swo
+*.code-workspace
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# ===============================================
+# MISCELLANEOUS
+# ===============================================
+.sass-cache/
+/connect.lock
+/typings
