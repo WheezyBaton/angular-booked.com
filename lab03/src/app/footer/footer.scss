@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+div {
+  color: $footer-font-color;
+  font-size: 20px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}

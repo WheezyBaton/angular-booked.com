@@ -1,0 +1,7 @@
+@use 'variables' as *;
+
+div {
+  color: $title-font-color;
+  font-size: 30px;
+  text-align: center;
+}
