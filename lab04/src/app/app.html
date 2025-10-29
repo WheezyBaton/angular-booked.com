@@ -1,0 +1,8 @@
+<app-form (listOfProduct)="getList($event)"></app-form>
+<app-alert></app-alert>
+
+@for (produkt of listaProduktow; track $index) {
+<div>{{ $index + 1 }}. {{ produkt }} <button (click)="removeProduct($index)">Usuń</button></div>
+} @empty {
+<div>Nie ma produktów</div>
+}

@@ -1,0 +1,8 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <div class="form-group">
+    <label for="product">Lista Produktów</label>
+    <input type="text" name="product" id="product" [(ngModel)]="product" required appFirstLetter />
+  </div>
+
+  <button type="submit">Dodaj</button>
+</form>
