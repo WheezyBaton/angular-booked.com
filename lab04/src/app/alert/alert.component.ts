@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-alert',
@@ -7,8 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './alert.component.scss',
 })
 export class AlertComponent {
-  isSameProduct: boolean = false;
-  getSameProduct(ifSameProduct: boolean): void {
-    this.isSameProduct === ifSameProduct;
+  @Input({ required: true }) nameSameProduct: string = '';
+  @Output() closeAlertEvent = new EventEmitter<void>();
+
+  closeAlert(): void {
+    this.closeAlertEvent.emit();
   }
 }

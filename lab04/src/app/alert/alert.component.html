@@ -1,3 +1,3 @@
-@if (isSameProduct == true) {
-<div>Nie mozna dodać produktu {{ isSameProduct }}</div>
+@if (nameSameProduct.length > 0) {
+<div>Nie mozna dodać produktu {{ nameSameProduct }}<button (click)="closeAlert()">X</button></div>
 }

@@ -1,8 +1,12 @@
-<app-form (listOfProduct)="getList($event)"></app-form>
-<app-alert></app-alert>
+<app-form (newProductName)="addNewProduct($event)"> </app-form>
 
-@for (produkt of listaProduktow; track $index) {
-<div>{{ $index + 1 }}. {{ produkt }} <button (click)="removeProduct($index)">Usuń</button></div>
-} @empty {
-<div>Nie ma produktów</div>
-}
+<app-alert
+  ngIf="nameSameProduct"
+  [nameSameProduct]="nameSameProduct"
+  (closeAlertEvent)="closeAlert()"
+></app-alert>
+
+<app-product-list
+  [productList]="productList"
+  (productsToDelete)="deleteCheckedProducts(productList)"
+></app-product-list>

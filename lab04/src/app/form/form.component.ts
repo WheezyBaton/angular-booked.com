@@ -5,25 +5,18 @@ import { FormsModule, NgForm } from '@angular/forms';
   selector: 'app-form',
   imports: [FormsModule],
   templateUrl: './form.component.html',
-  styleUrl: './form.component.scss',
+  styleUrls: ['./form.component.scss'],
 })
 export class FormComponent {
-  product: string = '';
-  productList: string[] = [];
-
-  @Output() listOfProduct: EventEmitter<string[]> = new EventEmitter<string[]>();
-  @Output() isSameProduct: EventEmitter<boolean> = new EventEmitter<boolean>();
+  productName: string = '';
+  @Output() newProductName: EventEmitter<string> = new EventEmitter<string>();
 
   onSubmit(form: NgForm): void {
-    if (!this.productList.includes(this.product) && this.product.length != 0) {
-      this.isSameProduct.emit(false);
-      this.productList.push(this.product);
-      this.product = '';
-      this.listOfProduct.emit(this.productList);
+    if (this.productName.trim().length === 0) {
+      return;
     } else {
-      this.isSameProduct.emit(true);
+      this.newProductName.emit(this.productName);
+      this.productName = '';
     }
-
-    this.listOfProduct.emit(this.productList);
   }
 }
