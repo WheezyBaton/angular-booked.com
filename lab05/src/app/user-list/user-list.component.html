@@ -1,0 +1,20 @@
+<div class="user-list">
+  <h2>Lista Użytkowników</h2>
+
+  <div>
+    @if (users.length === 0) {Brak użytkowników} @
+
+    <div>
+      @for (user of users) {
+      <h3>{{ user.name }} {{ user.surname }}</h3>
+      <p><strong>Telefon:</strong> {{ user.phoneNumber }}</p>
+      <p><strong>Data urodzenia:</strong> {{ user.birthDate }}</p>
+      }
+    </div>
+    <p>
+      <strong>Adres:</strong> {{ user.address.street }} {{ user.address.homeNumber }}
+      @if (user.address.flatNumber) {
+      {{ user.address.flatNumber }}} , {{ user.address.postCode }} {{ user.address.city }}
+    </p>
+  </div>
+</div>

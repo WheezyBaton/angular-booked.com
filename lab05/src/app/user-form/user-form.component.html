@@ -1,0 +1,53 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <div class="form-group">
+    <label for="User">Dodaj Użytkownika</label>
+
+    <!-- Bind to newUser properties -->
+    Imię <input type="text" name="name" id="name" [(ngModel)]="newUser.name" required />
+
+    Nazwisko
+    <input type="text" name="surname" id="surname" [(ngModel)]="newUser.surname" required />
+
+    Numer telefonu
+    <input
+      type="text"
+      name="phoneNumber"
+      id="phoneNumber"
+      [(ngModel)]="newUser.phoneNumber"
+      required
+    />
+
+    Data urodzenia
+    <input type="date" name="birthDate" id="birthDate" [(ngModel)]="newUser.birthDate" required />
+
+    <!-- Address fields -->
+    Ulica
+    <input type="text" name="street" id="street" [(ngModel)]="newUser.address.street" required />
+
+    Numer domu
+    <input
+      type="text"
+      name="homeNumber"
+      id="homeNumber"
+      [(ngModel)]="newUser.address.homeNumber"
+      required
+    />
+
+    Numer mieszkania
+    <input type="text" name="flatNumber" id="flatNumber" [(ngModel)]="newUser.address.flatNumber" />
+
+    Kod pocztowy
+    <input
+      type="text"
+      name="postCode"
+      id="postCode"
+      [(ngModel)]="newUser.address.postCode"
+      required
+    />
+
+    Miejscowość
+    <input type="text" name="city" id="city" [(ngModel)]="newUser.address.city" required />
+  </div>
+
+  <button type="submit" [disabled]="!form.valid">Dodaj</button>
+</form>
