@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormComponent } from './form/form.component';
-import { AlertComponent } from './alert/alert.component';
+import { AlertComponent } from './form/alert/alert.component';
 import { ProductListComponent } from './product-list/product-list.component';
 
 @Component({
