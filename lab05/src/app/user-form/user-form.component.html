@@ -1,53 +1,64 @@
 <form #form="ngForm" (ngSubmit)="onSubmit(form)">
   <div class="form-group">
     <label for="User">Dodaj Użytkownika</label>
+      <div class="form-user">
 
-    <!-- Bind to newUser properties -->
-    Imię <input type="text" name="name" id="name" [(ngModel)]="newUser.name" required />
+        <div class="form-group-user">
+          <label for="name">Imię</label>
+          <input type="text" name="name" id="name" [(ngModel)]="newUser.name" required appFirstBig minlength="3" appAllLetters />
+            <app-validators-message [control]="form.controls['name']"></app-validators-message>
+        </div>
 
-    Nazwisko
-    <input type="text" name="surname" id="surname" [(ngModel)]="newUser.surname" required />
+        <div class="form-group-user">
+          <label for="surname">Nazwisko</label>
+          <input type="text" name="surname" id="surname" [(ngModel)]="newUser.surname" required appFirstBig minlength="3" appAllLetters />
+            <app-validators-message [control]="form.controls['surname']"></app-validators-message>
+        </div>
 
-    Numer telefonu
-    <input
-      type="text"
-      name="phoneNumber"
-      id="phoneNumber"
-      [(ngModel)]="newUser.phoneNumber"
-      required
-    />
+        <div class="form-group-user">
+          <label for="phoneNumber">Numer telefonu</label>
+          <input type="text" name="phoneNumber" id="phoneNumber" [(ngModel)]="newUser.phoneNumber" required appNineCharacters />
+            <app-validators-message [control]="form.controls['phoneNumber']"></app-validators-message>
+        </div>
 
-    Data urodzenia
-    <input type="date" name="birthDate" id="birthDate" [(ngModel)]="newUser.birthDate" required />
+        <div class="form-group-user">
+          <label for="birthDate">Data urodzenia</label>
+          <input type="date" name="birthDate" id="birthDate" [(ngModel)]="newUser.birthDate" required appDateRequired />
+            <app-validators-message [control]="form.controls['birthDate']"></app-validators-message>
+        </div>
+      </div>
 
-    <!-- Address fields -->
-    Ulica
-    <input type="text" name="street" id="street" [(ngModel)]="newUser.address.street" required />
+      <div class="form-address">
+        <div class="form-group-address">
+          <label for="street">Ulica</label>
+          <input type="text" name="street" id="street" [(ngModel)]="newUser.address.street" required minlength="3" />
+            <app-validators-message [control]="form.controls['street']"></app-validators-message>
+        </div>
 
-    Numer domu
-    <input
-      type="text"
-      name="homeNumber"
-      id="homeNumber"
-      [(ngModel)]="newUser.address.homeNumber"
-      required
-    />
+        <div class="form-group-address">
+          <label for="homeNumber">Numer domu</label>
+          <input type="text" name="homeNumber" id="homeNumber" [(ngModel)]="newUser.address.homeNumber" required maxlength="5" />
+            <app-validators-message [control]="form.controls['homeNumber']"></app-validators-message>
+        </div>
 
-    Numer mieszkania
-    <input type="text" name="flatNumber" id="flatNumber" [(ngModel)]="newUser.address.flatNumber" />
+        <div class="form-group-address">
+          <label for="flatNumber">Numer mieszkania</label>
+          <input type="text" name="flatNumber" id="flatNumber" [(ngModel)]="newUser.address.flatNumber" maxlength="5" />
+            <app-validators-message [control]="form.controls['flatNumber']"></app-validators-message>
+        </div>
 
-    Kod pocztowy
-    <input
-      type="text"
-      name="postCode"
-      id="postCode"
-      [(ngModel)]="newUser.address.postCode"
-      required
-    />
+        <div class="form-group-address">
+          <label for="postCode">Kod pocztowy</label>
+          <input type="text" name="postCode" id="postCode" [(ngModel)]="newUser.address.postCode" required appPostCode />
+            <app-validators-message [control]="form.controls['postCode']"></app-validators-message>
+        </div>
 
-    Miejscowość
-    <input type="text" name="city" id="city" [(ngModel)]="newUser.address.city" required />
+        <div class="form-group-address">
+          <label for="city">Miejscowość</label>
+          <input type="text" name="city" id="city" [(ngModel)]="newUser.address.city" required minlength="3" />
+            <app-validators-message [control]="form.controls['city']"></app-validators-message>
+        </div>
+      </div>
   </div>
-
   <button type="submit" [disabled]="!form.valid">Dodaj</button>
 </form>

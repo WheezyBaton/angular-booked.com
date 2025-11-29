@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  margin-top: 5px;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.85rem;
+  padding: 5px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+
+  &::before {
+    content: "⚠ ";
+  }
+}
