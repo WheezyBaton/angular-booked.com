@@ -1,0 +1,17 @@
+<button (click)="acitivateClock()">Utwórz zegar</button>
+<button (click)="deacitivateClock()">Usuń zegar</button>
+<button (click)="changeHourFormat()">Zmien format godziny</button>
+<div>Aktualny format godziny: {{ formatNumber }} - godzinny</div>
+
+@if (isActive === true) {
+  <app-clock [format]="formatNumber"></app-clock>
+} @else {
+  <div class="clock-placeholder">
+    <div>Nie ma zegara</div>
+    @if (lastDate) {
+      <div class="last-time">
+        Ostatnia godzina: {{ lastDate | date : (lastFormat === '12' ? 'hh:mm:ss a' : 'HH:mm:ss') }}
+      </div>
+    }
+  </div>
+}
