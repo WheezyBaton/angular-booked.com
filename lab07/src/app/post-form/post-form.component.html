@@ -1,0 +1,9 @@
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <div class="form-group">
+    <label for="User">{{ postToEdit ? 'Edytuj Post: ' + postToEdit.title : 'Dodaj Post' }}</label>
+    Title <input type="text" name="title" id="title" [(ngModel)]="newPost.title" required />
+    Contents
+    <input type="text" name="contents" id="contents" [(ngModel)]="newPost.contents" required />
+  <button type="submit" [disabled]="!form.valid">{{ postToEdit ? 'Zapisz zmiany' : 'Dodaj' }}</button>
+  </div>
+</form>
