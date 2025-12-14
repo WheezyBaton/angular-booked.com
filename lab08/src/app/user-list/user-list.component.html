@@ -1,0 +1,28 @@
+<div class="list-container">
+  <h1>Lista użytkowników</h1>
+  @for (user of users; track user.id) {
+    <div class="user-card">
+      <div class="user-header">
+        <h3>{{ user.userData.firstName }} {{ user.userData.lastName }} ({{ user.userData.email }})</h3>
+      </div>
+      <p>Adres:</p>
+        <div class="addresses-container">
+          @for (addr of user.address; track $index) {
+            <div class="address-card">
+              <div>{{ addr.street }}</div>
+              <div>{{ addr.postCode }} {{ addr.city }}</div>
+                <button class="btn-small"
+                  (click)="deleteAddress.emit({ userId: user.id, addressIndex: $index })">
+                   Usuń
+                </button>
+              </div>
+          }
+        </div>
+      <div class="user-actions">
+        <button (click)="editUser.emit(user)">Edytuj</button>
+        <button (click)="deleteUser.emit(user.id)">Usuń</button>
+      </div>
+    </div>
+    <hr>
+  }
+</div>

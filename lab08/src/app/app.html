@@ -1,0 +1,11 @@
+<div>
+  <app-user-form
+    [userToEdit]="userToEdit"
+    (formSubmitted)="onFormSubmitted()">
+  </app-user-form>
+  <app-user-list
+    [users]="users"
+    (editUser)="onEditUser($event)"
+    (deleteUser)="onDeleteUser($event)"
+    (deleteAddress)="onDeleteAddress($event)"> </app-user-list>
+</div>
