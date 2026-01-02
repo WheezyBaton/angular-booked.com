@@ -1,6 +1,7 @@
 package com.bookedapp.backend.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -25,7 +26,10 @@ public class Booking {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @FutureOrPresent(message = "Data przyjazdu nie może być z przeszłości")
     private LocalDate checkInDate;
+
+    @Future(message = "Data wyjazdu musi być w przyszłości")
     private LocalDate checkOutDate;
 
     private BigDecimal totalPrice;
