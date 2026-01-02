@@ -1,6 +1,0 @@
-<app-post-form
-  [postToEdit]="selectedPost"
-  (postListChange)="postsListRef.refreshPosts(); selectedPost = null">
-</app-post-form>
-
-<app-post-list #postsListRef (editPostEmit)="selectedPost = $event"></app-post-list>

@@ -1,8 +1,0 @@
-<div class="clock-container">
-  <h1>{{ currentDate | date : (format === '12' ? 'hh:mm:ss a' : 'HH:mm:ss') }}</h1>
-
-  <div class="controls">
-    <button (click)="start()" [disabled]="isRunning" class="btn">Start</button>
-    <button (click)="stop()" [disabled]="!isRunning" class="btn">Stop</button>
-  </div>
-</div>
