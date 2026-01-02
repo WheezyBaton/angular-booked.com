@@ -1,11 +1,15 @@
 package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.response.RoomResponse;
+import com.bookedapp.backend.dto.request.PropertyRequest; // Dodaj import
+import com.bookedapp.backend.dto.request.RoomRequest;
 import com.bookedapp.backend.model.Property;
 import com.bookedapp.backend.model.Room;
+import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.model.VerificationStatus;
 import com.bookedapp.backend.repository.PropertyRepository;
 import com.bookedapp.backend.repository.RoomRepository;
+import com.bookedapp.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,8 +22,13 @@ public class PropertyService {
     private final PropertyRepository propertyRepository;
     private final AuditLogService auditLogService;
     private final RoomRepository roomRepository;
+    private final UserRepository userRepository;
 
     public Property createProperty(Property property, Long ownerId) {
+        User owner = userRepository.findById(ownerId)
+                .orElseThrow(() -> new RuntimeException("Nie znaleziono właściciela o ID: " + ownerId));
+        property.setOwner(owner);
+
         property.setVerificationStatus(VerificationStatus.PENDING);
 
         if (property.getRooms() != null) {
@@ -56,5 +65,42 @@ public class PropertyService {
                         .pricePerNight(room.getPricePerNight())
                         .build())
                 .toList();
+    }
+
+    public Property updateProperty(Long propertyId, PropertyRequest request, Long userId) {
+        Property property = propertyRepository.findById(propertyId)
+                .orElseThrow(() -> new RuntimeException("Obiekt nie istnieje"));
+
+        if (!property.getOwner().getId().equals(userId)) {
+            throw new RuntimeException("Nie masz uprawnień do edycji tego obiektu!");
+        }
+
+        if (request.getName() != null) property.setName(request.getName());
+        if (request.getDescription() != null) property.setDescription(request.getDescription());
+        if (request.getCity() != null) property.setCity(request.getCity());
+        if (request.getAddress() != null) property.setAddress(request.getAddress());
+
+        Property updated = propertyRepository.save(property);
+        auditLogService.logAction("UPDATE_PROPERTY", userId, "Property", propertyId, "Zaktualizowano dane obiektu");
+
+        return updated;
+    }
+
+    public Room updateRoom(Long roomId, RoomRequest request, Long userId) {
+        Room room = roomRepository.findById(roomId)
+                .orElseThrow(() -> new RuntimeException("Pokój nie istnieje"));
+
+        if (!room.getProperty().getOwner().getId().equals(userId)) {
+            throw new RuntimeException("Nie masz uprawnień do edycji tego pokoju!");
+        }
+
+        if (request.getRoomNumber() != null) room.setRoomNumber(request.getRoomNumber());
+        if (request.getCapacity() != null) room.setCapacity(request.getCapacity());
+        if (request.getPricePerNight() != null) room.setPricePerNight(request.getPricePerNight());
+
+        Room updated = roomRepository.save(room);
+        auditLogService.logAction("UPDATE_ROOM", userId, "Room", roomId, "Zaktualizowano pokój " + room.getRoomNumber());
+
+        return updated;
     }
 }

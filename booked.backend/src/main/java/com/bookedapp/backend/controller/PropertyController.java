@@ -2,6 +2,12 @@ package com.bookedapp.backend.controller;
 
 import com.bookedapp.backend.dto.response.PropertyResponse;
 import com.bookedapp.backend.dto.response.RoomResponse;
+import com.bookedapp.backend.dto.request.PropertyRequest; // Dodaj import
+import com.bookedapp.backend.dto.request.RoomRequest;     // Dodaj import
+import com.bookedapp.backend.model.Room;
+import com.bookedapp.backend.model.User;                  // Dodaj import
+import com.bookedapp.backend.repository.UserRepository;   // Dodaj import
+import org.springframework.security.core.Authentication;
 import com.bookedapp.backend.model.Property;
 import com.bookedapp.backend.service.PropertyService;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +22,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PropertyController {
     private final PropertyService propertyService;
+    private final UserRepository userRepository;
 
     @GetMapping("/active")
     public ResponseEntity<List<PropertyResponse>> getApprovedProperties() {
@@ -66,5 +73,47 @@ public class PropertyController {
             @RequestParam LocalDate checkOut) {
 
         return ResponseEntity.ok(propertyService.searchAvailableRooms(city, checkIn, checkOut));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<PropertyResponse> updateProperty(
+            @PathVariable Long id,
+            @RequestBody PropertyRequest request,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Property updated = propertyService.updateProperty(id, request, user.getId());
+
+        return ResponseEntity.ok(PropertyResponse.builder()
+                .id(updated.getId())
+                .name(updated.getName())
+                .city(updated.getCity())
+                .address(updated.getAddress())
+                .verificationStatus(updated.getVerificationStatus())
+                .build());
+    }
+
+    @PutMapping("/rooms/{roomId}")
+    public ResponseEntity<RoomResponse> updateRoom(
+            @PathVariable Long roomId,
+            @RequestBody RoomRequest request,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Room updated = propertyService.updateRoom(roomId, request, user.getId());
+
+        return ResponseEntity.ok(RoomResponse.builder()
+                .id(updated.getId())
+                .roomNumber(updated.getRoomNumber())
+                .capacity(updated.getCapacity())
+                .pricePerNight(updated.getPricePerNight())
+                .build());
     }
 }
