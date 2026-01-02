@@ -60,4 +60,15 @@ public class BookingController {
 
         return ResponseEntity.ok(bookingService.getUserBookings(user.getId()));
     }
+
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<Void> cancelBooking(@PathVariable Long id, Authentication authentication) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        bookingService.cancelBooking(id, user.getId());
+
+        return ResponseEntity.noContent().build();
+    }
 }

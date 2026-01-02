@@ -80,4 +80,22 @@ public class BookingService {
                         .build())
                 .toList();
     }
+
+    public void cancelBooking(Long bookingId, Long userId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+
+        if (!booking.getUser().getId().equals(userId)) {
+            throw new RuntimeException("Nie możesz anulować cudzej rezerwacji!");
+        }
+
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new RuntimeException("Ta rezerwacja jest już anulowana.");
+        }
+
+        booking.setStatus(BookingStatus.CANCELLED);
+        bookingRepository.save(booking);
+
+        auditLogService.logAction("CANCEL_BOOKING", userId, "Booking", bookingId, "Anulowano rezerwację");
+    }
 }
