@@ -42,7 +42,7 @@ public class BookingService {
                 .checkInDate(checkIn)
                 .checkOutDate(checkOut)
                 .totalPrice(totalPrice)
-                .status(Booking.BookingStatus.PENDING)
+                .status(BookingStatus.PENDING)
                 .build();
 
         Booking savedBooking = bookingRepository.save(booking);

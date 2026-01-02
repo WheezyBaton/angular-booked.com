@@ -1,6 +1,6 @@
 package com.bookedapp.backend.dto.response;
 
-import com.bookedapp.backend.model.Booking.BookingStatus;
+import com.bookedapp.backend.model.BookingStatus;
 import lombok.Builder;
 import lombok.Data;
 import java.math.BigDecimal;

@@ -36,8 +36,4 @@ public class Booking {
 
     @Enumerated(EnumType.STRING)
     private BookingStatus status;
-
-    public enum BookingStatus {
-        PENDING, CONFIRMED, CANCELLED, PAID
-    }
 }
