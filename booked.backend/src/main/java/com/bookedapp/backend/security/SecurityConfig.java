@@ -25,13 +25,15 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/properties/active").permitAll()
+                        // Publiczne endpointy hoteli
                         .requestMatchers("/api/properties/active", "/api/properties/search").permitAll()
+                        // --- NOWOŚĆ: Publiczne opinie ---
+                        .requestMatchers("/api/reviews/property/**").permitAll()
+                        // -------------------------------
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable()))
-
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

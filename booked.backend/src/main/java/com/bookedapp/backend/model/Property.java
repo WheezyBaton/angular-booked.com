@@ -27,4 +27,7 @@ public class Property {
 
     @Enumerated(EnumType.STRING)
     private VerificationStatus verificationStatus = VerificationStatus.PENDING;
+
+    private Double averageRating;
+    private Integer reviewCount;
 }
