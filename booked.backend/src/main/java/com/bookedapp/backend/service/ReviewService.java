@@ -35,9 +35,9 @@ public class ReviewService {
             throw new RuntimeException("Nie możesz ocenić cudzej rezerwacji.");
         }
 
-        if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
-            throw new RuntimeException("Możesz dodać opinię dopiero po zakończeniu pobytu.");
-        }
+        //if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
+        //    throw new RuntimeException("Możesz dodać opinię dopiero po zakończeniu pobytu.");
+        //}
 
         if (reviewRepository.findByBookingId(booking.getId()).isPresent()) {
             throw new RuntimeException("Ta rezerwacja została już oceniona.");
@@ -47,7 +47,7 @@ public class ReviewService {
                 .rating(request.getRating())
                 .comment(request.getComment())
                 .booking(booking)
-                .property(booking.getRoom().getProperty()) // Powiązanie z hotelem
+                .property(booking.getRoom().getProperty())
                 .createdAt(LocalDateTime.now())
                 .build();
 
@@ -72,7 +72,7 @@ public class ReviewService {
                 .average()
                 .orElse(0.0);
 
-        property.setAverageRating(Math.round(average * 10.0) / 10.0); // Zaokrąglenie do 1 miejsca
+        property.setAverageRating(Math.round(average * 10.0) / 10.0);
         property.setReviewCount(reviews.size());
 
         propertyRepository.save(property);
@@ -82,7 +82,7 @@ public class ReviewService {
         return reviewRepository.findByPropertyId(propertyId).stream()
                 .map(r -> ReviewResponse.builder()
                         .id(r.getId())
-                        .authorEmail(r.getBooking().getUser().getEmail()) // Uproszczenie RODO ;)
+                        .authorEmail(r.getBooking().getUser().getEmail())
                         .rating(r.getRating())
                         .comment(r.getComment())
                         .createdAt(r.getCreatedAt())
