@@ -10,6 +10,8 @@ import java.time.LocalDate;
 @Table(name = "bookings")
 @Getter @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Booking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

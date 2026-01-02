@@ -9,6 +9,8 @@ import java.time.LocalDateTime;
 @Table(name = "audit_logs")
 @Getter @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class AuditLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
