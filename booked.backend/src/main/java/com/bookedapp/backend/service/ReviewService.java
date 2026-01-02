@@ -5,6 +5,7 @@ import com.bookedapp.backend.dto.response.ReviewResponse;
 import com.bookedapp.backend.model.Booking;
 import com.bookedapp.backend.model.Property;
 import com.bookedapp.backend.model.Review;
+import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.BookingRepository;
 import com.bookedapp.backend.repository.PropertyRepository;
 import com.bookedapp.backend.repository.ReviewRepository;
@@ -30,6 +31,12 @@ public class ReviewService {
     public ReviewResponse addReview(ReviewRequest request, Long userId) {
         Booking booking = bookingRepository.findById(request.getBookingId())
                 .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+
+        User user = booking.getUser();
+
+        if (user.isBanned()) {
+            throw new RuntimeException("Twoje konto jest zablokowane. Nie możesz wystawiać opinii.");
+        }
 
         if (!booking.getUser().getId().equals(userId)) {
             throw new RuntimeException("Nie możesz ocenić cudzej rezerwacji.");

@@ -29,12 +29,20 @@ public class BookingService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono użytkownika o ID: " + userId));
 
+        if (user.isBanned()) {
+            throw new RuntimeException("Twoje konto jest zablokowane. Nie możesz dokonywać nowych rezerwacji.");
+        }
+
         if (bookingRepository.isRoomOccupied(roomId, checkIn, checkOut)) {
             throw new RuntimeException("Pokój jest już zajęty w tym terminie.");
         }
 
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono pokoju o ID: " + roomId));
+
+        if (room.getProperty().getOwner().isBanned()) {
+            throw new RuntimeException("Nie można dokonać rezerwacji w tym obiekcie (Właściciel zawieszony).");
+        }
 
         long days = ChronoUnit.DAYS.between(checkIn, checkOut);
         if (days <= 0) throw new RuntimeException("Data wyjazdu musi być późniejska niż data przyjazdu.");

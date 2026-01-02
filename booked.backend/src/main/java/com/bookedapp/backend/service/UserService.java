@@ -67,4 +67,18 @@ public class UserService {
                 .role(user.getRole())
                 .build();
     }
+
+    public void setBanStatus(Long userId, boolean isBanned) {
+        User user = getUserById(userId);
+
+        if (user.getRole() == com.bookedapp.backend.model.Role.ADMIN) {
+            throw new RuntimeException("Nie można zbanować Administratora.");
+        }
+
+        user.setBanned(isBanned);
+        userRepository.save(user);
+
+        String action = isBanned ? "BAN_USER" : "UNBAN_USER";
+        auditLogService.logAction(action, userId, "User", userId, "Zmieniono status blokady na: " + isBanned);
+    }
 }

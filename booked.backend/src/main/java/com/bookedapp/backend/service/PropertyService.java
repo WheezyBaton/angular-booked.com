@@ -27,6 +27,11 @@ public class PropertyService {
     public Property createProperty(Property property, Long ownerId) {
         User owner = userRepository.findById(ownerId)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono właściciela o ID: " + ownerId));
+
+        if (owner.isBanned()) {
+            throw new RuntimeException("Twoje konto jest zawieszone. Nie możesz dodawać nowych obiektów.");
+        }
+
         property.setOwner(owner);
 
         property.setVerificationStatus(VerificationStatus.PENDING);
@@ -71,6 +76,10 @@ public class PropertyService {
         Property property = propertyRepository.findById(propertyId)
                 .orElseThrow(() -> new RuntimeException("Obiekt nie istnieje"));
 
+        if (property.getOwner().isBanned()) {
+            throw new RuntimeException("Twoje konto jest zawieszone. Nie możesz edytować obiektu.");
+        }
+
         if (!property.getOwner().getId().equals(userId)) {
             throw new RuntimeException("Nie masz uprawnień do edycji tego obiektu!");
         }
@@ -89,6 +98,10 @@ public class PropertyService {
     public Room updateRoom(Long roomId, RoomRequest request, Long userId) {
         Room room = roomRepository.findById(roomId)
                 .orElseThrow(() -> new RuntimeException("Pokój nie istnieje"));
+
+        if (room.getProperty().getOwner().isBanned()) {
+            throw new RuntimeException("Twoje konto jest zawieszone. Nie możesz edytować pokoi.");
+        }
 
         if (!room.getProperty().getOwner().getId().equals(userId)) {
             throw new RuntimeException("Nie masz uprawnień do edycji tego pokoju!");

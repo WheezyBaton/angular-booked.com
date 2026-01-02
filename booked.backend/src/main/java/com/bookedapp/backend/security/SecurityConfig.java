@@ -25,12 +25,10 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        // Publiczne endpointy hoteli
                         .requestMatchers("/api/properties/active", "/api/properties/search").permitAll()
-                        // --- NOWOŚĆ: Publiczne opinie ---
                         .requestMatchers("/api/reviews/property/**").permitAll()
-                        // -------------------------------
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/cs/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.disable()))
