@@ -4,23 +4,30 @@ import com.bookedapp.backend.dto.request.BookingRequest;
 import com.bookedapp.backend.dto.response.BookingResponse;
 import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.Booking;
+import com.bookedapp.backend.model.User;
+import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.service.BookingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/bookings")
 @RequiredArgsConstructor
 public class BookingController {
-
     private final BookingService bookingService;
+    private final UserRepository userRepository;
 
     @PostMapping
-    public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest request) {
+    public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest request, Authentication authentication) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("Zalogowany użytkownik nie został znaleziony w bazie."));
+
         Booking booking = bookingService.createBooking(
-                request.getUserId(),
+                user.getId(),
                 request.getRoomId(),
                 request.getCheckInDate(),
                 request.getCheckOutDate()
