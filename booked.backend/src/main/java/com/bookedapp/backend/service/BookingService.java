@@ -1,5 +1,7 @@
 package com.bookedapp.backend.service;
 
+import com.bookedapp.backend.dto.response.BookingResponse;
+import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.*;
 import lombok.RequiredArgsConstructor;
@@ -9,6 +11,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -56,5 +60,24 @@ public class BookingService {
         );
 
         return savedBooking;
+    }
+
+    public List<BookingResponse> getUserBookings(Long userId) {
+        List<Booking> bookings = bookingRepository.findByUserId(userId);
+
+        return bookings.stream()
+                .map(booking -> BookingResponse.builder()
+                        .id(booking.getId())
+                        .checkInDate(booking.getCheckInDate())
+                        .checkOutDate(booking.getCheckOutDate())
+                        .totalPrice(booking.getTotalPrice())
+                        .status(booking.getStatus())
+                        .roomNumber(booking.getRoom().getRoomNumber())
+                        .property(PropertySummaryDto.builder()
+                                .id(booking.getRoom().getProperty().getId())
+                                .name(booking.getRoom().getProperty().getName())
+                                .build())
+                        .build())
+                .toList();
     }
 }
