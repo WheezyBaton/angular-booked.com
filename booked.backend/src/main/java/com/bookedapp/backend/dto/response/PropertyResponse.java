@@ -14,4 +14,5 @@ public class PropertyResponse {
     private String address;
     private VerificationStatus verificationStatus;
     private List<RoomResponse> rooms;
+    private List<String> amenities;
 }

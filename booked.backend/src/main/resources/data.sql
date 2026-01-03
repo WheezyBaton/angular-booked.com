@@ -1,0 +1,10 @@
+INSERT INTO amenities (name) VALUES ('WiFi');
+INSERT INTO amenities (name) VALUES ('Parking');
+INSERT INTO amenities (name) VALUES ('Basen');
+INSERT INTO amenities (name) VALUES ('Siłownia');
+INSERT INTO amenities (name) VALUES ('Śniadanie');
+INSERT INTO amenities (name) VALUES ('Klimatyzacja');
+INSERT INTO amenities (name) VALUES ('Przyjazny Zwierzętom');
+INSERT INTO amenities (name) VALUES ('Restauracja');
+INSERT INTO amenities (name) VALUES ('Bar');
+INSERT INTO amenities (name) VALUES ('Całodobowa recepcja');

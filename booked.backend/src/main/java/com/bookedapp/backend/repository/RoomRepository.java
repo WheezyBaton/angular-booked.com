@@ -11,15 +11,21 @@ import java.util.List;
 public interface RoomRepository extends JpaRepository<Room, Long> {
     List<Room> findByPropertyId(Long propertyId);
     @Query("SELECT r FROM Room r " +
-            "WHERE LOWER(r.property.city) = LOWER(:city) " +
+            "JOIN r.property p " +
+            "WHERE LOWER(p.city) = LOWER(:city) " +
             "AND r.id NOT IN (" +
             "  SELECT b.room.id FROM Booking b " +
             "  WHERE b.status != 'CANCELLED' " +
             "  AND ((b.checkInDate < :checkOutDate) AND (b.checkOutDate > :checkInDate))" +
-            ")")
+            ") " +
+            "AND (:requiredAmenities IS NULL OR :amenitiesSize = 0 OR " +
+            "  (SELECT COUNT(DISTINCT a) FROM Property p2 JOIN p2.amenities a " +
+            "   WHERE p2 = p AND a.name IN :requiredAmenities) = :amenitiesSize)")
     List<Room> findAvailableRooms(
             @Param("city") String city,
             @Param("checkInDate") LocalDate checkInDate,
-            @Param("checkOutDate") LocalDate checkOutDate
+            @Param("checkOutDate") LocalDate checkOutDate,
+            @Param("requiredAmenities") List<String> requiredAmenities,
+            @Param("amenitiesSize") Long amenitiesSize
     );
 }

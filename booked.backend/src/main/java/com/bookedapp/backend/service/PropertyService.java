@@ -1,12 +1,14 @@
 package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.response.RoomResponse;
-import com.bookedapp.backend.dto.request.PropertyRequest; // Dodaj import
+import com.bookedapp.backend.dto.request.PropertyRequest;
 import com.bookedapp.backend.dto.request.RoomRequest;
+import com.bookedapp.backend.model.Amenity;
 import com.bookedapp.backend.model.Property;
 import com.bookedapp.backend.model.Room;
 import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.model.VerificationStatus;
+import com.bookedapp.backend.repository.AmenityRepository;
 import com.bookedapp.backend.repository.PropertyRepository;
 import com.bookedapp.backend.repository.RoomRepository;
 import com.bookedapp.backend.repository.UserRepository;
@@ -14,6 +16,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.List;
 
 @Service
@@ -23,8 +26,9 @@ public class PropertyService {
     private final AuditLogService auditLogService;
     private final RoomRepository roomRepository;
     private final UserRepository userRepository;
+    private final AmenityRepository amenityRepository;
 
-    public Property createProperty(Property property, Long ownerId) {
+    public Property createProperty(Property property, Long ownerId, List<String> amenityNames) {
         User owner = userRepository.findById(ownerId)
                 .orElseThrow(() -> new RuntimeException("Nie znaleziono właściciela o ID: " + ownerId));
 
@@ -33,6 +37,11 @@ public class PropertyService {
         }
 
         property.setOwner(owner);
+
+        if (amenityNames != null && !amenityNames.isEmpty()) {
+            List<Amenity> amenities = amenityRepository.findByNameIn(amenityNames);
+            property.setAmenities(new HashSet<>(amenities));
+        }
 
         property.setVerificationStatus(VerificationStatus.PENDING);
 
@@ -59,8 +68,10 @@ public class PropertyService {
         return propertyRepository.findByVerificationStatus(VerificationStatus.APPROVED);
     }
 
-    public List<RoomResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut) {
-        List<Room> rooms = roomRepository.findAvailableRooms(city, checkIn, checkOut);
+    public List<RoomResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities) {
+        long size = (amenities == null) ? 0 : amenities.size();
+
+        List<Room> rooms = roomRepository.findAvailableRooms(city, checkIn, checkOut, amenities, size);
 
         return rooms.stream()
                 .map(room -> RoomResponse.builder()
@@ -88,6 +99,10 @@ public class PropertyService {
         if (request.getDescription() != null) property.setDescription(request.getDescription());
         if (request.getCity() != null) property.setCity(request.getCity());
         if (request.getAddress() != null) property.setAddress(request.getAddress());
+        if (request.getAmenityNames() != null) {
+            List<Amenity> amenities = amenityRepository.findByNameIn(request.getAmenityNames());
+            property.setAmenities(new HashSet<>(amenities));
+        }
 
         Property updated = propertyRepository.save(property);
         auditLogService.logAction("UPDATE_PROPERTY", userId, "Property", propertyId, "Zaktualizowano dane obiektu");
@@ -115,5 +130,9 @@ public class PropertyService {
         auditLogService.logAction("UPDATE_ROOM", userId, "Room", roomId, "Zaktualizowano pokój " + room.getRoomNumber());
 
         return updated;
+    }
+
+    public List<Amenity> getAllAmenities() {
+        return amenityRepository.findAll();
     }
 }

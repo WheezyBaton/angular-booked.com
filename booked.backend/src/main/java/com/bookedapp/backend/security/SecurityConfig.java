@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/properties/active", "/api/properties/search").permitAll()
+                        .requestMatchers("/api/properties/active", "/api/properties/search", "/api/properties/amenities").permitAll()
                         .requestMatchers("/api/reviews/property/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/reports").authenticated()
                         .requestMatchers("/api/reports/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
