@@ -38,4 +38,9 @@ public class Property {
             inverseJoinColumns = @JoinColumn(name = "amenity_id")
     )
     private Set<Amenity> amenities = new HashSet<>();
+
+    @ElementCollection
+    @CollectionTable(name = "property_photos", joinColumns = @JoinColumn(name = "property_id"))
+    @Column(name = "photo_url")
+    private List<String> photoUrls = new ArrayList<>();
 }

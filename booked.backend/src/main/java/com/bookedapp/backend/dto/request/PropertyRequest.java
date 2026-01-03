@@ -12,4 +12,5 @@ public class PropertyRequest {
     private Long ownerId;
     private List<String> amenityNames;
     private List<RoomRequest> rooms;
+    private List<String> photoUrls;
 }

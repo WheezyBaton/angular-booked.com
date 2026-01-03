@@ -55,6 +55,7 @@ public class ReviewService {
                 .comment(request.getComment())
                 .booking(booking)
                 .property(booking.getRoom().getProperty())
+                .photoUrls(request.getPhotoUrls())
                 .createdAt(LocalDateTime.now())
                 .build();
 
@@ -67,6 +68,7 @@ public class ReviewService {
                 .authorEmail(booking.getUser().getEmail())
                 .rating(review.getRating())
                 .comment(review.getComment())
+                .photoUrls(review.getPhotoUrls())
                 .createdAt(review.getCreatedAt())
                 .build();
     }
@@ -92,6 +94,7 @@ public class ReviewService {
                         .authorEmail(r.getBooking().getUser().getEmail())
                         .rating(r.getRating())
                         .comment(r.getComment())
+                        .photoUrls(r.getPhotoUrls())
                         .createdAt(r.getCreatedAt())
                         .build())
                 .toList();

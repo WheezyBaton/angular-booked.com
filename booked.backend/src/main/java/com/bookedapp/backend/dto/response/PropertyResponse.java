@@ -15,4 +15,5 @@ public class PropertyResponse {
     private VerificationStatus verificationStatus;
     private List<RoomResponse> rooms;
     private List<String> amenities;
+    private List<String> photoUrls;
 }

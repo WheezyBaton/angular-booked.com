@@ -51,6 +51,10 @@ public class PropertyController {
         property.setCity(request.getCity());
         property.setAddress(request.getAddress());
 
+        if (request.getPhotoUrls() != null) {
+            property.setPhotoUrls(request.getPhotoUrls());
+        }
+
         if (request.getRooms() != null) {
             List<Room> rooms = request.getRooms().stream().map(rDto -> {
                 Room room = new Room();
@@ -64,6 +68,7 @@ public class PropertyController {
         }
 
         Property savedProperty = propertyService.createProperty(property, ownerId, request.getAmenityNames());
+
         return ResponseEntity.ok(mapToResponse(savedProperty));
     }
 
@@ -131,6 +136,7 @@ public class PropertyController {
                 .address(property.getAddress())
                 .verificationStatus(property.getVerificationStatus())
                 .amenities(property.getAmenities().stream().map(Amenity::getName).toList())
+                .photoUrls(property.getPhotoUrls())
                 .rooms(roomResponses)
                 .build();
     }
