@@ -23,7 +23,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class PropertyService {
-
     private final PropertyRepository propertyRepository;
     private final AuditLogService auditLogService;
     private final RoomRepository roomRepository;

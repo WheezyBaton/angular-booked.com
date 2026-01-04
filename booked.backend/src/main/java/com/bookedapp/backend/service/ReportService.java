@@ -16,7 +16,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ReportService {
-
     private final ReportRepository reportRepository;
     private final BookingRepository bookingRepository;
     private final UserRepository userRepository;

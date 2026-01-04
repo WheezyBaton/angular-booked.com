@@ -6,8 +6,11 @@ import java.util.*;
 
 @Entity
 @Table(name = "properties")
-@Getter @Setter
+@Getter
+@Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Property {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -37,6 +40,7 @@ public class Property {
             joinColumns = @JoinColumn(name = "property_id"),
             inverseJoinColumns = @JoinColumn(name = "amenity_id")
     )
+    @Builder.Default
     private Set<Amenity> amenities = new HashSet<>();
 
     @ElementCollection

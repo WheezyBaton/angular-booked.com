@@ -6,5 +6,6 @@ public enum ReportReason {
     POOR_CONDITIONS,
     DAMAGE_TO_PROPERTY,
     NON_PAYMENT,
-    OTHER
+    OTHER,
+    DAMAGE
 }

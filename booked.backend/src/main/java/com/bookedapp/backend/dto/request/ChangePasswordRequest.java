@@ -1,8 +1,11 @@
 package com.bookedapp.backend.dto.request;
 
-import lombok.Data;
+import lombok.*;
 
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class ChangePasswordRequest {
     private String currentPassword;
     private String newPassword;

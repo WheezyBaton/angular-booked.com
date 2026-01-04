@@ -33,5 +33,6 @@ public class Review {
     @ElementCollection
     @CollectionTable(name = "review_photos", joinColumns = @JoinColumn(name = "review_id"))
     @Column(name = "photo_url")
+    @Builder.Default
     private List<String> photoUrls = new ArrayList<>();
 }

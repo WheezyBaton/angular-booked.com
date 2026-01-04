@@ -24,7 +24,6 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/properties")
 @RequiredArgsConstructor
 public class PropertyController {
-
     private final PropertyService propertyService;
     private final UserRepository userRepository;
 

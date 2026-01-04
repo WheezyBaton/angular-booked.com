@@ -9,7 +9,6 @@ import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.BookingRepository;
 import com.bookedapp.backend.repository.PropertyRepository;
 import com.bookedapp.backend.repository.ReviewRepository;
-import com.bookedapp.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +24,6 @@ public class ReviewService {
     private final ReviewRepository reviewRepository;
     private final BookingRepository bookingRepository;
     private final PropertyRepository propertyRepository;
-    private final UserRepository userRepository;
 
     @Transactional
     public ReviewResponse addReview(ReviewRequest request, Long userId) {
@@ -42,9 +40,9 @@ public class ReviewService {
             throw new RuntimeException("Nie możesz ocenić cudzej rezerwacji.");
         }
 
-        //if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
-        //    throw new RuntimeException("Możesz dodać opinię dopiero po zakończeniu pobytu.");
-        //}
+        if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
+            throw new RuntimeException("Możesz dodać opinię dopiero po zakończeniu pobytu.");
+        }
 
         if (reviewRepository.findByBookingId(booking.getId()).isPresent()) {
             throw new RuntimeException("Ta rezerwacja została już oceniona.");

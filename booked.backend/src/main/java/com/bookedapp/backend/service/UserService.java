@@ -1,21 +1,65 @@
 package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.request.ChangePasswordRequest;
+import com.bookedapp.backend.dto.request.LoginRequest;
+import com.bookedapp.backend.dto.request.RegisterRequest;
 import com.bookedapp.backend.dto.request.UserUpdateRequest;
+import com.bookedapp.backend.dto.response.AuthResponse;
 import com.bookedapp.backend.dto.response.UserResponse;
 import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.UserRepository;
+import com.bookedapp.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
 public class UserService {
-
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuditLogService auditLogService;
+    private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
+
+    public AuthResponse register(RegisterRequest request) {
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new RuntimeException("Email jest już zajęty.");
+        }
+
+        User user = User.builder()
+                .firstName(request.getFirstName())
+                .lastName(request.getLastName())
+                .email(request.getEmail())
+                .password(passwordEncoder.encode(request.getPassword()))
+                .role(request.getRole())
+                .isBanned(false)
+                .build();
+
+        User savedUser = userRepository.save(user);
+        auditLogService.logAction("REGISTER_USER", savedUser.getId(), "User", savedUser.getId(), "Zarejestrowano nowego użytkownika");
+
+        String token = jwtService.generateToken(savedUser);
+        return AuthResponse.builder().token(token).build();
+    }
+
+    public AuthResponse authenticate(LoginRequest request) {
+        authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+        );
+
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
+
+        if (user.isBanned()) {
+            throw new RuntimeException("Konto jest zablokowane.");
+        }
+
+        String token = jwtService.generateToken(user);
+        return AuthResponse.builder().token(token).build();
+    }
 
     public UserResponse getUserProfile(Long userId) {
         User user = getUserById(userId);
@@ -31,6 +75,8 @@ public class UserService {
             }
             user.setEmail(request.getEmail());
         }
+        if (request.getFirstName() != null) user.setFirstName(request.getFirstName());
+        if (request.getLastName() != null) user.setLastName(request.getLastName());
 
         User savedUser = userRepository.save(user);
         auditLogService.logAction("UPDATE_USER", userId, "User", userId, "Zaktualizowano dane profilowe");
@@ -65,6 +111,8 @@ public class UserService {
                 .id(user.getId())
                 .email(user.getEmail())
                 .role(user.getRole())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
                 .build();
     }
 

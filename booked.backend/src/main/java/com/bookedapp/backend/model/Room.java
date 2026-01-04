@@ -10,6 +10,8 @@ import java.math.BigDecimal;
 @Table(name = "rooms")
 @Getter @Setter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Room {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

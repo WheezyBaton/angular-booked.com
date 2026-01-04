@@ -1,10 +1,13 @@
 package com.bookedapp.backend.service;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -24,7 +27,7 @@ public class FileService {
         }
     }
 
-    public String storeFile(MultipartFile file) {
+    public String saveFile(MultipartFile file) {
         try {
             String originalFileName = file.getOriginalFilename();
             String fileExtension = "";
@@ -39,6 +42,20 @@ public class FileService {
             return "/uploads/" + fileName;
         } catch (IOException ex) {
             throw new RuntimeException("Nie udało się zapisać pliku " + file.getOriginalFilename(), ex);
+        }
+    }
+
+    public Resource loadFile(String fileName) {
+        try {
+            Path filePath = this.fileStorageLocation.resolve(fileName).normalize();
+            Resource resource = new UrlResource(filePath.toUri());
+            if (resource.exists()) {
+                return resource;
+            } else {
+                throw new RuntimeException("Plik nie znaleziony: " + fileName);
+            }
+        } catch (MalformedURLException ex) {
+            throw new RuntimeException("Plik nie znaleziony: " + fileName, ex);
         }
     }
 }
