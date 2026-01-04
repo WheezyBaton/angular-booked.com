@@ -10,6 +10,10 @@ import com.bookedapp.backend.model.Room;
 import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.service.PropertyService;
+import io.swagger.v3.oas.annotations.*;
+import io.swagger.v3.oas.annotations.responses.*;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -23,10 +27,17 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/properties")
 @RequiredArgsConstructor
+@Tag(name = "Zarządzanie Obiektami", description = "Przeglądanie, dodawanie i edycja obiektów noclegowych")
 public class PropertyController {
+
     private final PropertyService propertyService;
     private final UserRepository userRepository;
 
+    @Operation(
+            summary = "Pobierz aktywne obiekty",
+            description = "Zwraca listę wszystkich zweryfikowanych (APPROVED) obiektów. Endpoint publiczny."
+    )
+    @ApiResponse(responseCode = "200", description = "Pobrano listę obiektów")
     @GetMapping("/active")
     public ResponseEntity<List<PropertyResponse>> getApprovedProperties() {
         List<Property> properties = propertyService.getApprovedProperties();
@@ -36,14 +47,32 @@ public class PropertyController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation(
+            summary = "Pobierz listę udogodnień",
+            description = "Zwraca listę nazw wszystkich dostępnych udogodnień (np. WiFi, Parking)."
+    )
+    @ApiResponse(responseCode = "200", description = "Pobrano listę")
     @GetMapping("/amenities")
     public ResponseEntity<List<String>> getAmenities() {
         return ResponseEntity.ok(propertyService.getAllAmenities().stream()
                 .map(Amenity::getName).toList());
     }
 
+    @Operation(
+            summary = "Dodaj nowy obiekt",
+            description = "Pozwala właścicielowi dodać nowy obiekt wraz z pokojami. Obiekt otrzymuje status PENDING.",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Obiekt dodany pomyślnie"),
+            @ApiResponse(responseCode = "400", description = "Błąd walidacji lub zbanowany użytkownik"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień")
+    })
     @PostMapping
-    public ResponseEntity<PropertyResponse> addProperty(@RequestBody PropertyRequest request, @RequestParam Long ownerId) {
+    public ResponseEntity<PropertyResponse> addProperty(
+            @RequestBody PropertyRequest request,
+            @Parameter(description = "ID właściciela obiektu", required = true) @RequestParam Long ownerId
+    ) {
         Property property = new Property();
         property.setName(request.getName());
         property.setDescription(request.getDescription());
@@ -71,21 +100,36 @@ public class PropertyController {
         return ResponseEntity.ok(mapToResponse(savedProperty));
     }
 
+    @Operation(
+            summary = "Wyszukaj pokoje",
+            description = "Wyszukuje dostępne pokoje na podstawie miasta, daty i udogodnień. Wyklucza zajęte terminy."
+    )
+    @ApiResponse(responseCode = "200", description = "Zwraca listę dostępnych pokoi")
     @GetMapping("/search")
     public ResponseEntity<List<RoomResponse>> searchRooms(
-            @RequestParam String city,
-            @RequestParam LocalDate checkIn,
-            @RequestParam LocalDate checkOut,
-            @RequestParam(required = false) List<String> amenities) {
+            @Parameter(description = "Miasto", required = true) @RequestParam String city,
+            @Parameter(description = "Data zameldowania", required = true) @RequestParam LocalDate checkIn,
+            @Parameter(description = "Data wymeldowania", required = true) @RequestParam LocalDate checkOut,
+            @Parameter(description = "Lista wymaganych udogodnień") @RequestParam(required = false) List<String> amenities) {
 
         return ResponseEntity.ok(propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities));
     }
 
+    @Operation(
+            summary = "Zaktualizuj obiekt",
+            description = "Edycja danych obiektu (nazwa, opis, udogodnienia). Wymaga bycia właścicielem.",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Zaktualizowano pomyślnie"),
+            @ApiResponse(responseCode = "403", description = "Próba edycji cudzego obiektu lub konto zbanowane"),
+            @ApiResponse(responseCode = "404", description = "Nie znaleziono obiektu")
+    })
     @PutMapping("/{id}")
     public ResponseEntity<PropertyResponse> updateProperty(
-            @PathVariable Long id,
+            @Parameter(description = "ID obiektu") @PathVariable Long id,
             @RequestBody PropertyRequest request,
-            Authentication authentication) {
+            @Parameter(hidden = true) Authentication authentication) {
 
         String email = authentication.getName();
         User user = userRepository.findByEmail(email)
@@ -95,11 +139,21 @@ public class PropertyController {
         return ResponseEntity.ok(mapToResponse(updated));
     }
 
+    @Operation(
+            summary = "Zaktualizuj pokój",
+            description = "Edycja danych konkretnego pokoju (cena, numer, pojemność).",
+            security = @SecurityRequirement(name = "bearerAuth")
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Zaktualizowano pokój"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień"),
+            @ApiResponse(responseCode = "404", description = "Nie znaleziono pokoju")
+    })
     @PutMapping("/rooms/{roomId}")
     public ResponseEntity<RoomResponse> updateRoom(
-            @PathVariable Long roomId,
+            @Parameter(description = "ID pokoju") @PathVariable Long roomId,
             @RequestBody RoomRequest request,
-            Authentication authentication) {
+            @Parameter(hidden = true) Authentication authentication) {
 
         String email = authentication.getName();
         User user = userRepository.findByEmail(email)
