@@ -1,9 +1,13 @@
 <nav>
-  <div class="left-content">
-    <a routerLink="/" routerLinkActive="active">Booked</a>
+  <div class="navbar-left">
+    <div class="logo">
+      <a routerLink="/">Booked.com</a>
+    </div>
   </div>
-  <div class="right-content">
-    <a routerLink="/login" routerLinkActive="active">Login</a>
-    <a routerLink="/register" routerLinkActive="active">Register</a>
+  <div class="navbar-right">
+    <a routerLink="/share-property">Udostępnij Obiekt</a>
+    <a routerLink="/login">Zaloguj się</a>
+    <a routerLink="/register">Zarejestruj się</a>
   </div>
 </nav>
+<app-search-bar></app-search-bar>

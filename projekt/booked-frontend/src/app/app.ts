@@ -9,6 +9,6 @@ import { FooterComponent } from './core/footer/footer.component';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class AppComponent {
+export class App {
   protected readonly title = signal('booked-frontend');
 }
