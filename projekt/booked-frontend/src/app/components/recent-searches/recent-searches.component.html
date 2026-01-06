@@ -1,0 +1,30 @@
+<h2>
+  Twoje ostatnie wyszukiwania
+</h2>
+@for (item of recentSearches; track item.timestamp) {
+  <div
+      class="recent-search-card"
+      (click)="reuseSearch(item)"
+      (keydown.enter)="reuseSearch(item)"
+      tabindex="0"
+      role="button">
+
+    <div class="image-wrapper">
+        <img src="https://primefaces.org/cdn/primeng/images/card-ng.jpg"
+             alt="{{ item.location }}" />
+    </div>
+
+    <div class="content-wrapper">
+        <span class="location-title">
+            {{ item.location }}
+        </span>
+
+        <span class="details-text">
+            {{ item.dates ? (item.dates[0] | date:'d MMM') : 'Kiedykolwiek' }}
+            @if(item.dates && item.dates[1]) { - {{ item.dates[1] | date:'d MMM' }} },
+
+            {{ item.guests.adults + item.guests.children }} osoby
+        </span>
+    </div>
+  </div>
+}
