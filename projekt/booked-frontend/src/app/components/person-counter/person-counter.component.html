@@ -1,43 +1,46 @@
 <div class="person-counter-container">
-    <div class="counter-row">
-        <span>Dorośli</span>
-        <p-inputNumber
-            [(ngModel)]="adults"
-            (ngModelChange)="adultsChange.emit($event)"
-            [showButtons]="true"
-            buttonLayout="horizontal"
-            [min]="1"
-            inputStyleClass="counter-input">
-            <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-            <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
-        </p-inputNumber>
-    </div>
+  <div class="counter-row">
+    <span>Dorośli</span>
+    <p-inputNumber
+      [ngModel]="adults()"
+      (ngModelChange)="adults.set($event)"
+      [showButtons]="true"
+      buttonLayout="horizontal"
+      [min]="1"
+      inputStyleClass="counter-input"
+    >
+      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
+      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+    </p-inputNumber>
+  </div>
 
-    <div class="counter-row">
-        <span>Dzieci</span>
-        <p-inputNumber
-            [(ngModel)]="children"
-            (ngModelChange)="childrenChange.emit($event)"
-            [showButtons]="true"
-            buttonLayout="horizontal"
-            [min]="0"
-            inputStyleClass="counter-input">
-            <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-            <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
-        </p-inputNumber>
-    </div>
+  <div class="counter-row">
+    <span>Dzieci</span>
+    <p-inputNumber
+      [ngModel]="children()"
+      (ngModelChange)="children.set($event)"
+      [showButtons]="true"
+      buttonLayout="horizontal"
+      [min]="0"
+      inputStyleClass="counter-input"
+    >
+      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
+      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+    </p-inputNumber>
+  </div>
 
-    <div class="counter-row">
-        <span>Pokoje</span>
-        <p-inputNumber
-            [(ngModel)]="rooms"
-            (ngModelChange)="roomsChange.emit($event)"
-            [showButtons]="true"
-            buttonLayout="horizontal"
-            [min]="1"
-            inputStyleClass="counter-input">
-            <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-            <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
-        </p-inputNumber>
-    </div>
+  <div class="counter-row">
+    <span>Pokoje</span>
+    <p-inputNumber
+      [ngModel]="rooms()"
+      (ngModelChange)="rooms.set($event)"
+      [showButtons]="true"
+      buttonLayout="horizontal"
+      [min]="1"
+      inputStyleClass="counter-input"
+    >
+      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
+      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+    </p-inputNumber>
+  </div>
 </div>

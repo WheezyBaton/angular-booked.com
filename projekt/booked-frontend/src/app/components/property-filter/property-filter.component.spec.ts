@@ -8,9 +8,8 @@ describe('PropertyFilterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PropertyFilterComponent]
-    })
-    .compileComponents();
+      imports: [PropertyFilterComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PropertyFilterComponent);
     component = fixture.componentInstance;

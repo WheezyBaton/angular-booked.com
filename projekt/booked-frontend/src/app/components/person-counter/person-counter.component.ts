@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, model } from '@angular/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 
@@ -9,12 +9,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './person-counter.component.scss',
 })
 export class PersonCounterComponent {
-  @Input() adults = 2;
-  @Output() adultsChange = new EventEmitter<number>();
-
-  @Input() children = 0;
-  @Output() childrenChange = new EventEmitter<number>();
-
-  @Input() rooms = 1;
-  @Output() roomsChange = new EventEmitter<number>();
+  adults = model(2);
+  children = model(0);
+  rooms = model(1);
 }

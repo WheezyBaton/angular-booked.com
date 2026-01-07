@@ -7,6 +7,4 @@ import { SearchBarComponent } from '../../components/search-bar/search-bar.compo
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
-export class NavbarComponent {
-
-}
+export class NavbarComponent {}

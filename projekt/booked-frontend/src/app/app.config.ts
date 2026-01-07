@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { LOCALE_ID } from '@angular/core';
@@ -13,11 +13,11 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     providePrimeNG({
-            theme: {
-                preset: Aura
-            }
-        }),
-    provideHttpClient()
-  ]
+      theme: {
+        preset: Aura,
+      },
+    }),
+    provideHttpClient(),
+    provideRouter(routes, withComponentInputBinding()),
+  ],
 };
-

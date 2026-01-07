@@ -1,9 +1,11 @@
 import { inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PropertyDto } from '../../interfaces/dtos/property-dto';
 import { environment } from '../../../environments/environment';
+import { ReviewDto } from '../../interfaces/dtos/review-dto';
+import { Room } from '../../interfaces/room';
 
 @Injectable({
   providedIn: 'root',
@@ -14,4 +16,34 @@ export class PropertyService {
   getAllActive(): Observable<PropertyDto[]> {
     return this.httpClient.get<PropertyDto[]>(environment.url + `/properties/active`);
   }
+
+  getProperty(id: number): Observable<PropertyDto> {
+    return this.httpClient.get<PropertyDto>(environment.url + `/properties/${id}`);
+  }
+
+  getReviews(propertyId: number): Observable<ReviewDto[]> {
+    return this.httpClient.get<ReviewDto[]>(environment.url + `/reviews/property/${propertyId}`);
+  }
+
+  getAvailableRooms(propertyId: number, start: Date, end: Date): Observable<Room[]> {
+    const params = new HttpParams()
+      .set('checkIn', formatDate(start))
+      .set('checkOut', formatDate(end));
+
+    return this.httpClient.get<Room[]>(
+      environment.url + `/properties/${propertyId}/available-rooms`,
+      { params },
+    );
+  }
+
+  getAllAmenities(): Observable<string[]> {
+    return this.httpClient.get<string[]>(environment.url + `/properties/amenities`);
+  }
+}
+
+function formatDate(date: Date): string {
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear();
+  return `${day}.${month}.${year}`;
 }

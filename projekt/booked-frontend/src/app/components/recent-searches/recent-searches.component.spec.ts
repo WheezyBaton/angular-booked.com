@@ -8,9 +8,8 @@ describe('RecentSearchesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RecentSearchesComponent]
-    })
-    .compileComponents();
+      imports: [RecentSearchesComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RecentSearchesComponent);
     component = fixture.componentInstance;

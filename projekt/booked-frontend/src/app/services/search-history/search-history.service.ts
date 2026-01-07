@@ -1,26 +1,36 @@
 import { Injectable } from '@angular/core';
-import { SearchCriteria } from '../../interfaces/search-criteria';
+import { SearchState } from '../../interfaces/search-state';
+
+export type SearchHistoryItem = SearchState & { timestamp: number };
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SearchHistoryService {
   private readonly STORAGE_KEY = 'booked_recent_searches';
 
-  getHistory(): SearchCriteria[] {
+  getHistory(): SearchHistoryItem[] {
     const history = localStorage.getItem(this.STORAGE_KEY);
     return history ? JSON.parse(history) : [];
   }
 
-  addToHistory(search: SearchCriteria): void {
+  addToHistory(search: SearchState): void {
     let history = this.getHistory();
 
-    history = history.filter(item =>
-      item.location !== search.location ||
-      JSON.stringify(item.guests) !== JSON.stringify(search.guests)
+    history = history.filter(
+      (item) =>
+        item.location !== search.location ||
+        item.adults !== search.adults ||
+        item.children !== search.children ||
+        item.rooms !== search.rooms,
     );
 
-    history.unshift(search);
+    const newItem: SearchHistoryItem = {
+      ...search,
+      timestamp: Date.now(),
+    };
+
+    history.unshift(newItem);
 
     if (history.length > 5) {
       history = history.slice(0, 5);

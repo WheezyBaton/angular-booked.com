@@ -7,6 +7,4 @@ import { RecentSearchesComponent } from '../../components/recent-searches/recent
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
-
-}
+export class HomeComponent {}

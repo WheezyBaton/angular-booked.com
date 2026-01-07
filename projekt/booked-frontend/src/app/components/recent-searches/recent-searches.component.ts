@@ -1,36 +1,60 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { SearchHistoryService } from '../../services/search-history/search-history.service';
-import { SearchCriteria } from '../../interfaces/search-criteria';
-import { ButtonModule } from 'primeng/button';
+import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { ButtonModule } from 'primeng/button';
+import {
+  SearchHistoryService,
+  SearchHistoryItem,
+} from '../../services/search-history/search-history.service';
+import { SearchService } from '../../services/search/search.service';
+import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-recent-searches',
   imports: [ButtonModule, DatePipe],
+  providers: [DatePipe],
   templateUrl: './recent-searches.component.html',
   styleUrl: './recent-searches.component.scss',
 })
-export class RecentSearchesComponent implements OnInit {
+export class RecentSearchesComponent {
   private searchHistoryService = inject(SearchHistoryService);
-  recentSearches: SearchCriteria[] = [];
+  private searchService = inject(SearchService);
+  private router = inject(Router);
+  private datePipe = inject(DatePipe);
 
-  ngOnInit() {
-    this.loadHistory();
-  }
-
-  loadHistory() {
-    this.recentSearches = this.searchHistoryService.getHistory();
-  }
+  recentSearches = signal<SearchHistoryItem[]>(this.searchHistoryService.getHistory());
 
   clear() {
     this.searchHistoryService.clearHistory();
-    this.loadHistory();
+    this.recentSearches.set([]);
   }
 
-  reuseSearch(item: SearchCriteria) {
-    console.log('Wybrano z historii:', item);
-    // Tutaj możesz zaimplementować logikę, która:
-    // 1. Uzupełnia SearchBarComponent danymi
-    // 2. Lub od razu przekierowuje do wyników
+  reuseSearch(item: SearchHistoryItem) {
+    const dates = item.dates ? item.dates.map((d) => new Date(d)) : undefined;
+
+    this.searchService.updateSearch({
+      location: item.location,
+      dates: dates,
+      adults: item.adults,
+      children: item.children,
+      rooms: item.rooms,
+      amenities: item.amenities,
+    });
+
+    const queryParams: Params = {
+      location: item.location,
+      adults: item.adults,
+      children: item.children,
+      rooms: item.rooms,
+    };
+
+    if (dates && dates[0]) {
+      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd');
+    }
+
+    if (dates && dates[1]) {
+      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
+    }
+
+    this.router.navigate(['/properties'], { queryParams });
   }
 }

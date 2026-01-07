@@ -8,9 +8,8 @@ describe('PropertyListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PropertyListComponent]
-    })
-    .compileComponents();
+      imports: [PropertyListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PropertyListComponent);
     component = fixture.componentInstance;

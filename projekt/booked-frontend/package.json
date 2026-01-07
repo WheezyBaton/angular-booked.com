@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "lintstyle": "stylelint 'src/**/*.scss' --custom-syntax postcss-scss"
+    "lintstyle": "stylelint 'src/**/*.scss' --custom-syntax postcss-scss",
+    "format": "prettier --write \"src/**/*.{ts,html,scss,css,json}\""
   },
   "prettier": {
     "printWidth": 100,
@@ -43,6 +44,7 @@
     "angular-eslint": "21.1.0",
     "eslint": "^9.39.1",
     "jsdom": "^27.1.0",
+    "prettier": "^3.7.4",
     "stylelint": "^16.26.1",
     "stylelint-config-standard": "^39.0.1",
     "stylelint-config-standard-scss": "^16.0.0",

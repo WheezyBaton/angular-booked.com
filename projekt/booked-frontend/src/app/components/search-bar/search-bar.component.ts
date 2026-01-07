@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePicker } from 'primeng/datepicker';
 import { AutoCompleteModule } from 'primeng/autocomplete';
@@ -7,56 +7,91 @@ import { PersonCounterComponent } from './../person-counter/person-counter.compo
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { SearchHistoryService } from '../../services/search-history/search-history.service';
-import { SearchCriteria } from '../../interfaces/search-criteria';
+import { SearchState } from '../../interfaces/search-state';
+import { SearchService } from '../../services/search/search.service';
+import { DatePipe } from '@angular/common';
+import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-search-bar',
-  imports: [FormsModule, DatePicker, AutoCompleteModule, PersonCounterComponent, ButtonModule, InputTextModule],
+  providers: [DatePipe],
+  imports: [
+    FormsModule,
+    DatePicker,
+    AutoCompleteModule,
+    PersonCounterComponent,
+    ButtonModule,
+    InputTextModule,
+  ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
 })
 export class SearchBarComponent {
-    private searchHistoryService = inject(SearchHistoryService);
+  private searchHistoryService = inject(SearchHistoryService);
+  private searchService = inject(SearchService);
+  private router = inject(Router);
+  private datePipe = inject(DatePipe);
 
-    rangeDates: Date[] | undefined;
-    items: (string | number)[] = [];
-    locationValue: string | number | undefined;
+  rangeDates = signal<Date[] | null>(null);
+  items = signal<(string | number)[]>([]);
+  locationValue = signal<string | number | undefined>(undefined);
 
-    adults = 2;
-    children = 0;
-    rooms = 1;
+  adults = signal(2);
+  children = signal(0);
+  rooms = signal(1);
 
-    isPersonCounterVisible = false;
+  isPersonCounterVisible = signal(false);
 
-    get guestsSummary(): string {
-        return `${this.adults} dorosłych, ${this.children} dzieci, ${this.rooms} pokój`;
-    }
+  guestsSummary = computed(() => {
+    return `${this.adults()} dorosłych, ${this.children()} dzieci, ${this.rooms()} pokój`;
+  });
 
-    togglePersonCounter() {
-        this.isPersonCounterVisible = !this.isPersonCounterVisible;
-    }
+  togglePersonCounter() {
+    this.isPersonCounterVisible.update((v) => !v);
+  }
 
-    search(event: AutoCompleteEvent) {
-        const _items = [...Array(10).keys()];
-        this.items = event.query ? [...Array(10).keys()].map((item) => event.query + '-' + item) : _items;
-    }
+  search(event: AutoCompleteEvent) {
+    const _items = [...Array(10).keys()];
+    const suggestions = event.query
+      ? [...Array(10).keys()].map((item) => event.query + '-' + item)
+      : _items;
 
-    submitSearch() {
-    if (!this.locationValue) return;
+    this.items.set(suggestions);
+  }
 
-    const criteria: SearchCriteria = {
-      location: typeof this.locationValue === 'string' ? this.locationValue : 'Nieznane',
-      dates: this.rangeDates,
-      guests: {
-        adults: this.adults,
-        children: this.children,
-        rooms: this.rooms
-      },
-      timestamp: Date.now()
+  submitSearch() {
+    const dates = this.rangeDates();
+    const loc = this.locationValue();
+    const locationStr = typeof loc === 'string' ? loc : undefined;
+
+    const searchState: SearchState = {
+      location: locationStr,
+      dates: dates,
+      adults: this.adults(),
+      children: this.children(),
+      rooms: this.rooms(),
+      amenities: [],
     };
 
-    this.searchHistoryService.addToHistory(criteria);
+    this.searchService.updateSearch(searchState);
 
-    console.log('Zapisano wyszukiwanie!', criteria);
+    this.searchHistoryService.addToHistory(searchState);
+
+    const queryParams: Params = {
+      location: locationStr || null,
+      adults: this.adults(),
+      children: this.children(),
+      rooms: this.rooms(),
+    };
+
+    if (dates && dates[0]) {
+      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd');
+    }
+
+    if (dates && dates[1]) {
+      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
+    }
+
+    this.router.navigate(['/properties'], { queryParams });
   }
 }

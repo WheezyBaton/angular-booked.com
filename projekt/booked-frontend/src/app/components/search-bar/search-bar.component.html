@@ -1,42 +1,41 @@
 <div class="search-bar-container card">
-
   <p-autocomplete
-      [(ngModel)]="locationValue"
-      [dropdown]="true"
-      [suggestions]="items"
-      (completeMethod)="search($event)"
-      placeholder="Dokąd się wybierasz?" />
+    [ngModel]="locationValue()"
+    (ngModelChange)="locationValue.set($event)"
+    [dropdown]="true"
+    [suggestions]="items()"
+    (completeMethod)="search($event)"
+    placeholder="Dokąd się wybierasz?"
+  />
 
   <p-datepicker
-      [(ngModel)]="rangeDates"
-      selectionMode="range"
-      [readonlyInput]="true"
-      placeholder="Wybierz daty" />
+    [ngModel]="rangeDates()"
+    (ngModelChange)="rangeDates.set($event)"
+    selectionMode="range"
+    [readonlyInput]="true"
+    placeholder="Wybierz daty"
+  />
 
   <div class="guests-input-wrapper">
-      <input
-          pInputText
-          readonly
-          [value]="guestsSummary"
-          (click)="togglePersonCounter()"
-          class="guests-input"
-          placeholder="Osoby i pokoje"
-      />
+    <input
+      pInputText
+      readonly
+      [value]="guestsSummary()"
+      (click)="togglePersonCounter()"
+      class="guests-input"
+      placeholder="Osoby i pokoje"
+    />
 
-      @if (isPersonCounterVisible) {
-          <div class="person-counter-popup">
+    @if (isPersonCounterVisible()) {
+      <div class="person-counter-popup">
+        <app-person-counter [(adults)]="adults" [(children)]="children" [(rooms)]="rooms">
+        </app-person-counter>
 
-              <app-person-counter
-                  [(adults)]="adults"
-                  [(children)]="children"
-                  [(rooms)]="rooms">
-              </app-person-counter>
-
-              <div class="popup-footer">
-                  <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />
-              </div>
-          </div>
-      }
+        <div class="popup-footer">
+          <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />
+        </div>
+      </div>
+    }
   </div>
 
   <p-button label="Szukaj" (onClick)="submitSearch()" />
