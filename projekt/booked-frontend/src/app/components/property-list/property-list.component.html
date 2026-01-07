@@ -15,7 +15,7 @@
           <div class="grid grid-cols-12 gap-4 grid-nogutter">
             @for (item of items; track item.id) {
               <div class="col-span-12 property-row">
-                <div class="flex flex-col sm:flex-row sm:items-center p-6 gap-4 border-container">
+                <div class="flex flex-col sm:flex-row sm:items-start p-6 gap-4 border-container">
                   <div class="md:w-100 relative">
                     <img
                       class="block xl:block mx-auto w-full property-image"
@@ -23,11 +23,42 @@
                         item.photoUrls?.[0] || 'https://placehold.co/600x400?text=Brak+Zdjecia'
                       "
                       [alt]="item.name"
+                      style="max-width: 300px; border-radius: 8px;"
                     />
                   </div>
-                  <div
-                    class="flex flex-col md:flex-row justify-between md:items-center flex-1 gap-6"
-                  ></div>
+
+                  <div class="flex flex-col md:flex-row justify-between md:items-start flex-1 gap-6">
+
+                    <div class="flex flex-col gap-2">
+                      <div class="text-2xl font-bold">{{ item.name }}</div>
+
+                      <div class="flex items-center gap-2 text-gray-600">
+                        <i class="pi pi-map-marker text-primary"></i>
+                        <span>{{ item.city }}, {{ item.address }}</span>
+                      </div>
+
+                      <div class="text-gray-700 mt-2 line-clamp-3">
+                        {{ item.description }}
+                      </div>
+
+                      <div class="flex flex-wrap gap-2 mt-3">
+                        @for (amenity of item.amenities; track $index) {
+                          <p-tag [value]="amenity" severity="info"></p-tag>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4 min-w-max mt-4 md:mt-0">
+                      <p-button
+                        label="Zobacz szczegóły"
+                        icon="pi pi-chevron-right"
+                        iconPos="right"
+                        [routerLink]="['/properties', item.id]"
+                        styleClass="w-full md:w-auto"
+                      />
+                    </div>
+
+                  </div>
                 </div>
               </div>
             } @empty {
