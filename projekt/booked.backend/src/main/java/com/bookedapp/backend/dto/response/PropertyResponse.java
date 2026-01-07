@@ -10,6 +10,7 @@ import java.util.List;
 public class PropertyResponse {
     private Long id;
     private String name;
+    private String description;
     private String city;
     private String address;
     private VerificationStatus verificationStatus;

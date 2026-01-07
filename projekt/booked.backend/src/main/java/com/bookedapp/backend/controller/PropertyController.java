@@ -102,11 +102,11 @@ public class PropertyController {
 
     @Operation(
             summary = "Wyszukaj pokoje",
-            description = "Wyszukuje dostępne pokoje na podstawie miasta, daty i udogodnień. Wyklucza zajęte terminy."
+            description = "Wyszukuje obiekty z dostępnymi pokojami na podstawie miasta, daty i udogodnień. Zwraca listę obiektów, a w nich listę tylko dostępnych pokoi."
     )
-    @ApiResponse(responseCode = "200", description = "Zwraca listę dostępnych pokoi")
+    @ApiResponse(responseCode = "200", description = "Zwraca listę obiektów z dostępnymi pokojami")
     @GetMapping("/search")
-    public ResponseEntity<List<RoomResponse>> searchRooms(
+    public ResponseEntity<List<PropertyResponse>> searchRooms(
             @Parameter(description = "Miasto", required = true) @RequestParam String city,
             @Parameter(description = "Data zameldowania", required = true) @RequestParam LocalDate checkIn,
             @Parameter(description = "Data wymeldowania", required = true) @RequestParam LocalDate checkOut,
@@ -185,6 +185,7 @@ public class PropertyController {
         return PropertyResponse.builder()
                 .id(property.getId())
                 .name(property.getName())
+                .description(property.getDescription())
                 .city(property.getCity())
                 .address(property.getAddress())
                 .verificationStatus(property.getVerificationStatus())
@@ -192,5 +193,35 @@ public class PropertyController {
                 .photoUrls(property.getPhotoUrls())
                 .rooms(roomResponses)
                 .build();
+    }
+
+    @Operation(
+            summary = "Pobierz dostępne pokoje w obiekcie",
+            description = "Zwraca listę wolnych pokoi dla konkretnego obiektu w podanym zakresie dat."
+    )
+    @ApiResponse(responseCode = "200", description = "Zwraca listę dostępnych pokoi")
+    @GetMapping("/{id}/available-rooms")
+    public ResponseEntity<List<RoomResponse>> getAvailableRoomsForProperty(
+            @Parameter(description = "ID obiektu", required = true) @PathVariable Long id,
+            @Parameter(description = "Data zameldowania", required = true) @RequestParam LocalDate checkIn,
+            @Parameter(description = "Data wymeldowania", required = true) @RequestParam LocalDate checkOut
+    ) {
+        return ResponseEntity.ok(propertyService.getAvailableRoomsForProperty(id, checkIn, checkOut));
+    }
+
+    @Operation(
+            summary = "Pobierz szczegóły obiektu",
+            description = "Zwraca pełne informacje o obiekcie na podstawie jego ID. Endpoint publiczny."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Znaleziono obiekt"),
+            @ApiResponse(responseCode = "404", description = "Obiekt nie istnieje")
+    })
+    @GetMapping("/{id}")
+    public ResponseEntity<PropertyResponse> getPropertyById(
+            @Parameter(description = "ID obiektu", required = true) @PathVariable Long id
+    ) {
+        Property property = propertyService.getPropertyById(id);
+        return ResponseEntity.ok(mapToResponse(property));
     }
 }

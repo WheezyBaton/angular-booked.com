@@ -28,4 +28,16 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             @Param("requiredAmenities") List<String> requiredAmenities,
             @Param("amenitiesSize") Long amenitiesSize
     );
+    @Query("SELECT r FROM Room r " +
+            "WHERE r.property.id = :propertyId " +
+            "AND r.id NOT IN (" +
+            "  SELECT b.room.id FROM Booking b " +
+            "  WHERE b.status != 'CANCELLED' " +
+            "  AND ((b.checkInDate < :checkOutDate) AND (b.checkOutDate > :checkInDate))" +
+            ")")
+    List<Room> findAvailableRoomsByProperty(
+            @Param("propertyId") Long propertyId,
+            @Param("checkInDate") LocalDate checkInDate,
+            @Param("checkOutDate") LocalDate checkOutDate
+    );
 }

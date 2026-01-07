@@ -3,6 +3,7 @@ package com.bookedapp.backend.controller;
 import com.bookedapp.backend.config.ApplicationConfig;
 import com.bookedapp.backend.dto.request.PropertyRequest;
 import com.bookedapp.backend.dto.request.RoomRequest;
+import com.bookedapp.backend.dto.response.PropertyResponse;
 import com.bookedapp.backend.dto.response.RoomResponse;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.UserRepository;
@@ -111,8 +112,14 @@ class PropertyControllerTest {
                 .pricePerNight(BigDecimal.valueOf(200))
                 .build();
 
+        PropertyResponse propertyResponse = PropertyResponse.builder()
+                .id(1L)
+                .name("Grand Hotel")
+                .rooms(List.of(roomResponse))
+                .build();
+
         when(propertyService.searchAvailableRooms(anyString(), any(LocalDate.class), any(LocalDate.class), anyList()))
-                .thenReturn(List.of(roomResponse));
+                .thenReturn(List.of(propertyResponse));
 
         mockMvc.perform(get("/api/properties/search")
                         .param("city", "Warsaw")
@@ -120,7 +127,8 @@ class PropertyControllerTest {
                         .param("checkOut", "2026-06-05")
                         .param("amenities", "WiFi"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].roomNumber").value("101"));
+                .andExpect(jsonPath("$[0].name").value("Grand Hotel"))
+                .andExpect(jsonPath("$[0].rooms[0].roomNumber").value("101"));
     }
 
     @Test

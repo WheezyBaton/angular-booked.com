@@ -2,7 +2,7 @@ package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.request.PropertyRequest;
 import com.bookedapp.backend.dto.request.RoomRequest;
-import com.bookedapp.backend.dto.response.RoomResponse;
+import com.bookedapp.backend.dto.response.PropertyResponse;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.AmenityRepository;
 import com.bookedapp.backend.repository.PropertyRepository;
@@ -132,20 +132,30 @@ class PropertyServiceTest {
         LocalDate checkOut = checkIn.plusDays(2);
         List<String> amenities = List.of("WiFi");
 
+        Property property = new Property();
+        property.setId(50L);
+        property.setName("Test Hotel");
+        property.setCity("Warsaw");
+        property.setAmenities(new HashSet<>());
+
         Room room = new Room();
         room.setId(1L);
         room.setRoomNumber("101");
         room.setCapacity(2);
         room.setPricePerNight(BigDecimal.valueOf(200));
+        room.setProperty(property);
 
         when(roomRepository.findAvailableRooms(city, checkIn, checkOut, amenities, 1L))
                 .thenReturn(List.of(room));
 
-        List<RoomResponse> result = propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities);
+        List<PropertyResponse> result = propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities);
 
         assertThat(result).hasSize(1);
-        assertThat(result.get(0).getRoomNumber()).isEqualTo("101");
-        assertThat(result.get(0).getPricePerNight()).isEqualTo(BigDecimal.valueOf(200));
+        assertThat(result.get(0).getId()).isEqualTo(50L);
+        assertThat(result.get(0).getName()).isEqualTo("Test Hotel");
+        assertThat(result.get(0).getRooms()).hasSize(1);
+        assertThat(result.get(0).getRooms().get(0).getRoomNumber()).isEqualTo("101");
+        assertThat(result.get(0).getRooms().get(0).getPricePerNight()).isEqualTo(BigDecimal.valueOf(200));
     }
 
     @Test

@@ -2,16 +2,21 @@ package com.bookedapp.backend.controller;
 
 import com.bookedapp.backend.service.FileService;
 import io.swagger.v3.oas.annotations.*;
-import io.swagger.v3.oas.annotations.media.*;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.*;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.nio.file.Files;
 
 @RestController
 @RequiredArgsConstructor
@@ -40,6 +45,7 @@ public class FileController {
         return ResponseEntity.ok(fileUrl);
     }
 
+
     @Operation(
             summary = "Pobierz plik",
             description = "Publiczny endpoint do pobierania lub wyświetlania plików na podstawie nazwy. Nie wymaga autoryzacji."
@@ -48,11 +54,21 @@ public class FileController {
             @ApiResponse(responseCode = "200", description = "Znaleziono plik"),
             @ApiResponse(responseCode = "404", description = "Plik nie istnieje")
     })
-    @GetMapping("/uploads/{filename:.+}")
-    public Resource serveFile(
+    @GetMapping("/api/uploads/{filename:.+}")
+    public ResponseEntity<Resource> serveFile(
             @Parameter(description = "Nazwa pliku (z rozszerzeniem)", example = "test.jpg")
             @PathVariable String filename
     ) {
-        return fileService.loadFile(filename);
+        Resource resource = fileService.loadFile(filename);
+
+        String contentType = "application/octet-stream";
+        try {
+            contentType = Files.probeContentType(resource.getFile().toPath());
+        } catch (IOException e) {}
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(contentType))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + resource.getFilename() + "\"")
+                .body(resource);
     }
 }

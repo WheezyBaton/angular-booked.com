@@ -2,6 +2,7 @@ package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.request.PropertyRequest;
 import com.bookedapp.backend.dto.request.RoomRequest;
+import com.bookedapp.backend.dto.response.PropertyResponse;
 import com.bookedapp.backend.dto.response.RoomResponse;
 import com.bookedapp.backend.model.Amenity;
 import com.bookedapp.backend.model.Property;
@@ -19,6 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -71,17 +74,41 @@ public class PropertyService {
         return propertyRepository.findByVerificationStatus(VerificationStatus.APPROVED);
     }
 
-    public List<RoomResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities) {
+    @Transactional(readOnly = true)
+    public List<PropertyResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities) {
         long size = (amenities == null) ? 0 : amenities.size();
+
         List<Room> rooms = roomRepository.findAvailableRooms(city, checkIn, checkOut, amenities, size);
 
-        return rooms.stream()
-                .map(room -> RoomResponse.builder()
-                        .id(room.getId())
-                        .roomNumber(room.getRoomNumber())
-                        .capacity(room.getCapacity())
-                        .pricePerNight(room.getPricePerNight())
-                        .build())
+        Map<Property, List<Room>> roomsByProperty = rooms.stream()
+                .collect(Collectors.groupingBy(Room::getProperty));
+
+        return roomsByProperty.entrySet().stream()
+                .map(entry -> {
+                    Property property = entry.getKey();
+                    List<Room> availableRooms = entry.getValue();
+
+                    List<RoomResponse> roomResponses = availableRooms.stream()
+                            .map(room -> RoomResponse.builder()
+                                    .id(room.getId())
+                                    .roomNumber(room.getRoomNumber())
+                                    .capacity(room.getCapacity())
+                                    .pricePerNight(room.getPricePerNight())
+                                    .build())
+                            .toList();
+
+                    return PropertyResponse.builder()
+                            .id(property.getId())
+                            .name(property.getName())
+                            .description(property.getDescription())
+                            .city(property.getCity())
+                            .address(property.getAddress())
+                            .verificationStatus(property.getVerificationStatus())
+                            .amenities(property.getAmenities().stream().map(Amenity::getName).toList())
+                            .photoUrls(property.getPhotoUrls())
+                            .rooms(roomResponses)
+                            .build();
+                })
                 .toList();
     }
 
@@ -143,5 +170,27 @@ public class PropertyService {
 
     public List<Amenity> getAllAmenities() {
         return amenityRepository.findAll();
+    }
+
+    public List<RoomResponse> getAvailableRoomsForProperty(Long propertyId, LocalDate checkIn, LocalDate checkOut) {
+        if (!propertyRepository.existsById(propertyId)) {
+            throw new RuntimeException("Obiekt o ID " + propertyId + " nie istnieje");
+        }
+
+        List<Room> rooms = roomRepository.findAvailableRoomsByProperty(propertyId, checkIn, checkOut);
+
+        return rooms.stream()
+                .map(room -> RoomResponse.builder()
+                        .id(room.getId())
+                        .roomNumber(room.getRoomNumber())
+                        .capacity(room.getCapacity())
+                        .pricePerNight(room.getPricePerNight())
+                        .build())
+                .toList();
+    }
+
+    public Property getPropertyById(Long id) {
+        return propertyRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Obiekt o ID " + id + " nie istnieje"));
     }
 }

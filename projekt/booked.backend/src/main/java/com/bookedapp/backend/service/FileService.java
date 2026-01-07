@@ -39,7 +39,7 @@ public class FileService {
             Path targetLocation = this.fileStorageLocation.resolve(fileName);
             Files.copy(file.getInputStream(), targetLocation, StandardCopyOption.REPLACE_EXISTING);
 
-            return "/uploads/" + fileName;
+            return fileName;
         } catch (IOException ex) {
             throw new RuntimeException("Nie udało się zapisać pliku " + file.getOriginalFilename(), ex);
         }
