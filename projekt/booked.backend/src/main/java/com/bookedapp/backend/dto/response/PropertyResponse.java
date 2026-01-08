@@ -13,6 +13,7 @@ public class PropertyResponse {
     private String description;
     private String city;
     private String address;
+    private Long ownerId;
     private VerificationStatus verificationStatus;
     private List<RoomResponse> rooms;
     private List<String> amenities;

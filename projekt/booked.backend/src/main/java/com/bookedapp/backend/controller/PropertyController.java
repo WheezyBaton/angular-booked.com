@@ -188,6 +188,7 @@ public class PropertyController {
                 .description(property.getDescription())
                 .city(property.getCity())
                 .address(property.getAddress())
+                .ownerId(property.getOwner() != null ? property.getOwner().getId() : null)
                 .verificationStatus(property.getVerificationStatus())
                 .amenities(property.getAmenities().stream().map(Amenity::getName).toList())
                 .photoUrls(property.getPhotoUrls())
@@ -223,5 +224,26 @@ public class PropertyController {
     ) {
         Property property = propertyService.getPropertyById(id);
         return ResponseEntity.ok(mapToResponse(property));
+    }
+
+    @Operation(
+            summary = "Pobierz obiekty właściciela",
+            description = "Zwraca listę wszystkich obiektów (zarówno zatwierdzonych, jak i oczekujących) należących do wskazanego właściciela."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pobrano listę obiektów")
+    })
+    @GetMapping("/owner/{ownerId}")
+    public ResponseEntity<List<PropertyResponse>> getPropertiesByOwner(
+            @Parameter(description = "ID właściciela", required = true)
+            @PathVariable Long ownerId
+    ) {
+        List<Property> properties = propertyService.getPropertiesByOwner(ownerId);
+
+        List<PropertyResponse> response = properties.stream()
+                .map(this::mapToResponse)
+                .toList();
+
+        return ResponseEntity.ok(response);
     }
 }

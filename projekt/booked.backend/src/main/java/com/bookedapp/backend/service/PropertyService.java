@@ -103,6 +103,7 @@ public class PropertyService {
                             .description(property.getDescription())
                             .city(property.getCity())
                             .address(property.getAddress())
+                            .ownerId(property.getOwner().getId())
                             .verificationStatus(property.getVerificationStatus())
                             .amenities(property.getAmenities().stream().map(Amenity::getName).toList())
                             .photoUrls(property.getPhotoUrls())
@@ -192,5 +193,9 @@ public class PropertyService {
     public Property getPropertyById(Long id) {
         return propertyRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Obiekt o ID " + id + " nie istnieje"));
+    }
+
+    public List<Property> getPropertiesByOwner(Long ownerId) {
+        return propertyRepository.findByOwnerId(ownerId);
     }
 }
