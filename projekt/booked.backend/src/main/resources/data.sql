@@ -128,3 +128,11 @@ VALUES (2, 4, 1, 4, 'Było w porządku, ale śniadanie zimne.', '2023-12-04 12:3
 -- Klient 4 zgłasza problem z rezerwacją nr 2 (Gdańsk)
 INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, description, status, created_at)
 VALUES (1, 4, 3, 2, 'POOR_CONDITIONS', 'W pokoju nie działa klimatyzacja.', 'PENDING', '2026-07-10 14:00:00');
+
+ALTER TABLE amenities ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE users ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE properties ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE rooms ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE bookings ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE reviews ALTER COLUMN id RESTART WITH 50;
+ALTER TABLE reports ALTER COLUMN id RESTART WITH 50;
