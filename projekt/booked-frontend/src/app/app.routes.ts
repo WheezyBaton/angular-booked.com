@@ -4,6 +4,7 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import { PropertyPageComponent } from './pages/property-page/property-page.component';
 import { PropertyDetailsPageComponent } from './pages/property-details-page/property-details-page.component';
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
+import { LoginPageComponent } from './pages/login-page/login-page.component';
 
 export const routes: Routes = [
   {
@@ -11,6 +12,11 @@ export const routes: Routes = [
     pathMatch: 'full',
     component: HomeComponent,
     title: 'Booked.com',
+  },
+  {
+    path: 'login',
+    component: LoginPageComponent,
+    title: 'Booked.com | Zaloguj się',
   },
   {
     path: 'register',

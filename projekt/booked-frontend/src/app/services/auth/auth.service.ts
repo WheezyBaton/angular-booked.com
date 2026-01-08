@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { RegisterRequest } from '../../interfaces/dtos/register-request';
+import { LoginRequest } from '../../interfaces/dtos/login-request';
 import { AuthResponse } from '../../interfaces/dtos/auth-response';
 
 @Injectable({
@@ -13,11 +14,13 @@ export class AuthService {
 
   register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(environment.url + `/auth/register`, data).pipe(
-      tap(response => {
-        if (response.token) {
-          localStorage.setItem('jwt_token', response.token);
-        }
-      })
+      tap(response => this.saveToken(response))
+    );
+  }
+
+  login(data: LoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(environment.url + `/auth/login`, data).pipe(
+      tap(response => this.saveToken(response))
     );
   }
 
@@ -27,5 +30,11 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('jwt_token');
+  }
+
+  private saveToken(response: AuthResponse) {
+    if (response.token) {
+      localStorage.setItem('jwt_token', response.token);
+    }
   }
 }
