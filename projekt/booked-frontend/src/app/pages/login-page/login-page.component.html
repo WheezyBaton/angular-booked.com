@@ -1,8 +1,6 @@
 <div class="flex justify-content-center align-items-center min-h-screen bg-gray-50 p-4">
   <p-card header="Zaloguj się" styleClass="w-full md:w-30rem">
-
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
-
       <div>
         <label for="email" class="block text-900 font-medium mb-2">Email</label>
         <input
@@ -12,7 +10,10 @@
           formControlName="email"
           class="w-full"
           placeholder="twoj@email.com"
-          [ngClass]="{'ng-invalid ng-dirty': loginForm.get('email')?.invalid && loginForm.get('email')?.touched}"
+          [ngClass]="{
+            'ng-invalid ng-dirty':
+              loginForm.get('email')?.invalid && loginForm.get('email')?.touched,
+          }"
         />
         @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
           <small class="text-red-500 block mt-1">Podaj poprawny adres email.</small>
@@ -29,7 +30,10 @@
           styleClass="w-full"
           inputStyleClass="w-full"
           placeholder="Wpisz hasło"
-          [ngClass]="{'ng-invalid ng-dirty': loginForm.get('password')?.invalid && loginForm.get('password')?.touched}"
+          [ngClass]="{
+            'ng-invalid ng-dirty':
+              loginForm.get('password')?.invalid && loginForm.get('password')?.touched,
+          }"
         ></p-password>
         @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
           <small class="text-red-500 block mt-1">Hasło jest wymagane.</small>
@@ -37,7 +41,11 @@
       </div>
 
       @if (errorMessage()) {
-        <p-message severity="error" [text]="errorMessage()!" styleClass="w-full block mb-3"></p-message>
+        <p-message
+          severity="error"
+          [text]="errorMessage()!"
+          styleClass="w-full block mb-3"
+        ></p-message>
       }
 
       <div class="mt-2">
@@ -50,9 +58,9 @@
       </div>
 
       <div class="text-center mt-3 text-600">
-        Nie masz konta? <a routerLink="/register" class="font-bold text-primary no-underline">Zarejestruj się</a>
+        Nie masz konta?
+        <a routerLink="/register" class="font-bold text-primary no-underline">Zarejestruj się</a>
       </div>
-
     </form>
   </p-card>
 </div>

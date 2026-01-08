@@ -1,0 +1,50 @@
+<form
+  [formGroup]="editForm"
+  (ngSubmit)="onSubmit()"
+  class="flex flex-column gap-3 p-3 border-1 border-gray-200 border-round surface-0"
+>
+  <h3 class="m-0 mb-3 text-lg font-medium text-900">Edycja danych osobowych</h3>
+
+  <div class="flex flex-column gap-2">
+    <label for="firstName" class="font-medium text-color">Imię</label>
+    <input pInputText id="firstName" formControlName="firstName" class="w-full" />
+    @if (editForm.get('firstName')?.invalid && editForm.get('firstName')?.touched) {
+      <small class="text-red-500">Imię jest wymagane (min. 2 znaki).</small>
+    }
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="lastName" class="font-medium text-color">Nazwisko</label>
+    <input pInputText id="lastName" formControlName="lastName" class="w-full" />
+    @if (editForm.get('lastName')?.invalid && editForm.get('lastName')?.touched) {
+      <small class="text-red-500">Nazwisko jest wymagane (min. 2 znaki).</small>
+    }
+  </div>
+
+  <div class="flex flex-column gap-2">
+    <label for="email" class="font-medium text-color">Email</label>
+    <input pInputText id="email" formControlName="email" class="w-full" />
+    @if (editForm.get('email')?.invalid && editForm.get('email')?.touched) {
+      <small class="text-red-500">Podaj poprawny adres email.</small>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <p-message severity="error" [text]="errorMessage()!" styleClass="w-full block"></p-message>
+  }
+
+  <div class="flex justify-content-end gap-2 mt-2">
+    <p-button
+      label="Anuluj"
+      icon="pi pi-times"
+      [text]="true"
+      severity="secondary"
+      (onClick)="onCancel()"
+      type="button"
+    >
+    </p-button>
+
+    <p-button label="Zapisz zmiany" icon="pi pi-check" type="submit" [loading]="isSaving()">
+    </p-button>
+  </div>
+</form>

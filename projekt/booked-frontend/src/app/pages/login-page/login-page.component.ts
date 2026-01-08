@@ -21,10 +21,10 @@ import { LoginRequest } from '../../interfaces/dtos/login-request';
     InputTextModule,
     PasswordModule,
     ButtonModule,
-    MessageModule
+    MessageModule,
   ],
   templateUrl: './login-page.component.html',
-  styleUrl: './login-page.component.scss'
+  styleUrl: './login-page.component.scss',
 })
 export class LoginPageComponent {
   private fb = inject(FormBuilder);
@@ -36,7 +36,7 @@ export class LoginPageComponent {
 
   loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required]]
+    password: ['', [Validators.required]],
   });
 
   onSubmit() {
@@ -64,7 +64,7 @@ export class LoginPageComponent {
         } else {
           this.errorMessage.set('Wystąpił błąd serwera. Spróbuj ponownie później.');
         }
-      }
+      },
     });
   }
 }

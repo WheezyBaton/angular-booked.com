@@ -7,7 +7,7 @@ import { LoginRequest } from '../../interfaces/dtos/login-request';
 import { AuthResponse } from '../../interfaces/dtos/auth-response';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AuthService {
   private http = inject(HttpClient);
@@ -15,15 +15,15 @@ export class AuthService {
   isAuthenticated = signal<boolean>(!!localStorage.getItem('jwt_token'));
 
   register(data: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(environment.url + `/auth/register`, data).pipe(
-      tap(response => this.saveToken(response))
-    );
+    return this.http
+      .post<AuthResponse>(environment.url + `/auth/register`, data)
+      .pipe(tap((response) => this.saveToken(response)));
   }
 
   login(data: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(environment.url + `/auth/login`, data).pipe(
-      tap(response => this.saveToken(response))
-    );
+    return this.http
+      .post<AuthResponse>(environment.url + `/auth/login`, data)
+      .pipe(tap((response) => this.saveToken(response)));
   }
 
   isLoggedIn(): boolean {

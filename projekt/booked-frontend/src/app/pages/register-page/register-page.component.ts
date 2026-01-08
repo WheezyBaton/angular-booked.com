@@ -1,6 +1,12 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import {
+  ReactiveFormsModule,
+  FormBuilder,
+  Validators,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../services/auth/auth.service';
@@ -24,10 +30,10 @@ import { RadioButtonModule } from 'primeng/radiobutton';
     ButtonModule,
     MessageModule,
     CardModule,
-    RadioButtonModule
+    RadioButtonModule,
   ],
   templateUrl: './register-page.component.html',
-  styleUrl: './register-page.component.scss'
+  styleUrl: './register-page.component.scss',
 })
 export class RegisterPageComponent {
   private fb = inject(FormBuilder);
@@ -37,20 +43,25 @@ export class RegisterPageComponent {
   isSubmitting = signal(false);
   errorMessage = signal<string | null>(null);
 
-  registerForm = this.fb.nonNullable.group({
-    firstName: ['', [Validators.required, Validators.minLength(2)]],
-    lastName: ['', [Validators.required, Validators.minLength(2)]],
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]],
-    confirmPassword: ['', [Validators.required]],
-    role: ['CLIENT' as 'CLIENT' | 'OWNER', [Validators.required]]
-  }, { validators: this.passwordMatchValidator });
+  registerForm = this.fb.nonNullable.group(
+    {
+      firstName: ['', [Validators.required, Validators.minLength(2)]],
+      lastName: ['', [Validators.required, Validators.minLength(2)]],
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      confirmPassword: ['', [Validators.required]],
+      role: ['CLIENT' as 'CLIENT' | 'OWNER', [Validators.required]],
+    },
+    { validators: this.passwordMatchValidator },
+  );
 
   formStatus = toSignal(this.registerForm.statusChanges, { initialValue: 'INVALID' });
 
   passwordMismatch = computed(() => {
-    return this.registerForm.hasError('passwordMismatch') &&
-           this.registerForm.get('confirmPassword')?.dirty;
+    return (
+      this.registerForm.hasError('passwordMismatch') &&
+      this.registerForm.get('confirmPassword')?.dirty
+    );
   });
 
   passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
@@ -75,7 +86,7 @@ export class RegisterPageComponent {
       lastName: rawData.lastName,
       email: rawData.email,
       password: rawData.password,
-      role: rawData.role
+      role: rawData.role,
     };
 
     this.authService.register(requestData).subscribe({
@@ -88,11 +99,11 @@ export class RegisterPageComponent {
         console.error('Błąd rejestracji:', err);
         this.isSubmitting.set(false);
         if (err.status === 409) {
-             this.errorMessage.set('Użytkownik o takim emailu już istnieje.');
+          this.errorMessage.set('Użytkownik o takim emailu już istnieje.');
         } else {
-             this.errorMessage.set('Wystąpił błąd rejestracji. Spróbuj ponownie później.');
+          this.errorMessage.set('Wystąpił błąd rejestracji. Spróbuj ponownie później.');
         }
-      }
+      },
     });
   }
 }

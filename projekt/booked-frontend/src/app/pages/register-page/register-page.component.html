@@ -1,8 +1,6 @@
 <div class="flex justify-content-center align-items-center min-h-screen bg-gray-50 p-4">
   <p-card header="Zarejestruj się" styleClass="w-full md:w-30rem">
-
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
-
       <div class="flex flex-column md:flex-row gap-3">
         <div class="flex-1">
           <label for="firstName" class="block text-900 font-medium mb-2">Imię</label>
@@ -12,7 +10,10 @@
             pInputText
             formControlName="firstName"
             class="w-full"
-            [ngClass]="{'ng-invalid ng-dirty': registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched}"
+            [ngClass]="{
+              'ng-invalid ng-dirty':
+                registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched,
+            }"
           />
           @if (registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched) {
             <small class="text-red-500">Imię jest wymagane.</small>
@@ -27,7 +28,10 @@
             pInputText
             formControlName="lastName"
             class="w-full"
-            [ngClass]="{'ng-invalid ng-dirty': registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched}"
+            [ngClass]="{
+              'ng-invalid ng-dirty':
+                registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched,
+            }"
           />
         </div>
       </div>
@@ -81,33 +85,25 @@
 
         <div class="flex flex-wrap gap-4">
           <div class="flex align-items-center">
-            <p-radioButton
-              name="role"
-              value="CLIENT"
-              formControlName="role"
-              inputId="roleClient">
+            <p-radioButton name="role" value="CLIENT" formControlName="role" inputId="roleClient">
             </p-radioButton>
-            <label for="roleClient" class="ml-2 cursor-pointer">
-              Wynajmować (Klient)
-            </label>
+            <label for="roleClient" class="ml-2 cursor-pointer"> Wynajmować (Klient) </label>
           </div>
 
           <div class="flex align-items-center">
-            <p-radioButton
-              name="role"
-              value="OWNER"
-              formControlName="role"
-              inputId="roleOwner">
+            <p-radioButton name="role" value="OWNER" formControlName="role" inputId="roleOwner">
             </p-radioButton>
-            <label for="roleOwner" class="ml-2 cursor-pointer">
-              Udostępniać (Właściciel)
-            </label>
+            <label for="roleOwner" class="ml-2 cursor-pointer"> Udostępniać (Właściciel) </label>
           </div>
         </div>
       </div>
 
       @if (errorMessage()) {
-        <p-message severity="error" [text]="errorMessage()!" styleClass="w-full block mb-3"></p-message>
+        <p-message
+          severity="error"
+          [text]="errorMessage()!"
+          styleClass="w-full block mb-3"
+        ></p-message>
       }
 
       <div class="mt-2">
@@ -120,9 +116,9 @@
       </div>
 
       <div class="text-center mt-3 text-600">
-        Masz już konto? <a routerLink="/login" class="font-bold text-primary no-underline">Zaloguj się</a>
+        Masz już konto?
+        <a routerLink="/login" class="font-bold text-primary no-underline">Zaloguj się</a>
       </div>
-
     </form>
   </p-card>
 </div>
