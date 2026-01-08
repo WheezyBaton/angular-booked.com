@@ -1,13 +1,48 @@
 <nav>
   <div class="navbar-left">
     <div class="logo">
-      <a routerLink="/">Booked.com</a>
+      <a routerLink="/" class="no-underline text-900 font-bold text-2xl">Booked.com</a>
     </div>
   </div>
-  <div class="navbar-right">
-    <a routerLink="/share-property">Udostępnij Obiekt</a>
-    <a routerLink="/login">Zaloguj się</a>
-    <a routerLink="/register">Zarejestruj się</a>
+
+  <div class="navbar-right flex align-items-center gap-2">
+    <p-button
+      label="Udostępnij Obiekt"
+      [link]="true"
+      routerLink="/share-property"
+      styleClass="p-0"
+    ></p-button>
+
+    @if (authService.isAuthenticated()) {
+      <div class="flex align-items-center gap-2">
+        <i class="pi pi-user text-xl text-primary"></i>
+        <p-button
+          label="Wyloguj"
+          severity="secondary"
+          [outlined]="true"
+          size="small"
+          (onClick)="logout()"
+        ></p-button>
+      </div>
+
+    } @else {
+      <div class="flex gap-2">
+        <p-button
+          label="Zaloguj się"
+          [outlined]="true"
+          severity="secondary"
+          routerLink="/login"
+          size="small"
+        ></p-button>
+
+        <p-button
+          label="Zarejestruj się"
+          routerLink="/register"
+          size="small"
+        ></p-button>
+      </div>
+    }
   </div>
 </nav>
+
 <app-search-bar></app-search-bar>

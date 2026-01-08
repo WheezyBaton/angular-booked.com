@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -11,6 +11,8 @@ import { AuthResponse } from '../../interfaces/dtos/auth-response';
 })
 export class AuthService {
   private http = inject(HttpClient);
+
+  isAuthenticated = signal<boolean>(!!localStorage.getItem('jwt_token'));
 
   register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(environment.url + `/auth/register`, data).pipe(
@@ -30,11 +32,13 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('jwt_token');
+    this.isAuthenticated.set(false);
   }
 
   private saveToken(response: AuthResponse) {
     if (response.token) {
       localStorage.setItem('jwt_token', response.token);
+      this.isAuthenticated.set(true);
     }
   }
 }
