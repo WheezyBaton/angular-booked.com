@@ -5,6 +5,7 @@ import { PropertyPageComponent } from './pages/property-page/property-page.compo
 import { PropertyDetailsPageComponent } from './pages/property-details-page/property-details-page.component';
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,11 @@ export const routes: Routes = [
     path: 'register',
     component: RegisterPageComponent,
     title: 'Booked.com | Register',
+  },
+  {
+    path: 'profile',
+    component: ProfilePageComponent,
+    title: 'Booked.com | Me',
   },
   {
     path: 'properties',
