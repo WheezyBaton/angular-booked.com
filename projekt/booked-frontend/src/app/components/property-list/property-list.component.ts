@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, input, output, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -19,6 +19,11 @@ import { PropertyDto } from '../../interfaces/dtos/property-dto';
 export class PropertyListComponent {
   private propertyService = inject(PropertyService);
   private searchService = inject(SearchService);
+
+  first = input<number>(0);
+  rows = input<number>(10);
+
+  totalRecordsChange = output<number>();
 
   private propertiesState$ = toObservable(this.searchService.searchState).pipe(
     switchMap((state) => {
@@ -44,4 +49,20 @@ export class PropertyListComponent {
     isLoading: computed(() => this.state().isLoading),
     error: computed(() => this.state().error),
   };
+
+  paginatedProperties = computed(() => {
+    const allItems = this.propertiesResource.value() || [];
+    const start = this.first();
+    const end = start + this.rows();
+    return allItems.slice(start, end);
+  });
+
+  constructor() {
+    effect(() => {
+      const allItems = this.propertiesResource.value();
+      if (allItems !== undefined) {
+        this.totalRecordsChange.emit(allItems.length);
+      }
+    });
+  }
 }

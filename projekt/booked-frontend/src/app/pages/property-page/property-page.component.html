@@ -7,15 +7,22 @@
     <app-property-filter></app-property-filter>
   </aside>
   <section>
-    <app-property-list></app-property-list>
+    <app-property-list
+      [first]="first"
+      [rows]="rows"
+      (totalRecordsChange)="onTotalRecordsChange($event)"
+    ></app-property-list>
   </section>
 </main>
-<div class="card flex justify-center">
-  <p-paginator
-    (onPageChange)="onPageChange($event)"
-    [first]="first"
-    [rows]="rows"
-    [totalRecords]="120"
-    [rowsPerPageOptions]="[10, 20, 30]"
-  />
+
+<div class="card flex justify-center mt-4 mb-4">
+  @if (totalRecords > 0) {
+    <p-paginator
+      (onPageChange)="onPageChange($event)"
+      [first]="first"
+      [rows]="rows"
+      [totalRecords]="totalRecords"
+      [rowsPerPageOptions]="[5, 10, 20]"
+    />
+  }
 </div>

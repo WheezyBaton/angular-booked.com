@@ -20,18 +20,18 @@ export class PropertyPageComponent implements OnInit {
   items: MenuItem[] | undefined;
   home: MenuItem | undefined;
 
+  first = 0;
+  rows = 10;
+  totalRecords = 0;
+
   ngOnInit() {
-    this.items = [
-      { label: 'Electronics' },
-      { label: 'Computer' },
-      { label: 'Accessories' },
-      { label: 'Keyboard' },
-      { label: 'Wireless' },
-    ];
+    this.items = [{ label: 'Oferty' }];
 
     this.home = { icon: 'pi pi-home', routerLink: '/' };
 
     this.route.queryParams.subscribe((params) => {
+      this.first = 0;
+
       let dates: Date[] | undefined = undefined;
 
       if (params['start']) {
@@ -57,11 +57,13 @@ export class PropertyPageComponent implements OnInit {
     });
   }
 
-  first = 0;
-  rows = 10;
-
   onPageChange(event: PaginatorState) {
     this.first = event.first ?? 0;
     this.rows = event.rows ?? 10;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  onTotalRecordsChange(count: number) {
+    this.totalRecords = count;
   }
 }

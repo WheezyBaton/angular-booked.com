@@ -7,7 +7,7 @@
   } @else if (propertiesResource.error()) {
     <div class="p-4 text-center text-red-500">Wystąpił błąd podczas pobierania ofert.</div>
   } @else {
-    @if (propertiesResource.value(); as properties) {
+    @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">
         <ng-template #list let-items>
           <div class="grid grid-cols-12 gap-4 grid-nogutter">
