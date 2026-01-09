@@ -148,10 +148,17 @@ class PropertyServiceTest {
         room.setPricePerNight(BigDecimal.valueOf(200));
         room.setProperty(property);
 
-        when(roomRepository.findAvailableRooms(city, checkIn, checkOut, amenities, 1L))
-                .thenReturn(List.of(room));
+        when(roomRepository.findAvailableRooms(
+                eq(city),
+                eq(checkIn),
+                eq(checkOut),
+                eq(amenities),
+                eq(1L),
+                eq(1L),
+                isNull()
+        )).thenReturn(List.of(room));
 
-        List<PropertyResponse> result = propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities);
+        List<PropertyResponse> result = propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities, null, null);
 
         assertThat(result).hasSize(1);
         assertThat(result.get(0).getId()).isEqualTo(50L);

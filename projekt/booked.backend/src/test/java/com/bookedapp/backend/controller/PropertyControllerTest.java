@@ -119,14 +119,22 @@ class PropertyControllerTest {
                 .rooms(List.of(roomResponse))
                 .build();
 
-        when(propertyService.searchAvailableRooms(anyString(), any(LocalDate.class), any(LocalDate.class), anyList()))
-                .thenReturn(List.of(propertyResponse));
+        when(propertyService.searchAvailableRooms(
+                anyString(),
+                any(LocalDate.class),
+                any(LocalDate.class),
+                anyList(),
+                any(),
+                any()
+        )).thenReturn(List.of(propertyResponse));
 
         mockMvc.perform(get("/api/properties/search")
                         .param("city", "Warsaw")
                         .param("checkIn", "2026-06-01")
                         .param("checkOut", "2026-06-05")
-                        .param("amenities", "WiFi"))
+                        .param("amenities", "WiFi")
+                        .param("guests", "2")
+                        .param("rooms", "1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("Grand Hotel"))
                 .andExpect(jsonPath("$[0].rooms[0].name").value("Standard Room"))

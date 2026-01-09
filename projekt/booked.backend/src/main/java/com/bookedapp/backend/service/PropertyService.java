@@ -75,7 +75,7 @@ public class PropertyService {
     }
 
     @Transactional(readOnly = true)
-    public List<PropertyResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities) {
+    public List<PropertyResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities, Integer guests, Integer rooms) {
         long size = (amenities == null) ? 0 : amenities.size();
 
         LocalDate searchCheckIn = checkIn;
@@ -83,14 +83,25 @@ public class PropertyService {
 
         if (checkIn != null && checkOut == null) {
             searchCheckOut = checkIn.plusDays(1);
-        }
-        else if (checkOut != null && checkIn == null) {
+        } else if (checkOut != null && checkIn == null) {
             searchCheckIn = checkOut.minusDays(1);
         }
 
-        List<Room> rooms = roomRepository.findAvailableRooms(city, searchCheckIn, searchCheckOut, amenities, size);
+        long roomsNeeded = (rooms != null && rooms > 0) ? rooms : 1L;
 
-        return rooms.stream()
+        Long guestsNeeded = (guests != null && guests > 0) ? Long.valueOf(guests) : null;
+
+        List<Room> resultRooms = roomRepository.findAvailableRooms(
+                city,
+                searchCheckIn,
+                searchCheckOut,
+                amenities,
+                size,
+                roomsNeeded,
+                guestsNeeded
+        );
+
+        return resultRooms.stream()
                 .collect(Collectors.groupingBy(Room::getProperty))
                 .entrySet().stream()
                 .map(entry -> {
