@@ -22,7 +22,7 @@ export class SearchHistoryService {
       (item) =>
         item.location !== search.location ||
         item.guests !== search.guests ||
-        item.rooms !== search.rooms
+        item.rooms !== search.rooms,
     );
 
     const newItem: SearchHistoryItem = {

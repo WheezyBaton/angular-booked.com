@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePicker } from 'primeng/datepicker';
 import { AutoCompleteModule } from 'primeng/autocomplete';
@@ -9,6 +9,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { SearchHistoryService } from '../../services/search-history/search-history.service';
 import { SearchState } from '../../interfaces/search-state';
 import { SearchService } from '../../services/search/search.service';
+import { PropertyService } from '../../services/property/property.service';
 import { DatePipe } from '@angular/common';
 import { Router, Params } from '@angular/router';
 
@@ -26,35 +27,47 @@ import { Router, Params } from '@angular/router';
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
 })
-export class SearchBarComponent {
+export class SearchBarComponent implements OnInit {
   private searchHistoryService = inject(SearchHistoryService);
   private searchService = inject(SearchService);
+  private propertyService = inject(PropertyService);
   private router = inject(Router);
   private datePipe = inject(DatePipe);
 
   rangeDates = signal<Date[] | null>(null);
-  items = signal<(string | number)[]>([]);
-  locationValue = signal<string | number | undefined>(undefined);
 
+  items = signal<string[]>([]);
+
+  private availableCities: string[] = [];
+
+  locationValue = signal<string | undefined>(undefined);
   guests = signal(2);
   rooms = signal(1);
-
   isPersonCounterVisible = signal(false);
 
   guestsSummary = computed(() => {
     return `${this.guests()} gości, ${this.rooms()} pokój`;
   });
 
+  ngOnInit() {
+    this.propertyService.getCities().subscribe({
+      next: (cities) => {
+        this.availableCities = cities;
+      },
+      error: (err) => console.error('Nie udało się pobrać listy miast', err),
+    });
+  }
+
   togglePersonCounter() {
     this.isPersonCounterVisible.update((v) => !v);
   }
 
   search(event: AutoCompleteEvent) {
-    const _items = [...Array(10).keys()];
-    const suggestions = event.query
-      ? [...Array(10).keys()].map((item) => event.query + '-' + item)
-      : _items;
-    this.items.set(suggestions);
+    const query = event.query.toLowerCase();
+
+    const filtered = this.availableCities.filter((city) => city.toLowerCase().includes(query));
+
+    this.items.set(filtered);
   }
 
   submitSearch() {

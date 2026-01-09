@@ -28,10 +28,7 @@
 
     @if (isPersonCounterVisible()) {
       <div class="person-counter-popup">
-        <app-person-counter
-          [(guests)]="guests"
-          [(rooms)]="rooms">
-        </app-person-counter>
+        <app-person-counter [(guests)]="guests" [(rooms)]="rooms"> </app-person-counter>
 
         <div class="popup-footer">
           <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />

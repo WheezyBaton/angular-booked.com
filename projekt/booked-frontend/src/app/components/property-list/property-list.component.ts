@@ -26,22 +26,13 @@ export class PropertyListComponent {
       const end = state.dates?.[1];
 
       return this.propertyService
-        .searchProperties(
-          state.location,
-          start,
-          end,
-          state.amenities,
-          state.guests,
-          state.rooms
-        )
+        .searchProperties(state.location, start, end, state.amenities, state.guests, state.rooms)
         .pipe(
           map((data) => ({ value: data, isLoading: false, error: null })),
           startWith({ value: [] as PropertyDto[], isLoading: true, error: null }),
-          catchError((err) =>
-            of({ value: [] as PropertyDto[], isLoading: false, error: err })
-          )
+          catchError((err) => of({ value: [] as PropertyDto[], isLoading: false, error: err })),
         );
-    })
+    }),
   );
 
   private state = toSignal(this.propertiesState$, {

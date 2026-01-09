@@ -28,7 +28,10 @@ export class PropertyService {
     const params = new HttpParams()
       .set('checkIn', formatDate(start))
       .set('checkOut', formatDate(end));
-    return this.httpClient.get<Room[]>(environment.url + `/properties/${propertyId}/available-rooms`, { params });
+    return this.httpClient.get<Room[]>(
+      environment.url + `/properties/${propertyId}/available-rooms`,
+      { params },
+    );
   }
 
   getAllAmenities(): Observable<string[]> {
@@ -41,7 +44,7 @@ export class PropertyService {
     checkOut?: Date,
     amenities?: string[],
     guests?: number,
-    rooms?: number
+    rooms?: number,
   ): Observable<PropertyDto[]> {
     let params = new HttpParams();
 
@@ -52,9 +55,13 @@ export class PropertyService {
     if (rooms && rooms > 0) params = params.set('rooms', rooms);
 
     if (amenities && amenities.length > 0) {
-      amenities.forEach(a => params = params.append('amenities', a));
+      amenities.forEach((a) => (params = params.append('amenities', a)));
     }
     return this.httpClient.get<PropertyDto[]>(environment.url + `/properties/search`, { params });
+  }
+
+  getCities(): Observable<string[]> {
+    return this.httpClient.get<string[]>(environment.url + `/properties/cities`);
   }
 }
 
