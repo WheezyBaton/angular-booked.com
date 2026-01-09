@@ -28,7 +28,9 @@
 
     @if (isPersonCounterVisible()) {
       <div class="person-counter-popup">
-        <app-person-counter [(adults)]="adults" [(children)]="children" [(rooms)]="rooms">
+        <app-person-counter
+          [(guests)]="guests"
+          [(rooms)]="rooms">
         </app-person-counter>
 
         <div class="popup-footer">

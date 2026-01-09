@@ -10,6 +10,7 @@ import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-recent-searches',
+  standalone: true,
   imports: [ButtonModule, DatePipe],
   providers: [DatePipe],
   templateUrl: './recent-searches.component.html',
@@ -34,16 +35,14 @@ export class RecentSearchesComponent {
     this.searchService.updateSearch({
       location: item.location,
       dates: dates,
-      adults: item.adults,
-      children: item.children,
+      guests: item.guests,
       rooms: item.rooms,
       amenities: item.amenities,
     });
 
     const queryParams: Params = {
-      location: item.location,
-      adults: item.adults,
-      children: item.children,
+      city: item.location,
+      guests: item.guests,
       rooms: item.rooms,
     };
 

@@ -1,7 +1,6 @@
 export interface SearchState {
   dates: Date[] | null;
-  adults: number;
-  children: number;
+  guests: number;
   rooms: number;
   amenities: string[];
   location?: string;

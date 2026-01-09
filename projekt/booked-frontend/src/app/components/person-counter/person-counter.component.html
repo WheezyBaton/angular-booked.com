@@ -1,43 +1,30 @@
-<div class="person-counter-container">
-  <div class="counter-row">
-    <span>Dorośli</span>
+<div class="person-counter-container flex flex-column gap-3 p-2">
+  <div class="counter-row flex justify-content-between align-items-center">
+    <span class="font-medium">Goście</span>
     <p-inputNumber
-      [ngModel]="adults()"
-      (ngModelChange)="adults.set($event)"
+      [ngModel]="guests()"
+      (ngModelChange)="guests.set($event)"
       [showButtons]="true"
       buttonLayout="horizontal"
       [min]="1"
-      inputStyleClass="counter-input"
+      inputStyleClass="w-3rem text-center"
+      styleClass="w-auto"
     >
       <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
       <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
     </p-inputNumber>
   </div>
 
-  <div class="counter-row">
-    <span>Dzieci</span>
-    <p-inputNumber
-      [ngModel]="children()"
-      (ngModelChange)="children.set($event)"
-      [showButtons]="true"
-      buttonLayout="horizontal"
-      [min]="0"
-      inputStyleClass="counter-input"
-    >
-      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
-    </p-inputNumber>
-  </div>
-
-  <div class="counter-row">
-    <span>Pokoje</span>
+  <div class="counter-row flex justify-content-between align-items-center">
+    <span class="font-medium">Pokoje</span>
     <p-inputNumber
       [ngModel]="rooms()"
       (ngModelChange)="rooms.set($event)"
       [showButtons]="true"
       buttonLayout="horizontal"
       [min]="1"
-      inputStyleClass="counter-input"
+      inputStyleClass="w-3rem text-center"
+      styleClass="w-auto"
     >
       <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
       <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>

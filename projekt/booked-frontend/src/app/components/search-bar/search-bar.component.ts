@@ -36,14 +36,13 @@ export class SearchBarComponent {
   items = signal<(string | number)[]>([]);
   locationValue = signal<string | number | undefined>(undefined);
 
-  adults = signal(2);
-  children = signal(0);
+  guests = signal(2);
   rooms = signal(1);
 
   isPersonCounterVisible = signal(false);
 
   guestsSummary = computed(() => {
-    return `${this.adults()} dorosłych, ${this.children()} dzieci, ${this.rooms()} pokój`;
+    return `${this.guests()} gości, ${this.rooms()} pokój`;
   });
 
   togglePersonCounter() {
@@ -55,7 +54,6 @@ export class SearchBarComponent {
     const suggestions = event.query
       ? [...Array(10).keys()].map((item) => event.query + '-' + item)
       : _items;
-
     this.items.set(suggestions);
   }
 
@@ -67,20 +65,17 @@ export class SearchBarComponent {
     const searchState: SearchState = {
       location: locationStr,
       dates: dates,
-      adults: this.adults(),
-      children: this.children(),
+      guests: this.guests(),
       rooms: this.rooms(),
       amenities: [],
     };
 
     this.searchService.updateSearch(searchState);
-
     this.searchHistoryService.addToHistory(searchState);
 
     const queryParams: Params = {
-      location: locationStr || null,
-      adults: this.adults(),
-      children: this.children(),
+      city: locationStr || null,
+      guests: this.guests(),
       rooms: this.rooms(),
     };
 

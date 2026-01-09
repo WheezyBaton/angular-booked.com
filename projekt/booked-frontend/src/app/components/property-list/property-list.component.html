@@ -4,10 +4,12 @@
       <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
       <p class="mt-3">Ładowanie ofert...</p>
     </div>
+
   } @else if (propertiesResource.error()) {
     <div class="p-4 text-center text-red-500">Wystąpił błąd podczas pobierania ofert.</div>
+
   } @else {
-    @if (filteredProperties(); as properties) {
+    @if (propertiesResource.value(); as properties) {
       <p-dataview #dv [value]="properties">
         <ng-template #list let-items>
           <div class="grid grid-cols-12 gap-4 grid-nogutter">
@@ -18,16 +20,15 @@
                     <img
                       class="block xl:block mx-auto w-full property-image"
                       [src]="
-                        item.photoUrls?.[0] || 'https://placehold.co/600x400?text=Brak+Zdjecia'
+                        item.photoUrls?.[0] ? 'http://localhost:8080/uploads/' + item.photoUrls[0] : 'https://placehold.co/600x400?text=Brak+Zdjecia'
                       "
                       [alt]="item.name"
-                      style="max-width: 300px; border-radius: 8px"
+                      style="max-width: 300px; border-radius: 8px;"
                     />
                   </div>
 
-                  <div
-                    class="flex flex-col md:flex-row justify-between md:items-start flex-1 gap-6"
-                  >
+                  <div class="flex flex-col md:flex-row justify-between md:items-start flex-1 gap-6">
+
                     <div class="flex flex-col gap-2">
                       <div class="text-2xl font-bold">{{ item.name }}</div>
 
@@ -56,6 +57,7 @@
                         styleClass="w-full md:w-auto"
                       />
                     </div>
+
                   </div>
                 </div>
               </div>

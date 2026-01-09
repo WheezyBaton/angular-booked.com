@@ -17,12 +17,12 @@ export class SearchHistoryService {
   addToHistory(search: SearchState): void {
     let history = this.getHistory();
 
+    // ZMIANA: Porównujemy guests i rooms (usunieto adults/children)
     history = history.filter(
       (item) =>
         item.location !== search.location ||
-        item.adults !== search.adults ||
-        item.children !== search.children ||
-        item.rooms !== search.rooms,
+        item.guests !== search.guests ||
+        item.rooms !== search.rooms
     );
 
     const newItem: SearchHistoryItem = {

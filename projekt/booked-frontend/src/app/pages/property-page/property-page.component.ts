@@ -33,6 +33,7 @@ export class PropertyPageComponent implements OnInit {
 
     this.route.queryParams.subscribe((params) => {
       let dates: Date[] | undefined = undefined;
+
       if (params['start']) {
         const start = new Date(params['start']);
         const end = params['end'] ? new Date(params['end']) : start;
@@ -47,9 +48,8 @@ export class PropertyPageComponent implements OnInit {
       }
 
       this.searchService.updateSearch({
-        location: params['location'] || '',
-        adults: params['adults'] ? Number(params['adults']) : 2,
-        children: params['children'] ? Number(params['children']) : 0,
+        location: params['city'] || params['location'] || '',
+        guests: params['guests'] ? Number(params['guests']) : 2,
         rooms: params['rooms'] ? Number(params['rooms']) : 1,
         dates: dates,
         amenities: amenities,

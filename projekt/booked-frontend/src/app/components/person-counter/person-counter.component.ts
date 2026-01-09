@@ -9,7 +9,6 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './person-counter.component.scss',
 })
 export class PersonCounterComponent {
-  adults = model(2);
-  children = model(0);
+  guests = model(2);
   rooms = model(1);
 }

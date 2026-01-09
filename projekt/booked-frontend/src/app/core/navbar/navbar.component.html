@@ -14,16 +14,30 @@
     ></p-button>
 
     @if (authService.isAuthenticated()) {
-      <div class="flex align-items-center gap-2">
-        <i class="pi pi-user text-xl text-primary"></i>
+      <div class="flex align-items-center gap-3">
+
+        <a
+          routerLink="/profile"
+          class="flex align-items-center gap-2 no-underline text-900 hover:text-primary transition-colors cursor-pointer"
+          title="Przejdź do profilu"
+        >
+          <div class="bg-primary-100 text-primary border-circle w-2rem h-2rem flex align-items-center justify-content-center font-bold">
+            <i class="pi pi-user text-sm"></i>
+          </div>
+          <span class="font-medium">{{ userEmail() }}</span>
+        </a>
+
         <p-button
           label="Wyloguj"
+          icon="pi pi-sign-out"
           severity="secondary"
           [outlined]="true"
           size="small"
           (onClick)="logout()"
         ></p-button>
+
       </div>
+
     } @else {
       <div class="flex gap-2">
         <p-button
@@ -34,7 +48,11 @@
           size="small"
         ></p-button>
 
-        <p-button label="Zarejestruj się" routerLink="/register" size="small"></p-button>
+        <p-button
+          label="Zarejestruj się"
+          routerLink="/register"
+          size="small"
+        ></p-button>
       </div>
     }
   </div>

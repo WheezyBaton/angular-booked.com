@@ -7,8 +7,7 @@ import { SearchState } from '../../interfaces/search-state';
 export class SearchService {
   private initialState: SearchState = {
     dates: null,
-    adults: 2,
-    children: 0,
+    guests: 2,
     rooms: 1,
     amenities: [],
     location: '',

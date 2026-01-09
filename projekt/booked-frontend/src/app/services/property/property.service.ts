@@ -1,6 +1,5 @@
-import { inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { PropertyDto } from '../../interfaces/dtos/property-dto';
 import { environment } from '../../../environments/environment';
@@ -29,19 +28,44 @@ export class PropertyService {
     const params = new HttpParams()
       .set('checkIn', formatDate(start))
       .set('checkOut', formatDate(end));
-
-    return this.httpClient.get<Room[]>(
-      environment.url + `/properties/${propertyId}/available-rooms`,
-      { params },
-    );
+    return this.httpClient.get<Room[]>(environment.url + `/properties/${propertyId}/available-rooms`, { params });
   }
 
   getAllAmenities(): Observable<string[]> {
     return this.httpClient.get<string[]>(environment.url + `/properties/amenities`);
   }
+
+  searchProperties(
+    city?: string,
+    checkIn?: Date,
+    checkOut?: Date,
+    amenities?: string[],
+    guests?: number,
+    rooms?: number
+  ): Observable<PropertyDto[]> {
+    let params = new HttpParams();
+
+    if (city) params = params.set('city', city);
+    if (checkIn) params = params.set('checkIn', formatDateAPI(checkIn));
+    if (checkOut) params = params.set('checkOut', formatDateAPI(checkOut));
+    if (guests && guests > 0) params = params.set('guests', guests);
+    if (rooms && rooms > 0) params = params.set('rooms', rooms);
+
+    if (amenities && amenities.length > 0) {
+      amenities.forEach(a => params = params.append('amenities', a));
+    }
+    return this.httpClient.get<PropertyDto[]>(environment.url + `/properties/search`, { params });
+  }
 }
 
 function formatDate(date: Date): string {
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = (date.getMonth() + 1).toString().padStart(2, '0');
+  const year = date.getFullYear();
+  return `${day}.${month}.${year}`;
+}
+
+function formatDateAPI(date: Date): string {
   const day = date.getDate().toString().padStart(2, '0');
   const month = (date.getMonth() + 1).toString().padStart(2, '0');
   const year = date.getFullYear();
