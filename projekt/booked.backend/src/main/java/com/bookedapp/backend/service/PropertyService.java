@@ -223,4 +223,8 @@ public class PropertyService {
     public List<Property> getPropertiesByOwner(Long ownerId) {
         return propertyRepository.findByOwnerId(ownerId);
     }
+
+    public List<String> getAllCities() {
+        return propertyRepository.findAllUniqueCities();
+    }
 }

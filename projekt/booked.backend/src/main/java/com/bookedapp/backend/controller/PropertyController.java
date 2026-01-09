@@ -251,4 +251,14 @@ public class PropertyController {
 
         return ResponseEntity.ok(response);
     }
+
+    @Operation(
+            summary = "Pobierz listę miast",
+            description = "Zwraca listę wszystkich miast, w których znajdują się zatwierdzone obiekty."
+    )
+    @ApiResponse(responseCode = "200", description = "Pobrano listę miast")
+    @GetMapping("/cities")
+    public ResponseEntity<List<String>> getCities() {
+        return ResponseEntity.ok(propertyService.getAllCities());
+    }
 }

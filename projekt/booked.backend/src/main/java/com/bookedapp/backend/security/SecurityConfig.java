@@ -34,7 +34,7 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/properties/*").permitAll()
-                        .requestMatchers("/api/properties/active", "/api/properties/search", "/api/properties/amenities", "/api/properties/*/available-rooms").permitAll()
+                        .requestMatchers("/api/properties/active", "/api/properties/search", "/api/properties/amenities", "/api/properties/*/available-rooms", "/api/properties/cities").permitAll()
                         .requestMatchers("/api/reviews/property/**").permitAll()
                         .requestMatchers("/api/uploads/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/files/upload").authenticated()
