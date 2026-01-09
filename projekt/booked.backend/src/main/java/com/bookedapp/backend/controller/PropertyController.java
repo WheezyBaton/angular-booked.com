@@ -103,15 +103,15 @@ public class PropertyController {
 
     @Operation(
             summary = "Wyszukaj pokoje",
-            description = "Wyszukuje obiekty z dostępnymi pokojami na podstawie miasta, daty i udogodnień. Zwraca listę obiektów, a w nich listę tylko dostępnych pokoi."
+            description = "Wyszukuje obiekty. Jeśli parametry nie zostaną podane, zwróci wszystkie dostępne obiekty."
     )
-    @ApiResponse(responseCode = "200", description = "Zwraca listę obiektów z dostępnymi pokojami")
+    @ApiResponse(responseCode = "200", description = "Zwraca listę obiektów")
     @GetMapping("/search")
     public ResponseEntity<List<PropertyResponse>> searchRooms(
-            @Parameter(description = "Miasto", required = true) @RequestParam String city,
-            @Parameter(description = "Data zameldowania", required = true) @RequestParam LocalDate checkIn,
-            @Parameter(description = "Data wymeldowania", required = true) @RequestParam LocalDate checkOut,
-            @Parameter(description = "Lista wymaganych udogodnień") @RequestParam(required = false) List<String> amenities) {
+            @RequestParam(required = false) String city,
+            @RequestParam(required = false) LocalDate checkIn,
+            @RequestParam(required = false) LocalDate checkOut,
+            @RequestParam(required = false) List<String> amenities) {
 
         return ResponseEntity.ok(propertyService.searchAvailableRooms(city, checkIn, checkOut, amenities));
     }

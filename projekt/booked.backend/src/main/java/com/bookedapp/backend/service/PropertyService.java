@@ -78,12 +78,21 @@ public class PropertyService {
     public List<PropertyResponse> searchAvailableRooms(String city, LocalDate checkIn, LocalDate checkOut, List<String> amenities) {
         long size = (amenities == null) ? 0 : amenities.size();
 
-        List<Room> rooms = roomRepository.findAvailableRooms(city, checkIn, checkOut, amenities, size);
+        LocalDate searchCheckIn = checkIn;
+        LocalDate searchCheckOut = checkOut;
 
-        Map<Property, List<Room>> roomsByProperty = rooms.stream()
-                .collect(Collectors.groupingBy(Room::getProperty));
+        if (checkIn != null && checkOut == null) {
+            searchCheckOut = checkIn.plusDays(1);
+        }
+        else if (checkOut != null && checkIn == null) {
+            searchCheckIn = checkOut.minusDays(1);
+        }
 
-        return roomsByProperty.entrySet().stream()
+        List<Room> rooms = roomRepository.findAvailableRooms(city, searchCheckIn, searchCheckOut, amenities, size);
+
+        return rooms.stream()
+                .collect(Collectors.groupingBy(Room::getProperty))
+                .entrySet().stream()
                 .map(entry -> {
                     Property property = entry.getKey();
                     List<Room> availableRooms = entry.getValue();
@@ -106,7 +115,9 @@ public class PropertyService {
                             .address(property.getAddress())
                             .ownerId(property.getOwner().getId())
                             .verificationStatus(property.getVerificationStatus())
-                            .amenities(property.getAmenities().stream().map(Amenity::getName).toList())
+                            .amenities(property.getAmenities().stream()
+                                    .map(Amenity::getName)
+                                    .toList())
                             .photoUrls(property.getPhotoUrls())
                             .rooms(roomResponses)
                             .build();
