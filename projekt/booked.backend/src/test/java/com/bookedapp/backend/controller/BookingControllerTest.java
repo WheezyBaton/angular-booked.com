@@ -56,7 +56,14 @@ class BookingControllerTest {
         User user = User.builder().id(1L).email("client@test.com").build();
 
         Property property = Property.builder().id(55L).name("Nice Hotel").build();
-        Room room = Room.builder().id(10L).roomNumber("101").property(property).build();
+
+        Room room = Room.builder()
+                .id(10L)
+                .name("Pokój Standard")
+                .quantity(10)
+                .property(property)
+                .pricePerNight(BigDecimal.valueOf(125))
+                .build();
 
         Booking createdBooking = Booking.builder()
                 .id(100L)
@@ -79,7 +86,8 @@ class BookingControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(100L))
                 .andExpect(jsonPath("$.totalPrice").value(500))
-                .andExpect(jsonPath("$.property.name").value("Nice Hotel"));
+                .andExpect(jsonPath("$.property.name").value("Nice Hotel"))
+                .andExpect(jsonPath("$.roomNumber").value("Pokój Standard"));
     }
 
     @Test

@@ -8,7 +8,8 @@ import java.math.BigDecimal;
 @Builder
 public class RoomResponse {
     private Long id;
-    private String roomNumber;
+    private String name;
+    private Integer quantity;
     private Integer capacity;
     private BigDecimal pricePerNight;
 }

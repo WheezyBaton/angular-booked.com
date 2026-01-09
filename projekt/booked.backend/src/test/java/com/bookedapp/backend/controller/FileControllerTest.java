@@ -1,6 +1,5 @@
 package com.bookedapp.backend.controller;
 
-import com.bookedapp.backend.config.ApplicationConfig;
 import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.security.JwtAuthenticationFilter;
 import com.bookedapp.backend.security.JwtService;
@@ -28,20 +27,36 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(FileController.class)
-@Import({SecurityConfig.class, ApplicationConfig.class, JwtAuthenticationFilter.class})
+@Import({SecurityConfig.class, JwtAuthenticationFilter.class})
 class FileControllerTest {
-    @Autowired private MockMvc mockMvc;
 
-    @MockitoBean private FileService fileService;
-    @MockitoBean private UserRepository userRepository;
-    @MockitoBean private JwtService jwtService;
-    @MockitoBean private UserDetailsService userDetailsService;
-    @MockitoBean private AuthenticationProvider authenticationProvider;
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockitoBean
+    private FileService fileService;
+
+    @MockitoBean
+    private JwtService jwtService;
+
+    @MockitoBean
+    private UserDetailsService userDetailsService;
+
+    @MockitoBean
+    private AuthenticationProvider authenticationProvider;
+
+    @MockitoBean
+    private UserRepository userRepository;
 
     @Test
     @WithMockUser
     void uploadFile_ShouldReturnUrl() throws Exception {
-        MockMultipartFile file = new MockMultipartFile("file", "test.jpg", MediaType.IMAGE_JPEG_VALUE, "content".getBytes());
+        MockMultipartFile file = new MockMultipartFile(
+                "file",
+                "test.jpg",
+                MediaType.IMAGE_JPEG_VALUE,
+                "content".getBytes()
+        );
 
         when(fileService.saveFile(any())).thenReturn("/uploads/test.jpg");
 
@@ -57,7 +72,7 @@ class FileControllerTest {
         Resource resource = new ByteArrayResource("test content".getBytes());
         when(fileService.loadFile("test.jpg")).thenReturn(resource);
 
-        mockMvc.perform(get("/uploads/test.jpg"))
+        mockMvc.perform(get("/api/uploads/test.jpg"))
                 .andExpect(status().isOk())
                 .andExpect(content().bytes("test content".getBytes()));
     }

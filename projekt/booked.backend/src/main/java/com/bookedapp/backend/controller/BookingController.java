@@ -59,7 +59,7 @@ public class BookingController {
                 .checkOutDate(booking.getCheckOutDate())
                 .totalPrice(booking.getTotalPrice())
                 .status(booking.getStatus())
-                .roomNumber(booking.getRoom().getRoomNumber())
+                .roomNumber(booking.getRoom().getName())
                 .property(PropertySummaryDto.builder()
                         .id(booking.getRoom().getProperty().getId())
                         .name(booking.getRoom().getProperty().getName())

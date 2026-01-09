@@ -82,7 +82,7 @@ public class ReportService {
                 .id(report.getId())
                 .reporterEmail(report.getReporter().getEmail())
                 .reportedUserEmail(report.getReportedUser().getEmail())
-                .bookingRoomNumber(report.getBooking().getRoom().getRoomNumber())
+                .bookingRoomNumber(report.getBooking().getRoom().getName())
                 .reason(report.getReason())
                 .description(report.getDescription())
                 .status(report.getStatus())

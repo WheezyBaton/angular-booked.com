@@ -25,25 +25,23 @@ class FileServiceTest {
     }
 
     @Test
-    void saveFile_ShouldSaveAndReturnPath() {
+    void saveFile_ShouldSaveAndReturnFileName() {
         MockMultipartFile file = new MockMultipartFile("file", "test.txt", "text/plain", "Hello".getBytes());
 
-        String path = fileService.saveFile(file);
+        String fileName = fileService.saveFile(file);
 
-        assertThat(path).startsWith("/uploads/");
-        assertThat(path).endsWith(".txt");
-
-        String fileName = path.replace("/uploads/", "");
+        assertThat(fileName).isNotNull();
+        assertThat(fileName).endsWith(".txt");
+        assertThat(fileName).doesNotStartWith("/uploads/");
         assertThat(tempDir.resolve(fileName)).exists();
     }
 
     @Test
     void loadFile_ShouldReturnResource_WhenFileExists() throws IOException {
         MockMultipartFile file = new MockMultipartFile("file", "read.txt", "text/plain", "Content".getBytes());
-        String savedPath = fileService.saveFile(file);
-        String filename = savedPath.replace("/uploads/", "");
+        String fileName = fileService.saveFile(file);
 
-        Resource resource = fileService.loadFile(filename);
+        Resource resource = fileService.loadFile(fileName);
 
         assertThat(resource.exists()).isTrue();
         assertThat(resource.isReadable()).isTrue();
@@ -52,6 +50,7 @@ class FileServiceTest {
     @Test
     void loadFile_ShouldThrow_WhenFileDoesNotExist() {
         assertThatThrownBy(() -> fileService.loadFile("nonexistent.txt"))
-                .isInstanceOf(RuntimeException.class);
+                .isInstanceOf(RuntimeException.class)
+                .hasMessageContaining("Plik nie znaleziony");
     }
 }

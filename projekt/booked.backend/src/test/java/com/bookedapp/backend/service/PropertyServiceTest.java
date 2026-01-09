@@ -137,10 +137,13 @@ class PropertyServiceTest {
         property.setName("Test Hotel");
         property.setCity("Warsaw");
         property.setAmenities(new HashSet<>());
+        property.setOwner(new User());
+        property.getOwner().setId(99L);
 
         Room room = new Room();
         room.setId(1L);
-        room.setRoomNumber("101");
+        room.setName("Standard Room");
+        room.setQuantity(5);
         room.setCapacity(2);
         room.setPricePerNight(BigDecimal.valueOf(200));
         room.setProperty(property);
@@ -154,7 +157,8 @@ class PropertyServiceTest {
         assertThat(result.get(0).getId()).isEqualTo(50L);
         assertThat(result.get(0).getName()).isEqualTo("Test Hotel");
         assertThat(result.get(0).getRooms()).hasSize(1);
-        assertThat(result.get(0).getRooms().get(0).getRoomNumber()).isEqualTo("101");
+        assertThat(result.get(0).getRooms().get(0).getName()).isEqualTo("Standard Room");
+        assertThat(result.get(0).getRooms().get(0).getQuantity()).isEqualTo(5);
         assertThat(result.get(0).getRooms().get(0).getPricePerNight()).isEqualTo(BigDecimal.valueOf(200));
     }
 
@@ -241,10 +245,12 @@ class PropertyServiceTest {
         Room room = new Room();
         room.setId(roomId);
         room.setProperty(property);
-        room.setRoomNumber("100");
+        room.setName("Old Name");
+        room.setQuantity(2);
 
         RoomRequest request = new RoomRequest();
-        request.setRoomNumber("200");
+        request.setName("New Name");
+        request.setQuantity(10);
         request.setPricePerNight(BigDecimal.valueOf(300));
 
         when(roomRepository.findById(roomId)).thenReturn(Optional.of(room));
@@ -252,8 +258,10 @@ class PropertyServiceTest {
 
         Room updated = propertyService.updateRoom(roomId, request, userId);
 
-        assertThat(updated.getRoomNumber()).isEqualTo("200");
+        assertThat(updated.getName()).isEqualTo("New Name");
+        assertThat(updated.getQuantity()).isEqualTo(10);
         assertThat(updated.getPricePerNight()).isEqualTo(BigDecimal.valueOf(300));
+
         verify(auditLogService).logAction(eq("UPDATE_ROOM"), eq(userId), any(), eq(roomId), anyString());
     }
 

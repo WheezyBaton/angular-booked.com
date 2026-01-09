@@ -57,12 +57,15 @@ class BookingServiceTest {
 
         Room room = new Room();
         room.setId(roomId);
+        room.setName("Standard Room"); // Zmiana z setRoomNumber
+        room.setQuantity(5);           // Nowe wymagane pole
         room.setPricePerNight(BigDecimal.valueOf(100));
         room.setProperty(property);
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(roomRepository.findById(roomId)).thenReturn(Optional.of(room));
-        when(bookingRepository.isRoomOccupied(roomId, checkIn, checkOut)).thenReturn(false);
+        // Zmiana: zamiast isRoomOccupied zwracamy 0 kolizji (0 < 5)
+        when(bookingRepository.countOverlappingBookings(roomId, checkIn, checkOut)).thenReturn(0L);
 
         when(bookingRepository.save(any(Booking.class))).thenAnswer(invocation -> {
             Booking b = invocation.getArgument(0);
@@ -96,12 +99,25 @@ class BookingServiceTest {
         User user = new User();
         user.setBanned(false);
 
+        User owner = new User();
+        owner.setBanned(false);
+        Property property = new Property();
+        property.setOwner(owner);
+
+        Room room = new Room();
+        room.setId(10L);
+        room.setQuantity(5); // Mamy 5 pokoi tego typu
+        room.setProperty(property);
+
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookingRepository.isRoomOccupied(any(), any(), any())).thenReturn(true);
+        // Najpierw serwis pobiera pokój
+        when(roomRepository.findById(10L)).thenReturn(Optional.of(room));
+        // Potem sprawdza dostępność. Zwracamy 5, co oznacza brak wolnych miejsc (5 >= 5)
+        when(bookingRepository.countOverlappingBookings(any(), any(), any())).thenReturn(5L);
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, LocalDate.now(), LocalDate.now().plusDays(1)))
                 .isInstanceOf(RuntimeException.class)
-                .hasMessageContaining("Pokój jest już zajęty");
+                .hasMessageContaining("Wszystkie pokoje tego typu są zajęte"); // Dostosuj do komunikatu w serwisie
     }
 
     @Test
@@ -114,10 +130,11 @@ class BookingServiceTest {
         property.setOwner(owner);
         Room room = new Room();
         room.setProperty(property);
+        room.setQuantity(5);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookingRepository.isRoomOccupied(any(), any(), any())).thenReturn(false);
         when(roomRepository.findById(10L)).thenReturn(Optional.of(room));
+        // countOverlappingBookings nie musi być wywoływane, bo ban właściciela przerywa proces
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, LocalDate.now(), LocalDate.now().plusDays(1)))
                 .isInstanceOf(RuntimeException.class)
@@ -133,13 +150,14 @@ class BookingServiceTest {
         property.setOwner(owner);
         Room room = new Room();
         room.setProperty(property);
+        room.setQuantity(5);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookingRepository.isRoomOccupied(any(), any(), any())).thenReturn(false);
         when(roomRepository.findById(10L)).thenReturn(Optional.of(room));
+        when(bookingRepository.countOverlappingBookings(any(), any(), any())).thenReturn(0L);
 
         LocalDate checkIn = LocalDate.now().plusDays(5);
-        LocalDate checkOut = LocalDate.now().plusDays(1);
+        LocalDate checkOut = LocalDate.now().plusDays(1); // Data wsteczna
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, checkIn, checkOut))
                 .isInstanceOf(RuntimeException.class)
@@ -153,7 +171,7 @@ class BookingServiceTest {
         property.setName("Grand Hotel");
 
         Room room = new Room();
-        room.setRoomNumber("101");
+        room.setName("Standard Room"); // Zmiana z setRoomNumber
         room.setProperty(property);
 
         Booking booking = new Booking();
@@ -167,7 +185,8 @@ class BookingServiceTest {
         List<BookingResponse> result = bookingService.getUserBookings(1L);
 
         assertThat(result).hasSize(1);
-        assertThat(result.get(0).getRoomNumber()).isEqualTo("101");
+        // Pole w BookingResponse nadal nazywa się roomNumber (zgodnie z DTO), ale zawiera wartość name z Room
+        assertThat(result.get(0).getRoomNumber()).isEqualTo("Standard Room");
         assertThat(result.get(0).getProperty().getName()).isEqualTo("Grand Hotel");
         assertThat(result.get(0).getStatus()).isEqualTo(BookingStatus.CONFIRMED);
     }

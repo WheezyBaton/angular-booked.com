@@ -5,7 +5,8 @@ import java.math.BigDecimal;
 
 @Data
 public class RoomRequest {
-    private String roomNumber;
+    private String name;
+    private Integer quantity;
     private Integer capacity;
     private BigDecimal pricePerNight;
 }

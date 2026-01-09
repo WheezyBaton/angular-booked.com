@@ -28,6 +28,8 @@ class BookingRepositoryTest {
         User owner = User.builder()
                 .email("owner@test.com")
                 .password("pass")
+                .firstName("John")
+                .lastName("Doe")
                 .role(Role.OWNER)
                 .build();
         entityManager.persist(owner);
@@ -35,10 +37,13 @@ class BookingRepositoryTest {
         Property property = new Property();
         property.setOwner(owner);
         property.setName("Test Hotel");
+        property.setCity("Warsaw");
+        property.setAddress("Test Street 1");
         entityManager.persist(property);
 
         testRoom = new Room();
-        testRoom.setRoomNumber("101");
+        testRoom.setName("Standard Room");
+        testRoom.setQuantity(5);
         testRoom.setCapacity(2);
         testRoom.setPricePerNight(BigDecimal.valueOf(100));
         testRoom.setProperty(property);
@@ -47,6 +52,8 @@ class BookingRepositoryTest {
         User client = User.builder()
                 .email("client@test.com")
                 .password("pass")
+                .firstName("Jane")
+                .lastName("Smith")
                 .role(Role.CLIENT)
                 .build();
         entityManager.persist(client);
@@ -65,32 +72,35 @@ class BookingRepositoryTest {
     }
 
     @Test
-    void isRoomOccupied_ShouldReturnTrue_WhenDatesOverlapInside() {
-        boolean result = bookingRepository.isRoomOccupied(
+    void countOverlappingBookings_ShouldReturnOne_WhenDatesOverlapInside() {
+        Long count = bookingRepository.countOverlappingBookings(
                 testRoom.getId(),
                 LocalDate.of(2026, 5, 12),
                 LocalDate.of(2026, 5, 14)
         );
-        assertThat(result).isTrue();
+
+        assertThat(count).isEqualTo(1L);
     }
 
     @Test
-    void isRoomOccupied_ShouldReturnTrue_WhenDatesOverlapStart() {
-        boolean result = bookingRepository.isRoomOccupied(
+    void countOverlappingBookings_ShouldReturnOne_WhenDatesOverlapStart() {
+        Long count = bookingRepository.countOverlappingBookings(
                 testRoom.getId(),
                 LocalDate.of(2026, 5, 8),
                 LocalDate.of(2026, 5, 12)
         );
-        assertThat(result).isTrue();
+
+        assertThat(count).isEqualTo(1L);
     }
 
     @Test
-    void isRoomOccupied_ShouldReturnFalse_WhenDatesAreFree() {
-        boolean result = bookingRepository.isRoomOccupied(
+    void countOverlappingBookings_ShouldReturnZero_WhenDatesAreFree() {
+        Long count = bookingRepository.countOverlappingBookings(
                 testRoom.getId(),
                 LocalDate.of(2026, 5, 20),
                 LocalDate.of(2026, 5, 25)
         );
-        assertThat(result).isFalse();
+
+        assertThat(count).isEqualTo(0L);
     }
 }

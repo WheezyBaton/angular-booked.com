@@ -91,7 +91,8 @@ public class PropertyService {
                     List<RoomResponse> roomResponses = availableRooms.stream()
                             .map(room -> RoomResponse.builder()
                                     .id(room.getId())
-                                    .roomNumber(room.getRoomNumber())
+                                    .name(room.getName())
+                                    .quantity(room.getQuantity())
                                     .capacity(room.getCapacity())
                                     .pricePerNight(room.getPricePerNight())
                                     .build())
@@ -159,12 +160,13 @@ public class PropertyService {
             throw new RuntimeException("Nie masz uprawnień do edycji tego pokoju!");
         }
 
-        if (request.getRoomNumber() != null) room.setRoomNumber(request.getRoomNumber());
+        if (request.getName() != null) room.setName(request.getName());
+        if (request.getQuantity() != null) room.setQuantity(request.getQuantity());
         if (request.getCapacity() != null) room.setCapacity(request.getCapacity());
         if (request.getPricePerNight() != null) room.setPricePerNight(request.getPricePerNight());
 
         Room updated = roomRepository.save(room);
-        auditLogService.logAction("UPDATE_ROOM", userId, "Room", roomId, "Zaktualizowano pokój " + room.getRoomNumber());
+        auditLogService.logAction("UPDATE_ROOM", userId, "Room", roomId, "Zaktualizowano typ pokoju: " + room.getName());
 
         return updated;
     }
@@ -183,7 +185,8 @@ public class PropertyService {
         return rooms.stream()
                 .map(room -> RoomResponse.builder()
                         .id(room.getId())
-                        .roomNumber(room.getRoomNumber())
+                        .name(room.getName())
+                        .quantity(room.getQuantity())
                         .capacity(room.getCapacity())
                         .pricePerNight(room.getPricePerNight())
                         .build())

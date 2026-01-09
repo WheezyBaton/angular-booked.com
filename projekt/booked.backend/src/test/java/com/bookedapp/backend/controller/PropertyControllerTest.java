@@ -108,7 +108,8 @@ class PropertyControllerTest {
     void searchRooms_ShouldReturnRoomList() throws Exception {
         RoomResponse roomResponse = RoomResponse.builder()
                 .id(100L)
-                .roomNumber("101")
+                .name("Standard Room")
+                .quantity(5)
                 .pricePerNight(BigDecimal.valueOf(200))
                 .build();
 
@@ -128,7 +129,8 @@ class PropertyControllerTest {
                         .param("amenities", "WiFi"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].name").value("Grand Hotel"))
-                .andExpect(jsonPath("$[0].rooms[0].roomNumber").value("101"));
+                .andExpect(jsonPath("$[0].rooms[0].name").value("Standard Room"))
+                .andExpect(jsonPath("$[0].rooms[0].quantity").value(5));
     }
 
     @Test
@@ -167,12 +169,14 @@ class PropertyControllerTest {
         User user = User.builder().id(5L).email("owner@test.com").build();
 
         RoomRequest request = new RoomRequest();
-        request.setRoomNumber("202");
+        request.setName("Pokój Deluxe");
+        request.setQuantity(5);
         request.setPricePerNight(BigDecimal.valueOf(350));
 
         Room updatedRoom = Room.builder()
                 .id(roomId)
-                .roomNumber("202")
+                .name("Pokój Deluxe")
+                .quantity(5)
                 .capacity(2)
                 .pricePerNight(BigDecimal.valueOf(350))
                 .build();
@@ -186,7 +190,8 @@ class PropertyControllerTest {
                         .content(objectMapper.writeValueAsString(request))
                         .with(csrf()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.roomNumber").value("202"))
+                .andExpect(jsonPath("$.name").value("Pokój Deluxe"))
+                .andExpect(jsonPath("$.quantity").value(5))
                 .andExpect(jsonPath("$.pricePerNight").value(350));
     }
 }

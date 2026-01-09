@@ -13,10 +13,12 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     @Query("SELECT r FROM Room r " +
             "JOIN r.property p " +
             "WHERE LOWER(p.city) = LOWER(:city) " +
-            "AND r.id NOT IN (" +
-            "  SELECT b.room.id FROM Booking b " +
-            "  WHERE b.status != 'CANCELLED' " +
-            "  AND ((b.checkInDate < :checkOutDate) AND (b.checkOutDate > :checkInDate))" +
+            "AND p.verificationStatus = 'APPROVED' " +
+            "AND r.quantity > (" +
+            "   SELECT COUNT(b) FROM Booking b " +
+            "   WHERE b.room.id = r.id " +
+            "   AND b.status != 'CANCELLED' " +
+            "   AND (b.checkInDate < :checkOutDate AND b.checkOutDate > :checkInDate)" +
             ") " +
             "AND (:requiredAmenities IS NULL OR :amenitiesSize = 0 OR " +
             "  (SELECT COUNT(DISTINCT a) FROM Property p2 JOIN p2.amenities a " +
@@ -28,12 +30,14 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             @Param("requiredAmenities") List<String> requiredAmenities,
             @Param("amenitiesSize") Long amenitiesSize
     );
+
     @Query("SELECT r FROM Room r " +
             "WHERE r.property.id = :propertyId " +
-            "AND r.id NOT IN (" +
-            "  SELECT b.room.id FROM Booking b " +
-            "  WHERE b.status != 'CANCELLED' " +
-            "  AND ((b.checkInDate < :checkOutDate) AND (b.checkOutDate > :checkInDate))" +
+            "AND r.quantity > (" +
+            "   SELECT COUNT(b) FROM Booking b " +
+            "   WHERE b.room.id = r.id " +
+            "   AND b.status != 'CANCELLED' " +
+            "   AND (b.checkInDate < :checkOutDate AND b.checkOutDate > :checkInDate)" +
             ")")
     List<Room> findAvailableRoomsByProperty(
             @Param("propertyId") Long propertyId,

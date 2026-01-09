@@ -17,8 +17,11 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Numer pokoju nie może być pusty")
-    private String roomNumber;
+    @NotBlank(message = "Nazwa typu pokoju nie może być pusta")
+    private String name;
+
+    @Min(value = 1, message = "Ilość pokoi musi wynosić co najmniej 1")
+    private Integer quantity;
 
     @Min(value = 1, message = "Pojemność musi wynosić co najmniej 1 osobę")
     private Integer capacity;

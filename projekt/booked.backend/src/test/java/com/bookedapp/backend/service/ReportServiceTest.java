@@ -47,7 +47,12 @@ class ReportServiceTest {
         User owner = User.builder().id(ownerId).email("owner@test.com").build();
 
         Property property = Property.builder().owner(owner).build();
-        Room room = Room.builder().property(property).roomNumber("101").build();
+
+        Room room = Room.builder()
+                .property(property)
+                .name("Standard Room")
+                .quantity(10)
+                .build();
 
         Booking booking = Booking.builder()
                 .id(bookingId)
@@ -75,6 +80,7 @@ class ReportServiceTest {
         assertThat(response.getReporterEmail()).isEqualTo("client@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReason()).isEqualTo(ReportReason.FRAUD);
+        assertThat(response.getBookingRoomNumber()).isEqualTo("Standard Room");
 
         verify(auditLogService).logAction(eq("CREATE_REPORT"), eq(reporterId), eq("Report"), eq(50L), anyString());
     }
@@ -89,7 +95,12 @@ class ReportServiceTest {
         User owner = User.builder().id(reporterId).email("owner@test.com").build();
 
         Property property = Property.builder().owner(owner).build();
-        Room room = Room.builder().property(property).roomNumber("101").build();
+
+        Room room = Room.builder()
+                .property(property)
+                .name("Deluxe Room")
+                .quantity(5)
+                .build();
 
         Booking booking = Booking.builder()
                 .id(bookingId)
@@ -115,6 +126,7 @@ class ReportServiceTest {
 
         assertThat(response.getReporterEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("client@test.com");
+        assertThat(response.getBookingRoomNumber()).isEqualTo("Deluxe Room");
         verify(reportRepository).save(any(Report.class));
     }
 
@@ -129,7 +141,7 @@ class ReportServiceTest {
         User owner = User.builder().id(ownerId).build();
 
         Property property = Property.builder().owner(owner).build();
-        Room room = Room.builder().property(property).build();
+        Room room = Room.builder().property(property).name("Room").quantity(1).build();
         Booking booking = Booking.builder().id(100L).user(client).room(room).build();
 
         ReportRequest request = new ReportRequest();
@@ -161,7 +173,9 @@ class ReportServiceTest {
     void getAllReports_ShouldReturnList() {
         User u1 = User.builder().email("a@a.com").build();
         User u2 = User.builder().email("b@b.com").build();
-        Room r = Room.builder().roomNumber("1").build();
+
+        Room r = Room.builder().name("Single Room").build();
+
         Booking b = Booking.builder().room(r).build();
 
         Report report = Report.builder()
@@ -178,6 +192,7 @@ class ReportServiceTest {
 
         assertThat(results).hasSize(1);
         assertThat(results.get(0).getReporterEmail()).isEqualTo("a@a.com");
+        assertThat(results.get(0).getBookingRoomNumber()).isEqualTo("Single Room");
     }
 
     @Test

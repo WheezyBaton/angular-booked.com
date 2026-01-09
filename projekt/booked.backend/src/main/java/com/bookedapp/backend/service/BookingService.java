@@ -32,15 +32,16 @@ public class BookingService {
             throw new RuntimeException("Twoje konto jest zablokowane. Nie możesz dokonywać nowych rezerwacji.");
         }
 
-        if (bookingRepository.isRoomOccupied(roomId, checkIn, checkOut)) {
-            throw new RuntimeException("Pokój jest już zajęty w tym terminie.");
-        }
-
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RuntimeException("Nie znaleziono pokoju o ID: " + roomId));
+                .orElseThrow(() -> new RuntimeException("Nie znaleziono typu pokoju o ID: " + roomId));
 
         if (room.getProperty().getOwner().isBanned()) {
             throw new RuntimeException("Nie można dokonać rezerwacji w tym obiekcie (Właściciel zawieszony).");
+        }
+
+        Long currentBookings = bookingRepository.countOverlappingBookings(roomId, checkIn, checkOut);
+        if (currentBookings >= room.getQuantity()) {
+            throw new RuntimeException("Wszystkie pokoje tego typu są zajęte w wybranym terminie.");
         }
 
         long days = ChronoUnit.DAYS.between(checkIn, checkOut);
@@ -63,7 +64,7 @@ public class BookingService {
                 userId,
                 "Booking",
                 savedBooking.getId(),
-                "Utworzono rezerwację przez użytkownika " + user.getEmail()
+                "Utworzono rezerwację (" + room.getName() + ") przez " + user.getEmail()
         );
 
         return savedBooking;
@@ -79,7 +80,7 @@ public class BookingService {
                         .checkOutDate(booking.getCheckOutDate())
                         .totalPrice(booking.getTotalPrice())
                         .status(booking.getStatus())
-                        .roomNumber(booking.getRoom().getRoomNumber())
+                        .roomNumber(booking.getRoom().getName())
                         .property(PropertySummaryDto.builder()
                                 .id(booking.getRoom().getProperty().getId())
                                 .name(booking.getRoom().getProperty().getName())

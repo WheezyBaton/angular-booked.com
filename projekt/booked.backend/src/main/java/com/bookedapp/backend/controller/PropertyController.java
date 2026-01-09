@@ -86,7 +86,8 @@ public class PropertyController {
         if (request.getRooms() != null) {
             List<Room> rooms = request.getRooms().stream().map(rDto -> {
                 Room room = new Room();
-                room.setRoomNumber(rDto.getRoomNumber());
+                room.setName(rDto.getName());
+                room.setQuantity(rDto.getQuantity());
                 room.setCapacity(rDto.getCapacity());
                 room.setPricePerNight(rDto.getPricePerNight());
                 room.setProperty(property);
@@ -141,7 +142,7 @@ public class PropertyController {
 
     @Operation(
             summary = "Zaktualizuj pokój",
-            description = "Edycja danych konkretnego pokoju (cena, numer, pojemność).",
+            description = "Edycja danych konkretnego typu pokoju (cena, nazwa, ilość).",
             security = @SecurityRequirement(name = "bearerAuth")
     )
     @ApiResponses(value = {
@@ -163,7 +164,8 @@ public class PropertyController {
 
         return ResponseEntity.ok(RoomResponse.builder()
                 .id(updated.getId())
-                .roomNumber(updated.getRoomNumber())
+                .name(updated.getName())
+                .quantity(updated.getQuantity())
                 .capacity(updated.getCapacity())
                 .pricePerNight(updated.getPricePerNight())
                 .build());
@@ -175,7 +177,8 @@ public class PropertyController {
             roomResponses = property.getRooms().stream()
                     .map(room -> RoomResponse.builder()
                             .id(room.getId())
-                            .roomNumber(room.getRoomNumber())
+                            .name(room.getName())
+                            .quantity(room.getQuantity())
                             .capacity(room.getCapacity())
                             .pricePerNight(room.getPricePerNight())
                             .build())
