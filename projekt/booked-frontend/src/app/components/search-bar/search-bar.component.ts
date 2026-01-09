@@ -34,10 +34,10 @@ export class SearchBarComponent implements OnInit {
   private router = inject(Router);
   private datePipe = inject(DatePipe);
 
+  minDate: Date = new Date();
+
   rangeDates = signal<Date[] | null>(null);
-
   items = signal<string[]>([]);
-
   private availableCities: string[] = [];
 
   locationValue = signal<string | undefined>(undefined);
@@ -64,9 +64,7 @@ export class SearchBarComponent implements OnInit {
 
   search(event: AutoCompleteEvent) {
     const query = event.query.toLowerCase();
-
     const filtered = this.availableCities.filter((city) => city.toLowerCase().includes(query));
-
     this.items.set(filtered);
   }
 
