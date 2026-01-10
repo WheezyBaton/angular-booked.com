@@ -1,5 +1,23 @@
 <p-toast></p-toast>
 
+<p-dialog
+    header="Rezerwacja"
+    [(visible)]="isBookingDialogVisible"
+    [modal]="true"
+    [style]="{ width: '50vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    [breakpoints]="{ '960px': '75vw', '640px': '95vw' }">
+
+    @if (isBookingDialogVisible() && selectedRoom()) {
+        <app-booking-process
+            [room]="selectedRoom()!"
+            [dates]="selectedDates()"
+            (completed)="onBookingCompleted()">
+        </app-booking-process>
+    }
+</p-dialog>
+
 @if (property$ | async; as property) {
   <div class="property-details-container">
     <section class="top-section">
@@ -69,12 +87,8 @@
                     <span class="price-unit">/ noc</span>
                   </div>
 
-                  <button class="btn-book" (click)="bookRoom(room)" [disabled]="isBookingLoading()">
-                    @if (isBookingLoading()) {
-                      <i class="pi pi-spin pi-spinner"></i>
-                    } @else {
+                  <button class="btn-book" (click)="initiateBooking(room)">
                       Rezerwuj
-                    }
                   </button>
                 </div>
               </div>
@@ -91,7 +105,6 @@
 
     <section class="reviews-section">
       <h2 class="section-title">Opinie gości</h2>
-
       <div class="reviews-list">
         @for (review of reviews$ | async; track $index) {
           <div class="review-card card">
@@ -102,9 +115,7 @@
               </div>
               <div class="rating-badge">{{ review.rating }}/5 <i class="pi pi-star-fill"></i></div>
             </div>
-
             <p class="review-comment">{{ review.comment }}</p>
-
             @if (review.photoUrls && review.photoUrls.length > 0) {
               <div class="review-photos">
                 <img
