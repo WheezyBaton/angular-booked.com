@@ -20,6 +20,10 @@ export class BookingService {
   }
 
   cancelBooking(bookingId: number): Observable<void> {
-    return this.http.patch<void>(environment.url + `/bookings/${bookingId}/cancel`, {});
+    return this.http.patch<void>(environment.url + `/bookings/` + bookingId + `/cancel`, {});
+  }
+
+  payBooking(bookingId: number): Observable<void> {
+    return this.http.patch<void>(environment.url + `/bookings/` + bookingId + `/pay`, {});
   }
 }

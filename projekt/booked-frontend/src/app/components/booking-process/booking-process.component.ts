@@ -186,30 +186,50 @@ export class BookingProcessComponent implements OnInit {
       this.messageService.add({
         severity: 'error',
         summary: 'Płatność odrzucona',
-        detail: 'Spróbuj ponownie.',
+        detail: 'Anulowałeś płatność.',
       });
       return;
     }
+
     this.isLoading.set(true);
+
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
       const user = this.currentUser()!;
       const d = this.dates();
+
       const bookingReq: BookingRequest = {
         userId: user.id,
         roomId: this.room().id,
         checkInDate: this.datePipe.transform(d[0], 'yyyy-MM-dd')!,
         checkOutDate: this.datePipe.transform(d[1], 'yyyy-MM-dd')!,
       };
-      const response = await firstValueFrom(this.bookingService.createBooking(bookingReq));
-      this.bookingResult.set(response);
+
+      let booking = this.bookingResult();
+
+      if (!booking) {
+        booking = await firstValueFrom(this.bookingService.createBooking(bookingReq));
+        this.bookingResult.set(booking);
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 800));
+
+      await firstValueFrom(this.bookingService.payBooking(booking.id));
+
+      const updatedBooking = { ...booking, status: 'PAID' };
+      this.bookingResult.set(updatedBooking);
+
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Sukces',
+        detail: 'Płatność przyjęta. Rezerwacja opłacona.',
+      });
       this.currentStep.set(3);
     } catch (err) {
-      console.error('Booking error:', err);
+      console.error('Payment error:', err);
       this.messageService.add({
         severity: 'error',
         summary: 'Błąd',
-        detail: 'Nie udało się utworzyć rezerwacji.',
+        detail: 'Wystąpił problem z przetwarzaniem rezerwacji lub płatności.',
       });
     } finally {
       this.isLoading.set(false);
