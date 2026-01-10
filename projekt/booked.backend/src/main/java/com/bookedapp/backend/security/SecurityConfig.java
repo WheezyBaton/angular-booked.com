@@ -39,6 +39,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/uploads/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/files/upload").authenticated()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/reports").authenticated()
+                        .requestMatchers(org.springframework.http.HttpMethod.PATCH, "/api/bookings/*/complete").hasRole("OWNER")
+                        .requestMatchers(org.springframework.http.HttpMethod.PATCH, "/api/bookings/*/confirm").hasRole("OWNER")
                         .requestMatchers("/api/reports/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/cs/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")

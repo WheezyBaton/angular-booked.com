@@ -106,4 +106,74 @@ public class BookingService {
 
         auditLogService.logAction("CANCEL_BOOKING", userId, "Booking", bookingId, "Anulowano rezerwację");
     }
+
+    @Transactional
+    public void completeBooking(Long bookingId, Long userId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+
+        Long ownerId = booking.getRoom().getProperty().getOwner().getId();
+        if (!ownerId.equals(userId)) {
+            throw new RuntimeException("Tylko właściciel obiektu może zakończyć rezerwację.");
+        }
+
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new RuntimeException("Nie można zakończyć anulowanej rezerwacji.");
+        }
+
+        if (booking.getStatus() == BookingStatus.COMPLETED) {
+            throw new RuntimeException("Ta rezerwacja jest już zamknięta.");
+        }
+
+        if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
+            throw new RuntimeException("Nie można zamknąć rezerwacji przed datą wymeldowania.");
+        }
+
+        booking.setStatus(BookingStatus.COMPLETED);
+        bookingRepository.save(booking);
+
+        auditLogService.logAction("COMPLETE_BOOKING", userId, "Booking", bookingId, "Rezerwacja zakończona (wymeldowanie).");
+    }
+
+    @Transactional
+    public void confirmBooking(Long bookingId, Long userId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+
+        if (!booking.getRoom().getProperty().getOwner().getId().equals(userId)) {
+            throw new RuntimeException("Nie masz uprawnień do potwierdzenia tej rezerwacji.");
+        }
+
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            throw new RuntimeException("Można potwierdzić tylko rezerwacje o statusie PENDING.");
+        }
+
+        booking.setStatus(BookingStatus.CONFIRMED);
+        bookingRepository.save(booking);
+
+        auditLogService.logAction("CONFIRM_BOOKING", userId, "Booking", bookingId, "Potwierdzono rezerwację");
+    }
+
+    @Transactional
+    public void payBooking(Long bookingId, Long userId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+
+        if (!booking.getUser().getId().equals(userId)) {
+            throw new RuntimeException("Możesz opłacić tylko własną rezerwację.");
+        }
+
+        if (booking.getStatus() == BookingStatus.CANCELLED || booking.getStatus() == BookingStatus.COMPLETED) {
+            throw new RuntimeException("Nie można opłacić anulowanej lub zakończonej rezerwacji.");
+        }
+
+        if (booking.getStatus() == BookingStatus.PAID) {
+            throw new RuntimeException("Rezerwacja jest już opłacona.");
+        }
+
+        booking.setStatus(BookingStatus.PAID);
+        bookingRepository.save(booking);
+
+        auditLogService.logAction("PAY_BOOKING", userId, "Booking", bookingId, "Opłacono rezerwację (symulacja)");
+    }
 }

@@ -110,4 +110,69 @@ public class BookingController {
 
         return ResponseEntity.noContent().build();
     }
+
+    @Operation(
+            summary = "Zakończ rezerwację (Check-out)",
+            description = "Zmienia status rezerwacji na COMPLETED. Dostępne tylko dla właściciela obiektu w dniu wymeldowania lub po nim."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Rezerwacja zakończona pomyślnie"),
+            @ApiResponse(responseCode = "400", description = "Zbyt wczesna data lub rezerwacja anulowana"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień (nie jesteś właścicielem)")
+    })
+    @PatchMapping("/{id}/complete")
+    public ResponseEntity<Void> completeBooking(
+            @Parameter(description = "ID rezerwacji") @PathVariable Long id,
+            @Parameter(hidden = true) Authentication authentication
+    ) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        bookingService.completeBooking(id, user.getId());
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Potwierdź rezerwację",
+            description = "Zmienia status rezerwacji na CONFIRMED. Dostępne tylko dla właściciela obiektu."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Rezerwacja potwierdzona"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień")
+    })
+    @PatchMapping("/{id}/confirm")
+    public ResponseEntity<Void> confirmBooking(
+            @PathVariable Long id,
+            @Parameter(hidden = true) Authentication authentication
+    ) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        bookingService.confirmBooking(id, user.getId());
+        return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Opłać rezerwację",
+            description = "Symuluje płatność i zmienia status na PAID. Dostępne dla klienta."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Płatność przyjęta"),
+            @ApiResponse(responseCode = "400", description = "Błąd płatności (np. rezerwacja anulowana)")
+    })
+    @PatchMapping("/{id}/pay")
+    public ResponseEntity<Void> payBooking(
+            @PathVariable Long id,
+            @Parameter(hidden = true) Authentication authentication
+    ) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        bookingService.payBooking(id, user.getId());
+        return ResponseEntity.noContent().build();
+    }
 }
