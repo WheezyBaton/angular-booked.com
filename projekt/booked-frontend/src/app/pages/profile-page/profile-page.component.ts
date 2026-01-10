@@ -1,5 +1,4 @@
 import { Component, inject, resource, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { UserService } from '../../services/user/user.service';
 import { CardModule } from 'primeng/card';
@@ -9,7 +8,7 @@ import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [CommonModule, CardModule, TagModule, PersonalDataEditComponent, ButtonModule],
+  imports: [CardModule, TagModule, PersonalDataEditComponent, ButtonModule],
   templateUrl: './profile-page.component.html',
   styleUrl: './profile-page.component.scss',
 })

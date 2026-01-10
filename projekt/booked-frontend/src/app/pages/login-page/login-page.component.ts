@@ -12,7 +12,6 @@ import { LoginRequest } from '../../interfaces/dtos/login-request';
 
 @Component({
   selector: 'app-login-page',
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

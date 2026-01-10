@@ -1,6 +1,7 @@
 export interface Room {
   id: number;
-  roomNumber: string;
+  name: string;
+  quantity: number;
   capacity: number;
   pricePerNight: number;
 }

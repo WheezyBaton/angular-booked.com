@@ -5,6 +5,7 @@ import { PropertyDto } from '../../interfaces/dtos/property-dto';
 import { environment } from '../../../environments/environment';
 import { ReviewDto } from '../../interfaces/dtos/review-dto';
 import { Room } from '../../interfaces/room';
+import { PropertyRequest } from '../../interfaces/dtos/property-request';
 
 @Injectable({
   providedIn: 'root',
@@ -62,6 +63,16 @@ export class PropertyService {
 
   getCities(): Observable<string[]> {
     return this.httpClient.get<string[]>(environment.url + `/properties/cities`);
+  }
+
+  createProperty(data: PropertyRequest): Observable<PropertyDto> {
+    const params = new HttpParams().set('ownerId', data.ownerId);
+
+    return this.httpClient.post<PropertyDto>(`${environment.url}/properties`, data, { params });
+  }
+
+  updateProperty(id: number, data: PropertyRequest): Observable<PropertyDto> {
+    return this.httpClient.put<PropertyDto>(`${environment.url}/properties/${id}`, data);
   }
 }
 

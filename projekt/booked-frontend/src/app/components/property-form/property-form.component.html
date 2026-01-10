@@ -1,0 +1,183 @@
+<p-toast></p-toast>
+
+<div class="flex justify-content-center min-h-screen bg-gray-50 p-4">
+  <div class="w-full md:w-10 lg:w-8">
+    <p-card [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
+        <h3 class="m-0 text-primary">Informacje podstawowe</h3>
+        <div class="grid formgrid p-fluid">
+          <div class="field col-12">
+            <label for="name">Nazwa obiektu</label>
+            <input
+              pInputText
+              id="name"
+              formControlName="name"
+              placeholder="np. Apartamenty Słoneczne"
+            />
+            @if (form.get('name')?.invalid && form.get('name')?.touched) {
+              <small class="p-error">Nazwa jest wymagana (min. 3 znaki).</small>
+            }
+          </div>
+
+          <div class="field col-12 md:col-6">
+            <label for="city">Miasto</label>
+            <input pInputText id="city" formControlName="city" />
+            @if (form.get('city')?.invalid && form.get('city')?.touched) {
+              <small class="p-error">Miasto jest wymagane.</small>
+            }
+          </div>
+
+          <div class="field col-12 md:col-6">
+            <label for="address">Adres</label>
+            <input pInputText id="address" formControlName="address" placeholder="Ulica i numer" />
+            @if (form.get('address')?.invalid && form.get('address')?.touched) {
+              <small class="p-error">Adres jest wymagany.</small>
+            }
+          </div>
+
+          <div class="field col-12">
+            <label for="description">Opis</label>
+            <textarea
+              id="description"
+              formControlName="description"
+              rows="4"
+              class="text-base text-color surface-overlay p-2 border-1 border-solid surface-border border-round appearance-none outline-none focus:border-primary w-full"
+              style="resize: vertical"
+            >
+            </textarea>
+
+            @if (form.get('description')?.invalid && form.get('description')?.touched) {
+              <small class="p-error">Opis jest wymagany (min. 10 znaków).</small>
+            }
+          </div>
+
+          <div class="field col-12">
+            <label for="amenities">Udogodnienia</label>
+            <p-multiSelect
+              id="amenities"
+              [options]="amenitiesOptions()"
+              formControlName="amenityNames"
+              placeholder="Wybierz udogodnienia"
+              display="chip"
+              [showClear]="true"
+            >
+            </p-multiSelect>
+          </div>
+        </div>
+
+        <p-divider></p-divider>
+
+        <h3 class="m-0 text-primary">Galeria zdjęć</h3>
+        <div class="surface-ground p-3 border-round">
+          <app-image-upload [(images)]="uploadedPhotoUrls"></app-image-upload>
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="flex justify-content-between align-items-center">
+          <h3 class="m-0 text-primary">Pokoje</h3>
+          <p-button
+            label="Dodaj pokój"
+            icon="pi pi-plus"
+            size="small"
+            [outlined]="true"
+            (onClick)="addRoom()"
+          >
+          </p-button>
+        </div>
+
+        <div formArrayName="rooms" class="flex flex-column gap-3">
+          @for (room of roomsArray.controls; track $index) {
+            <div
+              [formGroupName]="$index"
+              class="p-3 border-1 border-gray-300 border-round bg-white shadow-1 relative fadein animation-duration-300"
+            >
+              <button
+                pButton
+                icon="pi pi-times"
+                class="p-button-text p-button-danger absolute top-0 right-0 m-1 z-1"
+                (click)="removeRoom($index)"
+                type="button"
+                pTooltip="Usuń ten pokój"
+                aria-label="Usuń pokój"
+              ></button>
+
+              <div class="grid formgrid p-fluid mt-2">
+                <div class="field col-12 md:col-6">
+                  <label [for]="'roomName' + $index">Nazwa pokoju</label>
+                  <input
+                    pInputText
+                    [id]="'roomName' + $index"
+                    formControlName="name"
+                    placeholder="np. Pokój 2-osobowy"
+                  />
+                </div>
+
+                <div class="field col-4 md:col-2">
+                  <label [for]="'roomQuantity' + $index">Ilość</label>
+                  <p-inputNumber
+                    [inputId]="'roomQuantity' + $index"
+                    formControlName="quantity"
+                    [min]="1"
+                    [showButtons]="true"
+                    buttonLayout="horizontal"
+                    inputStyleClass="text-center w-full"
+                  >
+                    <ng-template pTemplate="incrementbuttonicon"
+                      ><span class="pi pi-plus"></span
+                    ></ng-template>
+                    <ng-template pTemplate="decrementbuttonicon"
+                      ><span class="pi pi-minus"></span
+                    ></ng-template>
+                  </p-inputNumber>
+                </div>
+
+                <div class="field col-4 md:col-2">
+                  <label [for]="'roomCapacity' + $index">Osoby</label>
+                  <p-inputNumber
+                    [inputId]="'roomCapacity' + $index"
+                    formControlName="capacity"
+                    [min]="1"
+                    suffix=" os."
+                    [showButtons]="false"
+                  >
+                  </p-inputNumber>
+                </div>
+
+                <div class="field col-4 md:col-2">
+                  <label [for]="'roomPrice' + $index">Cena/noc</label>
+                  <p-inputNumber
+                    [inputId]="'roomPrice' + $index"
+                    formControlName="pricePerNight"
+                    mode="currency"
+                    currency="PLN"
+                    locale="pl-PL"
+                    [min]="0"
+                  >
+                  </p-inputNumber>
+                </div>
+              </div>
+            </div>
+          } @empty {
+            <div class="text-center p-3 text-gray-500">
+              Brak dodanych pokoi. Kliknij "Dodaj pokój".
+            </div>
+          }
+        </div>
+
+        <p-divider></p-divider>
+
+        <div class="flex justify-content-end gap-2">
+          <p-button label="Anuluj" severity="secondary" [routerLink]="['/']"> </p-button>
+          <p-button
+            [label]="isEditMode() ? 'Zapisz zmiany' : 'Dodaj obiekt'"
+            icon="pi pi-check"
+            type="submit"
+            [loading]="isLoading()"
+          >
+          </p-button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>

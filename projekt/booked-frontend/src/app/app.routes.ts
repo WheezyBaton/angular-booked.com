@@ -6,6 +6,7 @@ import { PropertyDetailsPageComponent } from './pages/property-details-page/prop
 import { RegisterPageComponent } from './pages/register-page/register-page.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
+import { PropertyFormPageComponent } from './pages/property-form-page/property-form-page.component';
 
 export const routes: Routes = [
   {
@@ -39,6 +40,16 @@ export const routes: Routes = [
     path: 'properties/:id',
     component: PropertyDetailsPageComponent,
     title: 'Booked.com | Property Details',
+  },
+  {
+    path: 'add-property',
+    component: PropertyFormPageComponent,
+    title: 'Dodaj obiekt',
+  },
+  {
+    path: 'edit-property/:id',
+    component: PropertyFormPageComponent,
+    title: 'Edytuj obiekt',
   },
   {
     path: '**',

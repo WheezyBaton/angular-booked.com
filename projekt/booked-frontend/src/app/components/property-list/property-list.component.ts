@@ -1,5 +1,4 @@
 import { Component, inject, computed, input, output, effect } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { DataViewModule } from 'primeng/dataview';
@@ -12,7 +11,7 @@ import { PropertyDto } from '../../interfaces/dtos/property-dto';
 
 @Component({
   selector: 'app-property-list',
-  imports: [CommonModule, RouterModule, ButtonModule, DataViewModule, TagModule],
+  imports: [RouterModule, ButtonModule, DataViewModule, TagModule],
   templateUrl: './property-list.component.html',
   styleUrl: './property-list.component.scss',
 })

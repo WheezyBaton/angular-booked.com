@@ -10,7 +10,6 @@ import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-recent-searches',
-  standalone: true,
   imports: [ButtonModule, DatePipe],
   providers: [DatePipe],
   templateUrl: './recent-searches.component.html',

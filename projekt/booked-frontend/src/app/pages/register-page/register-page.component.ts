@@ -20,7 +20,6 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 
 @Component({
   selector: 'app-register-page',
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

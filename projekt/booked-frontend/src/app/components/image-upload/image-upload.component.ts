@@ -1,5 +1,4 @@
 import { Component, inject, model, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
@@ -9,7 +8,7 @@ import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-image-upload',
-  imports: [CommonModule, FileUploadModule, ButtonModule, ToastModule],
+  imports: [FileUploadModule, ButtonModule, ToastModule],
   providers: [MessageService],
   templateUrl: './image-upload.component.html',
   styleUrl: './image-upload.component.scss',

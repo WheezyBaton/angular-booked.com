@@ -6,11 +6,10 @@ import { UpdateUserRequest } from '../../interfaces/dtos/update-user-request';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-personal-data-edit',
-  imports: [CommonModule, ReactiveFormsModule, InputTextModule, ButtonModule, MessageModule],
+  imports: [ReactiveFormsModule, InputTextModule, ButtonModule, MessageModule],
   templateUrl: './personal-data-edit.component.html',
   styleUrl: './personal-data-edit.component.scss',
 })
