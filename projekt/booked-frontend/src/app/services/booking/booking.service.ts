@@ -14,4 +14,12 @@ export class BookingService {
   createBooking(bookingData: BookingRequest): Observable<BookingResponse> {
     return this.http.post<BookingResponse>(environment.url + `/bookings`, bookingData);
   }
+
+  getMyBookings(): Observable<BookingResponse[]> {
+    return this.http.get<BookingResponse[]>(environment.url + `/bookings/my`);
+  }
+
+  cancelBooking(bookingId: number): Observable<void> {
+    return this.http.patch<void>(environment.url + `/bookings/${bookingId}/cancel`, {});
+  }
 }

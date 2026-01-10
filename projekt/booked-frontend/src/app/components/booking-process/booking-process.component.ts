@@ -1,5 +1,5 @@
 import { Component, inject, input, output, signal, computed, OnInit } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { DatePipe, CurrencyPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/auth/auth.service';
 import { UserService } from '../../services/user/user.service';
@@ -24,7 +24,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-booking-process',
   imports: [
-    CommonModule,
+    CurrencyPipe,
     ReactiveFormsModule,
     ButtonModule,
     InputTextModule,
@@ -33,11 +33,11 @@ import { firstValueFrom } from 'rxjs';
     CardModule,
     DividerModule,
     TagModule,
-    PersonalDataEditComponent
+    PersonalDataEditComponent,
   ],
   providers: [DatePipe],
   templateUrl: './booking-process.component.html',
-  styleUrl: './booking-process.component.scss'
+  styleUrl: './booking-process.component.scss',
 })
 export class BookingProcessComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -62,7 +62,7 @@ export class BookingProcessComponent implements OnInit {
 
   loginForm = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required]]
+    password: ['', [Validators.required]],
   });
 
   registerForm = this.fb.nonNullable.group({
@@ -70,14 +70,14 @@ export class BookingProcessComponent implements OnInit {
     lastName: ['', [Validators.required, Validators.minLength(2)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]],
-    role: ['CLIENT' as const]
+    role: ['CLIENT' as const],
   });
 
   stepsItems = [
     { label: 'Konto' },
     { label: 'Dane' },
     { label: 'Płatność' },
-    { label: 'Podsumowanie' }
+    { label: 'Podsumowanie' },
   ];
 
   totalPrice = computed(() => {
@@ -108,12 +108,12 @@ export class BookingProcessComponent implements OnInit {
   }
 
   toggleAuthMode() {
-    this.isLoginMode.update(v => !v);
+    this.isLoginMode.update((v) => !v);
   }
 
   goBack() {
     if (this.currentStep() > 0) {
-      this.currentStep.update(v => v - 1);
+      this.currentStep.update((v) => v - 1);
     }
   }
 
@@ -130,7 +130,12 @@ export class BookingProcessComponent implements OnInit {
       await this.loadUser();
       this.currentStep.set(1);
     } catch (err) {
-      this.messageService.add({ severity: 'error', summary: 'Błąd logowania', detail: 'Nieprawidłowy email lub hasło.' });
+      console.error('Login error:', err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd logowania',
+        detail: 'Nieprawidłowy email lub hasło.',
+      });
     } finally {
       this.isLoading.set(false);
     }
@@ -145,11 +150,20 @@ export class BookingProcessComponent implements OnInit {
     const req: RegisterRequest = { ...this.registerForm.getRawValue(), role: 'CLIENT' };
     try {
       await firstValueFrom(this.authService.register(req));
-      this.messageService.add({ severity: 'success', summary: 'Konto utworzone', detail: 'Przechodzimy do weryfikacji danych.' });
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Konto utworzone',
+        detail: 'Przechodzimy do weryfikacji danych.',
+      });
       await this.loadUser();
       this.currentStep.set(1);
     } catch (err) {
-      this.messageService.add({ severity: 'error', summary: 'Błąd rejestracji', detail: 'Nie udało się utworzyć konta.' });
+      console.error('Registration error:', err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd rejestracji',
+        detail: 'Nie udało się utworzyć konta.',
+      });
     } finally {
       this.isLoading.set(false);
     }
@@ -157,7 +171,11 @@ export class BookingProcessComponent implements OnInit {
 
   proceedToPayment() {
     if (!this.currentUser()) {
-      this.messageService.add({ severity: 'warn', summary: 'Błąd', detail: 'Brak danych użytkownika.' });
+      this.messageService.add({
+        severity: 'warn',
+        summary: 'Błąd',
+        detail: 'Brak danych użytkownika.',
+      });
       return;
     }
     this.currentStep.set(2);
@@ -165,25 +183,34 @@ export class BookingProcessComponent implements OnInit {
 
   async processPayment(success: boolean) {
     if (!success) {
-      this.messageService.add({ severity: 'error', summary: 'Płatność odrzucona', detail: 'Spróbuj ponownie.' });
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Płatność odrzucona',
+        detail: 'Spróbuj ponownie.',
+      });
       return;
     }
     this.isLoading.set(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await new Promise((resolve) => setTimeout(resolve, 1000));
       const user = this.currentUser()!;
       const d = this.dates();
       const bookingReq: BookingRequest = {
         userId: user.id,
         roomId: this.room().id,
         checkInDate: this.datePipe.transform(d[0], 'yyyy-MM-dd')!,
-        checkOutDate: this.datePipe.transform(d[1], 'yyyy-MM-dd')!
+        checkOutDate: this.datePipe.transform(d[1], 'yyyy-MM-dd')!,
       };
       const response = await firstValueFrom(this.bookingService.createBooking(bookingReq));
       this.bookingResult.set(response);
       this.currentStep.set(3);
     } catch (err) {
-      this.messageService.add({ severity: 'error', summary: 'Błąd', detail: 'Nie udało się utworzyć rezerwacji.' });
+      console.error('Booking error:', err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd',
+        detail: 'Nie udało się utworzyć rezerwacji.',
+      });
     } finally {
       this.isLoading.set(false);
     }
@@ -192,6 +219,10 @@ export class BookingProcessComponent implements OnInit {
   onUserUpdated() {
     this.loadUser();
     this.isEditingData.set(false);
-    this.messageService.add({ severity: 'success', summary: 'Zaktualizowano', detail: 'Dane zostały zapisane.' });
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Zaktualizowano',
+      detail: 'Dane zostały zapisane.',
+    });
   }
 }

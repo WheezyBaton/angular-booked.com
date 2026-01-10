@@ -3,7 +3,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap, of } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
-import { AsyncPipe, CurrencyPipe, DatePipe, CommonModule } from '@angular/common';
+import { AsyncPipe, CurrencyPipe, DatePipe } from '@angular/common';
 import { environment } from '../../../environments/environment';
 import { GalleriaModule } from 'primeng/galleria';
 import { PropertyDto } from '../../interfaces/dtos/property-dto';
@@ -17,7 +17,6 @@ import { BookingProcessComponent } from '../../components/booking-process/bookin
 @Component({
   selector: 'app-property-details-page',
   imports: [
-    CommonModule,
     AsyncPipe,
     CurrencyPipe,
     DatePipe,
@@ -25,7 +24,7 @@ import { BookingProcessComponent } from '../../components/booking-process/bookin
     ToastModule,
     AvailabilitySearchComponent,
     DialogModule,
-    BookingProcessComponent
+    BookingProcessComponent,
   ],
   providers: [MessageService, DatePipe],
   templateUrl: './property-details-page.component.html',
