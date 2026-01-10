@@ -57,14 +57,13 @@ class BookingServiceTest {
 
         Room room = new Room();
         room.setId(roomId);
-        room.setName("Standard Room"); // Zmiana z setRoomNumber
-        room.setQuantity(5);           // Nowe wymagane pole
+        room.setName("Standard Room");
+        room.setQuantity(5);
         room.setPricePerNight(BigDecimal.valueOf(100));
         room.setProperty(property);
 
         when(userRepository.findById(userId)).thenReturn(Optional.of(user));
         when(roomRepository.findById(roomId)).thenReturn(Optional.of(room));
-        // Zmiana: zamiast isRoomOccupied zwracamy 0 kolizji (0 < 5)
         when(bookingRepository.countOverlappingBookings(roomId, checkIn, checkOut)).thenReturn(0L);
 
         when(bookingRepository.save(any(Booking.class))).thenAnswer(invocation -> {
@@ -106,18 +105,16 @@ class BookingServiceTest {
 
         Room room = new Room();
         room.setId(10L);
-        room.setQuantity(5); // Mamy 5 pokoi tego typu
+        room.setQuantity(5);
         room.setProperty(property);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        // Najpierw serwis pobiera pokój
         when(roomRepository.findById(10L)).thenReturn(Optional.of(room));
-        // Potem sprawdza dostępność. Zwracamy 5, co oznacza brak wolnych miejsc (5 >= 5)
         when(bookingRepository.countOverlappingBookings(any(), any(), any())).thenReturn(5L);
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, LocalDate.now(), LocalDate.now().plusDays(1)))
                 .isInstanceOf(RuntimeException.class)
-                .hasMessageContaining("Wszystkie pokoje tego typu są zajęte"); // Dostosuj do komunikatu w serwisie
+                .hasMessageContaining("Wszystkie pokoje tego typu są zajęte");
     }
 
     @Test
@@ -134,7 +131,6 @@ class BookingServiceTest {
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(roomRepository.findById(10L)).thenReturn(Optional.of(room));
-        // countOverlappingBookings nie musi być wywoływane, bo ban właściciela przerywa proces
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, LocalDate.now(), LocalDate.now().plusDays(1)))
                 .isInstanceOf(RuntimeException.class)
@@ -157,7 +153,7 @@ class BookingServiceTest {
         when(bookingRepository.countOverlappingBookings(any(), any(), any())).thenReturn(0L);
 
         LocalDate checkIn = LocalDate.now().plusDays(5);
-        LocalDate checkOut = LocalDate.now().plusDays(1); // Data wsteczna
+        LocalDate checkOut = LocalDate.now().plusDays(1);
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, checkIn, checkOut))
                 .isInstanceOf(RuntimeException.class)
@@ -171,7 +167,7 @@ class BookingServiceTest {
         property.setName("Grand Hotel");
 
         Room room = new Room();
-        room.setName("Standard Room"); // Zmiana z setRoomNumber
+        room.setName("Standard Room");
         room.setProperty(property);
 
         Booking booking = new Booking();
@@ -185,8 +181,7 @@ class BookingServiceTest {
         List<BookingResponse> result = bookingService.getUserBookings(1L);
 
         assertThat(result).hasSize(1);
-        // Pole w BookingResponse nadal nazywa się roomNumber (zgodnie z DTO), ale zawiera wartość name z Room
-        assertThat(result.get(0).getRoomNumber()).isEqualTo("Standard Room");
+        assertThat(result.get(0).getRoomName()).isEqualTo("Standard Room");
         assertThat(result.get(0).getProperty().getName()).isEqualTo("Grand Hotel");
         assertThat(result.get(0).getStatus()).isEqualTo(BookingStatus.CONFIRMED);
     }

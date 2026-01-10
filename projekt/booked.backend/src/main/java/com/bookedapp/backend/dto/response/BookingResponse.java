@@ -14,6 +14,6 @@ public class BookingResponse {
     private LocalDate checkOutDate;
     private BigDecimal totalPrice;
     private BookingStatus status;
-    private String roomNumber;
+    private String roomName;
     private PropertySummaryDto property;
 }
