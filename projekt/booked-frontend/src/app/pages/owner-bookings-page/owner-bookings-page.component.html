@@ -3,13 +3,17 @@
 
 <div class="flex justify-content-center min-h-screen bg-gray-50 p-4">
   <div class="w-full xl:w-10">
-
     <div class="mb-4 flex align-items-center justify-content-between">
       <div>
         <h2 class="text-3xl font-bold text-900 m-0">Zarządzanie Rezerwacjami</h2>
         <p class="text-gray-600 mt-2">Przegląd rezerwacji i opinii dla Twoich obiektów</p>
       </div>
-      <p-button icon="pi pi-refresh" (onClick)="loadBookings()" [loading]="isLoading()" label="Odśwież"></p-button>
+      <p-button
+        icon="pi pi-refresh"
+        (onClick)="loadBookings()"
+        [loading]="isLoading()"
+        label="Odśwież"
+      ></p-button>
     </div>
 
     @if (isLoading()) {
@@ -18,7 +22,6 @@
         <p class="mt-3 text-gray-600">Ładowanie danych...</p>
       </div>
     } @else {
-
       @if (properties().length === 0) {
         <div class="text-center p-6 bg-white border-round shadow-1">
           <i class="pi pi-home text-600 mb-3" style="font-size: 3rem"></i>
@@ -30,7 +33,6 @@
       <p-accordion [multiple]="true" [value]="[0]">
         @for (prop of properties(); track prop.propertyId; let i = $index) {
           <p-accordion-panel [value]="i">
-
             <p-accordion-header>
               <div class="flex align-items-center gap-3 w-full">
                 <i class="pi pi-building text-primary text-xl"></i>
@@ -38,13 +40,21 @@
                 <span class="text-gray-500 text-sm ml-2 hidden sm:inline-block">
                   <i class="pi pi-map-marker text-xs"></i> {{ prop.city }}, {{ prop.address }}
                 </span>
-                <p-tag severity="info" [value]="prop.bookings.length + ' rezerwacji'" class="ml-auto mr-2"></p-tag>
+                <p-tag
+                  severity="info"
+                  [value]="prop.bookings.length + ' rezerwacji'"
+                  class="ml-auto mr-2"
+                ></p-tag>
               </div>
             </p-accordion-header>
 
             <p-accordion-content>
               @if (prop.bookings.length > 0) {
-                <p-table [value]="prop.bookings" responsiveLayout="scroll" styleClass="p-datatable-sm">
+                <p-table
+                  [value]="prop.bookings"
+                  responsiveLayout="scroll"
+                  styleClass="p-datatable-sm"
+                >
                   <ng-template pTemplate="header">
                     <tr>
                       <th>ID</th>
@@ -52,7 +62,7 @@
                       <th>Termin</th>
                       <th>Status</th>
                       <th>Kwota</th>
-                      <th style="width: 160px">Akcje</th>
+                      <th style="width: 180px">Akcje</th>
                     </tr>
                   </ng-template>
                   <ng-template pTemplate="body" let-booking>
@@ -60,13 +70,17 @@
                       <td>#{{ booking.id }}</td>
                       <td>{{ booking.roomName }}</td>
                       <td>
-                        {{ booking.checkInDate | date:'dd.MM' }} - {{ booking.checkOutDate | date:'dd.MM.yyyy' }}
+                        {{ booking.checkInDate | date: 'dd.MM' }} -
+                        {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
                       </td>
                       <td>
-                        <p-tag [severity]="getStatusSeverity(booking.status)" [value]="booking.status"></p-tag>
+                        <p-tag
+                          [severity]="getStatusSeverity(booking.status)"
+                          [value]="booking.status"
+                        ></p-tag>
                       </td>
                       <td class="font-bold">
-                        {{ booking.totalPrice | currency:'PLN':'symbol':'1.0-0' }}
+                        {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
                       </td>
                       <td>
                         <div class="flex gap-2">
@@ -77,7 +91,8 @@
                               size="small"
                               pTooltip="Potwierdź"
                               tooltipPosition="top"
-                              (onClick)="confirmAction(booking.id, 'CONFIRM')">
+                              (onClick)="confirmAction(booking.id, 'CONFIRM')"
+                            >
                             </p-button>
                           }
                           @if (booking.status === 'CONFIRMED') {
@@ -87,7 +102,21 @@
                               size="small"
                               pTooltip="Zakończ (Check-out)"
                               tooltipPosition="top"
-                              (onClick)="confirmAction(booking.id, 'COMPLETE')">
+                              (onClick)="confirmAction(booking.id, 'COMPLETE')"
+                            >
+                            </p-button>
+                          }
+
+                          @if (booking.status !== 'CANCELLED') {
+                            <p-button
+                              icon="pi pi-flag"
+                              severity="danger"
+                              [outlined]="true"
+                              size="small"
+                              pTooltip="Zgłoś problem"
+                              tooltipPosition="top"
+                              (onClick)="openReportDialog(booking.id)"
+                            >
                             </p-button>
                           }
                         </div>
@@ -103,54 +132,68 @@
 
               <div class="mt-3">
                 <div class="flex align-items-center justify-content-between mb-3">
-                    <h4 class="m-0 text-700 flex align-items-center gap-2">
-                        <i class="pi pi-comments"></i> Opinie gości
-                    </h4>
-                    <p-button
-                        [label]="reviewsVisible().has(prop.propertyId) ? 'Ukryj opinie' : 'Pokaż opinie'"
-                        [icon]="reviewsVisible().has(prop.propertyId) ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
-                        [text]="true"
-                        size="small"
-                        (onClick)="toggleReviews(prop.propertyId)">
-                    </p-button>
+                  <h4 class="m-0 text-700 flex align-items-center gap-2">
+                    <i class="pi pi-comments"></i> Opinie gości
+                  </h4>
+                  <p-button
+                    [label]="
+                      reviewsVisible().has(prop.propertyId) ? 'Ukryj opinie' : 'Pokaż opinie'
+                    "
+                    [icon]="
+                      reviewsVisible().has(prop.propertyId)
+                        ? 'pi pi-chevron-up'
+                        : 'pi pi-chevron-down'
+                    "
+                    [text]="true"
+                    size="small"
+                    (onClick)="toggleReviews(prop.propertyId)"
+                  >
+                  </p-button>
                 </div>
 
                 @if (reviewsVisible().has(prop.propertyId)) {
-                    @if (loadingReviewsMap()[prop.propertyId]) {
-                        <div class="flex justify-content-center p-3">
-                            <i class="pi pi-spin pi-spinner text-primary" style="font-size: 2rem"></i>
-                        </div>
-                    } @else {
-                        @if (reviewsCache()[prop.propertyId] && reviewsCache()[prop.propertyId].length > 0) {
-                            <div class="grid">
-                                @for (review of reviewsCache()[prop.propertyId]; track review.id) {
-                                    <div class="col-12 md:col-6 lg:col-4">
-                                        <div class="surface-card p-3 border-round shadow-1 h-full flex flex-column">
-                                            <div class="flex justify-content-between align-items-start mb-2">
-                                                <div class="flex flex-column">
-                                                    <span class="font-bold text-sm">{{ review.authorEmail }}</span>
-                                                    <span class="text-xs text-500">{{ review.createdAt | date:'mediumDate' }}</span>
-                                                </div>
-                                                <p-rating
-                                                    [ngModel]="review.rating"
-                                                    [readonly]="true"
-                                                    [stars]="5">
-                                                </p-rating>
-                                            </div>
-                                            <p class="text-600 text-sm line-height-3 m-0 flex-grow-1" style="white-space: pre-wrap;">{{ review.comment }}</p>
-                                        </div>
-                                    </div>
-                                }
+                  @if (loadingReviewsMap()[prop.propertyId]) {
+                    <div class="flex justify-content-center p-3">
+                      <i class="pi pi-spin pi-spinner text-primary" style="font-size: 2rem"></i>
+                    </div>
+                  } @else {
+                    @if (
+                      reviewsCache()[prop.propertyId] && reviewsCache()[prop.propertyId].length > 0
+                    ) {
+                      <div class="grid">
+                        @for (review of reviewsCache()[prop.propertyId]; track review.id) {
+                          <div class="col-12 md:col-6 lg:col-4">
+                            <div
+                              class="surface-card p-3 border-round shadow-1 h-full flex flex-column"
+                            >
+                              <div class="flex justify-content-between align-items-start mb-2">
+                                <div class="flex flex-column">
+                                  <span class="font-bold text-sm">{{ review.authorEmail }}</span>
+                                  <span class="text-xs text-500">{{
+                                    review.createdAt | date: 'mediumDate'
+                                  }}</span>
+                                </div>
+                                <p-rating [ngModel]="review.rating" [readonly]="true" [stars]="5">
+                                </p-rating>
+                              </div>
+                              <p
+                                class="text-600 text-sm line-height-3 m-0 flex-grow-1"
+                                style="white-space: pre-wrap"
+                              >
+                                {{ review.comment }}
+                              </p>
                             </div>
-                        } @else {
-                            <div class="text-center p-3 text-500 bg-gray-50 border-round">
-                                Brak opinii dla tego obiektu.
-                            </div>
+                          </div>
                         }
+                      </div>
+                    } @else {
+                      <div class="text-center p-3 text-500 bg-gray-50 border-round">
+                        Brak opinii dla tego obiektu.
+                      </div>
                     }
+                  }
                 }
               </div>
-
             </p-accordion-content>
           </p-accordion-panel>
         }
@@ -158,3 +201,6 @@
     }
   </div>
 </div>
+
+<app-report-form [(visible)]="isReportDialogVisible" [bookingId]="reportBookingId()">
+</app-report-form>
