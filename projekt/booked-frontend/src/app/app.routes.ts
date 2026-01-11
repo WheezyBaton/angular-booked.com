@@ -10,6 +10,7 @@ import { PropertyFormPageComponent } from './pages/property-form-page/property-f
 import { MyBookingsPageComponent } from './pages/my-bookings-page/my-bookings-page.component';
 import { OwnerBookingsPageComponent } from './pages/owner-bookings-page/owner-bookings-page.component';
 import { CustomerServicePageComponent } from './pages/customer-service-page/customer-service-page.component';
+import { BannedUsersPageComponent } from './pages/banned-users-page/banned-users-page.component';
 
 export const routes: Routes = [
   {
@@ -68,6 +69,11 @@ export const routes: Routes = [
     path: 'cs/dashboard',
     component: CustomerServicePageComponent,
     title: 'Booked.com | CS Panel',
+  },
+  {
+    path: 'admin/users/banned',
+    component: BannedUsersPageComponent,
+    title: 'Booked.com | Banned Users',
   },
   {
     path: '**',
