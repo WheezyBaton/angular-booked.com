@@ -1,0 +1,177 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="min-h-screen bg-gray-50 p-4">
+  <div class="w-full xl:w-10 mx-auto">
+    <div class="mb-4">
+      <h2 class="text-3xl font-bold text-900 m-0">Panel Obsługi Klienta</h2>
+      <p class="text-gray-600 mt-2">Zarządzanie zgłoszeniami i weryfikacja obiektów</p>
+    </div>
+
+    <p-tabs value="reports">
+      <p-tablist>
+        <p-tab value="reports">Zgłoszenia ({{ reports().length }})</p-tab>
+        <p-tab value="properties">Weryfikacja Obiektów ({{ pendingProperties().length }})</p-tab>
+      </p-tablist>
+
+      <p-tabpanels>
+        <p-tabpanel value="reports">
+          <p-table
+            [value]="reports()"
+            [loading]="isLoading()"
+            dataKey="id"
+            styleClass="p-datatable-striped"
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 5%">ID</th>
+                <th style="width: 15%">Zgłaszający</th>
+                <th style="width: 15%">Zgłoszony</th>
+                <th style="width: 10%">Powód</th>
+                <th style="width: 30%">Opis</th>
+                <th style="width: 10%">Status</th>
+                <th style="width: 15%">Akcje</th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-report>
+              <tr>
+                <td>#{{ report.id }}</td>
+                <td>
+                  <div class="font-bold">{{ report.reporterEmail }}</div>
+                  <small class="text-gray-500">{{ report.createdAt | date: 'short' }}</small>
+                </td>
+                <td>
+                  <div class="font-bold">{{ report.reportedUserEmail }}</div>
+                  <div class="text-xs text-gray-500">ID: {{ report.reportedUserId }}</div>
+
+                  <p-button
+                    icon="pi pi-ban"
+                    label="Banuj"
+                    severity="danger"
+                    [text]="true"
+                    size="small"
+                    pTooltip="Zablokuj tego użytkownika"
+                    (onClick)="banUser(report.reportedUserId)"
+                  >
+                  </p-button>
+                </td>
+                <td>
+                  <p-tag [value]="report.reason" severity="info"></p-tag>
+                </td>
+                <td>
+                  <p class="m-0">{{ report.description }}</p>
+                  @if (report.photoUrls && report.photoUrls.length > 0) {
+                    <div class="flex gap-2 mt-2">
+                      @for (url of report.photoUrls; track $index) {
+                        <p-image
+                          [src]="environment.url + '/uploads/' + url"
+                          alt="Dowód"
+                          width="50"
+                          [preview]="true"
+                        >
+                        </p-image>
+                      }
+                    </div>
+                  }
+                </td>
+                <td>
+                  <p-tag
+                    [severity]="getReportSeverity(report.status)"
+                    [value]="report.status"
+                  ></p-tag>
+                </td>
+                <td>
+                  @if (report.status === 'PENDING') {
+                    <div class="flex flex-column gap-2">
+                      <p-button
+                        label="Rozwiąż"
+                        icon="pi pi-check"
+                        severity="success"
+                        size="small"
+                        (onClick)="updateReportStatus(report.id, 'RESOLVED')"
+                      >
+                      </p-button>
+                      <p-button
+                        label="Odrzuć"
+                        icon="pi pi-times"
+                        severity="danger"
+                        size="small"
+                        [outlined]="true"
+                        (onClick)="updateReportStatus(report.id, 'REJECTED')"
+                      >
+                      </p-button>
+                    </div>
+                  } @else {
+                    <span class="text-gray-500 italic font-medium">Zakończone</span>
+                  }
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </p-tabpanel>
+
+        <p-tabpanel value="properties">
+          @if (pendingProperties().length === 0) {
+            <div class="text-center p-5">
+              <i class="pi pi-check-circle text-green-500 text-4xl mb-3"></i>
+              <p>Brak obiektów oczekujących na weryfikację.</p>
+            </div>
+          } @else {
+            <p-table [value]="pendingProperties()" styleClass="p-datatable-striped">
+              <ng-template pTemplate="header">
+                <tr>
+                  <th style="width: 25%">Nazwa i Opis</th>
+                  <th style="width: 20%">Lokalizacja</th>
+                  <th style="width: 15%">Właściciel</th>
+                  <th style="width: 15%">Udogodnienia</th>
+                  <th style="width: 25%">Akcje</th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-prop>
+                <tr>
+                  <td>
+                    <div class="font-bold text-lg mb-1">{{ prop.name }}</div>
+                    <div class="text-sm text-gray-600">{{ prop.description }}</div>
+                  </td>
+                  <td>
+                    <div><i class="pi pi-map-marker text-primary"></i> {{ prop.city }}</div>
+                    <div class="text-sm text-gray-500">{{ prop.address }}</div>
+                  </td>
+                  <td>
+                    <div class="font-medium">ID Właściciela: {{ prop.ownerId }}</div>
+                  </td>
+                  <td>
+                    <div class="flex flex-wrap gap-1">
+                      @for (amenity of prop.amenities; track $index) {
+                        <p-tag [value]="amenity" severity="secondary"></p-tag>
+                      }
+                    </div>
+                  </td>
+                  <td>
+                    <div class="flex gap-2">
+                      <p-button
+                        icon="pi pi-check"
+                        severity="success"
+                        label="Zatwierdź"
+                        (onClick)="verifyProperty(prop.id, 'APPROVED')"
+                      >
+                      </p-button>
+                      <p-button
+                        icon="pi pi-times"
+                        severity="danger"
+                        label="Odrzuć"
+                        [outlined]="true"
+                        (onClick)="verifyProperty(prop.id, 'REJECTED')"
+                      >
+                      </p-button>
+                    </div>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          }
+        </p-tabpanel>
+      </p-tabpanels>
+    </p-tabs>
+  </div>
+</div>
