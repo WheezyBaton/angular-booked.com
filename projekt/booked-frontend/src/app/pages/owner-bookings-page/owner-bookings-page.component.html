@@ -1,0 +1,124 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="flex justify-content-center min-h-screen bg-gray-50 p-4">
+  <div class="w-full xl:w-10">
+    <div class="mb-4 flex align-items-center justify-content-between">
+      <div>
+        <h2 class="text-3xl font-bold text-900 m-0">Zarządzanie Rezerwacjami</h2>
+        <p class="text-gray-600 mt-2">Przegląd rezerwacji dla Twoich obiektów</p>
+      </div>
+      <p-button
+        icon="pi pi-refresh"
+        (onClick)="loadBookings()"
+        [loading]="isLoading()"
+        label="Odśwież"
+      ></p-button>
+    </div>
+
+    @if (isLoading()) {
+      <div class="flex flex-column align-items-center justify-content-center p-6">
+        <i class="pi pi-spin pi-spinner text-primary" style="font-size: 3rem"></i>
+        <p class="mt-3 text-gray-600">Ładowanie danych...</p>
+      </div>
+    } @else {
+      @if (properties().length === 0) {
+        <div class="text-center p-6 bg-white border-round shadow-1">
+          <i class="pi pi-home text-600 mb-3" style="font-size: 3rem"></i>
+          <h3 class="text-900 font-medium mt-0">Brak rezerwacji</h3>
+          <p class="text-gray-600">Nie znaleziono żadnych rezerwacji dla Twoich obiektów.</p>
+        </div>
+      }
+
+      <p-accordion [multiple]="true" [value]="[0, 1, 2]">
+        @for (prop of properties(); track prop.propertyId; let i = $index) {
+          <p-accordion-panel [value]="i">
+            <p-accordion-header>
+              <div class="flex align-items-center gap-3 w-full">
+                <i class="pi pi-building text-primary text-xl"></i>
+                <span class="font-bold text-lg">{{ prop.propertyName }}</span>
+                <span class="text-gray-500 text-sm ml-2 hidden sm:inline-block">
+                  <i class="pi pi-map-marker text-xs"></i> {{ prop.city }}, {{ prop.address }}
+                </span>
+                <p-tag
+                  severity="info"
+                  [value]="prop.bookings.length + ' rezerwacji'"
+                  class="ml-auto mr-2"
+                ></p-tag>
+              </div>
+            </p-accordion-header>
+
+            <p-accordion-content>
+              @if (prop.bookings.length > 0) {
+                <p-table
+                  [value]="prop.bookings"
+                  responsiveLayout="scroll"
+                  styleClass="p-datatable-sm"
+                >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>ID</th>
+                      <th>Pokój</th>
+                      <th>Termin</th>
+                      <th>Status</th>
+                      <th>Kwota</th>
+                      <th style="width: 160px">Akcje</th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-booking>
+                    <tr>
+                      <td>#{{ booking.id }}</td>
+                      <td>{{ booking.roomName }}</td>
+                      <td>
+                        {{ booking.checkInDate | date: 'dd.MM' }} -
+                        {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
+                      </td>
+                      <td>
+                        <p-tag
+                          [severity]="getStatusSeverity(booking.status)"
+                          [value]="booking.status"
+                        ></p-tag>
+                      </td>
+                      <td class="font-bold">
+                        {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+                      </td>
+                      <td>
+                        <div class="flex gap-2">
+                          @if (booking.status === 'PENDING' || booking.status === 'PAID') {
+                            <p-button
+                              icon="pi pi-check"
+                              severity="success"
+                              size="small"
+                              pTooltip="Potwierdź"
+                              tooltipPosition="top"
+                              (onClick)="confirmAction(booking.id, 'CONFIRM')"
+                            >
+                            </p-button>
+                          }
+
+                          @if (booking.status === 'CONFIRMED') {
+                            <p-button
+                              icon="pi pi-check-circle"
+                              severity="info"
+                              size="small"
+                              pTooltip="Zakończ (Check-out)"
+                              tooltipPosition="top"
+                              (onClick)="confirmAction(booking.id, 'COMPLETE')"
+                            >
+                            </p-button>
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              } @else {
+                <p class="text-gray-500 m-0">Brak rezerwacji dla tego obiektu.</p>
+              }
+            </p-accordion-content>
+          </p-accordion-panel>
+        }
+      </p-accordion>
+    }
+  </div>
+</div>
