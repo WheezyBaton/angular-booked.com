@@ -13,7 +13,7 @@ public class ReportResponse {
     private Long id;
     private String reporterEmail;
     private String reportedUserEmail;
-    private String bookingRoomNumber;
+    private String bookingRoomName;
     private ReportReason reason;
     private String description;
     private ReportStatus status;

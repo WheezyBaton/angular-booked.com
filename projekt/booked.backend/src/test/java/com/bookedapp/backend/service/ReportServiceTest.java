@@ -80,7 +80,7 @@ class ReportServiceTest {
         assertThat(response.getReporterEmail()).isEqualTo("client@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReason()).isEqualTo(ReportReason.FRAUD);
-        assertThat(response.getBookingRoomNumber()).isEqualTo("Standard Room");
+        assertThat(response.getBookingRoomName()).isEqualTo("Standard Room");
 
         verify(auditLogService).logAction(eq("CREATE_REPORT"), eq(reporterId), eq("Report"), eq(50L), anyString());
     }
@@ -126,7 +126,7 @@ class ReportServiceTest {
 
         assertThat(response.getReporterEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("client@test.com");
-        assertThat(response.getBookingRoomNumber()).isEqualTo("Deluxe Room");
+        assertThat(response.getBookingRoomName()).isEqualTo("Deluxe Room");
         verify(reportRepository).save(any(Report.class));
     }
 
@@ -192,7 +192,7 @@ class ReportServiceTest {
 
         assertThat(results).hasSize(1);
         assertThat(results.get(0).getReporterEmail()).isEqualTo("a@a.com");
-        assertThat(results.get(0).getBookingRoomNumber()).isEqualTo("Single Room");
+        assertThat(results.get(0).getBookingRoomName()).isEqualTo("Single Room");
     }
 
     @Test
