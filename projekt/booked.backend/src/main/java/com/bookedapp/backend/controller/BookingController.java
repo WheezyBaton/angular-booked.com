@@ -2,6 +2,7 @@ package com.bookedapp.backend.controller;
 
 import com.bookedapp.backend.dto.request.BookingRequest;
 import com.bookedapp.backend.dto.response.BookingResponse;
+import com.bookedapp.backend.dto.response.PropertyBookingsResponse;
 import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.Booking;
 import com.bookedapp.backend.model.User;
@@ -174,5 +175,24 @@ public class BookingController {
 
         bookingService.payBooking(id, user.getId());
         return ResponseEntity.noContent().build();
+    }
+
+    @Operation(
+            summary = "Pobierz rezerwacje właściciela",
+            description = "Zwraca listę rezerwacji pogrupowaną według obiektów. Dostępne tylko dla roli OWNER."
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pobrano listę"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień")
+    })
+    @GetMapping("/owner")
+    public ResponseEntity<List<PropertyBookingsResponse>> getOwnerBookings(
+            @Parameter(hidden = true) Authentication authentication
+    ) {
+        String userEmail = authentication.getName();
+        User user = userRepository.findByEmail(userEmail)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        return ResponseEntity.ok(bookingService.getOwnerBookings(user.getId()));
     }
 }

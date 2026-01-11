@@ -1,6 +1,7 @@
 package com.bookedapp.backend.service;
 
 import com.bookedapp.backend.dto.response.BookingResponse;
+import com.bookedapp.backend.dto.response.PropertyBookingsResponse;
 import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.*;
@@ -13,6 +14,8 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -175,5 +178,42 @@ public class BookingService {
         bookingRepository.save(booking);
 
         auditLogService.logAction("PAY_BOOKING", userId, "Booking", bookingId, "Opłacono rezerwację (symulacja)");
+    }
+
+    public List<PropertyBookingsResponse> getOwnerBookings(Long ownerId) {
+        List<Booking> bookings = bookingRepository.findByRoom_Property_Owner_Id(ownerId);
+
+        Map<Property, List<Booking>> bookingsByProperty = bookings.stream()
+                .collect(Collectors.groupingBy(b -> b.getRoom().getProperty()));
+
+        return bookingsByProperty.entrySet().stream()
+                .map(entry -> {
+                    Property property = entry.getKey();
+                    List<Booking> propertyBookings = entry.getValue();
+
+                    List<BookingResponse> bookingResponses = propertyBookings.stream()
+                            .map(booking -> BookingResponse.builder()
+                                    .id(booking.getId())
+                                    .checkInDate(booking.getCheckInDate())
+                                    .checkOutDate(booking.getCheckOutDate())
+                                    .totalPrice(booking.getTotalPrice())
+                                    .status(booking.getStatus())
+                                    .roomName(booking.getRoom().getName())
+                                    .property(PropertySummaryDto.builder()
+                                            .id(property.getId())
+                                            .name(property.getName())
+                                            .build())
+                                    .build())
+                            .toList();
+
+                    return PropertyBookingsResponse.builder()
+                            .propertyId(property.getId())
+                            .propertyName(property.getName())
+                            .city(property.getCity())
+                            .address(property.getAddress())
+                            .bookings(bookingResponses)
+                            .build();
+                })
+                .toList();
     }
 }

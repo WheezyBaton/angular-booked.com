@@ -9,6 +9,7 @@ import java.util.List;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findByUserId(Long userId);
+
     @Query("SELECT COUNT(b) FROM Booking b " +
             "WHERE b.room.id = :roomId " +
             "AND b.status != 'CANCELLED' " +
@@ -16,4 +17,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     Long countOverlappingBookings(@Param("roomId") Long roomId,
                                   @Param("checkIn") LocalDate checkIn,
                                   @Param("checkOut") LocalDate checkOut);
+
+    List<Booking> findByRoom_Property_Owner_Id(Long ownerId);
 }
