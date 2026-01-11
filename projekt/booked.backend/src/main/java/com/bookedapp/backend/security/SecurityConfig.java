@@ -45,6 +45,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH, "/api/bookings/*/confirm").hasRole("OWNER")
                         .requestMatchers("/api/reports/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/users/banned").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
                         .requestMatchers("/api/cs/**").hasAnyRole("CUSTOMER_SERVICE", "ADMIN")
                         .anyRequest().authenticated()
                 )

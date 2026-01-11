@@ -15,6 +15,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class UserService {
@@ -128,5 +130,17 @@ public class UserService {
 
         String action = isBanned ? "BAN_USER" : "UNBAN_USER";
         auditLogService.logAction(action, userId, "User", userId, "Zmieniono status blokady na: " + isBanned);
+    }
+
+    public List<UserResponse> getBannedUsers() {
+        return userRepository.findByIsBannedTrue().stream()
+                .map(user -> UserResponse.builder()
+                        .id(user.getId())
+                        .email(user.getEmail())
+                        .firstName(user.getFirstName())
+                        .lastName(user.getLastName())
+                        .role(user.getRole())
+                        .build())
+                .toList();
     }
 }

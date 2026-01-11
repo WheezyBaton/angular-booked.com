@@ -227,4 +227,8 @@ public class PropertyService {
     public List<String> getAllCities() {
         return propertyRepository.findAllUniqueCities();
     }
+
+    public List<Property> getPropertiesByStatus(VerificationStatus status) {
+        return propertyRepository.findByVerificationStatus(status);
+    }
 }
