@@ -1,0 +1,54 @@
+<p-dialog
+  header="Oceń swój pobyt"
+  [visible]="visible()"
+  (visibleChange)="close()"
+  [modal]="true"
+  [style]="{ maxWidth: '500px' }"
+  [draggable]="false"
+  [resizable]="false"
+>
+  <form [formGroup]="form" class="flex flex-column gap-3 pt-2">
+    <div class="field flex flex-column align-items-center">
+      <span class="block font-bold mb-2">Twoja ocena</span>
+      <p-rating formControlName="rating" [stars]="5"></p-rating>
+    </div>
+
+    <div class="field">
+      <label for="comment" class="block font-bold mb-2">Komentarz</label>
+      <textarea
+        id="comment"
+        pInputText
+        formControlName="comment"
+        rows="5"
+        class="w-full"
+        placeholder="Co Ci się podobało? Co można poprawić?"
+      >
+      </textarea>
+      @if (form.get('comment')?.invalid && form.get('comment')?.touched) {
+        <small class="p-error block mt-1">Komentarz jest wymagany (min. 10 znaków).</small>
+      }
+    </div>
+
+    <div class="field">
+      <span class="block font-bold mb-2">Zdjęcia (opcjonalnie)</span>
+      <div class="surface-ground p-3 border-round">
+        <app-image-upload [(images)]="uploadedPhotos"></app-image-upload>
+      </div>
+    </div>
+
+    <div class="flex justify-content-end gap-2 mt-4">
+      <p-button
+        label="Anuluj"
+        severity="secondary"
+        (onClick)="close()"
+        [disabled]="isLoading()"
+      ></p-button>
+      <p-button
+        label="Wyślij opinię"
+        icon="pi pi-check"
+        (onClick)="submit()"
+        [loading]="isLoading()"
+      ></p-button>
+    </div>
+  </form>
+</p-dialog>

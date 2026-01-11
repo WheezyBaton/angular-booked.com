@@ -12,6 +12,7 @@ import { CardModule } from 'primeng/card';
 import { RouterModule } from '@angular/router';
 import { TooltipModule } from 'primeng/tooltip';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
+import { ReviewFormComponent } from '../../components/review-form/review-form.component';
 
 @Component({
   selector: 'app-my-bookings-page',
@@ -27,6 +28,7 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
     RouterModule,
     TooltipModule,
     ReportFormComponent,
+    ReviewFormComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './my-bookings-page.component.html',
@@ -39,9 +41,10 @@ export class MyBookingsPageComponent implements OnInit {
 
   bookings = signal<BookingResponse[]>([]);
   isLoading = signal(true);
-
   isReportDialogVisible = signal(false);
   reportBookingId = signal<number | null>(null);
+  isReviewDialogVisible = signal(false);
+  reviewBookingId = signal<number | null>(null);
 
   ngOnInit() {
     this.loadBookings();
@@ -68,6 +71,11 @@ export class MyBookingsPageComponent implements OnInit {
   openReportDialog(bookingId: number) {
     this.reportBookingId.set(bookingId);
     this.isReportDialogVisible.set(true);
+  }
+
+  openReviewDialog(bookingId: number) {
+    this.reviewBookingId.set(bookingId);
+    this.isReviewDialogVisible.set(true);
   }
 
   confirmCancellation(bookingId: number) {
@@ -114,6 +122,8 @@ export class MyBookingsPageComponent implements OnInit {
         return 'warn';
       case 'CANCELLED':
         return 'danger';
+      case 'COMPLETED':
+        return 'info';
       default:
         return 'info';
     }
