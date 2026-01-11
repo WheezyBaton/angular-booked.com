@@ -10,6 +10,8 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { CardModule } from 'primeng/card';
 import { RouterModule } from '@angular/router';
+import { TooltipModule } from 'primeng/tooltip';
+import { ReportFormComponent } from '../../components/report-form/report-form.component';
 
 @Component({
   selector: 'app-my-bookings-page',
@@ -23,6 +25,8 @@ import { RouterModule } from '@angular/router';
     ConfirmDialogModule,
     CardModule,
     RouterModule,
+    TooltipModule,
+    ReportFormComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './my-bookings-page.component.html',
@@ -35,6 +39,9 @@ export class MyBookingsPageComponent implements OnInit {
 
   bookings = signal<BookingResponse[]>([]);
   isLoading = signal(true);
+
+  isReportDialogVisible = signal(false);
+  reportBookingId = signal<number | null>(null);
 
   ngOnInit() {
     this.loadBookings();
@@ -56,6 +63,11 @@ export class MyBookingsPageComponent implements OnInit {
         this.isLoading.set(false);
       },
     });
+  }
+
+  openReportDialog(bookingId: number) {
+    this.reportBookingId.set(bookingId);
+    this.isReportDialogVisible.set(true);
   }
 
   confirmCancellation(bookingId: number) {

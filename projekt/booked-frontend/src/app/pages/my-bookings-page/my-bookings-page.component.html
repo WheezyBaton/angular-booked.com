@@ -66,20 +66,34 @@
                   </span>
                 </td>
                 <td>
-                  @if (booking.status !== 'CANCELLED') {
-                    <p-button
-                      label="Anuluj"
-                      icon="pi pi-times"
-                      severity="danger"
-                      [outlined]="true"
-                      size="small"
-                      pTooltip="Anuluj tę rezerwację"
-                      (onClick)="confirmCancellation(booking.id)"
-                    >
-                    </p-button>
-                  } @else {
-                    <span class="text-gray-400 italic text-sm">Brak akcji</span>
-                  }
+                  <div class="flex gap-2">
+                    @if (booking.status !== 'CANCELLED') {
+                      <p-button
+                        label="Anuluj"
+                        icon="pi pi-times"
+                        severity="danger"
+                        [outlined]="true"
+                        size="small"
+                        pTooltip="Anuluj tę rezerwację"
+                        tooltipPosition="top"
+                        (onClick)="confirmCancellation(booking.id)"
+                      >
+                      </p-button>
+
+                      <p-button
+                        icon="pi pi-flag"
+                        severity="warn"
+                        [outlined]="true"
+                        size="small"
+                        pTooltip="Zgłoś problem"
+                        tooltipPosition="top"
+                        (onClick)="openReportDialog(booking.id)"
+                      >
+                      </p-button>
+                    } @else {
+                      <span class="text-gray-400 italic text-sm">Brak akcji</span>
+                    }
+                  </div>
                 </td>
               </tr>
             </ng-template>
@@ -102,3 +116,6 @@
     }
   </div>
 </div>
+
+<app-report-form [(visible)]="isReportDialogVisible" [bookingId]="reportBookingId()">
+</app-report-form>
