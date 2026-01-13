@@ -2,36 +2,32 @@ import { Component, inject, input, effect, resource, computed, signal } from '@a
 import { FormBuilder, Validators, ReactiveFormsModule, FormArray, FormGroup } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { InputNumberModule } from 'primeng/inputnumber';
 import { CardModule } from 'primeng/card';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
-import { TooltipModule } from 'primeng/tooltip';
 import { PropertyService } from '../../services/property/property.service';
 import { UserService } from '../../services/user/user.service';
 import { PropertyRequest } from '../../interfaces/dtos/property-request';
 import { RoomRequest } from '../../interfaces/dtos/room-request';
 import { Room } from '../../interfaces/room';
 import { ImageUploadComponent } from '../image-upload/image-upload.component';
+import { PropertyBasicInfoComponent } from './../property-basic-info/property-basic-info.component';
+import { PropertyRoomItemComponent } from './../property-room-item/property-room-item.component';
 
 @Component({
   selector: 'app-property-form',
   imports: [
     ReactiveFormsModule,
     RouterModule,
-    InputTextModule,
     ButtonModule,
-    MultiSelectModule,
-    InputNumberModule,
     CardModule,
     ToastModule,
     DividerModule,
-    TooltipModule,
     ImageUploadComponent,
+    PropertyBasicInfoComponent,
+    PropertyRoomItemComponent,
   ],
   providers: [MessageService],
   templateUrl: './property-form.component.html',
@@ -52,7 +48,6 @@ export class PropertyFormComponent {
 
   propertyResource = resource({
     params: () => this.id(),
-
     loader: async ({ params: id }) => {
       if (!id) return undefined;
       return await firstValueFrom(this.propertyService.getProperty(+id));
@@ -61,7 +56,6 @@ export class PropertyFormComponent {
 
   uploadedPhotoUrls = signal<string[]>([]);
   isSaving = signal(false);
-
   isEditMode = computed(() => !!this.id());
 
   form = this.fb.nonNullable.group({
@@ -84,7 +78,6 @@ export class PropertyFormComponent {
 
       if (data) {
         this.roomsArray.clear();
-
         if (data.rooms?.length) {
           data.rooms.forEach((room: Room) => {
             const group = this.createRoomGroup();
@@ -154,7 +147,6 @@ export class PropertyFormComponent {
     try {
       const user = await firstValueFrom(this.userService.getMe());
       const formData = this.form.getRawValue();
-
       const roomsData = formData.rooms as unknown as RoomRequest[];
 
       const requestData: PropertyRequest = {
@@ -170,18 +162,10 @@ export class PropertyFormComponent {
 
       if (this.isEditMode()) {
         await firstValueFrom(this.propertyService.updateProperty(+this.id()!, requestData));
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Zaktualizowano',
-          detail: 'Zmiany zapisane.',
-        });
+        this.messageService.add({ severity: 'success', summary: 'Zaktualizowano' });
       } else {
         await firstValueFrom(this.propertyService.createProperty(requestData));
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Utworzono',
-          detail: 'Obiekt wysłany do weryfikacji.',
-        });
+        this.messageService.add({ severity: 'success', summary: 'Utworzono' });
       }
 
       setTimeout(() => this.router.navigate(['/my-properties']), 1500);

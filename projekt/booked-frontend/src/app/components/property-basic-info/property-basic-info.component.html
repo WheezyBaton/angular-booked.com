@@ -1,0 +1,53 @@
+<div [formGroup]="form()" class="grid formgrid p-fluid">
+  <div class="field col-12">
+    <label for="name">Nazwa obiektu</label>
+    <input pInputText id="name" formControlName="name" placeholder="np. Apartamenty Słoneczne" />
+    @if (form().get('name')?.invalid && form().get('name')?.touched) {
+      <small class="p-error">Nazwa jest wymagana (min. 3 znaki).</small>
+    }
+  </div>
+
+  <div class="field col-12 md:col-6">
+    <label for="city">Miasto</label>
+    <input pInputText id="city" formControlName="city" />
+    @if (form().get('city')?.invalid && form().get('city')?.touched) {
+      <small class="p-error">Miasto jest wymagane.</small>
+    }
+  </div>
+
+  <div class="field col-12 md:col-6">
+    <label for="address">Adres</label>
+    <input pInputText id="address" formControlName="address" placeholder="Ulica i numer" />
+    @if (form().get('address')?.invalid && form().get('address')?.touched) {
+      <small class="p-error">Adres jest wymagany.</small>
+    }
+  </div>
+
+  <div class="field col-12">
+    <label for="description">Opis</label>
+    <textarea
+      pInputTextarea
+      id="description"
+      formControlName="description"
+      rows="4"
+      class="w-full"
+    ></textarea>
+    @if (form().get('description')?.invalid && form().get('description')?.touched) {
+      <small class="p-error">Opis jest wymagany (min. 10 znaków).</small>
+    }
+  </div>
+
+  <div class="field col-12">
+    <label for="amenities">Udogodnienia</label>
+    <p-multiSelect
+      id="amenities"
+      [options]="amenitiesOptions()"
+      formControlName="amenityNames"
+      placeholder="Wybierz udogodnienia"
+      display="chip"
+      [showClear]="true"
+      [loading]="loadingAmenities()"
+    >
+    </p-multiSelect>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<p-table [value]="reports()" [loading]="loading()" dataKey="id" styleClass="p-datatable-striped">
+  <ng-template pTemplate="header">
+    <tr>
+      <th style="width: 5%">ID</th>
+      <th style="width: 15%">Zgłaszający</th>
+      <th style="width: 15%">Zgłoszony</th>
+      <th style="width: 10%">Powód</th>
+      <th style="width: 30%">Opis</th>
+      <th style="width: 10%">Status</th>
+      <th style="width: 15%">Akcje</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-report>
+    <tr>
+      <td>#{{ report.id }}</td>
+      <td>
+        <div class="font-bold">{{ report.reporterEmail }}</div>
+        <small class="text-gray-500">{{ report.createdAt | date: 'short' }}</small>
+      </td>
+      <td>
+        <div class="font-bold">{{ report.reportedUserEmail }}</div>
+        <div class="text-xs text-gray-500">ID: {{ report.reportedUserId }}</div>
+
+        <p-button
+          icon="pi pi-ban"
+          label="Banuj"
+          severity="danger"
+          [text]="true"
+          size="small"
+          pTooltip="Zablokuj tego użytkownika"
+          (onClick)="banUser.emit(report.reportedUserId)"
+        ></p-button>
+      </td>
+      <td><p-tag [value]="report.reason" severity="info"></p-tag></td>
+      <td>
+        <p class="m-0">{{ report.description }}</p>
+        @if (report.photoUrls?.length) {
+          <div class="flex gap-2 mt-2">
+            @for (url of report.photoUrls; track $index) {
+              <p-image
+                [src]="environment.url + '/uploads/' + url"
+                alt="Dowód"
+                width="50"
+                [preview]="true"
+              ></p-image>
+            }
+          </div>
+        }
+      </td>
+      <td>
+        <p-tag [severity]="getSeverity(report.status)" [value]="report.status"></p-tag>
+      </td>
+      <td>
+        @if (report.status === 'PENDING') {
+          <div class="flex flex-column gap-2">
+            <p-button
+              label="Rozwiąż"
+              icon="pi pi-check"
+              severity="success"
+              size="small"
+              (onClick)="statusChange.emit({ id: report.id, status: 'RESOLVED' })"
+            ></p-button>
+            <p-button
+              label="Odrzuć"
+              icon="pi pi-times"
+              severity="danger"
+              size="small"
+              [outlined]="true"
+              (onClick)="statusChange.emit({ id: report.id, status: 'REJECTED' })"
+            ></p-button>
+          </div>
+        } @else {
+          <span class="text-gray-500 italic font-medium">Zakończone</span>
+        }
+      </td>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="7" class="text-center p-4">Brak zgłoszeń.</td>
+    </tr>
+  </ng-template>
+</p-table>

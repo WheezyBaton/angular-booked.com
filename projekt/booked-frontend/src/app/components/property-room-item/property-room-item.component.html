@@ -1,0 +1,63 @@
+<div
+  [formGroup]="form()"
+  class="p-3 border-1 border-gray-300 border-round bg-white shadow-1 relative fadein animation-duration-300"
+>
+  <button
+    pButton
+    icon="pi pi-times"
+    class="p-button-text p-button-danger absolute top-0 right-0 m-1 z-1"
+    (click)="remove.emit()"
+    type="button"
+    pTooltip="Usuń ten pokój"
+    aria-label="Usuń pokój"
+  ></button>
+  <div class="grid formgrid p-fluid mt-2">
+    <div class="field col-12 md:col-6">
+      <label [for]="'name-' + index()">Nazwa pokoju</label>
+      <input
+        pInputText
+        [id]="'name-' + index()"
+        formControlName="name"
+        placeholder="np. Pokój 2-osobowy"
+      />
+    </div>
+
+    <div class="field col-4 md:col-2">
+      <label [for]="'quantity-' + index()">Ilość</label>
+      <p-inputNumber
+        [inputId]="'quantity-' + index()"
+        formControlName="quantity"
+        [min]="1"
+        [showButtons]="true"
+        buttonLayout="horizontal"
+        inputStyleClass="text-center w-full"
+      >
+        <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
+        <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+      </p-inputNumber>
+    </div>
+
+    <div class="field col-4 md:col-2">
+      <label [for]="'capacity-' + index()">Osoby</label>
+      <p-inputNumber
+        [inputId]="'capacity-' + index()"
+        formControlName="capacity"
+        [min]="1"
+        suffix=" os."
+      ></p-inputNumber>
+    </div>
+
+    <div class="field col-4 md:col-2">
+      <label [for]="'price-' + index()">Cena/noc</label>
+      <p-inputNumber
+        [inputId]="'price-' + index()"
+        formControlName="pricePerNight"
+        mode="currency"
+        currency="PLN"
+        locale="pl-PL"
+        [min]="0"
+      >
+      </p-inputNumber>
+    </div>
+  </div>
+</div>

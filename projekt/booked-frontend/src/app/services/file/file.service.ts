@@ -13,6 +13,6 @@ export class FileService {
     const formData = new FormData();
     formData.append('file', file);
 
-    return this.http.post(`${environment.url}/files/upload`, formData, { responseType: 'text' });
+    return this.http.post(environment.url + `/files/upload`, formData, { responseType: 'text' });
   }
 }

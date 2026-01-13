@@ -1,0 +1,57 @@
+@if (properties().length === 0) {
+  <div class="text-center p-5">
+    <i class="pi pi-check-circle text-green-500 text-4xl mb-3"></i>
+    <p>Brak obiektów oczekujących na weryfikację.</p>
+  </div>
+} @else {
+  <p-table [value]="properties()" [loading]="loading()" styleClass="p-datatable-striped">
+    <ng-template pTemplate="header">
+      <tr>
+        <th style="width: 25%">Nazwa i Opis</th>
+        <th style="width: 20%">Lokalizacja</th>
+        <th style="width: 15%">Właściciel</th>
+        <th style="width: 15%">Udogodnienia</th>
+        <th style="width: 25%">Akcje</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-prop>
+      <tr>
+        <td>
+          <div class="font-bold text-lg mb-1">{{ prop.name }}</div>
+          <div class="text-sm text-gray-600">{{ prop.description }}</div>
+        </td>
+        <td>
+          <div><i class="pi pi-map-marker text-primary"></i> {{ prop.city }}</div>
+          <div class="text-sm text-gray-500">{{ prop.address }}</div>
+        </td>
+        <td>
+          <div class="font-medium">ID Właściciela: {{ prop.ownerId }}</div>
+        </td>
+        <td>
+          <div class="flex flex-wrap gap-1">
+            @for (amenity of prop.amenities; track $index) {
+              <p-tag [value]="amenity" severity="secondary"></p-tag>
+            }
+          </div>
+        </td>
+        <td>
+          <div class="flex gap-2">
+            <p-button
+              icon="pi pi-check"
+              severity="success"
+              label="Zatwierdź"
+              (onClick)="verify.emit({ id: prop.id, status: 'APPROVED' })"
+            ></p-button>
+            <p-button
+              icon="pi pi-times"
+              severity="danger"
+              label="Odrzuć"
+              [outlined]="true"
+              (onClick)="verify.emit({ id: prop.id, status: 'REJECTED' })"
+            ></p-button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+}

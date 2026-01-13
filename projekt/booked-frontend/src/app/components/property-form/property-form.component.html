@@ -13,70 +13,11 @@
       } @else {
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
           <h3 class="m-0 text-primary">Informacje podstawowe</h3>
-
-          <div class="grid formgrid p-fluid">
-            <div class="field col-12">
-              <label for="name">Nazwa obiektu</label>
-              <input
-                pInputText
-                id="name"
-                formControlName="name"
-                placeholder="np. Apartamenty Słoneczne"
-              />
-              @if (form.controls.name.invalid && form.controls.name.touched) {
-                <small class="p-error">Nazwa jest wymagana (min. 3 znaki).</small>
-              }
-            </div>
-
-            <div class="field col-12 md:col-6">
-              <label for="city">Miasto</label>
-              <input pInputText id="city" formControlName="city" />
-              @if (form.controls.city.invalid && form.controls.city.touched) {
-                <small class="p-error">Miasto jest wymagane.</small>
-              }
-            </div>
-
-            <div class="field col-12 md:col-6">
-              <label for="address">Adres</label>
-              <input
-                pInputText
-                id="address"
-                formControlName="address"
-                placeholder="Ulica i numer"
-              />
-              @if (form.controls.address.invalid && form.controls.address.touched) {
-                <small class="p-error">Adres jest wymagany.</small>
-              }
-            </div>
-
-            <div class="field col-12">
-              <label for="description">Opis</label>
-              <textarea
-                pInputTextarea
-                id="description"
-                formControlName="description"
-                rows="4"
-                class="w-full"
-              ></textarea>
-              @if (form.controls.description.invalid && form.controls.description.touched) {
-                <small class="p-error">Opis jest wymagany (min. 10 znaków).</small>
-              }
-            </div>
-
-            <div class="field col-12">
-              <label for="amenities">Udogodnienia</label>
-              <p-multiSelect
-                id="amenities"
-                [options]="amenitiesResource.value() || []"
-                formControlName="amenityNames"
-                placeholder="Wybierz udogodnienia"
-                display="chip"
-                [showClear]="true"
-                [loading]="amenitiesResource.isLoading()"
-              >
-              </p-multiSelect>
-            </div>
-          </div>
+          <app-property-basic-info
+            [form]="form"
+            [amenitiesOptions]="amenitiesResource.value() || []"
+            [loadingAmenities]="amenitiesResource.isLoading()"
+          ></app-property-basic-info>
 
           <p-divider></p-divider>
 
@@ -95,82 +36,16 @@
               size="small"
               [outlined]="true"
               (onClick)="addRoom()"
-            >
-            </p-button>
+            ></p-button>
           </div>
 
-          <div formArrayName="rooms" class="flex flex-column gap-3">
-            @for (room of roomsArray.controls; track $index) {
-              <div
-                [formGroupName]="$index"
-                class="p-3 border-1 border-gray-300 border-round bg-white shadow-1 relative fadein animation-duration-300"
-              >
-                <button
-                  pButton
-                  icon="pi pi-times"
-                  class="p-button-text p-button-danger absolute top-0 right-0 m-1 z-1"
-                  (click)="removeRoom($index)"
-                  type="button"
-                  pTooltip="Usuń ten pokój"
-                  aria-label="Usuń pokój"
-                ></button>
-
-                <div class="grid formgrid p-fluid mt-2">
-                  <div class="field col-12 md:col-6">
-                    <label [for]="'roomName' + $index">Nazwa pokoju</label>
-                    <input
-                      pInputText
-                      [id]="'roomName' + $index"
-                      formControlName="name"
-                      placeholder="np. Pokój 2-osobowy"
-                    />
-                  </div>
-
-                  <div class="field col-4 md:col-2">
-                    <label [for]="'roomQuantity' + $index">Ilość</label>
-                    <p-inputNumber
-                      [inputId]="'roomQuantity' + $index"
-                      formControlName="quantity"
-                      [min]="1"
-                      [showButtons]="true"
-                      buttonLayout="horizontal"
-                      inputStyleClass="text-center w-full"
-                    >
-                      <ng-template pTemplate="incrementbuttonicon"
-                        ><span class="pi pi-plus"></span
-                      ></ng-template>
-                      <ng-template pTemplate="decrementbuttonicon"
-                        ><span class="pi pi-minus"></span
-                      ></ng-template>
-                    </p-inputNumber>
-                  </div>
-
-                  <div class="field col-4 md:col-2">
-                    <label [for]="'roomCapacity' + $index">Osoby</label>
-                    <p-inputNumber
-                      [inputId]="'roomCapacity' + $index"
-                      formControlName="capacity"
-                      [min]="1"
-                      suffix=" os."
-                      [showButtons]="false"
-                    >
-                    </p-inputNumber>
-                  </div>
-
-                  <div class="field col-4 md:col-2">
-                    <label [for]="'roomPrice' + $index">Cena/noc</label>
-                    <p-inputNumber
-                      [inputId]="'roomPrice' + $index"
-                      formControlName="pricePerNight"
-                      mode="currency"
-                      currency="PLN"
-                      locale="pl-PL"
-                      [min]="0"
-                    >
-                    </p-inputNumber>
-                  </div>
-                </div>
-              </div>
+          <div class="flex flex-column gap-3">
+            @for (roomGroup of roomsArray.controls; track $index) {
+              <app-property-room-item
+                [form]="$any(roomGroup)"
+                [index]="$index"
+                (remove)="removeRoom($index)"
+              ></app-property-room-item>
             } @empty {
               <div class="text-center p-3 text-gray-500">
                 Brak dodanych pokoi. Kliknij "Dodaj pokój".
@@ -187,8 +62,7 @@
               icon="pi pi-check"
               type="submit"
               [loading]="isSaving()"
-            >
-            </p-button>
+            ></p-button>
           </div>
         </form>
       }

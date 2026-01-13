@@ -18,11 +18,11 @@ export class PropertyService {
   }
 
   getProperty(id: number): Observable<PropertyDto> {
-    return this.httpClient.get<PropertyDto>(environment.url + `/properties/${id}`);
+    return this.httpClient.get<PropertyDto>(environment.url + `/properties/` + id);
   }
 
   getReviews(propertyId: number): Observable<ReviewDto[]> {
-    return this.httpClient.get<ReviewDto[]>(environment.url + `/reviews/property/${propertyId}`);
+    return this.httpClient.get<ReviewDto[]>(environment.url + `/reviews/property/` + propertyId);
   }
 
   getAvailableRooms(propertyId: number, start: Date, end: Date): Observable<Room[]> {
@@ -30,7 +30,7 @@ export class PropertyService {
       .set('checkIn', formatDate(start))
       .set('checkOut', formatDate(end));
     return this.httpClient.get<Room[]>(
-      environment.url + `/properties/${propertyId}/available-rooms`,
+      environment.url + `/properties/` + propertyId + `/available-rooms`,
       { params },
     );
   }
@@ -67,12 +67,11 @@ export class PropertyService {
 
   createProperty(data: PropertyRequest): Observable<PropertyDto> {
     const params = new HttpParams().set('ownerId', data.ownerId);
-
-    return this.httpClient.post<PropertyDto>(`${environment.url}/properties`, data, { params });
+    return this.httpClient.post<PropertyDto>(environment.url + `/properties`, data, { params });
   }
 
   updateProperty(id: number, data: PropertyRequest): Observable<PropertyDto> {
-    return this.httpClient.put<PropertyDto>(`${environment.url}/properties/${id}`, data);
+    return this.httpClient.put<PropertyDto>(environment.url + `/properties/` + id, data);
   }
 }
 

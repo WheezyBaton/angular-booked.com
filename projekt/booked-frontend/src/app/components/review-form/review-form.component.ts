@@ -29,6 +29,7 @@ export class ReviewFormComponent {
 
   visible = input.required<boolean>();
   bookingId = input.required<number | null>();
+
   visibleChange = output<boolean>();
   reviewSubmitted = output<void>();
 

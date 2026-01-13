@@ -5,6 +5,7 @@
   [modal]="true"
   [draggable]="false"
   [resizable]="false"
+  styleClass="w-full md:w-6"
 >
   <form [formGroup]="form" class="flex flex-column gap-3 pt-2">
     <div class="field">
@@ -22,6 +23,9 @@
         inputStyleClass="w-full"
       >
       </p-autocomplete>
+      @if (form.controls.reason.invalid && form.controls.reason.touched) {
+        <small class="p-error block mt-1">Wybierz powód z listy.</small>
+      }
     </div>
 
     <div class="field">
@@ -35,7 +39,8 @@
         placeholder="Opisz szczegóły incydentu..."
       >
       </textarea>
-      @if (form.get('description')?.invalid && form.get('description')?.touched) {
+
+      @if (form.controls.description.invalid && form.controls.description.touched) {
         <small class="p-error block mt-1">Opis jest wymagany (min. 10 znaków).</small>
       }
     </div>
