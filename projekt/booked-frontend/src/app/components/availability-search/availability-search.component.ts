@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, effect, input, model } from '@angular/core';
+import { Component, inject, linkedSignal, computed, input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePicker } from 'primeng/datepicker';
@@ -20,44 +20,21 @@ import { PersonCounterComponent } from '../person-counter/person-counter.compone
   templateUrl: './availability-search.component.html',
   styleUrl: './availability-search.component.scss',
 })
-export class AvailabilitySearchComponent implements OnInit {
+export class AvailabilitySearchComponent {
   private searchService = inject(SearchService);
 
   isCompact = input(false);
 
-  rangeDates = model<Date[] | null>(null);
-  guests = model(2);
-  rooms = model(1);
+  rangeDates = linkedSignal(() => this.searchService.searchState().dates || null);
+  guests = linkedSignal(() => this.searchService.searchState().guests);
+  rooms = linkedSignal(() => this.searchService.searchState().rooms);
 
-  minDate: Date = new Date();
+  minDate = new Date();
   isPersonCounterVisible = signal(false);
 
-  constructor() {
-    effect(
-      () => {
-        const state = this.searchService.searchState();
-
-        if (state.dates && (!this.rangeDates() || this.rangeDates()?.length === 0)) {
-          this.rangeDates.set(state.dates);
-        }
-
-        if (state.guests !== this.guests()) this.guests.set(state.guests);
-        if (state.rooms !== this.rooms()) this.rooms.set(state.rooms);
-      },
-      { allowSignalWrites: true },
-    );
-  }
-
-  ngOnInit() {
-    const state = this.searchService.searchState();
-    if (!this.rangeDates()) this.rangeDates.set(state.dates);
-    this.guests.set(state.guests);
-    this.rooms.set(state.rooms);
-  }
-
-  get guestsSummary(): string {
-    return `${this.guests()} gości, ${this.rooms()} pokój`;
-  }
+  guestsSummary = computed(() =>
+    `${this.guests()} gości, ${this.rooms()} pokój`
+  );
 
   togglePersonCounter() {
     this.isPersonCounterVisible.update((v) => !v);

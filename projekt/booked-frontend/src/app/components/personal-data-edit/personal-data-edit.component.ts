@@ -1,5 +1,5 @@
-import { Component, inject, input, output, signal, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, input, output, signal, linkedSignal } from '@angular/core';
+import { FormsModule, NgForm } from '@angular/forms';
 import { UserService } from '../../services/user/user.service';
 import { UserDto } from '../../interfaces/dtos/user-dto';
 import { UpdateUserRequest } from '../../interfaces/dtos/update-user-request';
@@ -9,12 +9,11 @@ import { MessageModule } from 'primeng/message';
 
 @Component({
   selector: 'app-personal-data-edit',
-  imports: [ReactiveFormsModule, InputTextModule, ButtonModule, MessageModule],
+  imports: [FormsModule, InputTextModule, ButtonModule, MessageModule],
   templateUrl: './personal-data-edit.component.html',
   styleUrl: './personal-data-edit.component.scss',
 })
-export class PersonalDataEditComponent implements OnInit {
-  private fb = inject(FormBuilder);
+export class PersonalDataEditComponent {
   private userService = inject(UserService);
 
   currentUser = input.required<UserDto>();
@@ -22,34 +21,27 @@ export class PersonalDataEditComponent implements OnInit {
   userUpdated = output<void>();
   cancelEdit = output<void>();
 
+  firstName = linkedSignal(() => this.currentUser().firstName);
+  lastName = linkedSignal(() => this.currentUser().lastName);
+  email = linkedSignal(() => this.currentUser().email);
+
   isSaving = signal(false);
   errorMessage = signal<string | null>(null);
 
-  editForm = this.fb.nonNullable.group({
-    firstName: ['', [Validators.required, Validators.minLength(2)]],
-    lastName: ['', [Validators.required, Validators.minLength(2)]],
-    email: ['', [Validators.required, Validators.email]],
-  });
-
-  ngOnInit() {
-    const user = this.currentUser();
-    this.editForm.patchValue({
-      firstName: user.firstName,
-      lastName: user.lastName,
-      email: user.email,
-    });
-  }
-
-  onSubmit() {
-    if (this.editForm.invalid) {
-      this.editForm.markAllAsTouched();
+  onSubmit(form: NgForm) {
+    if (form.invalid) {
+      Object.values(form.controls).forEach(control => control.markAsTouched());
       return;
     }
 
     this.isSaving.set(true);
     this.errorMessage.set(null);
 
-    const requestData: UpdateUserRequest = this.editForm.getRawValue();
+    const requestData: UpdateUserRequest = {
+      firstName: this.firstName(),
+      lastName: this.lastName(),
+      email: this.email(),
+    };
 
     this.userService.updateMe(requestData).subscribe({
       next: () => {
@@ -68,6 +60,10 @@ export class PersonalDataEditComponent implements OnInit {
   }
 
   onCancel() {
+    this.firstName.set(this.currentUser().firstName);
+    this.lastName.set(this.currentUser().lastName);
+    this.email.set(this.currentUser().email);
+
     this.cancelEdit.emit();
   }
 }
