@@ -1,11 +1,7 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { PropertyService } from '../../services/property/property.service';
-import { UserService } from '../../services/user/user.service';
-import { PropertyRequest } from '../../interfaces/dtos/property-request';
+import { Component, inject, input, effect, resource, computed, signal } from '@angular/core';
+import { FormBuilder, Validators, ReactiveFormsModule, FormArray, FormGroup } from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ImageUploadComponent } from '../image-upload/image-upload.component';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -15,6 +11,12 @@ import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
 import { TooltipModule } from 'primeng/tooltip';
+import { PropertyService } from '../../services/property/property.service';
+import { UserService } from '../../services/user/user.service';
+import { PropertyRequest } from '../../interfaces/dtos/property-request';
+import { RoomRequest } from '../../interfaces/dtos/room-request';
+import { Room } from '../../interfaces/room';
+import { ImageUploadComponent } from '../image-upload/image-upload.component';
 
 @Component({
   selector: 'app-property-form',
@@ -35,107 +37,82 @@ import { TooltipModule } from 'primeng/tooltip';
   templateUrl: './property-form.component.html',
   styleUrl: './property-form.component.scss',
 })
-export class PropertyFormComponent implements OnInit {
+export class PropertyFormComponent {
   private fb = inject(FormBuilder);
   private propertyService = inject(PropertyService);
   private userService = inject(UserService);
-  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private messageService = inject(MessageService);
 
-  form: FormGroup;
-  isEditMode = signal(false);
-  propertyId: number | null = null;
-  isLoading = signal(false);
+  id = input<string>();
 
-  amenitiesOptions = signal<string[]>([]);
+  amenitiesResource = resource({
+    loader: () => firstValueFrom(this.propertyService.getAllAmenities()),
+  });
+
+  propertyResource = resource({
+    params: () => this.id(),
+
+    loader: async ({ params: id }) => {
+      if (!id) return undefined;
+      return await firstValueFrom(this.propertyService.getProperty(+id));
+    },
+  });
+
   uploadedPhotoUrls = signal<string[]>([]);
+  isSaving = signal(false);
 
-  constructor() {
-    this.form = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
-      description: ['', [Validators.required, Validators.minLength(10)]],
-      city: ['', Validators.required],
-      address: ['', Validators.required],
-      amenityNames: [[]],
-      rooms: this.fb.array([]),
-    });
-  }
+  isEditMode = computed(() => !!this.id());
+
+  form = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    description: ['', [Validators.required, Validators.minLength(10)]],
+    city: ['', Validators.required],
+    address: ['', Validators.required],
+    amenityNames: [[] as string[]],
+    rooms: this.fb.array<FormGroup>([]),
+  });
 
   get roomsArray() {
-    return this.form.get('rooms') as FormArray;
+    return this.form.controls.rooms as FormArray;
   }
 
-  async ngOnInit() {
-    this.loadAmenities();
+  constructor() {
+    effect(() => {
+      const data = this.propertyResource.value();
+      const isLoading = this.propertyResource.isLoading();
 
-    const idParam = this.route.snapshot.paramMap.get('id');
+      if (data) {
+        this.roomsArray.clear();
 
-    if (idParam) {
-      this.isEditMode.set(true);
-      this.propertyId = Number(idParam);
-      await this.loadPropertyData(this.propertyId);
-    } else {
-      this.addRoom();
-    }
-  }
+        if (data.rooms?.length) {
+          data.rooms.forEach((room: Room) => {
+            const group = this.createRoomGroup();
+            group.patchValue(room);
+            this.roomsArray.push(group);
+          });
+        } else {
+          this.addRoom();
+        }
 
-  loadAmenities() {
-    this.propertyService.getAllAmenities().subscribe({
-      next: (data) => this.amenitiesOptions.set(data),
-      error: () =>
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się pobrać listy udogodnień',
-        }),
+        this.form.patchValue({
+          name: data.name,
+          description: data.description,
+          city: data.city,
+          address: data.address,
+          amenityNames: data.amenities || [],
+        });
+
+        this.uploadedPhotoUrls.set(data.photoUrls || []);
+      } else if (!isLoading && !this.id()) {
+        if (this.roomsArray.length === 0) {
+          this.addRoom();
+        }
+      }
     });
   }
 
-  async loadPropertyData(id: number) {
-    this.isLoading.set(true);
-    try {
-      const property = await firstValueFrom(this.propertyService.getProperty(id));
-
-      this.form.patchValue({
-        name: property.name,
-        description: property.description,
-        city: property.city,
-        address: property.address,
-        amenityNames: property.amenities || [],
-      });
-
-      this.uploadedPhotoUrls.set(property.photoUrls || []);
-
-      this.roomsArray.clear();
-      if (property.rooms && property.rooms.length > 0) {
-        property.rooms.forEach((room) => {
-          this.addRoom();
-          const lastIndex = this.roomsArray.length - 1;
-          this.roomsArray.at(lastIndex).patchValue({
-            name: room.name,
-            quantity: room.quantity,
-            capacity: room.capacity,
-            pricePerNight: room.pricePerNight,
-          });
-        });
-      } else {
-        this.addRoom();
-      }
-    } catch (err) {
-      console.error('Błąd podczas ładowania danych obiektu:', err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd',
-        detail: 'Nie znaleziono obiektu',
-      });
-      setTimeout(() => this.router.navigate(['/']), 2000);
-    } finally {
-      this.isLoading.set(false);
-    }
-  }
-
-  createRoomGroup(): FormGroup {
+  createRoomGroup() {
     return this.fb.group({
       name: ['', Validators.required],
       quantity: [1, [Validators.required, Validators.min(1)]],
@@ -172,30 +149,38 @@ export class PropertyFormComponent implements OnInit {
       return;
     }
 
-    this.isLoading.set(true);
+    this.isSaving.set(true);
 
     try {
       const user = await firstValueFrom(this.userService.getMe());
+      const formData = this.form.getRawValue();
+
+      const roomsData = formData.rooms as unknown as RoomRequest[];
 
       const requestData: PropertyRequest = {
-        ...this.form.getRawValue(),
+        name: formData.name,
+        description: formData.description,
+        city: formData.city,
+        address: formData.address,
+        amenityNames: formData.amenityNames,
+        rooms: roomsData,
         ownerId: user.id,
         photoUrls: this.uploadedPhotoUrls(),
       };
 
-      if (this.isEditMode() && this.propertyId) {
-        await firstValueFrom(this.propertyService.updateProperty(this.propertyId, requestData));
+      if (this.isEditMode()) {
+        await firstValueFrom(this.propertyService.updateProperty(+this.id()!, requestData));
         this.messageService.add({
           severity: 'success',
           summary: 'Zaktualizowano',
-          detail: 'Zmiany zostały zapisane.',
+          detail: 'Zmiany zapisane.',
         });
       } else {
         await firstValueFrom(this.propertyService.createProperty(requestData));
         this.messageService.add({
           severity: 'success',
           summary: 'Utworzono',
-          detail: 'Obiekt został wysłany do weryfikacji.',
+          detail: 'Obiekt wysłany do weryfikacji.',
         });
       }
 
@@ -208,7 +193,7 @@ export class PropertyFormComponent implements OnInit {
         detail: 'Wystąpił problem podczas zapisu.',
       });
     } finally {
-      this.isLoading.set(false);
+      this.isSaving.set(false);
     }
   }
 }

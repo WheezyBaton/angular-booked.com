@@ -4,8 +4,10 @@
       <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
       <p class="mt-3">Ładowanie ofert...</p>
     </div>
+
   } @else if (propertiesResource.error()) {
     <div class="p-4 text-center text-red-500">Wystąpił błąd podczas pobierania ofert.</div>
+
   } @else {
     @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">

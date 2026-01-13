@@ -1,16 +1,15 @@
-import { Component, inject, computed, input, output, effect } from '@angular/core';
+import { Component, inject, computed, input, output, effect, resource } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { DataViewModule } from 'primeng/dataview';
 import { TagModule } from 'primeng/tag';
 import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { switchMap, map, startWith, catchError, of } from 'rxjs';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-property-list',
+  standalone: true,
   imports: [RouterModule, ButtonModule, DataViewModule, TagModule],
   templateUrl: './property-list.component.html',
   styleUrl: './property-list.component.scss',
@@ -19,36 +18,39 @@ export class PropertyListComponent {
   private propertyService = inject(PropertyService);
   private searchService = inject(SearchService);
 
+  // --- INPUTS & OUTPUTS ---
   first = input<number>(0);
   rows = input<number>(10);
-
   totalRecordsChange = output<number>();
 
-  private propertiesState$ = toObservable(this.searchService.searchState).pipe(
-    switchMap((state) => {
+  // --- RESOURCE API ---
+  // Zgodnie z dokumentacją: używamy 'params' do definicji zależności reaktywnej.
+  propertiesResource = resource({
+    // Definiujemy, co ma triggerować przeładowanie (nasz searchState)
+    params: () => this.searchService.searchState(),
+
+    // Loader otrzymuje aktualną wartość 'params'
+    loader: async ({ params: state }) => {
       const start = state.dates?.[0];
       const end = state.dates?.[1];
 
-      return this.propertyService
-        .searchProperties(state.location, start, end, state.amenities, state.guests, state.rooms)
-        .pipe(
-          map((data) => ({ value: data, isLoading: false, error: null })),
-          startWith({ value: [] as PropertyDto[], isLoading: true, error: null }),
-          catchError((err) => of({ value: [] as PropertyDto[], isLoading: false, error: err })),
-        );
-    }),
-  );
-
-  private state = toSignal(this.propertiesState$, {
-    initialValue: { value: [] as PropertyDto[], isLoading: true, error: null },
+      // Resource oczekuje Promise, więc konwertujemy Observable z serwisu
+      return await firstValueFrom(
+        this.propertyService.searchProperties(
+          state.location,
+          start,
+          end,
+          state.amenities,
+          state.guests,
+          state.rooms,
+        ),
+      );
+    },
   });
 
-  propertiesResource = {
-    value: computed(() => this.state().value),
-    isLoading: computed(() => this.state().isLoading),
-    error: computed(() => this.state().error),
-  };
-
+  // --- PAGINATION ---
+  // propertiesResource.value() zwraca undefined w stanie loading/error,
+  // więc używamy operatora || [] dla bezpieczeństwa.
   paginatedProperties = computed(() => {
     const allItems = this.propertiesResource.value() || [];
     const start = this.first();
@@ -56,11 +58,13 @@ export class PropertyListComponent {
     return allItems.slice(start, end);
   });
 
+  // --- EFFECTS ---
   constructor() {
     effect(() => {
-      const allItems = this.propertiesResource.value();
-      if (allItems !== undefined) {
-        this.totalRecordsChange.emit(allItems.length);
+      // Sprawdzamy hasValue(), aby uniknąć błędów przy ładowaniu
+      if (this.propertiesResource.hasValue()) {
+        const count = this.propertiesResource.value()?.length || 0;
+        this.totalRecordsChange.emit(count);
       }
     });
   }
