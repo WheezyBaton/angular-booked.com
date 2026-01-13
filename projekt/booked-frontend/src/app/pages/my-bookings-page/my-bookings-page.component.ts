@@ -1,142 +1,76 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { BookingService } from '../../services/booking/booking.service';
-import { BookingResponse } from '../../interfaces/dtos/booking-response';
-import { MessageService, ConfirmationService } from 'primeng/api';
-import { TableModule } from 'primeng/table';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
+import { Component, inject, resource, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
-import { CardModule } from 'primeng/card';
-import { RouterModule } from '@angular/router';
-import { TooltipModule } from 'primeng/tooltip';
+import { MessageService, ConfirmationService } from 'primeng/api';
+import { BookingService } from '../../services/booking/booking.service';
+import { MyBookingsListComponent } from '../../components/my-bookings-list/my-bookings-list.component';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
 import { ReviewFormComponent } from '../../components/review-form/review-form.component';
 
 @Component({
   selector: 'app-my-bookings-page',
   imports: [
-    CurrencyPipe,
-    DatePipe,
-    TableModule,
-    ButtonModule,
-    TagModule,
     ToastModule,
     ConfirmDialogModule,
-    CardModule,
-    RouterModule,
-    TooltipModule,
+    MyBookingsListComponent,
     ReportFormComponent,
     ReviewFormComponent,
   ],
   providers: [MessageService, ConfirmationService],
   templateUrl: './my-bookings-page.component.html',
-  styleUrl: './my-bookings-page.component.scss',
 })
-export class MyBookingsPageComponent implements OnInit {
+export class MyBookingsPageComponent {
   private bookingService = inject(BookingService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
 
-  bookings = signal<BookingResponse[]>([]);
-  isLoading = signal(true);
+  bookingsResource = resource({
+    loader: () => firstValueFrom(this.bookingService.getMyBookings()),
+  });
+
   isReportDialogVisible = signal(false);
   reportBookingId = signal<number | null>(null);
+
   isReviewDialogVisible = signal(false);
   reviewBookingId = signal<number | null>(null);
 
-  ngOnInit() {
-    this.loadBookings();
-  }
-
-  loadBookings() {
-    this.isLoading.set(true);
-    this.bookingService.getMyBookings().subscribe({
-      next: (data) => {
-        this.bookings.set(data);
-        this.isLoading.set(false);
-      },
-      error: () => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się pobrać rezerwacji.',
-        });
-        this.isLoading.set(false);
-      },
-    });
-  }
-
-  openReportDialog(bookingId: number) {
+  handleReport(bookingId: number) {
     this.reportBookingId.set(bookingId);
     this.isReportDialogVisible.set(true);
   }
 
-  openReviewDialog(bookingId: number) {
+  handleReview(bookingId: number) {
     this.reviewBookingId.set(bookingId);
     this.isReviewDialogVisible.set(true);
   }
 
-  confirmCancellation(bookingId: number) {
+  handleCancel(bookingId: number) {
     this.confirmationService.confirm({
       message: 'Czy na pewno chcesz anulować tę rezerwację?',
       header: 'Potwierdzenie',
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Tak',
       rejectLabel: 'Nie',
-      accept: () => {
-        this.cancelBooking(bookingId);
+      accept: async () => {
+        try {
+          await firstValueFrom(this.bookingService.cancelBooking(bookingId));
+
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Sukces',
+            detail: 'Rezerwacja została anulowana.',
+          });
+
+          this.bookingsResource.reload();
+        } catch {
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Błąd',
+            detail: 'Nie udało się anulować rezerwacji.',
+          });
+        }
       },
     });
-  }
-
-  cancelBooking(id: number) {
-    this.bookingService.cancelBooking(id).subscribe({
-      next: () => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Sukces',
-          detail: 'Rezerwacja została anulowana.',
-        });
-        this.loadBookings();
-      },
-      error: () => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się anulować rezerwacji.',
-        });
-      },
-    });
-  }
-
-  getStatusSeverity(
-    status: string,
-  ): 'success' | 'info' | 'warn' | 'danger' | 'secondary' | 'contrast' | undefined {
-    switch (status) {
-      case 'CONFIRMED':
-      case 'PAID':
-        return 'success';
-      case 'PENDING':
-        return 'warn';
-      case 'CANCELLED':
-        return 'danger';
-      case 'COMPLETED':
-        return 'info';
-      default:
-        return 'info';
-    }
-  }
-
-  getStatusLabel(status: string): string {
-    const labels: Record<string, string> = {
-      PENDING: 'Oczekująca',
-      CONFIRMED: 'Potwierdzona',
-      PAID: 'Opłacona',
-      CANCELLED: 'Anulowana',
-      COMPLETED: 'Zakończona',
-    };
-    return labels[status] || status;
   }
 }

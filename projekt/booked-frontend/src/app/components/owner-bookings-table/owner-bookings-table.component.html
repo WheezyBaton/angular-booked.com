@@ -1,0 +1,67 @@
+@if (bookings().length > 0) {
+  <p-table [value]="bookings()" responsiveLayout="scroll" styleClass="p-datatable-sm">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Pokój</th>
+        <th>Termin</th>
+        <th>Status</th>
+        <th>Kwota</th>
+        <th style="width: 180px">Akcje</th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-booking>
+      <tr>
+        <td>#{{ booking.id }}</td>
+        <td>{{ booking.roomName }}</td>
+        <td>
+          {{ booking.checkInDate | date: 'dd.MM' }} -
+          {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
+        </td>
+        <td>
+          <p-tag [severity]="getStatusSeverity(booking.status)" [value]="booking.status"></p-tag>
+        </td>
+        <td class="font-bold">
+          {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+        </td>
+        <td>
+          <div class="flex gap-2">
+            @if (booking.status === 'PENDING' || booking.status === 'PAID') {
+              <p-button
+                icon="pi pi-check"
+                severity="success"
+                size="small"
+                pTooltip="Potwierdź"
+                tooltipPosition="top"
+                (onClick)="confirm.emit(booking.id)"
+              ></p-button>
+            }
+            @if (booking.status === 'CONFIRMED') {
+              <p-button
+                icon="pi pi-check-circle"
+                severity="info"
+                size="small"
+                pTooltip="Zakończ (Check-out)"
+                tooltipPosition="top"
+                (onClick)="complete.emit(booking.id)"
+              ></p-button>
+            }
+            @if (booking.status !== 'CANCELLED') {
+              <p-button
+                icon="pi pi-flag"
+                severity="danger"
+                [outlined]="true"
+                size="small"
+                pTooltip="Zgłoś problem"
+                tooltipPosition="top"
+                (onClick)="report.emit(booking.id)"
+              ></p-button>
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+} @else {
+  <p class="text-gray-500 m-0 p-2">Brak rezerwacji dla tego obiektu.</p>
+}
