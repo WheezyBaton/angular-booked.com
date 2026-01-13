@@ -32,9 +32,7 @@ export class AvailabilitySearchComponent {
   minDate = new Date();
   isPersonCounterVisible = signal(false);
 
-  guestsSummary = computed(() =>
-    `${this.guests()} gości, ${this.rooms()} pokój`
-  );
+  guestsSummary = computed(() => `${this.guests()} gości, ${this.rooms()} pokój`);
 
   togglePersonCounter() {
     this.isPersonCounterVisible.update((v) => !v);

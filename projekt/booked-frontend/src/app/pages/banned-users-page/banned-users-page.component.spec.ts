@@ -8,9 +8,8 @@ describe('BannedUsersPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BannedUsersPageComponent]
-    })
-    .compileComponents();
+      imports: [BannedUsersPageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(BannedUsersPageComponent);
     component = fixture.componentInstance;

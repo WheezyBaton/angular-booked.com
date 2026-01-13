@@ -30,7 +30,7 @@ export class PersonalDataEditComponent {
 
   onSubmit(form: NgForm) {
     if (form.invalid) {
-      Object.values(form.controls).forEach(control => control.markAsTouched());
+      Object.values(form.controls).forEach((control) => control.markAsTouched());
       return;
     }
 

@@ -1,0 +1,128 @@
+<div class="fadein animation-duration-300">
+  <div class="flex justify-content-center mb-4">
+    <div class="flex surface-100 border-round p-1">
+      <button
+        pButton
+        [text]="!isLoginMode()"
+        [severity]="isLoginMode() ? 'primary' : 'secondary'"
+        (click)="isLoginMode.set(true)"
+      >
+        Logowanie
+      </button>
+      <button
+        pButton
+        [text]="isLoginMode()"
+        [severity]="!isLoginMode() ? 'primary' : 'secondary'"
+        (click)="isLoginMode.set(false)"
+      >
+        Rejestracja
+      </button>
+    </div>
+  </div>
+
+  @if (isLoginMode()) {
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="handleLogin(loginForm)"
+      class="flex flex-column gap-3 w-full md:w-8 mx-auto"
+    >
+      <div>
+        <label for="login-email" class="block mb-1 font-medium">Email</label>
+        <input
+          id="login-email"
+          pInputText
+          name="email"
+          [(ngModel)]="loginData.email"
+          required
+          email
+          #emailLogin="ngModel"
+          class="w-full"
+          [class.ng-invalid]="emailLogin.invalid && emailLogin.touched"
+        />
+      </div>
+      <div>
+        <label for="login-password" class="block mb-1 font-medium">Hasło</label>
+        <p-password
+          id="login-password"
+          name="password"
+          [(ngModel)]="loginData.password"
+          required
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        ></p-password>
+      </div>
+      <p-button
+        label="Zaloguj się i kontynuuj"
+        type="submit"
+        [loading]="isLoading()"
+        styleClass="w-full"
+      ></p-button>
+    </form>
+  } @else {
+    <form
+      #regForm="ngForm"
+      (ngSubmit)="handleRegistration(regForm)"
+      class="flex flex-column gap-3 w-full md:w-8 mx-auto"
+    >
+      <div class="flex gap-3">
+        <div class="flex-1">
+          <label for="reg-firstName" class="block mb-1 font-medium">Imię</label>
+          <input
+            id="reg-firstName"
+            pInputText
+            name="firstName"
+            [(ngModel)]="registerData.firstName"
+            required
+            [minlength]="2"
+            class="w-full"
+          />
+        </div>
+        <div class="flex-1">
+          <label for="reg-lastName" class="block mb-1 font-medium">Nazwisko</label>
+          <input
+            id="reg-lastName"
+            pInputText
+            name="lastName"
+            [(ngModel)]="registerData.lastName"
+            required
+            [minlength]="2"
+            class="w-full"
+          />
+        </div>
+      </div>
+      <div>
+        <label for="reg-email" class="block mb-1 font-medium">Email</label>
+        <input
+          id="reg-email"
+          pInputText
+          name="email"
+          [(ngModel)]="registerData.email"
+          required
+          email
+          class="w-full"
+        />
+      </div>
+      <div>
+        <label for="reg-password" class="block mb-1 font-medium">Hasło</label>
+        <p-password
+          id="reg-password"
+          name="password"
+          [(ngModel)]="registerData.password"
+          required
+          [minlength]="6"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        ></p-password>
+      </div>
+      <p-button
+        label="Utwórz konto i kontynuuj"
+        type="submit"
+        [loading]="isLoading()"
+        styleClass="w-full"
+      ></p-button>
+    </form>
+  }
+</div>
