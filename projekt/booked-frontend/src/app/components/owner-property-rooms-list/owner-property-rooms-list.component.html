@@ -1,0 +1,42 @@
+<div class="p-3 bg-gray-50 border-top-1 border-gray-200">
+  <h3 class="text-lg font-semibold mb-3 mt-0 text-700">
+    <i class="pi pi-key mr-2"></i>Dostępne Pokoje
+  </h3>
+
+  @if (rooms().length > 0) {
+    <p-table
+      [value]="rooms()"
+      styleClass="p-datatable-sm p-datatable-gridlines surface-card"
+      responsiveLayout="scroll"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nazwa pokoju</th>
+          <th class="text-center w-2">Pojemność</th>
+          <th class="text-center w-2">Liczba sztuk</th>
+          <th class="text-right w-2">Cena / noc</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-room>
+        <tr>
+          <td class="font-medium">{{ room.name }}</td>
+          <td class="text-center">
+            <i class="pi pi-users text-gray-500 mr-1"></i> {{ room.capacity }} os.
+          </td>
+          <td class="text-center">
+            <span class="font-bold text-900">{{ room.quantity }}</span>
+          </td>
+          <td class="text-right font-bold text-primary">
+            {{ room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0' }}
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  } @else {
+    <div
+      class="text-center p-3 text-500 italic border-1 border-dashed border-gray-300 border-round"
+    >
+      Brak zdefiniowanych pokoi dla tego obiektu.
+    </div>
+  }
+</div>

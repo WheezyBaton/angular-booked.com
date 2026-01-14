@@ -11,6 +11,7 @@ import { MyBookingsPageComponent } from './pages/my-bookings-page/my-bookings-pa
 import { OwnerBookingsPageComponent } from './pages/owner-bookings-page/owner-bookings-page.component';
 import { CustomerServicePageComponent } from './pages/customer-service-page/customer-service-page.component';
 import { BannedUsersPageComponent } from './pages/banned-users-page/banned-users-page.component';
+import { OwnerPropertiesPageComponent } from './pages/owner-properties-page/owner-properties-page.component';
 
 export const routes: Routes = [
   {
@@ -64,6 +65,11 @@ export const routes: Routes = [
     path: 'owner/bookings',
     component: OwnerBookingsPageComponent,
     title: 'Booked.com | Reservation Management',
+  },
+  {
+    path: 'owner/properties',
+    component: OwnerPropertiesPageComponent,
+    title: 'Booked.com | Properties Management',
   },
   {
     path: 'cs/dashboard',

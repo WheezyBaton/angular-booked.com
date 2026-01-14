@@ -73,6 +73,10 @@ export class PropertyService {
   updateProperty(id: number, data: PropertyRequest): Observable<PropertyDto> {
     return this.httpClient.put<PropertyDto>(environment.url + `/properties/` + id, data);
   }
+
+  getOwnerProperties(ownerId: number): Observable<PropertyDto[]> {
+    return this.httpClient.get<PropertyDto[]>(environment.url + `/properties/owner/` + ownerId);
+  }
 }
 
 function formatDate(date: Date): string {

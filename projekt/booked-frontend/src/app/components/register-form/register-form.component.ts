@@ -27,6 +27,7 @@ import { MessageService } from 'primeng/api';
     MessageModule,
     RadioButtonModule,
   ],
+  providers: [MessageService],
   templateUrl: './register-form.component.html',
   styleUrl: './register-form.component.scss',
 })

@@ -32,7 +32,7 @@
 
       @case (3) {
         @if (bookingResult(); as booking) {
-          <app-booking-success [booking]="booking" (close)="completed.emit()" />
+          <app-booking-success [booking]="booking" (closed)="completed.emit()" />
         }
       }
     }
