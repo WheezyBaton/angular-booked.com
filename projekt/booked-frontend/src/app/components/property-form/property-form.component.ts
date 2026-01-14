@@ -5,7 +5,6 @@ import { firstValueFrom } from 'rxjs';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
 import { MessageModule } from 'primeng/message';
 import { PropertyService } from '../../services/property/property.service';
@@ -24,14 +23,12 @@ import { PropertyRoomItemComponent } from './../property-room-item/property-room
     RouterModule,
     ButtonModule,
     CardModule,
-    ToastModule,
     DividerModule,
     MessageModule,
     ImageUploadComponent,
     PropertyBasicInfoComponent,
     PropertyRoomItemComponent,
   ],
-  providers: [MessageService],
   templateUrl: './property-form.component.html',
   styleUrl: './property-form.component.scss',
 })

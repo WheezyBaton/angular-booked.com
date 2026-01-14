@@ -19,7 +19,6 @@ import { MessageService } from 'primeng/api';
     PasswordModule,
     MessageModule,
   ],
-  providers: [MessageService],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
 })

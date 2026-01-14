@@ -10,7 +10,6 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
-import { ToastModule } from 'primeng/toast';
 import { DialogModule } from 'primeng/dialog';
 import { MessageService } from 'primeng/api';
 import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
@@ -24,7 +23,6 @@ import { Room } from '../../interfaces/room';
 @Component({
   selector: 'app-property-details-page',
   imports: [
-    ToastModule,
     DialogModule,
     AvailabilitySearchComponent,
     BookingProcessComponent,
@@ -33,7 +31,6 @@ import { Room } from '../../interfaces/room';
     AvailableRoomsListComponent,
     PropertyReviewsComponent,
   ],
-  providers: [MessageService],
   templateUrl: './property-details-page.component.html',
 })
 export class PropertyDetailsPageComponent {

@@ -7,10 +7,9 @@
       <p>Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
   } @else if (propertiesResource.error()) {
-    <p-message
-      severity="error"
-      text="Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę."
-    ></p-message>
+    <p-message severity="error"
+      >Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message
+    >
   } @else {
     @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">

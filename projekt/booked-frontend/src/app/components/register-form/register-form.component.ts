@@ -1,5 +1,4 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -19,7 +18,6 @@ import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-register-form',
   imports: [
-    CommonModule,
     ReactiveFormsModule,
     ButtonModule,
     InputTextModule,
@@ -27,7 +25,6 @@ import { MessageService } from 'primeng/api';
     MessageModule,
     RadioButtonModule,
   ],
-  providers: [MessageService],
   templateUrl: './register-form.component.html',
   styleUrl: './register-form.component.scss',
 })

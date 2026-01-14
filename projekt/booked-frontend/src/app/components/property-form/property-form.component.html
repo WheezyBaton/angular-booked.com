@@ -1,5 +1,3 @@
-<p-toast></p-toast>
-
 <div>
   <p-card [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
     @if (propertyResource.isLoading()) {
@@ -7,12 +5,10 @@
         <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
         <p>Ładowanie danych obiektu...</p>
       </div>
-
     } @else if (propertyResource.error()) {
       <div role="alert">
-        <p-message severity="error" text="Nie udało się załadować danych obiektu."></p-message>
+        <p-message severity="error">Nie udało się załadować danych obiektu.</p-message>
       </div>
-
     } @else {
       <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <section aria-labelledby="basic-info-title">

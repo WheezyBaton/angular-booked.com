@@ -1,6 +1,5 @@
 import { Component, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
@@ -12,14 +11,13 @@ import { ReviewFormComponent } from '../../components/review-form/review-form.co
 @Component({
   selector: 'app-my-bookings-page',
   imports: [
-    ToastModule,
     ConfirmDialogModule,
     MessageModule,
     MyBookingsListComponent,
     ReportFormComponent,
     ReviewFormComponent,
   ],
-  providers: [MessageService, ConfirmationService],
+  providers: [ConfirmationService],
   templateUrl: './my-bookings-page.component.html',
 })
 export class MyBookingsPageComponent {

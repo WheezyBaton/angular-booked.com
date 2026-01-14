@@ -3,13 +3,11 @@ import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fi
 import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
 import { FileService } from '../../services/file/file.service';
-import { ToastModule } from 'primeng/toast';
 import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-image-upload',
-  imports: [FileUploadModule, ButtonModule, ToastModule],
-  providers: [MessageService],
+  imports: [FileUploadModule, ButtonModule],
   templateUrl: './image-upload.component.html',
   styleUrl: './image-upload.component.scss',
 })

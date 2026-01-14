@@ -29,7 +29,9 @@
   </div>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!"></p-message>
+    <p-message severity="error">
+      {{ errorMessage() }}
+    </p-message>
   }
 
   <p-button label="Zaloguj się" type="submit" [loading]="isLoading()"></p-button>

@@ -1,6 +1,5 @@
 import { Component, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { AccordionModule } from 'primeng/accordion';
 import { TagModule } from 'primeng/tag';
@@ -17,7 +16,6 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
 @Component({
   selector: 'app-owner-bookings-page',
   imports: [
-    ToastModule,
     ConfirmDialogModule,
     AccordionModule,
     TagModule,
@@ -27,7 +25,7 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
     OwnerPropertyReviewsComponent,
     ReportFormComponent,
   ],
-  providers: [MessageService, ConfirmationService],
+  providers: [ConfirmationService],
   templateUrl: './owner-bookings-page.component.html',
 })
 export class OwnerBookingsPageComponent {

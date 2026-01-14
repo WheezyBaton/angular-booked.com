@@ -1,5 +1,4 @@
 import { Component, inject, linkedSignal, computed, input, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DatePicker } from 'primeng/datepicker';
 import { ButtonModule } from 'primeng/button';
@@ -9,14 +8,7 @@ import { PersonCounterComponent } from '../person-counter/person-counter.compone
 
 @Component({
   selector: 'app-availability-search',
-  imports: [
-    CommonModule,
-    FormsModule,
-    DatePicker,
-    ButtonModule,
-    InputTextModule,
-    PersonCounterComponent,
-  ],
+  imports: [FormsModule, DatePicker, ButtonModule, InputTextModule, PersonCounterComponent],
   templateUrl: './availability-search.component.html',
   styleUrl: './availability-search.component.scss',
 })
