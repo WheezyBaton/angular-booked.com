@@ -1,0 +1,20 @@
+<div class="gallery-wrapper">
+  <p-galleria
+    [value]="images()"
+    [responsiveOptions]="responsiveOptions"
+    [containerStyle]="{ 'max-width': '100%' }"
+    [numVisible]="5"
+    [showItemNavigators]="true"
+    [showThumbnails]="true"
+  >
+    <ng-template pTemplate="item" let-item>
+      <img [src]="item.itemImageSrc" [alt]="item.alt" class="gallery-main-image" />
+    </ng-template>
+
+    <ng-template pTemplate="thumbnail" let-item>
+      <div class="thumbnail-wrapper">
+        <img [src]="item.thumbnailImageSrc" [alt]="item.alt" class="gallery-thumbnail" />
+      </div>
+    </ng-template>
+  </p-galleria>
+</div>

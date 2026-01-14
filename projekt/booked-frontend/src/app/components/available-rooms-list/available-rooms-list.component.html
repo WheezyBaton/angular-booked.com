@@ -1,0 +1,42 @@
+<section class="rooms-section mt-5">
+  <h2 class="section-title text-2xl font-bold mb-3">Dostępne Pokoje</h2>
+
+  @if (rooms().length > 0) {
+    <div class="grid">
+      @for (room of rooms(); track room.id) {
+        <div class="col-12 md:col-6 lg:col-4">
+          <div
+            class="card p-3 border-1 border-gray-200 border-round shadow-1 h-full flex flex-column justify-content-between"
+          >
+            <div class="room-header mb-3">
+              <h4 class="m-0 text-xl font-bold">Pokój {{ room.name }}</h4>
+              <span class="capacity text-gray-600 block mt-1"
+                ><i class="pi pi-users"></i> {{ room.capacity }} os.</span
+              >
+            </div>
+
+            <div
+              class="room-footer flex align-items-center justify-content-between mt-auto pt-3 border-top-1 border-gray-100"
+            >
+              <div class="price-wrapper">
+                <span class="price-val text-xl font-bold text-primary">{{
+                  room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0'
+                }}</span>
+                <span class="price-unit text-sm text-gray-500">/ noc</span>
+              </div>
+
+              <button class="btn-book p-button p-component" (click)="book.emit(room)">
+                <span class="p-button-label">Rezerwuj</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="no-rooms-info text-center p-5 bg-gray-50 border-round">
+      <i class="pi pi-calendar-times text-4xl text-gray-400 mb-2"></i>
+      <p class="text-gray-600">Brak dostępnych pokoi w wybranym terminie lub nie wybrano dat.</p>
+    </div>
+  }
+</section>

@@ -17,59 +17,10 @@
     }
 
     @if (userResource.value(); as user) {
-      <p-card [header]="isEditing() ? 'Edycja Profilu' : 'Witaj, ' + user.firstName + '!'">
-        @if (isEditing()) {
-          <app-personal-data-edit
-            [currentUser]="user"
-            (userUpdated)="onUserUpdated()"
-            (cancelEdit)="isEditing.set(false)"
-          >
-          </app-personal-data-edit>
-        } @else {
-          <ng-template pTemplate="subtitle"> Panel użytkownika </ng-template>
-
-          <div class="flex flex-column gap-4">
-            <div
-              class="flex align-items-center gap-3 p-3 border-1 border-gray-200 border-round surface-0"
-            >
-              <div
-                class="flex align-items-center justify-content-center bg-primary text-white border-circle w-3rem h-3rem font-bold text-xl"
-              >
-                {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
-              </div>
-              <div>
-                <div class="font-bold text-900">{{ user.firstName }} {{ user.lastName }}</div>
-                <div class="text-gray-600 text-sm">{{ user.email }}</div>
-              </div>
-            </div>
-
-            <div class="grid">
-              <div class="col-6">
-                <span class="block text-gray-500 text-sm mb-1">Status</span>
-                <p-tag
-                  [severity]="getRoleSeverity(user.role)"
-                  [value]="getRoleLabel(user.role)"
-                ></p-tag>
-              </div>
-              <div class="col-6 text-right">
-                <span class="block text-gray-500 text-sm mb-1">ID</span>
-                <span class="font-mono text-900">#{{ user.id }}</span>
-              </div>
-            </div>
-
-            <div class="flex justify-content-end mt-2">
-              <p-button
-                label="Edytuj dane"
-                icon="pi pi-user-edit"
-                [outlined]="true"
-                size="small"
-                (onClick)="isEditing.set(true)"
-              >
-              </p-button>
-            </div>
-          </div>
-        }
-      </p-card>
+      <app-user-profile-details
+        [user]="user"
+        (userUpdated)="handleUserUpdate()"
+      ></app-user-profile-details>
     }
   </div>
 </div>

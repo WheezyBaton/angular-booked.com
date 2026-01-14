@@ -1,10 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, input, numberAttribute, effect, signal } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { Breadcrumb } from 'primeng/breadcrumb';
+import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { PropertyListComponent } from '../../components/property-list/property-list.component';
 import { PropertyFilterComponent } from '../../components/property-filter/property-filter.component';
-import { PaginatorModule, PaginatorState } from 'primeng/paginator';
-import { ActivatedRoute } from '@angular/router';
 import { SearchService } from '../../services/search/search.service';
 
 @Component({
@@ -13,57 +12,65 @@ import { SearchService } from '../../services/search/search.service';
   templateUrl: './property-page.component.html',
   styleUrl: './property-page.component.scss',
 })
-export class PropertyPageComponent implements OnInit {
-  private route = inject(ActivatedRoute);
+export class PropertyPageComponent {
   private searchService = inject(SearchService);
 
-  items: MenuItem[] | undefined;
-  home: MenuItem | undefined;
+  city = input<string | undefined>(undefined);
+  location = input<string | undefined>(undefined);
+  start = input<string | undefined>(undefined);
+  end = input<string | undefined>(undefined);
 
-  first = 0;
-  rows = 10;
-  totalRecords = 0;
+  guests = input(2, { transform: numberAttribute });
+  rooms = input(1, { transform: numberAttribute });
 
-  ngOnInit() {
-    this.items = [{ label: 'Oferty' }];
+  amenities = input<string | string[] | undefined>(undefined);
 
-    this.home = { icon: 'pi pi-home', routerLink: '/' };
+  first = signal(0);
+  rows = signal(10);
+  totalRecords = signal(0);
 
-    this.route.queryParams.subscribe((params) => {
-      this.first = 0;
+  items: MenuItem[] = [{ label: 'Oferty' }];
+  home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
 
+  constructor() {
+    effect(() => {
       let dates: Date[] | undefined = undefined;
+      const startStr = this.start();
+      const endStr = this.end();
 
-      if (params['start']) {
-        const start = new Date(params['start']);
-        const end = params['end'] ? new Date(params['end']) : start;
+      if (startStr) {
+        const start = new Date(startStr);
+        const end = endStr ? new Date(endStr) : start;
         dates = [start, end];
       }
 
-      let amenities: string[] = [];
-      if (params['amenities']) {
-        amenities = Array.isArray(params['amenities'])
-          ? params['amenities']
-          : [params['amenities']];
-      }
+      const rawAmenities = this.amenities();
+      const amenitiesArr = Array.isArray(rawAmenities)
+        ? rawAmenities
+        : rawAmenities
+          ? [rawAmenities]
+          : [];
 
       this.searchService.updateSearch({
-        location: params['city'] || params['location'] || '',
-        guests: params['guests'] ? Number(params['guests']) : 2,
-        rooms: params['rooms'] ? Number(params['rooms']) : 1,
+        location: this.city() || this.location() || '',
+        guests: this.guests(),
+        rooms: this.rooms(),
         dates: dates,
-        amenities: amenities,
+        amenities: amenitiesArr as string[],
       });
+
+      this.first.set(0);
     });
   }
 
   onPageChange(event: PaginatorState) {
-    this.first = event.first ?? 0;
-    this.rows = event.rows ?? 10;
+    this.first.set(event.first ?? 0);
+    this.rows.set(event.rows ?? 10);
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   onTotalRecordsChange(count: number) {
-    this.totalRecords = count;
+    this.totalRecords.set(count);
   }
 }

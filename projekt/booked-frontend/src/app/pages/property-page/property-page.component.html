@@ -6,22 +6,23 @@
   <aside>
     <app-property-filter></app-property-filter>
   </aside>
+
   <section>
     <app-property-list
-      [first]="first"
-      [rows]="rows"
+      [first]="first()"
+      [rows]="rows()"
       (totalRecordsChange)="onTotalRecordsChange($event)"
     ></app-property-list>
   </section>
 </main>
 
 <div class="card flex justify-center mt-4 mb-4">
-  @if (totalRecords > 0) {
+  @if (totalRecords() > 0) {
     <p-paginator
       (onPageChange)="onPageChange($event)"
-      [first]="first"
-      [rows]="rows"
-      [totalRecords]="totalRecords"
+      [first]="first()"
+      [rows]="rows()"
+      [totalRecords]="totalRecords()"
       [rowsPerPageOptions]="[5, 10, 20]"
     />
   }
