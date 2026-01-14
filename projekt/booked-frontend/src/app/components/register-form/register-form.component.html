@@ -1,106 +1,107 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
-  <div class="flex flex-column md:flex-row gap-3">
-    <div class="flex-1">
-      <label for="firstName" class="block mb-1 font-medium">Imię</label>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div>
+    <div>
+      <label for="firstName">Imię</label>
       <input
         id="firstName"
         pInputText
         formControlName="firstName"
-        class="w-full"
-        [ngClass]="{
-          'ng-invalid ng-dirty': form.controls.firstName.invalid && form.controls.firstName.touched,
-        }"
+        autocomplete="given-name"
+        [attr.aria-invalid]="form.get('firstName')?.invalid && form.get('firstName')?.touched"
       />
     </div>
-    <div class="flex-1">
-      <label for="lastName" class="block mb-1 font-medium">Nazwisko</label>
+
+    <div>
+      <label for="lastName">Nazwisko</label>
       <input
         id="lastName"
         pInputText
         formControlName="lastName"
-        class="w-full"
-        [ngClass]="{
-          'ng-invalid ng-dirty': form.controls.lastName.invalid && form.controls.lastName.touched,
-        }"
+        autocomplete="family-name"
+        [attr.aria-invalid]="form.get('lastName')?.invalid && form.get('lastName')?.touched"
       />
     </div>
   </div>
 
   <div>
-    <label for="email" class="block mb-1 font-medium">Email</label>
+    <label for="email">Email</label>
     <input
       id="email"
       pInputText
+      type="email"
       formControlName="email"
-      class="w-full"
-      [ngClass]="{
-        'ng-invalid ng-dirty': form.controls.email.invalid && form.controls.email.touched,
-      }"
+      autocomplete="email"
+      [attr.aria-describedby]="
+        form.get('email')?.invalid && form.get('email')?.touched ? 'email-error' : null
+      "
     />
-    @if (form.controls.email.invalid && form.controls.email.touched) {
-      <small class="text-red-500">Podaj poprawny email.</small>
+    @if (form.get('email')?.invalid && form.get('email')?.touched) {
+      <small id="email-error" class="p-error">Podaj poprawny adres email.</small>
     }
   </div>
 
   <div>
-    <label for="password" class="block mb-1 font-medium">Hasło</label>
+    <label for="password">Hasło</label>
     <p-password
       id="password"
       formControlName="password"
       [toggleMask]="true"
-      styleClass="w-full"
-      inputStyleClass="w-full"
       placeholder="Min. 6 znaków"
+      autocomplete="new-password"
+      promptLabel="Wybierz hasło"
+      weakLabel="Słabe"
+      mediumLabel="Średnie"
+      strongLabel="Mocne"
     ></p-password>
   </div>
 
-  <div>
-    <label for="confirmPassword" class="block mb-1 font-medium">Powtórz hasło</label>
+  <div class="field">
+    <label for="confirmPassword">Powtórz hasło</label>
     <p-password
       id="confirmPassword"
       formControlName="confirmPassword"
       [feedback]="false"
       [toggleMask]="true"
-      styleClass="w-full"
-      inputStyleClass="w-full"
+      autocomplete="new-password"
+      [attr.aria-describedby]="form.hasError('passwordMismatch') ? 'mismatch-error' : null"
     ></p-password>
-    @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.dirty) {
-      <small class="text-red-500">Hasła muszą być identyczne.</small>
+    @if (form.hasError('passwordMismatch') && form.get('confirmPassword')?.dirty) {
+      <small id="mismatch-error" class="p-error">Hasła muszą być identyczne.</small>
     }
   </div>
 
-  <div class="flex flex-column gap-2 mt-1">
-    <span class="block font-medium">Chcę:</span>
-    <div class="flex flex-wrap gap-4">
-      <div class="flex align-items-center">
+  <fieldset>
+    <legend>Chcę:</legend>
+    <div>
+      <div>
         <p-radioButton
           name="role"
           value="CLIENT"
           formControlName="role"
           inputId="roleClient"
         ></p-radioButton>
-        <label for="roleClient" class="ml-2 cursor-pointer">Wynajmować (Klient)</label>
+        <label for="roleClient">Wynajmować (Klient)</label>
       </div>
-      <div class="flex align-items-center">
+      <div>
         <p-radioButton
           name="role"
           value="OWNER"
           formControlName="role"
           inputId="roleOwner"
         ></p-radioButton>
-        <label for="roleOwner" class="ml-2 cursor-pointer">Udostępniać (Właściciel)</label>
+        <label for="roleOwner">Udostępniać (Właściciel)</label>
       </div>
     </div>
-  </div>
+  </fieldset>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!" styleClass="w-full"></p-message>
+    <p-message severity="error" [text]="errorMessage()!"></p-message>
   }
 
   <p-button
     label="Utwórz konto"
     type="submit"
     [loading]="isLoading()"
-    styleClass="w-full"
+    [disabled]="form.invalid || isLoading()"
   ></p-button>
 </form>

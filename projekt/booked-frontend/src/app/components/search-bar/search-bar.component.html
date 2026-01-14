@@ -1,66 +1,58 @@
-<div
-  class="search-bar-container p-3 border-round-xl shadow-2 flex flex-column md:flex-row gap-3 align-items-center bg-white"
->
-  <div class="flex-1 w-full md:w-auto p-input-icon-left">
-    <i class="pi pi-map-marker z-5"></i>
+<form (ngSubmit)="submitSearch()">
+  <div>
+    <label for="loc-input" style="display: none">Lokalizacja</label>
+    <i class="pi pi-map-marker" aria-hidden="true"></i>
     <p-autoComplete
+      inputId="loc-input"
       [ngModel]="locationValue()"
       (ngModelChange)="locationValue.set($event)"
       [suggestions]="items()"
       (completeMethod)="search($event)"
       placeholder="Dokąd jedziesz?"
-      styleClass="w-full"
-      inputStyleClass="w-full pl-5"
       [dropdown]="false"
-    >
-    </p-autoComplete>
+      name="location"
+    ></p-autoComplete>
   </div>
 
-  <div class="flex-1 w-full md:w-auto">
+  <div>
+    <label for="date-input" style="display: none">Termin pobytu</label>
     <p-datepicker
+      inputId="date-input"
       [ngModel]="rangeDates()"
       (ngModelChange)="rangeDates.set($event)"
       selectionMode="range"
       [readonlyInput]="true"
-      [showIcon]="true"
       placeholder="Zameldowanie - Wymeldowanie"
-      styleClass="w-full"
-      inputStyleClass="w-full"
       [minDate]="minDate"
+      name="dates"
+      [showIcon]="true"
+      iconDisplay="input"
     ></p-datepicker>
   </div>
 
-  <div class="flex-1 w-full md:w-auto relative">
-    <div
-      class="p-input-icon-left w-full cursor-pointer"
+  <div>
+    <button
+      type="button"
       (click)="togglePersonCounter()"
-      (keydown.enter)="togglePersonCounter()"
-      tabindex="0"
-      role="button"
+      [attr.aria-expanded]="isPersonCounterVisible()"
+      [attr.aria-label]="'Wybierz liczbę gości. Aktualnie: ' + guestsSummary()"
     >
-      <i class="pi pi-users z-5"></i>
-      <input
-        pInputText
-        readonly
-        [value]="guestsSummary()"
-        class="w-full pl-5 cursor-pointer"
-        placeholder="Goście"
-        tabindex="-1"
-      />
-    </div>
+      <i class="pi pi-users" aria-hidden="true"></i>
+      <span>{{ guestsSummary() || 'Goście' }}</span>
+    </button>
 
     @if (isPersonCounterVisible()) {
-      <div class="person-counter-popup">
-        <app-person-counter [(guests)]="guests" [(rooms)]="rooms"> </app-person-counter>
+      <div role="dialog" aria-label="Wybór liczby osób">
+        <app-person-counter [(guests)]="guests" [(rooms)]="rooms"></app-person-counter>
 
-        <div class="popup-footer">
-          <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />
+        <div>
+          <p-button label="Gotowe" (onClick)="togglePersonCounter()" type="button"></p-button>
         </div>
       </div>
     }
   </div>
 
-  <div class="w-full md:w-auto">
-    <p-button label="Szukaj" (click)="submitSearch()" styleClass="w-full md:w-auto" />
+  <div>
+    <p-button label="Szukaj" icon="pi pi-search" type="submit"></p-button>
   </div>
-</div>
+</form>

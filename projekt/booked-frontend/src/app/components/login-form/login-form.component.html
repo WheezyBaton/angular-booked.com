@@ -1,40 +1,36 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
   <div>
-    <label for="email" class="block mb-1 font-medium">Email</label>
+    <label for="email">Email</label>
     <input
       id="email"
+      type="email"
       pInputText
       formControlName="email"
-      class="w-full"
-      [ngClass]="{
-        'ng-invalid ng-dirty': form.controls.email.invalid && form.controls.email.touched,
-      }"
+      autocomplete="username"
+      [attr.aria-describedby]="
+        form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null
+      "
     />
-    @if (form.controls.email.invalid && form.controls.email.touched) {
-      <small class="text-red-500">Podaj poprawny email.</small>
+
+    @if (form.controls.email.invalid && form.controls.email.touched; as isInvalid) {
+      <small id="email-error">Podaj poprawny email.</small>
     }
   </div>
 
   <div>
-    <label for="password" class="block mb-1 font-medium">Hasło</label>
+    <label for="password">Hasło</label>
     <p-password
       id="password"
       formControlName="password"
       [feedback]="false"
       [toggleMask]="true"
-      styleClass="w-full"
-      inputStyleClass="w-full"
+      autocomplete="current-password"
     ></p-password>
   </div>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!" styleClass="w-full"></p-message>
+    <p-message severity="error" [text]="errorMessage()!"></p-message>
   }
 
-  <p-button
-    label="Zaloguj się"
-    type="submit"
-    [loading]="isLoading()"
-    styleClass="w-full"
-  ></p-button>
+  <p-button label="Zaloguj się" type="submit" [loading]="isLoading()"></p-button>
 </form>

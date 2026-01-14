@@ -1,69 +1,70 @@
-<div class="card">
+<div role="main" aria-labelledby="results-title">
+  <h2 id="results-title">Wyniki wyszukiwania noclegów</h2>
+
   @if (propertiesResource.isLoading()) {
-    <div class="flex flex-column align-items-center justify-content-center p-5">
-      <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
-      <p class="mt-3">Ładowanie ofert...</p>
+    <div role="status">
+      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+      <p>Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
   } @else if (propertiesResource.error()) {
-    <div class="p-4 text-center text-red-500">Wystąpił błąd podczas pobierania ofert.</div>
+    <p-message
+      severity="error"
+      text="Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę."
+    ></p-message>
   } @else {
     @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">
         <ng-template #list let-items>
-          <div class="grid grid-cols-12 gap-4 grid-nogutter">
+          <div>
             @for (item of items; track item.id) {
-              <div class="col-span-12 property-row">
-                <div class="flex flex-col sm:flex-row sm:items-start p-6 gap-4 border-container">
-                  <div class="md:w-100 relative">
-                    <img
-                      class="block xl:block mx-auto w-full property-image"
-                      [src]="
-                        item.photoUrls?.[0]
-                          ? 'http://localhost:8080/uploads/' + item.photoUrls[0]
-                          : 'https://placehold.co/600x400?text=Brak+Zdjecia'
-                      "
-                      [alt]="item.name"
-                      style="max-width: 300px; border-radius: 8px"
-                    />
-                  </div>
-
-                  <div
-                    class="flex flex-col md:flex-row justify-between md:items-start flex-1 gap-6"
-                  >
-                    <div class="flex flex-col gap-2">
-                      <div class="text-2xl font-bold">{{ item.name }}</div>
-
-                      <div class="flex items-center gap-2 text-gray-600">
-                        <i class="pi pi-map-marker text-primary"></i>
-                        <span>{{ item.city }}, {{ item.address }}</span>
-                      </div>
-
-                      <div class="text-gray-700 mt-2 line-clamp-3">
-                        {{ item.description }}
-                      </div>
-
-                      <div class="flex flex-wrap gap-2 mt-3">
-                        @for (amenity of item.amenities; track $index) {
-                          <p-tag [value]="amenity" severity="info"></p-tag>
-                        }
-                      </div>
-                    </div>
-
-                    <div class="flex flex-col gap-4 min-w-max mt-4 md:mt-0">
-                      <p-button
-                        label="Zobacz szczegóły"
-                        icon="pi pi-chevron-right"
-                        iconPos="right"
-                        [routerLink]="['/properties', item.id]"
-                        styleClass="w-full md:w-auto"
-                      />
-                    </div>
-                  </div>
+              <article>
+                <div>
+                  <img
+                    [src]="
+                      item.photoUrls?.[0]
+                        ? 'http://localhost:8080/uploads/' + item.photoUrls[0]
+                        : 'https://placehold.co/600x400?text=Brak+Zdjecia'
+                    "
+                    [alt]="'Zdjęcie obiektu ' + item.name"
+                    loading="lazy"
+                  />
                 </div>
-              </div>
+
+                <div>
+                  <header>
+                    <h3>{{ item.name }}</h3>
+                    <address>
+                      <i class="pi pi-map-marker" aria-hidden="true"></i>
+                      {{ item.city }}, {{ item.address }}
+                    </address>
+                  </header>
+
+                  <p>
+                    {{ item.description | slice: 0 : 150
+                    }}{{ item.description.length > 150 ? '...' : '' }}
+                  </p>
+
+                  <div aria-label="Udogodnienia">
+                    @for (amenity of item.amenities; track amenity) {
+                      <p-tag [value]="amenity" severity="secondary"></p-tag>
+                    }
+                  </div>
+
+                  <footer>
+                    <p-button
+                      label="Zobacz szczegóły"
+                      icon="pi pi-chevron-right"
+                      iconPos="right"
+                      [routerLink]="['/properties', item.id]"
+                      [attr.aria-label]="'Zobacz szczegóły oferty: ' + item.name"
+                    ></p-button>
+                  </footer>
+                </div>
+              </article>
             } @empty {
-              <div class="col-span-12 p-6 text-center">
-                Brak ofert spełniających kryteria wyszukiwania.
+              <div role="status">
+                <i class="pi pi-search-minus" aria-hidden="true"></i>
+                <p>Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.</p>
               </div>
             }
           </div>

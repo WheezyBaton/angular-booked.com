@@ -1,35 +1,40 @@
-<div class="filter-card">
-  <div class="filter-header">
+<section>
+  <header>
     <h3>Filtry:</h3>
-  </div>
+  </header>
 
-  <div class="filter-section">
+  <div role="region" aria-live="polite">
     @if (categories.isLoading()) {
-      <div class="loading-state"><i class="pi pi-spin pi-spinner"></i> Ładowanie filtrów...</div>
+      <div role="status">
+        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        <span>Ładowanie filtrów...</span>
+      </div>
     }
 
     @if (categories.error()) {
-      <div class="error-state" style="color: red">Nie udało się pobrać udogodnień.</div>
+      <p role="alert">Nie udało się pobrać udogodnień.</p>
     }
 
     @if (categories.value(); as amenities) {
-      <div class="checkbox-list flex flex-column gap-2">
-        @for (amenity of amenities; track amenity) {
-          <div class="field-checkbox flex align-items-center">
-            <p-checkbox
-              [inputId]="amenity"
-              name="amenitiesGroup"
-              [value]="amenity"
-              [(ngModel)]="selectedCategories"
-            >
-            </p-checkbox>
-
-            <label [for]="amenity" class="ml-2 cursor-pointer">
-              {{ amenity }}
-            </label>
-          </div>
-        }
-      </div>
+      <fieldset>
+        <legend>Wybierz udogodnienia:</legend>
+        <ul>
+          @for (amenity of amenities; track amenity) {
+            <li>
+              <p-checkbox
+                [inputId]="amenity"
+                name="amenitiesGroup"
+                [value]="amenity"
+                [(ngModel)]="selectedCategories"
+              >
+              </p-checkbox>
+              <label [for]="amenity">
+                {{ amenity }}
+              </label>
+            </li>
+          }
+        </ul>
+      </fieldset>
     }
   </div>
-</div>
+</section>

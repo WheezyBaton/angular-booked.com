@@ -32,6 +32,10 @@ export class CustomerServiceService {
     });
   }
 
+  getBannedUsers(): Observable<BannedUserDto[]> {
+    return this.http.get<BannedUserDto[]>(environment.url + `/admin/users/banned`);
+  }
+
   verifyProperty(id: number, status: 'APPROVED' | 'REJECTED'): Observable<void> {
     const params = new HttpParams().set('status', status);
     return this.http.patch<void>(
@@ -39,9 +43,5 @@ export class CustomerServiceService {
       {},
       { params },
     );
-  }
-
-  getBannedUsers(): Observable<BannedUserDto[]> {
-    return this.http.get<BannedUserDto[]>(environment.url + `/admin/users/banned`);
   }
 }

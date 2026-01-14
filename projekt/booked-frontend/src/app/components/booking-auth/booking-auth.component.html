@@ -1,24 +1,24 @@
-<div class="fadein animation-duration-300">
-  <div class="flex justify-content-center mb-4">
-    <div class="flex surface-100 border-round p-1">
-      <button
-        pButton
-        [text]="!isLoginMode()"
-        [severity]="isLoginMode() ? 'primary' : 'secondary'"
-        (click)="isLoginMode.set(true)"
-      >
-        Logowanie
-      </button>
+<div>
+  <div role="tablist">
+    <button
+      type="button"
+      pButton
+      role="tab"
+      [attr.aria-selected]="isLoginMode()"
+      (click)="isLoginMode.set(true)"
+    >
+      Logowanie
+    </button>
 
-      <button
-        pButton
-        [text]="isLoginMode()"
-        [severity]="!isLoginMode() ? 'primary' : 'secondary'"
-        (click)="isLoginMode.set(false)"
-      >
-        Rejestracja
-      </button>
-    </div>
+    <button
+      type="button"
+      pButton
+      role="tab"
+      [attr.aria-selected]="!isLoginMode()"
+      (click)="isLoginMode.set(false)"
+    >
+      Rejestracja
+    </button>
   </div>
 
   @if (isLoginMode()) {

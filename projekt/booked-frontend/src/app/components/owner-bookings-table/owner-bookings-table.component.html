@@ -1,59 +1,65 @@
 @if (bookings().length > 0) {
-  <p-table [value]="bookings()" responsiveLayout="scroll" styleClass="p-datatable-sm">
+  <p-table [value]="bookings()" [rowHover]="true">
     <ng-template pTemplate="header">
       <tr>
-        <th>ID</th>
-        <th>Pokój</th>
-        <th>Termin</th>
-        <th>Status</th>
-        <th>Kwota</th>
-        <th style="width: 180px">Akcje</th>
+        <th scope="col">ID</th>
+        <th scope="col">Pokój</th>
+        <th scope="col">Termin</th>
+        <th scope="col">Status</th>
+        <th scope="col">Kwota</th>
+        <th scope="col">Akcje</th>
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-booking>
       <tr>
-        <td>#{{ booking.id }}</td>
+        <td>
+          <strong>#{{ booking.id }}</strong>
+        </td>
         <td>{{ booking.roomName }}</td>
         <td>
-          {{ booking.checkInDate | date: 'dd.MM' }} -
-          {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
+          <time [attr.datetime]="booking.checkInDate">{{
+            booking.checkInDate | date: 'dd.MM'
+          }}</time>
+          <span> - </span>
+          <time [attr.datetime]="booking.checkOutDate">{{
+            booking.checkOutDate | date: 'dd.MM.yyyy'
+          }}</time>
         </td>
         <td>
-          <p-tag [severity]="getStatusSeverity(booking.status)" [value]="booking.status"></p-tag>
+          <p-tag [value]="booking.status"></p-tag>
         </td>
-        <td class="font-bold">
+        <td>
           {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
         </td>
         <td>
-          <div class="flex gap-2">
+          <div role="group" aria-label="Akcje zarządzania rezerwacją">
             @if (booking.status === 'PENDING' || booking.status === 'PAID') {
               <p-button
+                type="button"
                 icon="pi pi-check"
-                severity="success"
-                size="small"
-                pTooltip="Potwierdź"
+                pTooltip="Potwierdź rezerwację"
                 tooltipPosition="top"
+                aria-label="Potwierdź rezerwację"
                 (onClick)="confirm.emit(booking.id)"
               ></p-button>
             }
             @if (booking.status === 'CONFIRMED') {
               <p-button
+                type="button"
                 icon="pi pi-check-circle"
-                severity="info"
-                size="small"
                 pTooltip="Zakończ (Check-out)"
                 tooltipPosition="top"
+                aria-label="Zakończ rezerwację i wymelduj gościa"
                 (onClick)="complete.emit(booking.id)"
               ></p-button>
             }
             @if (booking.status !== 'CANCELLED') {
               <p-button
+                type="button"
                 icon="pi pi-flag"
-                severity="danger"
-                [outlined]="true"
-                size="small"
                 pTooltip="Zgłoś problem"
                 tooltipPosition="top"
+                aria-label="Zgłoś problem z tą rezerwacją"
                 (onClick)="report.emit(booking.id)"
               ></p-button>
             }
@@ -63,5 +69,5 @@
     </ng-template>
   </p-table>
 } @else {
-  <p class="text-gray-500 m-0 p-2">Brak rezerwacji dla tego obiektu.</p>
+  <p role="status">Brak rezerwacji dla tego obiektu.</p>
 }

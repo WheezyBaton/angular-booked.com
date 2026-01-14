@@ -7,6 +7,7 @@ import { CardModule } from 'primeng/card';
 import { MessageService } from 'primeng/api';
 import { ToastModule } from 'primeng/toast';
 import { DividerModule } from 'primeng/divider';
+import { MessageModule } from 'primeng/message';
 import { PropertyService } from '../../services/property/property.service';
 import { UserService } from '../../services/user/user.service';
 import { PropertyRequest } from '../../interfaces/dtos/property-request';
@@ -25,6 +26,7 @@ import { PropertyRoomItemComponent } from './../property-room-item/property-room
     CardModule,
     ToastModule,
     DividerModule,
+    MessageModule,
     ImageUploadComponent,
     PropertyBasicInfoComponent,
     PropertyRoomItemComponent,

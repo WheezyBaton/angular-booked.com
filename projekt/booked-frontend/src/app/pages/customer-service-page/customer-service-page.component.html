@@ -1,18 +1,27 @@
 <p-toast></p-toast>
 <p-confirmDialog></p-confirmDialog>
 
-<div class="min-h-screen bg-gray-50 p-4">
-  <div class="w-full xl:w-10 mx-auto">
-    <div class="mb-4">
-      <h2 class="text-3xl font-bold text-900 m-0">Panel Obsługi Klienta</h2>
-      <p class="text-gray-600 mt-2">Zarządzanie zgłoszeniami i weryfikacja obiektów</p>
-    </div>
+<main>
+  <section aria-labelledby="admin-panel-title">
+    <header>
+      <h2 id="admin-panel-title">Panel Obsługi Klienta</h2>
+      <p>Zarządzanie zgłoszeniami i weryfikacja obiektów</p>
+    </header>
 
     <p-tabs value="reports">
-      <p-tablist>
-        <p-tab value="reports"> Zgłoszenia ({{ reportsResource.value()?.length || 0 }}) </p-tab>
+      <p-tablist aria-label="Opcje moderacji">
+        <p-tab value="reports">
+          <span>Zgłoszenia</span>
+          <span aria-hidden="true">
+            ({{ reportsResource.isLoading() ? '...' : reportsResource.value()?.length || 0 }})
+          </span>
+        </p-tab>
+
         <p-tab value="properties">
-          Weryfikacja Obiektów ({{ propertiesResource.value()?.length || 0 }})
+          <span>Weryfikacja Obiektów</span>
+          <span aria-hidden="true">
+            ({{ propertiesResource.isLoading() ? '...' : propertiesResource.value()?.length || 0 }})
+          </span>
         </p-tab>
       </p-tablist>
 
@@ -35,5 +44,5 @@
         </p-tabpanel>
       </p-tabpanels>
     </p-tabs>
-  </div>
-</div>
+  </section>
+</main>

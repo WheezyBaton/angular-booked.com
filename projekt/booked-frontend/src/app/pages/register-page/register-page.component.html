@@ -1,10 +1,14 @@
-<div class="flex justify-content-center align-items-center min-h-screen bg-gray-50 p-4">
-  <p-card header="Zarejestruj się" styleClass="w-full md:w-30rem">
+<main>
+  <p-card header="Zarejestruj się">
     <app-register-form (success)="onSuccess()"></app-register-form>
 
-    <div class="text-center mt-3 text-600">
-      Masz już konto?
-      <a routerLink="/login" class="font-bold text-primary no-underline">Zaloguj się</a>
-    </div>
+    <ng-template pTemplate="footer">
+      <nav aria-label="Nawigacja logowania">
+        <p>
+          Masz już konto?
+          <a routerLink="/login" title="Przejdź do strony logowania"> Zaloguj się </a>
+        </p>
+      </nav>
+    </ng-template>
   </p-card>
-</div>
+</main>

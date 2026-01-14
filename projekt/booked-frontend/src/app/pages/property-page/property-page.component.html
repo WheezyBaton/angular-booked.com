@@ -1,29 +1,31 @@
-<div class="card flex justify-center">
+<nav aria-label="Ścieżka powrotu">
   <p-breadcrumb [model]="items" [home]="home" />
-</div>
+</nav>
 
 <main>
-  <aside>
+  <aside aria-label="Filtry wyszukiwania">
     <app-property-filter></app-property-filter>
   </aside>
 
-  <section>
+  <section aria-labelledby="results-header">
+    <h1 id="results-header" style="display: none">Dostępne obiekty noclegowe</h1>
+
     <app-property-list
       [first]="first()"
       [rows]="rows()"
       (totalRecordsChange)="onTotalRecordsChange($event)"
     ></app-property-list>
+
+    @if (totalRecords() > 0) {
+      <nav aria-label="Nawigacja stronami wyników">
+        <p-paginator
+          (onPageChange)="onPageChange($event)"
+          [first]="first()"
+          [rows]="rows()"
+          [totalRecords]="totalRecords()"
+          [rowsPerPageOptions]="[5, 10, 20]"
+        />
+      </nav>
+    }
   </section>
 </main>
-
-<div class="card flex justify-center mt-4 mb-4">
-  @if (totalRecords() > 0) {
-    <p-paginator
-      (onPageChange)="onPageChange($event)"
-      [first]="first()"
-      [rows]="rows()"
-      [totalRecords]="totalRecords()"
-      [rowsPerPageOptions]="[5, 10, 20]"
-    />
-  }
-</div>

@@ -2,14 +2,15 @@ import { Component, inject, resource } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CustomerServiceService } from '../../services/customer-service/customer-service.service';
 import { BannedUserDto } from '../../interfaces/dtos/banned-user-dto';
-import { BannedUsersListComponent } from '../../components/banned-users-list/banned-users-list.component'; // Zaimportuj stworzony plik
+import { BannedUsersListComponent } from '../../components/banned-users-list/banned-users-list.component';
 
 @Component({
   selector: 'app-banned-users-page',
-  imports: [ToastModule, ConfirmDialogModule, BannedUsersListComponent],
+  imports: [ToastModule, ConfirmDialogModule, BannedUsersListComponent, MessageModule],
   providers: [MessageService, ConfirmationService],
   templateUrl: './banned-users-page.component.html',
   styleUrl: './banned-users-page.component.scss',

@@ -1,30 +1,29 @@
-<div class="container mx-auto p-4">
-  <div class="flex justify-content-between align-items-center mb-4">
-    <h1 class="text-3xl font-bold m-0 text-900">Moje Obiekty</h1>
+<main>
+  <header>
+    <h1>Moje Obiekty</h1>
     <p-button label="Dodaj nowy obiekt" icon="pi pi-plus" routerLink="/add-property"></p-button>
-  </div>
+  </header>
 
   @if (properties().length > 0) {
-    <div class="flex flex-column">
-      @for (property of properties(); track property.id) {
-        <app-owner-property-card
-          [property]="property"
-          (edit)="onEditProperty($event)"
-          (manageRooms)="onManageRooms($event)"
-        ></app-owner-property-card>
-      }
-    </div>
+    <section aria-label="Lista Twoich obiektów">
+      <ul style="list-style: none; padding: 0">
+        @for (property of properties(); track property.id) {
+          <li style="margin-bottom: 1rem">
+            <app-owner-property-card
+              [property]="property"
+              (edit)="onEditProperty($event)"
+              (manageRooms)="onManageRooms($event)"
+            ></app-owner-property-card>
+          </li>
+        }
+      </ul>
+    </section>
   } @else {
-    <div class="surface-card p-6 border-round shadow-1 text-center">
-      <i class="pi pi-home text-6xl text-gray-300 mb-4"></i>
-      <h2 class="text-900 font-medium mb-2">Nie masz jeszcze żadnych obiektów</h2>
-      <p class="text-600 mb-4">Dodaj swój pierwszy obiekt, aby zacząć przyjmować rezerwacje.</p>
-      <p-button
-        label="Dodaj obiekt teraz"
-        icon="pi pi-plus"
-        size="large"
-        routerLink="/add-property"
-      ></p-button>
-    </div>
+    <section role="status" aria-labelledby="empty-state-title">
+      <i class="pi pi-home" aria-hidden="true"></i>
+      <h2 id="empty-state-title">Nie masz jeszcze żadnych obiektów</h2>
+      <p>Dodaj swój pierwszy obiekt, aby zacząć przyjmować rezerwacje.</p>
+      <p-button label="Dodaj obiekt teraz" icon="pi pi-plus" routerLink="/add-property"></p-button>
+    </section>
   }
-</div>
+</main>

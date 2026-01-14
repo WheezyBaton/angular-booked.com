@@ -1,81 +1,71 @@
 @if (isLoading()) {
-  <div class="flex flex-column align-items-center justify-content-center p-6">
-    <i class="pi pi-spin pi-spinner text-primary" style="font-size: 3rem"></i>
-    <p class="mt-3 text-gray-600">Ładowanie rezerwacji...</p>
+  <div role="status" aria-live="polite">
+    <i class="pi pi-spin pi-spinner"></i>
+    <p>Ładowanie rezerwacji...</p>
   </div>
 } @else {
   @if (bookings().length === 0) {
-    <div class="text-center p-6 bg-white border-round shadow-1">
-      <i class="pi pi-calendar-times text-600 mb-3" style="font-size: 3rem"></i>
-      <h3 class="text-900 font-medium mt-0">Brak rezerwacji</h3>
-      <p class="text-gray-600 mb-4">
-        Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!
-      </p>
-      <p-button label="Szukaj noclegów" icon="pi pi-search" routerLink="/properties"></p-button>
+    <div>
+      <i class="pi pi-calendar-times"></i>
+      <h3>Brak rezerwacji</h3>
+      <p>Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!</p>
+      <p-button type="button" label="Szukaj noclegów" icon="pi pi-search" routerLink="/properties">
+      </p-button>
     </div>
   } @else {
-    <p-card styleClass="shadow-2 border-round-xl overflow-hidden">
-      <p-table
-        [value]="bookings()"
-        [rowHover]="true"
-        styleClass="p-datatable-striped"
-        responsiveLayout="scroll"
-      >
+    <p-card>
+      <p-table [value]="bookings()" [rowHover]="true">
         <ng-template pTemplate="header">
           <tr>
-            <th style="min-width: 200px">Obiekt / Pokój</th>
-            <th>Termin</th>
-            <th>Status</th>
-            <th>Cena</th>
-            <th>Akcje</th>
+            <th scope="col">Obiekt / Pokój</th>
+            <th scope="col">Termin</th>
+            <th scope="col">Status</th>
+            <th scope="col">Cena</th>
+            <th scope="col">Akcje</th>
           </tr>
         </ng-template>
         <ng-template pTemplate="body" let-booking>
           <tr>
             <td>
-              <div class="font-bold text-900">
+              <div>
                 <a
                   [routerLink]="['/properties', booking.property.id]"
-                  class="no-underline text-900 hover:text-primary transition-colors"
+                  [attr.aria-label]="'Zobacz szczegóły obiektu ' + booking.property.name"
                 >
                   {{ booking.property.name }}
                 </a>
               </div>
-              <div class="text-gray-600 text-sm mt-1">
-                <i class="pi pi-key text-xs mr-1"></i>
+              <div>
+                <i class="pi pi-key" aria-hidden="true"></i>
                 {{ booking.roomName }}
               </div>
             </td>
             <td>
-              <div class="flex flex-column">
-                <span class="font-medium">{{ booking.checkInDate | date: 'dd.MM.yyyy' }}</span>
-                <span class="text-gray-500 text-sm">do</span>
-                <span class="font-medium">{{ booking.checkOutDate | date: 'dd.MM.yyyy' }}</span>
+              <div>
+                <time [attr.datetime]="booking.checkInDate">{{
+                  booking.checkInDate | date: 'dd.MM.yyyy'
+                }}</time>
+                <span> do </span>
+                <time [attr.datetime]="booking.checkOutDate">{{
+                  booking.checkOutDate | date: 'dd.MM.yyyy'
+                }}</time>
               </div>
             </td>
             <td>
-              <p-tag
-                [severity]="getStatusSeverity(booking.status)"
-                [value]="getStatusLabel(booking.status)"
-              ></p-tag>
+              <p-tag [value]="getStatusLabel(booking.status)"></p-tag>
             </td>
             <td>
-              <span class="font-bold text-primary text-lg">
-                {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
-              </span>
+              <strong>{{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}</strong>
             </td>
             <td>
-              <div class="flex gap-2">
+              <div>
                 @if (booking.status === 'COMPLETED') {
                   <p-button
+                    type="button"
                     icon="pi pi-star"
                     label="Oceń"
-                    severity="help"
-                    [outlined]="true"
-                    size="small"
-                    pTooltip="Wystaw opinię"
-                    tooltipPosition="top"
                     (onClick)="review.emit(booking.id)"
+                    aria-label="Dodaj opinię o pobycie"
                   >
                   </p-button>
                 }
@@ -83,30 +73,24 @@
                 @if (booking.status !== 'CANCELLED') {
                   @if (booking.status !== 'COMPLETED') {
                     <p-button
+                      type="button"
                       label="Anuluj"
                       icon="pi pi-times"
-                      severity="danger"
-                      [outlined]="true"
-                      size="small"
-                      pTooltip="Anuluj tę rezerwację"
-                      tooltipPosition="top"
                       (onClick)="cancelBooking.emit(booking.id)"
+                      aria-label="Anuluj rezerwację"
                     >
                     </p-button>
                   }
 
                   <p-button
+                    type="button"
                     icon="pi pi-flag"
-                    severity="warn"
-                    [outlined]="true"
-                    size="small"
-                    pTooltip="Zgłoś problem"
-                    tooltipPosition="top"
                     (onClick)="report.emit(booking.id)"
+                    aria-label="Zgłoś problem z rezerwacją"
                   >
                   </p-button>
                 } @else {
-                  <span class="text-gray-400 italic text-sm">Brak akcji</span>
+                  <span>Brak dostępnych akcji</span>
                 }
               </div>
             </td>

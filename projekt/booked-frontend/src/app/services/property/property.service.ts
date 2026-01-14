@@ -50,8 +50,8 @@ export class PropertyService {
     let params = new HttpParams();
 
     if (city) params = params.set('city', city);
-    if (checkIn) params = params.set('checkIn', formatDateAPI(checkIn));
-    if (checkOut) params = params.set('checkOut', formatDateAPI(checkOut));
+    if (checkIn) params = params.set('checkIn', formatDate(checkIn));
+    if (checkOut) params = params.set('checkOut', formatDate(checkOut));
     if (guests && guests > 0) params = params.set('guests', guests);
     if (rooms && rooms > 0) params = params.set('rooms', rooms);
 
@@ -80,13 +80,6 @@ export class PropertyService {
 }
 
 function formatDate(date: Date): string {
-  const day = date.getDate().toString().padStart(2, '0');
-  const month = (date.getMonth() + 1).toString().padStart(2, '0');
-  const year = date.getFullYear();
-  return `${day}.${month}.${year}`;
-}
-
-function formatDateAPI(date: Date): string {
   const day = date.getDate().toString().padStart(2, '0');
   const month = (date.getMonth() + 1).toString().padStart(2, '0');
   const year = date.getFullYear();

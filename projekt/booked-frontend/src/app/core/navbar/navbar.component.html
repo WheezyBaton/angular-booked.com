@@ -1,56 +1,34 @@
-<nav>
-  <div class="navbar-left">
-    <div class="logo">
-      <a routerLink="/" class="no-underline text-900 font-bold text-2xl">Booked.com</a>
+<header>
+  <nav aria-label="Nawigacja główna">
+    <div>
+      <a routerLink="/" aria-label="Booked.com - Strona główna"> Booked.com </a>
     </div>
-  </div>
 
-  <div class="navbar-right flex align-items-center gap-2">
-    <p-button
-      label="Udostępnij Obiekt"
-      [link]="true"
-      routerLink="/share-property"
-      styleClass="p-0"
-    ></p-button>
+    <ul>
+      <li>
+        <p-button label="Udostępnij Obiekt" routerLink="/share-property"></p-button>
+      </li>
 
-    @if (authService.isAuthenticated()) {
-      <div class="flex align-items-center gap-3">
-        <a
-          routerLink="/profile"
-          class="flex align-items-center gap-2 no-underline text-900 hover:text-primary transition-colors cursor-pointer"
-          title="Przejdź do profilu"
-        >
-          <div
-            class="bg-primary-100 text-primary border-circle w-2rem h-2rem flex align-items-center justify-content-center font-bold"
-          >
-            <i class="pi pi-user text-sm"></i>
-          </div>
-          <span class="font-medium">{{ userEmail() }}</span>
-        </a>
+      @if (authService.isAuthenticated()) {
+        <li>
+          <a routerLink="/profile" title="Przejdź do profilu">
+            <i class="pi pi-user" aria-hidden="true"></i>
+            <span>{{ userEmail() }}</span>
+          </a>
+        </li>
+        <li>
+          <p-button label="Wyloguj" icon="pi pi-sign-out" (onClick)="logout()"></p-button>
+        </li>
+      } @else {
+        <li>
+          <p-button label="Zaloguj się" routerLink="/login"></p-button>
+        </li>
+        <li>
+          <p-button label="Zarejestruj się" routerLink="/register"></p-button>
+        </li>
+      }
+    </ul>
+  </nav>
 
-        <p-button
-          label="Wyloguj"
-          icon="pi pi-sign-out"
-          severity="secondary"
-          [outlined]="true"
-          size="small"
-          (onClick)="logout()"
-        ></p-button>
-      </div>
-    } @else {
-      <div class="flex gap-2">
-        <p-button
-          label="Zaloguj się"
-          [outlined]="true"
-          severity="secondary"
-          routerLink="/login"
-          size="small"
-        ></p-button>
-
-        <p-button label="Zarejestruj się" routerLink="/register" size="small"></p-button>
-      </div>
-    }
-  </div>
-</nav>
-
-<app-search-bar></app-search-bar>
+  <app-search-bar></app-search-bar>
+</header>

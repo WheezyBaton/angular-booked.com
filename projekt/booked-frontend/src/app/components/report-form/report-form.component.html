@@ -5,11 +5,11 @@
   [modal]="true"
   [draggable]="false"
   [resizable]="false"
-  styleClass="w-full md:w-6"
+  [closable]="!isLoading()"
 >
-  <form [formGroup]="form" class="flex flex-column gap-3 pt-2">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field">
-      <label for="reason" class="block font-bold mb-2">Powód zgłoszenia</label>
+      <label for="reason">Powód zgłoszenia</label>
       <p-autocomplete
         inputId="reason"
         formControlName="reason"
@@ -18,52 +18,56 @@
         [dropdown]="true"
         field="label"
         [forceSelection]="true"
-        placeholder="Wybierz powód"
-        styleClass="w-full"
-        inputStyleClass="w-full"
+        placeholder="Wybierz lub wyszukaj powód"
+        [attr.aria-invalid]="form.get('reason')?.invalid && form.get('reason')?.touched"
+        [attr.aria-describedby]="'reason-error'"
       >
       </p-autocomplete>
-      @if (form.controls.reason.invalid && form.controls.reason.touched) {
-        <small class="p-error block mt-1">Wybierz powód z listy.</small>
+      @if (form.get('reason')?.invalid && form.get('reason')?.touched) {
+        <small id="reason-error" class="p-error">Wybierz powód z listy.</small>
       }
     </div>
 
     <div class="field">
-      <label for="desc" class="block font-bold mb-2">Opis sytuacji</label>
+      <label for="desc">Opis sytuacji</label>
       <textarea
         id="desc"
         pInputText
         formControlName="description"
         rows="5"
-        class="w-full"
         placeholder="Opisz szczegóły incydentu..."
+        [attr.aria-invalid]="form.get('description')?.invalid && form.get('description')?.touched"
+        [attr.aria-describedby]="'desc-error'"
       >
       </textarea>
-
-      @if (form.controls.description.invalid && form.controls.description.touched) {
-        <small class="p-error block mt-1">Opis jest wymagany (min. 10 znaków).</small>
+      @if (form.get('description')?.invalid && form.get('description')?.touched) {
+        <small id="desc-error" class="p-error">Opis jest wymagany (min. 10 znaków).</small>
       }
     </div>
 
     <div class="field">
-      <span class="block font-bold mb-2">Dowody (Zdjęcia)</span>
-      <div class="surface-ground p-3 border-round">
+      <span class="field-title" id="photos-label">Dowody (Zdjęcia)</span>
+      <div aria-labelledby="photos-label">
         <app-image-upload [(images)]="uploadedPhotos"></app-image-upload>
       </div>
     </div>
 
-    <div class="flex justify-content-end gap-2 mt-4">
+    <div class="dialog-footer">
       <p-button
+        type="button"
         label="Anuluj"
         severity="secondary"
+        [text]="true"
         (onClick)="close()"
         [disabled]="isLoading()"
       ></p-button>
       <p-button
+        type="submit"
         label="Wyślij zgłoszenie"
         icon="pi pi-send"
-        (onClick)="submit()"
+        severity="danger"
         [loading]="isLoading()"
+        [disabled]="form.invalid || isLoading()"
       ></p-button>
     </div>
   </form>

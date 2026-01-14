@@ -1,20 +1,32 @@
-<div class="info-wrapper">
-  <h1 class="property-title text-3xl font-bold mb-2">{{ property().name }}</h1>
-  <p class="property-address text-gray-700 mb-1">
-    <i class="pi pi-map-marker text-primary"></i> {{ property().address }}
-  </p>
-  <p class="property-city text-gray-600 mb-3">{{ property().city }}</p>
+<article>
+  <header>
+    <h1>{{ property().name }}</h1>
 
-  <div class="amenities-list flex gap-2 flex-wrap mb-4">
-    @for (amenity of property().amenities; track $index) {
-      <span class="amenity-tag bg-blue-50 text-blue-700 px-2 py-1 border-round">{{ amenity }}</span>
-    }
-  </div>
+    <address>
+      <i class="pi pi-map-marker" aria-hidden="true"></i>
+      {{ property().address }}, {{ property().city }}
+    </address>
+  </header>
 
-  <div class="property-description mb-3">
-    <h3 class="text-xl font-semibold mb-2">O miejscu</h3>
-    <p class="line-height-3">{{ property().description }}</p>
-  </div>
+  @if (property().amenities.length > 0) {
+    <section aria-label="Udogodnienia w obiekcie">
+      <ul class="amenities-list">
+        @for (amenity of property().amenities; track amenity) {
+          <li>
+            <i class="pi pi-check" aria-hidden="true"></i>
+            {{ amenity }}
+          </li>
+        }
+      </ul>
+    </section>
+  }
 
-  <small class="id-info text-gray-400">ID ogłoszenia: {{ property().id }}</small>
-</div>
+  <section>
+    <h3>O miejscu</h3>
+    <p>{{ property().description }}</p>
+  </section>
+
+  <footer>
+    <small>ID ogłoszenia: #{{ property().id }}</small>
+  </footer>
+</article>

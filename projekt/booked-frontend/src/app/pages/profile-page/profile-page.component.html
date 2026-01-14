@@ -1,26 +1,24 @@
-<div class="flex justify-content-center min-h-screen bg-gray-50 p-4 pt-6">
-  <div class="w-full md:w-6 lg:w-4">
-    @if (userResource.isLoading()) {
-      <div class="flex flex-column align-items-center justify-content-center p-5">
-        <i class="pi pi-spin pi-spinner text-primary" style="font-size: 2rem"></i>
-        <p class="mt-3 text-gray-600">Pobieranie danych profilu...</p>
+<main>
+  @if (userResource.isLoading()) {
+    <div role="status" aria-live="polite">
+      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+      <p>Pobieranie danych profilu...</p>
+    </div>
+  }
+
+  @if (userResource.error()) {
+    <p-card>
+      <div role="alert">
+        <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+        <p>Nie udało się pobrać danych użytkownika. Spróbuj odświeżyć stronę.</p>
       </div>
-    }
+    </p-card>
+  }
 
-    @if (userResource.error()) {
-      <p-card styleClass="border-red-200 bg-red-50">
-        <div class="text-center text-red-600">
-          <i class="pi pi-exclamation-circle text-2xl mb-2"></i>
-          <p>Nie udało się pobrać danych użytkownika.</p>
-        </div>
-      </p-card>
-    }
-
-    @if (userResource.value(); as user) {
-      <app-user-profile-details
-        [user]="user"
-        (userUpdated)="handleUserUpdate()"
-      ></app-user-profile-details>
-    }
-  </div>
-</div>
+  @if (userResource.value(); as user) {
+    <app-user-profile-details
+      [user]="user"
+      (userUpdated)="handleUserUpdate()"
+    ></app-user-profile-details>
+  }
+</main>

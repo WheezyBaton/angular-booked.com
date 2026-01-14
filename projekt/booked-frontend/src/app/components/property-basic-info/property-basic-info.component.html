@@ -1,44 +1,79 @@
-<div [formGroup]="form()" class="grid formgrid p-fluid">
-  <div class="field col-12">
+<div [formGroup]="form()" role="form" aria-labelledby="form-title">
+  <h3 id="form-title">Dane podstawowe obiektu</h3>
+
+  <div>
     <label for="name">Nazwa obiektu</label>
-    <input pInputText id="name" formControlName="name" placeholder="np. Apartamenty Słoneczne" />
+    <input
+      pInputText
+      id="name"
+      formControlName="name"
+      placeholder="np. Apartamenty Słoneczne"
+      [attr.aria-invalid]="form().get('name')?.invalid && form().get('name')?.touched"
+      [attr.aria-describedby]="
+        form().get('name')?.invalid && form().get('name')?.touched ? 'name-error' : null
+      "
+    />
     @if (form().get('name')?.invalid && form().get('name')?.touched) {
-      <small class="p-error">Nazwa jest wymagana (min. 3 znaki).</small>
+      <small id="name-error">Nazwa jest wymagana (min. 3 znaki).</small>
     }
   </div>
 
-  <div class="field col-12 md:col-6">
+  <div>
     <label for="city">Miasto</label>
-    <input pInputText id="city" formControlName="city" />
+    <input
+      pInputText
+      id="city"
+      formControlName="city"
+      autocomplete="address-level2"
+      [attr.aria-invalid]="form().get('city')?.invalid && form().get('city')?.touched"
+      [attr.aria-describedby]="
+        form().get('city')?.invalid && form().get('city')?.touched ? 'city-error' : null
+      "
+    />
     @if (form().get('city')?.invalid && form().get('city')?.touched) {
-      <small class="p-error">Miasto jest wymagane.</small>
+      <small id="city-error">Miasto jest wymagane.</small>
     }
   </div>
 
-  <div class="field col-12 md:col-6">
+  <div>
     <label for="address">Adres</label>
-    <input pInputText id="address" formControlName="address" placeholder="Ulica i numer" />
+    <input
+      pInputText
+      id="address"
+      formControlName="address"
+      placeholder="Ulica i numer"
+      autocomplete="street-address"
+      [attr.aria-invalid]="form().get('address')?.invalid && form().get('address')?.touched"
+      [attr.aria-describedby]="
+        form().get('address')?.invalid && form().get('address')?.touched ? 'address-error' : null
+      "
+    />
     @if (form().get('address')?.invalid && form().get('address')?.touched) {
-      <small class="p-error">Adres jest wymagany.</small>
+      <small id="address-error">Adres jest wymagany.</small>
     }
   </div>
 
-  <div class="field col-12">
+  <div>
     <label for="description">Opis</label>
     <textarea
       pInputTextarea
       id="description"
       formControlName="description"
       rows="4"
-      class="w-full"
+      [attr.aria-invalid]="form().get('description')?.invalid && form().get('description')?.touched"
+      [attr.aria-describedby]="
+        form().get('description')?.invalid && form().get('description')?.touched
+          ? 'description-error'
+          : null
+      "
     ></textarea>
     @if (form().get('description')?.invalid && form().get('description')?.touched) {
-      <small class="p-error">Opis jest wymagany (min. 10 znaków).</small>
+      <small id="description-error">Opis jest wymagany (min. 10 znaków).</small>
     }
   </div>
 
-  <div class="field col-12">
-    <label for="amenities">Udogodnienia</label>
+  <div>
+    <label id="amenities-label" for="amenities">Udogodnienia</label>
     <p-multiSelect
       id="amenities"
       [options]="amenitiesOptions()"
@@ -47,6 +82,7 @@
       display="chip"
       [showClear]="true"
       [loading]="loadingAmenities()"
+      ariaLabelledBy="amenities-label"
     >
     </p-multiSelect>
   </div>

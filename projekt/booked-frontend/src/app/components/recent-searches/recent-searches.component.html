@@ -1,49 +1,60 @@
-<h2>Twoje ostatnie wyszukiwania</h2>
+<section aria-labelledby="recent-searches-title">
+  <h2 id="recent-searches-title">Twoje ostatnie wyszukiwania</h2>
 
-@for (item of recentSearches(); track item.timestamp) {
-  <div
-    class="recent-search-card"
-    (click)="reuseSearch(item)"
-    (keydown.enter)="reuseSearch(item)"
-    tabindex="0"
-    role="button"
-  >
-    <div class="image-wrapper">
-      <img
-        src="https://primefaces.org/cdn/primeng/images/card-ng.jpg"
-        alt="{{ item.location || 'Nieznane' }}"
-      />
-    </div>
+  <div role="list">
+    @for (item of recentSearches(); track item.timestamp) {
+      <button
+        type="button"
+        class="search-item-card"
+        role="listitem"
+        (click)="reuseSearch(item)"
+        [attr.aria-label]="'Wyszukaj ponownie dla: ' + (item.location || 'Wszędzie')"
+      >
+        <div>
+          <img
+            src="https://primefaces.org/cdn/primeng/images/card-ng.jpg"
+            [alt]="''"
+            aria-hidden="true"
+            loading="lazy"
+          />
+        </div>
 
-    <div class="content-wrapper">
-      <span class="location-title">
-        {{ item.location || 'Wszędzie' }}
-      </span>
+        <div>
+          <span>
+            {{ item.location || 'Wszędzie' }}
+          </span>
 
-      <span class="details-text">
-        {{ item.dates ? (item.dates[0] | date: 'd MMM') : 'Kiedykolwiek' }}
-        @if (item.dates && item.dates[1]) {
-          - {{ item.dates[1] | date: 'd MMM' }}
-        }
-        ,
-
-        {{ item.guests }} osoby
-      </span>
-    </div>
+          <span>
+            <time [attr.datetime]="item.dates?.[0]">
+              {{ item.dates ? (item.dates[0] | date: 'd MMM') : 'Kiedykolwiek' }}
+            </time>
+            @if (item.dates && item.dates[1]) {
+              <span> - </span>
+              <time [attr.datetime]="item.dates[1]">
+                {{ item.dates[1] | date: 'd MMM' }}
+              </time>
+            }
+            <span aria-hidden="true"> • </span>
+            <span>{{ item.guests }} {{ item.guests === 1 ? 'osoba' : 'osoby' }}</span>
+          </span>
+        </div>
+      </button>
+    } @empty {
+      <p role="status">Brak ostatnich wyszukiwań.</p>
+    }
   </div>
-} @empty {
-  <p class="text-gray-500">Brak ostatnich wyszukiwań.</p>
-}
 
-@if (recentSearches().length > 0) {
-  <div class="mt-3">
-    <p-button
-      label="Wyczyść historię"
-      [outlined]="true"
-      size="small"
-      severity="secondary"
-      (onClick)="clear()"
-    >
-    </p-button>
-  </div>
-}
+  @if (recentSearches().length > 0) {
+    <footer>
+      <p-button
+        label="Wyczyść historię"
+        icon="pi pi-trash"
+        severity="secondary"
+        [text]="true"
+        (onClick)="clear()"
+        aria-label="Usuń wszystkie ostatnie wyszukiwania"
+      >
+      </p-button>
+    </footer>
+  }
+</section>

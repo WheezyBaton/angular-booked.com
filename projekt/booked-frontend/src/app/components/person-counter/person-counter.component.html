@@ -1,33 +1,43 @@
-<div class="person-counter-container flex flex-column gap-3 p-2">
-  <div class="counter-row flex justify-content-between align-items-center">
-    <span class="font-medium">Goście</span>
+<fieldset>
+  <legend>Wybór liczby osób i pokoi</legend>
+
+  <div>
+    <label for="guests-count">Goście</label>
     <p-inputNumber
+      inputId="guests-count"
       [ngModel]="guests()"
       (ngModelChange)="guests.set($event)"
       [showButtons]="true"
       buttonLayout="horizontal"
       [min]="1"
-      inputStyleClass="w-3rem text-center"
-      styleClass="w-auto"
+      ariaLabel="Liczba gości"
     >
-      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+      <ng-template pTemplate="incrementbuttonicon">
+        <i class="pi pi-plus" aria-hidden="true"></i>
+      </ng-template>
+      <ng-template pTemplate="decrementbuttonicon">
+        <i class="pi pi-minus" aria-hidden="true"></i>
+      </ng-template>
     </p-inputNumber>
   </div>
 
-  <div class="counter-row flex justify-content-between align-items-center">
-    <span class="font-medium">Pokoje</span>
+  <div>
+    <label for="rooms-count">Pokoje</label>
     <p-inputNumber
+      inputId="rooms-count"
       [ngModel]="rooms()"
       (ngModelChange)="rooms.set($event)"
       [showButtons]="true"
       buttonLayout="horizontal"
       [min]="1"
-      inputStyleClass="w-3rem text-center"
-      styleClass="w-auto"
+      ariaLabel="Liczba pokoi"
     >
-      <ng-template pTemplate="incrementbuttonicon"><span class="pi pi-plus"></span></ng-template>
-      <ng-template pTemplate="decrementbuttonicon"><span class="pi pi-minus"></span></ng-template>
+      <ng-template pTemplate="incrementbuttonicon">
+        <i class="pi pi-plus" aria-hidden="true"></i>
+      </ng-template>
+      <ng-template pTemplate="decrementbuttonicon">
+        <i class="pi pi-minus" aria-hidden="true"></i>
+      </ng-template>
     </p-inputNumber>
   </div>
-</div>
+</fieldset>

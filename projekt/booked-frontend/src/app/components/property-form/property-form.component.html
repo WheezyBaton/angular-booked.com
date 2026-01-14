@@ -1,45 +1,55 @@
 <p-toast></p-toast>
 
-<div class="flex justify-content-center min-h-screen bg-gray-50 p-4">
-  <div class="w-full md:w-10 lg:w-8">
-    <p-card [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
-      @if (propertyResource.isLoading()) {
-        <div class="p-5 text-center">
-          <i class="pi pi-spin pi-spinner text-4xl text-primary"></i>
-          <p class="mt-2 text-gray-500">Ładowanie danych obiektu...</p>
-        </div>
-      } @else if (propertyResource.error()) {
-        <div class="p-4 text-center text-red-500">Nie udało się załadować danych obiektu.</div>
-      } @else {
-        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
-          <h3 class="m-0 text-primary">Informacje podstawowe</h3>
+<div>
+  <p-card [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
+    @if (propertyResource.isLoading()) {
+      <div role="status" aria-live="polite">
+        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        <p>Ładowanie danych obiektu...</p>
+      </div>
+
+    } @else if (propertyResource.error()) {
+      <div role="alert">
+        <p-message severity="error" text="Nie udało się załadować danych obiektu."></p-message>
+      </div>
+
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <section aria-labelledby="basic-info-title">
+          <h3 id="basic-info-title">Informacje podstawowe</h3>
           <app-property-basic-info
             [form]="form"
             [amenitiesOptions]="amenitiesResource.value() || []"
             [loadingAmenities]="amenitiesResource.isLoading()"
           ></app-property-basic-info>
+        </section>
 
-          <p-divider></p-divider>
+        <p-divider></p-divider>
 
-          <h3 class="m-0 text-primary">Galeria zdjęć</h3>
-          <div class="surface-ground p-3 border-round">
-            <app-image-upload [(images)]="uploadedPhotoUrls"></app-image-upload>
-          </div>
+        <section aria-labelledby="gallery-title">
+          <h3 id="gallery-title">Galeria zdjęć</h3>
+          <app-image-upload [(images)]="uploadedPhotoUrls"></app-image-upload>
+        </section>
 
-          <p-divider></p-divider>
+        <p-divider></p-divider>
 
-          <div class="flex justify-content-between align-items-center">
-            <h3 class="m-0 text-primary">Pokoje</h3>
+        <section aria-labelledby="rooms-title">
+          <div>
+            <h3 id="rooms-title">Pokoje</h3>
             <p-button
+              type="button"
               label="Dodaj pokój"
               icon="pi pi-plus"
-              size="small"
-              [outlined]="true"
               (onClick)="addRoom()"
+              aria-controls="rooms-list"
             ></p-button>
           </div>
 
-          <div class="flex flex-column gap-3">
+          <div
+            id="rooms-list"
+            role="region"
+            [attr.aria-label]="'Lista pokoi: ' + roomsArray.length"
+          >
             @for (roomGroup of roomsArray.controls; track $index) {
               <app-property-room-item
                 [form]="$any(roomGroup)"
@@ -47,25 +57,33 @@
                 (remove)="removeRoom($index)"
               ></app-property-room-item>
             } @empty {
-              <div class="text-center p-3 text-gray-500">
-                Brak dodanych pokoi. Kliknij "Dodaj pokój".
+              <div role="status">
+                <p>Brak dodanych pokoi. Kliknij "Dodaj pokój", aby rozpocząć.</p>
               </div>
             }
           </div>
+        </section>
 
-          <p-divider></p-divider>
+        <p-divider></p-divider>
 
-          <div class="flex justify-content-end gap-2">
-            <p-button label="Anuluj" severity="secondary" [routerLink]="['/']"></p-button>
-            <p-button
-              [label]="isEditMode() ? 'Zapisz zmiany' : 'Dodaj obiekt'"
-              icon="pi pi-check"
-              type="submit"
-              [loading]="isSaving()"
-            ></p-button>
-          </div>
-        </form>
-      }
-    </p-card>
-  </div>
+        <footer>
+          <p-button
+            type="button"
+            label="Anuluj"
+            severity="secondary"
+            [outlined]="true"
+            [routerLink]="['/']"
+          ></p-button>
+
+          <p-button
+            type="submit"
+            [label]="isEditMode() ? 'Zapisz zmiany' : 'Dodaj obiekt'"
+            icon="pi pi-check"
+            [loading]="isSaving()"
+            [disabled]="form.invalid || isSaving()"
+          ></p-button>
+        </footer>
+      </form>
+    }
+  </p-card>
 </div>

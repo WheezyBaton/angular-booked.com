@@ -2,6 +2,7 @@ import { Component, inject, resource, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
+import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
 import { MyBookingsListComponent } from '../../components/my-bookings-list/my-bookings-list.component';
@@ -13,6 +14,7 @@ import { ReviewFormComponent } from '../../components/review-form/review-form.co
   imports: [
     ToastModule,
     ConfirmDialogModule,
+    MessageModule,
     MyBookingsListComponent,
     ReportFormComponent,
     ReviewFormComponent,

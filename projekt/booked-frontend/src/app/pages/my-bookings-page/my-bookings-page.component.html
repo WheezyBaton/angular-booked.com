@@ -1,12 +1,20 @@
 <p-toast></p-toast>
 <p-confirmDialog></p-confirmDialog>
 
-<div class="flex justify-content-center min-h-screen bg-gray-50 p-4">
-  <div class="w-full xl:w-9">
-    <div class="mb-4">
-      <h2 class="text-3xl font-bold text-900 m-0">Moje Rezerwacje</h2>
-      <p class="text-gray-600 mt-2">Historia i status Twoich pobytów</p>
-    </div>
+<main>
+  <section aria-labelledby="bookings-title">
+    <header>
+      <h2 id="bookings-title">Moje Rezerwacje</h2>
+      <p>Historia i status Twoich pobytów</p>
+    </header>
+
+    @if (bookingsResource.error()) {
+      <p-message
+        severity="error"
+        text="Nie udało się załadować Twoich rezerwacji. Spróbuj odświeżyć stronę."
+      >
+      </p-message>
+    }
 
     <app-my-bookings-list
       [bookings]="bookingsResource.value() || []"
@@ -15,8 +23,8 @@
       (report)="handleReport($event)"
       (review)="handleReview($event)"
     ></app-my-bookings-list>
-  </div>
-</div>
+  </section>
+</main>
 
 <app-report-form
   [(visible)]="isReportDialogVisible"

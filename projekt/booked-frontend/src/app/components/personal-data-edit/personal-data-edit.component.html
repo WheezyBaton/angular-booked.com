@@ -1,12 +1,8 @@
-<form
-  #form="ngForm"
-  (ngSubmit)="onSubmit(form)"
-  class="flex flex-column gap-3 p-3 border-1 border-gray-200 border-round surface-0"
->
-  <h3 class="m-0 mb-3 text-lg font-medium text-900">Edycja danych osobowych</h3>
+<form #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate>
+  <h3>Edycja danych osobowych</h3>
 
-  <div class="flex flex-column gap-2">
-    <label for="firstName" class="font-medium text-color">Imię</label>
+  <div>
+    <label for="firstName">Imię</label>
     <input
       pInputText
       id="firstName"
@@ -14,18 +10,20 @@
       [(ngModel)]="firstName"
       required
       minlength="2"
+      autocomplete="given-name"
       #firstNameModel="ngModel"
-      class="w-full"
-      [class.ng-invalid]="firstNameModel.invalid && firstNameModel.touched"
-      [class.ng-dirty]="firstNameModel.touched"
+      [attr.aria-describedby]="
+        firstNameModel.invalid && firstNameModel.touched ? 'firstName-error' : null
+      "
+      [attr.aria-invalid]="firstNameModel.invalid && firstNameModel.touched"
     />
     @if (firstNameModel.invalid && firstNameModel.touched) {
-      <small class="text-red-500">Imię jest wymagane (min. 2 znaki).</small>
+      <small id="firstName-error">Imię jest wymagane (min. 2 znaki).</small>
     }
   </div>
 
-  <div class="flex flex-column gap-2">
-    <label for="lastName" class="font-medium text-color">Nazwisko</label>
+  <div>
+    <label for="lastName">Nazwisko</label>
     <input
       pInputText
       id="lastName"
@@ -33,49 +31,52 @@
       [(ngModel)]="lastName"
       required
       minlength="2"
+      autocomplete="family-name"
       #lastNameModel="ngModel"
-      class="w-full"
-      [class.ng-invalid]="lastNameModel.invalid && lastNameModel.touched"
+      [attr.aria-describedby]="
+        lastNameModel.invalid && lastNameModel.touched ? 'lastName-error' : null
+      "
+      [attr.aria-invalid]="lastNameModel.invalid && lastNameModel.touched"
     />
     @if (lastNameModel.invalid && lastNameModel.touched) {
-      <small class="text-red-500">Nazwisko jest wymagane (min. 2 znaki).</small>
+      <small id="lastName-error">Nazwisko jest wymagane (min. 2 znaki).</small>
     }
   </div>
 
-  <div class="flex flex-column gap-2">
-    <label for="email" class="font-medium text-color">Email</label>
+  <div>
+    <label for="email">Email</label>
     <input
       pInputText
+      type="email"
       id="email"
       name="email"
       [(ngModel)]="email"
       required
       email
+      autocomplete="email"
       #emailModel="ngModel"
-      class="w-full"
-      [class.ng-invalid]="emailModel.invalid && emailModel.touched"
+      [attr.aria-describedby]="emailModel.invalid && emailModel.touched ? 'email-error' : null"
+      [attr.aria-invalid]="emailModel.invalid && emailModel.touched"
     />
     @if (emailModel.invalid && emailModel.touched) {
-      <small class="text-red-500">Podaj poprawny adres email.</small>
+      <small id="email-error">Podaj poprawny adres email.</small>
     }
   </div>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!" styleClass="w-full block"></p-message>
+    <p-message severity="error" [text]="errorMessage()!"></p-message>
   }
 
-  <div class="flex justify-content-end gap-2 mt-2">
-    <p-button
-      label="Anuluj"
-      icon="pi pi-times"
-      [text]="true"
-      severity="secondary"
-      (onClick)="onCancel()"
-      type="button"
-    >
-    </p-button>
+  <div role="group" aria-label="Akcje formularza">
+    <p-button label="Anuluj" icon="pi pi-times" (onClick)="onCancel()" type="button"> </p-button>
 
-    <p-button label="Zapisz zmiany" icon="pi pi-check" type="submit" [loading]="isSaving()">
+    <p-button
+      label="Zapisz zmiany"
+      icon="pi pi-check"
+      type="submit"
+      [loading]="isSaving()"
+      [disabled]="form.invalid || isSaving()"
+    >
     </p-button>
   </div>
 </form>

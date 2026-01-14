@@ -1,20 +1,20 @@
-<div class="gallery-wrapper">
+<section aria-label="Galeria zdjęć">
   <p-galleria
     [value]="images()"
     [responsiveOptions]="responsiveOptions"
-    [containerStyle]="{ 'max-width': '100%' }"
     [numVisible]="5"
+    [circular]="true"
     [showItemNavigators]="true"
     [showThumbnails]="true"
   >
     <ng-template pTemplate="item" let-item>
-      <img [src]="item.itemImageSrc" [alt]="item.alt" class="gallery-main-image" />
+      <img [src]="item.itemImageSrc" [alt]="item.alt" />
     </ng-template>
 
     <ng-template pTemplate="thumbnail" let-item>
-      <div class="thumbnail-wrapper">
-        <img [src]="item.thumbnailImageSrc" [alt]="item.alt" class="gallery-thumbnail" />
+      <div>
+        <img [src]="item.thumbnailImageSrc" [alt]="'Miniatura: ' + item.alt" loading="lazy" />
       </div>
     </ng-template>
   </p-galleria>
-</div>
+</section>

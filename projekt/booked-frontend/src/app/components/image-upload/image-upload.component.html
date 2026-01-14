@@ -1,6 +1,6 @@
 <p-toast></p-toast>
 
-<div class="flex flex-column gap-3">
+<div>
   <p-fileUpload
     #fileUpload
     mode="advanced"
@@ -16,43 +16,38 @@
   >
     <ng-template pTemplate="content">
       <div
-        class="flex align-items-center justify-content-center flex-column py-5 cursor-pointer"
         (click)="fileUpload.choose()"
         (keydown.enter)="fileUpload.choose()"
+        (keydown.space)="fileUpload.choose()"
         tabindex="0"
         role="button"
+        aria-label="Wybierz pliki do wgrania"
       >
-        <i class="pi pi-cloud-upload text-6xl text-gray-400"></i>
-        <p class="mt-3 mb-0 text-gray-600 font-medium">
-          Przeciągnij zdjęcia tutaj lub kliknij, aby wybrać.
-        </p>
+        <i class="pi pi-cloud-upload"></i>
+        <p>Przeciągnij zdjęcia tutaj lub kliknij, aby wybrać.</p>
       </div>
     </ng-template>
   </p-fileUpload>
 
   @if (images().length > 0) {
-    <div class="flex flex-wrap gap-3 mt-2">
+    <ul>
       @for (imgName of images(); track $index) {
-        <div class="image-card relative border-round overflow-hidden shadow-2 surface-card">
-          <img
-            [src]="getImageUrl(imgName)"
-            class="w-full h-full object-cover block"
-            [alt]="imgName"
-          />
+        <li>
+          <img [src]="getImageUrl(imgName)" [alt]="imgName" loading="lazy" />
 
-          <div class="overlay flex align-items-center justify-content-center">
+          <div>
             <button
-              pButton
-              icon="pi pi-trash"
-              class="p-button-rounded p-button-danger"
-              (click)="removeImage($index)"
               type="button"
+              pButton
+              (click)="removeImage($index)"
               pTooltip="Usuń zdjęcie"
               aria-label="Usuń zdjęcie"
-            ></button>
+            >
+              <i class="pi pi-trash"></i>
+            </button>
           </div>
-        </div>
+        </li>
       }
-    </div>
+    </ul>
   }
 </div>

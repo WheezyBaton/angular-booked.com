@@ -1,1 +1,56 @@
-<p>footer works!</p>
+<footer>
+  <section>
+    <div>
+      <h3>Booked.com</h3>
+      <p>
+        Twój zaufany partner w podróży. Znajdź i zarezerwuj idealne miejsce na nocleg w kilka minut.
+      </p>
+    </div>
+
+    <nav aria-label="Nawigacja w stopce">
+      <div>
+        <h4>Podróżuj z nami</h4>
+        <ul>
+          <li><a routerLink="/search">Wyszukaj nocleg</a></li>
+          <li><a routerLink="/promotions">Promocje</a></li>
+          <li><a routerLink="/cities">Odkryj miasta</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Dla Właścicieli</h4>
+        <ul>
+          <li><a routerLink="/share-property">Dodaj swój obiekt</a></li>
+          <li><a routerLink="/owner-help">Centrum pomocy dla gospodarzy</a></li>
+          <li><a routerLink="/regulations">Regulamin współpracy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Pomoc i kontakt</h4>
+        <ul>
+          <li><a routerLink="/faq">Często zadawane pytania</a></li>
+          <li><a routerLink="/contact">Centrum obsługi klienta</a></li>
+          <li><a routerLink="/privacy">Polityka prywatności</a></li>
+        </ul>
+      </div>
+    </nav>
+  </section>
+
+  <hr aria-hidden="true" />
+
+  <section>
+    <div>
+      <span>Śledź nas:</span>
+      <nav aria-label="Media społecznościowe">
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+      </nav>
+    </div>
+
+    <div>
+      <p>&copy; {{ currentYear }} Booked.com. Wszelkie prawa zastrzeżone.</p>
+    </div>
+  </section>
+</footer>
