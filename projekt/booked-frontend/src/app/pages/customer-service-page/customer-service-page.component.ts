@@ -17,7 +17,6 @@ import { PropertyVerificationTableComponent } from '../../components/property-ve
     ReportsTableComponent,
     PropertyVerificationTableComponent,
   ],
-  providers: [ConfirmationService],
   templateUrl: './customer-service-page.component.html',
 })
 export class CustomerServicePageComponent {

@@ -23,7 +23,6 @@ import { BookingSuccessComponent } from './../booking-success/booking-success.co
     BookingPaymentComponent,
     BookingSuccessComponent,
   ],
-  providers: [DatePipe],
   templateUrl: './booking-process.component.html',
   styleUrl: './booking-process.component.scss',
 })

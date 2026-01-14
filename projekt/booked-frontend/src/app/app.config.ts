@@ -7,8 +7,8 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { registerLocaleData } from '@angular/common';
 import localePl from '@angular/common/locales/pl';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
-import { MessageService } from 'primeng/api';
-
+import { MessageService, ConfirmationService } from 'primeng/api';
+import { DatePipe } from '@angular/common';
 import { routes } from './app.routes';
 
 registerLocaleData(localePl);
@@ -25,5 +25,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(routes, withComponentInputBinding()),
     MessageService,
+    ConfirmationService,
+    DatePipe,
   ],
 };

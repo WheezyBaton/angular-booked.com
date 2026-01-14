@@ -11,7 +11,6 @@ import { BannedUsersListComponent } from '../../components/banned-users-list/ban
 @Component({
   selector: 'app-banned-users-page',
   imports: [ToastModule, ConfirmDialogModule, BannedUsersListComponent, MessageModule],
-  providers: [ConfirmationService],
   templateUrl: './banned-users-page.component.html',
   styleUrl: './banned-users-page.component.scss',
 })

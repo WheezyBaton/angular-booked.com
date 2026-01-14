@@ -11,7 +11,6 @@ import { Router, Params } from '@angular/router';
 @Component({
   selector: 'app-recent-searches',
   imports: [ButtonModule, DatePipe],
-  providers: [DatePipe],
   templateUrl: './recent-searches.component.html',
   styleUrl: './recent-searches.component.scss',
 })

@@ -17,7 +17,6 @@ import { ReviewFormComponent } from '../../components/review-form/review-form.co
     ReportFormComponent,
     ReviewFormComponent,
   ],
-  providers: [ConfirmationService],
   templateUrl: './my-bookings-page.component.html',
 })
 export class MyBookingsPageComponent {

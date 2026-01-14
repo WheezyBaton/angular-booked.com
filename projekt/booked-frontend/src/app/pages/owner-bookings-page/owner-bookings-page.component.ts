@@ -25,7 +25,6 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
     OwnerPropertyReviewsComponent,
     ReportFormComponent,
   ],
-  providers: [ConfirmationService],
   templateUrl: './owner-bookings-page.component.html',
 })
 export class OwnerBookingsPageComponent {

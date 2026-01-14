@@ -15,7 +15,6 @@ import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-search-bar',
-  providers: [DatePipe],
   imports: [
     FormsModule,
     DatePicker,
