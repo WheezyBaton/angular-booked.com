@@ -1,4 +1,12 @@
-import { Component, inject, resource, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  resource,
+  signal,
+  ChangeDetectionStrategy,
+  ResourceRef,
+  WritableSignal,
+} from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { AccordionModule } from 'primeng/accordion';
@@ -9,6 +17,7 @@ import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
 import { PropertyService } from '../../services/property/property.service';
 import { ReviewDto } from '../../interfaces/dtos/review-dto';
+import { OwnerBookingResponse } from '../../interfaces/dtos/owner-booking-response';
 import { OwnerBookingsTableComponent } from '../../components/owner-bookings-table/owner-bookings-table.component';
 import { OwnerPropertyReviewsComponent } from '../../components/owner-property-reviews/owner-property-reviews.component';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
@@ -26,42 +35,46 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
     ReportFormComponent,
   ],
   templateUrl: './owner-bookings-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerBookingsPageComponent {
-  private bookingService = inject(BookingService);
-  private propertyService = inject(PropertyService);
-  private messageService = inject(MessageService);
-  private confirmationService = inject(ConfirmationService);
+  private readonly bookingService: BookingService = inject(BookingService);
+  private readonly propertyService: PropertyService = inject(PropertyService);
+  private readonly messageService: MessageService = inject(MessageService);
+  private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
 
-  bookingsResource = resource({
-    loader: () => firstValueFrom(this.bookingService.getOwnerBookings()),
+  public readonly bookingsResource: ResourceRef<OwnerBookingResponse[] | undefined> = resource({
+    loader: async (): Promise<OwnerBookingResponse[]> =>
+      await firstValueFrom(this.bookingService.getOwnerBookings()),
   });
 
-  reviewsCache = signal<Record<number, ReviewDto[]>>({});
-  reviewsVisible = signal<Set<number>>(new Set());
-  reviewsLoading = signal<Set<number>>(new Set());
+  public readonly reviewsCache: WritableSignal<Record<number, ReviewDto[] | undefined>> = signal(
+    {},
+  );
+  public readonly reviewsVisible: WritableSignal<Set<number>> = signal(new Set<number>());
+  public readonly reviewsLoading: WritableSignal<Set<number>> = signal(new Set<number>());
 
-  isReportDialogVisible = signal(false);
-  reportBookingId = signal<number | null>(null);
+  public readonly isReportDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly reportBookingId: WritableSignal<number | null> = signal<number | null>(null);
 
-  handleReload() {
+  public handleReload(): void {
     this.bookingsResource.reload();
   }
 
-  handleReport(bookingId: number) {
+  public handleReport(bookingId: number): void {
     this.reportBookingId.set(bookingId);
     this.isReportDialogVisible.set(true);
   }
 
-  handleConfirm(bookingId: number) {
+  public handleConfirm(bookingId: number): void {
     this.confirmAction(bookingId, 'CONFIRM');
   }
 
-  handleComplete(bookingId: number) {
+  public handleComplete(bookingId: number): void {
     this.confirmAction(bookingId, 'COMPLETE');
   }
 
-  private confirmAction(bookingId: number, type: 'CONFIRM' | 'COMPLETE') {
+  private confirmAction(bookingId: number, type: 'CONFIRM' | 'COMPLETE'): void {
     const messages = {
       CONFIRM: {
         header: 'Potwierdzenie',
@@ -81,9 +94,9 @@ export class OwnerBookingsPageComponent {
       header: config.header,
       message: config.message,
       icon: 'pi pi-info-circle',
-      accept: () => {
+      accept: (): void => {
         config.action().subscribe({
-          next: () => {
+          next: (): void => {
             this.messageService.add({
               severity: 'success',
               summary: 'Sukces',
@@ -91,25 +104,27 @@ export class OwnerBookingsPageComponent {
             });
             this.bookingsResource.reload();
           },
-          error: () =>
+          error: (): void => {
             this.messageService.add({
               severity: 'error',
               summary: 'Błąd',
               detail: 'Operacja nieudana.',
-            }),
+            });
+          },
         });
       },
     });
   }
 
-  toggleReviews(propertyId: number) {
-    const visibleSet = new Set(this.reviewsVisible());
+  public toggleReviews(propertyId: number): void {
+    const visibleSet: Set<number> = new Set<number>(this.reviewsVisible());
 
     if (visibleSet.has(propertyId)) {
       visibleSet.delete(propertyId);
     } else {
       visibleSet.add(propertyId);
-      if (!this.reviewsCache()[propertyId]) {
+      const cacheValue = this.reviewsCache()[propertyId];
+      if (!cacheValue) {
         this.loadReviews(propertyId);
       }
     }
@@ -117,31 +132,37 @@ export class OwnerBookingsPageComponent {
     this.reviewsVisible.set(visibleSet);
   }
 
-  private loadReviews(propertyId: number) {
-    this.reviewsLoading.update((s) => {
-      const n = new Set(s);
+  private loadReviews(propertyId: number): void {
+    this.reviewsLoading.update((s: Set<number>): Set<number> => {
+      const n: Set<number> = new Set<number>(s);
       n.add(propertyId);
+
       return n;
     });
 
     this.propertyService.getReviews(propertyId).subscribe({
-      next: (reviews) => {
-        this.reviewsCache.update((cache) => ({ ...cache, [propertyId]: reviews }));
-        this.reviewsLoading.update((s) => {
-          const n = new Set(s);
+      next: (reviews: ReviewDto[]): void => {
+        this.reviewsCache.update((cache: Record<number, ReviewDto[] | undefined>) => ({
+          ...cache,
+          [propertyId]: reviews,
+        }));
+        this.reviewsLoading.update((s: Set<number>): Set<number> => {
+          const n: Set<number> = new Set<number>(s);
           n.delete(propertyId);
+
           return n;
         });
       },
-      error: () => {
+      error: (): void => {
         this.messageService.add({
           severity: 'error',
           summary: 'Błąd',
           detail: 'Nie udało się pobrać opinii.',
         });
-        this.reviewsLoading.update((s) => {
-          const n = new Set(s);
+        this.reviewsLoading.update((s: Set<number>): Set<number> => {
+          const n: Set<number> = new Set<number>(s);
           n.delete(propertyId);
+
           return n;
         });
       },

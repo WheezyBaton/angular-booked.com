@@ -9,9 +9,9 @@ import { ReportResponse } from '../../interfaces/dtos/report-response';
   providedIn: 'root',
 })
 export class ReportService {
-  private http = inject(HttpClient);
+  private readonly http: HttpClient = inject(HttpClient);
 
-  createReport(data: ReportRequest): Observable<ReportResponse> {
-    return this.http.post<ReportResponse>(environment.url + `/reports`, data);
+  public createReport(data: ReportRequest): Observable<ReportResponse> {
+    return this.http.post<ReportResponse>(`${environment.url}/reports`, data);
   }
 }

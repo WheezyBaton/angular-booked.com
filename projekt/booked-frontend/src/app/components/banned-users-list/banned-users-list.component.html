@@ -2,7 +2,7 @@
   <div>
     <div>
       <p-iconfield>
-        <i class="pi pi-search"></i>
+        <p-inputicon class="pi pi-search"></p-inputicon>
         <input
           type="text"
           pInputText
@@ -14,7 +14,7 @@
       </p-iconfield>
 
       <fieldset>
-        <legend>Rola:</legend>
+        <legend>Filtrowanie ról</legend>
         <div>
           <p-checkbox
             [binary]="true"
@@ -61,28 +61,33 @@
         <td>{{ user.firstName }} {{ user.lastName }}</td>
         <td>{{ user.email }}</td>
         <td>
-          <p-tag [value]="user.role"></p-tag>
+          <p-tag [value]="user.role" [severity]="user.role | severity: 'role'"></p-tag>
         </td>
         <td>
           <p-button
             label="Odbanuj"
             icon="pi pi-lock-open"
             pTooltip="Przywróć dostęp użytkownikowi"
+            tooltipPosition="left"
             (onClick)="unbanAction.emit(user)"
-          >
-          </p-button>
+          ></p-button>
         </td>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="emptymessage">
       <tr>
-        <td colspan="5">
+        <td>
           @if (!isLoading()) {
-            <i class="pi pi-check-circle"></i>
-            Brak zbanowanych użytkowników spełniających kryteria.
+            <div>
+              <i></i>
+              <span>Brak zbanowanych użytkowników spełniających kryteria.</span>
+            </div>
           } @else {
-            Ładowanie danych...
+            <div>
+              <i class="pi pi-spin pi-spinner"></i>
+              <span>Ładowanie danych...</span>
+            </div>
           }
         </td>
       </tr>

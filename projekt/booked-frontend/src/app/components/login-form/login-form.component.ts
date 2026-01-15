@@ -1,13 +1,30 @@
-import { Component, inject, output, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+  FormGroup,
+  FormControl,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
 import { MessageModule } from 'primeng/message';
+import { MessageService } from 'primeng/api';
 import { AuthService } from '../../services/auth/auth.service';
 import { LoginRequest } from '../../interfaces/dtos/login-request';
-import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-login-form',
@@ -21,25 +38,36 @@ import { MessageService } from 'primeng/api';
   ],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginFormComponent {
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
-  private messageService = inject(MessageService);
+  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly authService: AuthService = inject(AuthService);
+  private readonly messageService: MessageService = inject(MessageService);
 
-  success = output<void>();
+  public readonly success: OutputEmitterRef<void> = output<void>();
 
-  isLoading = signal(false);
-  errorMessage = signal<string | null>(null);
+  public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  form = this.fb.nonNullable.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required],
+  public readonly form: FormGroup<{
+    email: FormControl<string>;
+    password: FormControl<string>;
+  }> = this.fb.nonNullable.group({
+    email: [
+      '',
+      [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.email(c),
+      ],
+    ],
+    password: ['', [(c: AbstractControl): ValidationErrors | null => Validators.required(c)]],
   });
 
-  onSubmit() {
+  public onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+
       return;
     }
 
@@ -49,7 +77,7 @@ export class LoginFormComponent {
     const request: LoginRequest = this.form.getRawValue();
 
     this.authService.login(request).subscribe({
-      next: () => {
+      next: (): void => {
         this.messageService.add({
           severity: 'success',
           summary: 'Witaj!',
@@ -58,7 +86,7 @@ export class LoginFormComponent {
         this.success.emit();
         this.isLoading.set(false);
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse): void => {
         this.isLoading.set(false);
         if (err.status === 401 || err.status === 403) {
           this.errorMessage.set('Nieprawidłowy email lub hasło.');

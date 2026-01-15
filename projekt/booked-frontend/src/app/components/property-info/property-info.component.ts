@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy, InputSignal } from '@angular/core';
 import { PropertyDto } from '../../interfaces/dtos/property-dto';
 
 @Component({
@@ -6,7 +6,8 @@ import { PropertyDto } from '../../interfaces/dtos/property-dto';
   imports: [],
   templateUrl: './property-info.component.html',
   styleUrl: './property-info.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyInfoComponent {
-  property = input.required<PropertyDto>();
+  public readonly property: InputSignal<PropertyDto> = input.required<PropertyDto>();
 }

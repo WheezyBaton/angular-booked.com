@@ -1,17 +1,27 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  computed,
+  OnInit,
+  ChangeDetectionStrategy,
+  WritableSignal,
+  Signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DatePicker } from 'primeng/datepicker';
-import { AutoCompleteModule } from 'primeng/autocomplete';
-import { AutoCompleteEvent } from '../../interfaces/auto-complete-event';
-import { PersonCounterComponent } from './../person-counter/person-counter.component';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { SearchHistoryService } from '../../services/search-history/search-history.service';
-import { SearchState } from '../../interfaces/search-state';
-import { SearchService } from '../../services/search/search.service';
-import { PropertyService } from '../../services/property/property.service';
 import { DatePipe } from '@angular/common';
 import { Router, Params } from '@angular/router';
+import { DatePicker } from 'primeng/datepicker';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+
+import { AutoCompleteEvent } from '../../interfaces/auto-complete-event';
+import { SearchState } from '../../interfaces/search-state';
+import { PersonCounterComponent } from './../person-counter/person-counter.component';
+import { SearchHistoryService } from '../../services/search-history/search-history.service';
+import { SearchService } from '../../services/search/search.service';
+import { PropertyService } from '../../services/property/property.service';
 
 @Component({
   selector: 'app-search-bar',
@@ -25,52 +35,58 @@ import { Router, Params } from '@angular/router';
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [DatePipe],
 })
 export class SearchBarComponent implements OnInit {
-  private searchHistoryService = inject(SearchHistoryService);
-  private searchService = inject(SearchService);
-  private propertyService = inject(PropertyService);
-  private router = inject(Router);
-  private datePipe = inject(DatePipe);
+  private readonly searchHistoryService: SearchHistoryService = inject(SearchHistoryService);
+  private readonly searchService: SearchService = inject(SearchService);
+  private readonly propertyService: PropertyService = inject(PropertyService);
+  private readonly router: Router = inject(Router);
+  private readonly datePipe: DatePipe = inject(DatePipe);
 
-  minDate: Date = new Date();
+  public readonly minDate: Date = new Date();
 
-  rangeDates = signal<Date[] | null>(null);
-  items = signal<string[]>([]);
+  public readonly rangeDates: WritableSignal<Date[] | null> = signal<Date[] | null>(null);
+  public readonly items: WritableSignal<string[]> = signal<string[]>([]);
   private availableCities: string[] = [];
 
-  locationValue = signal<string | undefined>(undefined);
-  guests = signal(2);
-  rooms = signal(1);
-  isPersonCounterVisible = signal(false);
+  public readonly locationValue: WritableSignal<string | undefined> = signal<string | undefined>(
+    undefined,
+  );
+  public readonly guests: WritableSignal<number> = signal<number>(2);
+  public readonly rooms: WritableSignal<number> = signal<number>(1);
+  public readonly isPersonCounterVisible: WritableSignal<boolean> = signal<boolean>(false);
 
-  guestsSummary = computed(() => {
+  public readonly guestsSummary: Signal<string> = computed((): string => {
     return `${this.guests()} gości, ${this.rooms()} pokój`;
   });
 
-  ngOnInit() {
+  public ngOnInit(): void {
     this.propertyService.getCities().subscribe({
-      next: (cities) => {
+      next: (cities: string[]): void => {
         this.availableCities = cities;
       },
-      error: (err) => console.error('Nie udało się pobrać listy miast', err),
+      error: (err: unknown): void => console.error('Nie udało się pobrać listy miast', err),
     });
   }
 
-  togglePersonCounter() {
-    this.isPersonCounterVisible.update((v) => !v);
+  public togglePersonCounter(): void {
+    this.isPersonCounterVisible.update((v: boolean): boolean => !v);
   }
 
-  search(event: AutoCompleteEvent) {
-    const query = event.query.toLowerCase();
-    const filtered = this.availableCities.filter((city) => city.toLowerCase().includes(query));
+  public search(event: AutoCompleteEvent): void {
+    const query: string = event.query.toLowerCase();
+    const filtered: string[] = this.availableCities.filter((city: string): boolean =>
+      city.toLowerCase().includes(query),
+    );
     this.items.set(filtered);
   }
 
-  submitSearch() {
-    const dates = this.rangeDates();
-    const loc = this.locationValue();
-    const locationStr = typeof loc === 'string' ? loc : undefined;
+  public submitSearch(): void {
+    const dates: Date[] | null = this.rangeDates();
+    const loc: string | undefined = this.locationValue();
+    const locationStr: string | undefined = typeof loc === 'string' ? loc : undefined;
 
     const searchState: SearchState = {
       location: locationStr,
@@ -97,6 +113,6 @@ export class SearchBarComponent implements OnInit {
       queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
     }
 
-    this.router.navigate(['/properties'], { queryParams });
+    void this.router.navigate(['/properties'], { queryParams });
   }
 }

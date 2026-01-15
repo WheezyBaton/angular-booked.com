@@ -8,12 +8,25 @@
     [showThumbnails]="true"
   >
     <ng-template pTemplate="item" let-item>
-      <img [src]="item.itemImageSrc" [alt]="item.alt" />
+      <img
+        [ngSrc]="item.itemImageSrc"
+        [alt]="item.alt"
+        width="800"
+        height="600"
+        priority
+        style="width: 100%; display: block"
+      />
     </ng-template>
 
     <ng-template pTemplate="thumbnail" let-item>
       <div>
-        <img [src]="item.thumbnailImageSrc" [alt]="'Miniatura: ' + item.alt" loading="lazy" />
+        <img
+          [ngSrc]="item.thumbnailImageSrc"
+          [alt]="'Miniatura: ' + item.alt"
+          width="150"
+          height="100"
+          style="display: block"
+        />
       </div>
     </ng-template>
   </p-galleria>

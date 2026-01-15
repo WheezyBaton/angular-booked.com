@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -10,11 +17,12 @@ import { ReviewDto } from '../../interfaces/dtos/review-dto';
   imports: [ButtonModule, RatingModule, FormsModule, DatePipe],
   templateUrl: './owner-property-reviews.component.html',
   styleUrl: './owner-property-reviews.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerPropertyReviewsComponent {
-  reviews = input<ReviewDto[]>([]);
-  isVisible = input(false);
-  isLoading = input(false);
+  public readonly reviews: InputSignal<ReviewDto[]> = input<ReviewDto[]>([]);
+  public readonly isVisible: InputSignal<boolean> = input<boolean>(false);
+  public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
 
-  toggleVisibility = output<void>();
+  public readonly toggleVisibility: OutputEmitterRef<void> = output<void>();
 }

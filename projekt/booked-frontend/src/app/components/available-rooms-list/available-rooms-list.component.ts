@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { Room } from '../../interfaces/room';
 
@@ -7,8 +14,9 @@ import { Room } from '../../interfaces/room';
   imports: [CurrencyPipe],
   templateUrl: './available-rooms-list.component.html',
   styleUrl: './available-rooms-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvailableRoomsListComponent {
-  rooms = input<Room[]>([]);
-  book = output<Room>();
+  public readonly rooms: InputSignal<Room[]> = input<Room[]>([]);
+  public readonly book: OutputEmitterRef<Room> = output<Room>();
 }

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy, WritableSignal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import {
@@ -13,22 +13,27 @@ import { Router, Params } from '@angular/router';
   imports: [ButtonModule, DatePipe],
   templateUrl: './recent-searches.component.html',
   styleUrl: './recent-searches.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RecentSearchesComponent {
-  private searchHistoryService = inject(SearchHistoryService);
-  private searchService = inject(SearchService);
-  private router = inject(Router);
-  private datePipe = inject(DatePipe);
+  private readonly searchHistoryService: SearchHistoryService = inject(SearchHistoryService);
+  private readonly searchService: SearchService = inject(SearchService);
+  private readonly router: Router = inject(Router);
+  private readonly datePipe: DatePipe = inject(DatePipe);
 
-  recentSearches = signal<SearchHistoryItem[]>(this.searchHistoryService.getHistory());
+  public readonly recentSearches: WritableSignal<SearchHistoryItem[]> = signal<SearchHistoryItem[]>(
+    this.searchHistoryService.getHistory(),
+  );
 
-  clear() {
+  public clear(): void {
     this.searchHistoryService.clearHistory();
     this.recentSearches.set([]);
   }
 
-  reuseSearch(item: SearchHistoryItem) {
-    const dates = item.dates ? item.dates.map((d) => new Date(d)) : undefined;
+  public reuseSearch(item: SearchHistoryItem): void {
+    const dates: Date[] | undefined = item.dates
+      ? item.dates.map((d: Date | string) => new Date(d))
+      : undefined;
 
     this.searchService.updateSearch({
       location: item.location,
@@ -52,6 +57,6 @@ export class RecentSearchesComponent {
       queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
     }
 
-    this.router.navigate(['/properties'], { queryParams });
+    void this.router.navigate(['/properties'], { queryParams });
   }
 }

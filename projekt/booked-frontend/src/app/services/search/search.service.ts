@@ -1,11 +1,11 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { SearchState } from '../../interfaces/search-state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SearchService {
-  private initialState: SearchState = {
+  private readonly initialState: SearchState = {
     dates: null,
     guests: 2,
     rooms: 1,
@@ -13,9 +13,9 @@ export class SearchService {
     location: '',
   };
 
-  searchState = signal<SearchState>(this.initialState);
+  public readonly searchState: WritableSignal<SearchState> = signal<SearchState>(this.initialState);
 
-  updateSearch(newState: Partial<SearchState>) {
-    this.searchState.update((state) => ({ ...state, ...newState }));
+  public updateSearch(newState: Partial<SearchState>): void {
+    this.searchState.update((state: SearchState) => ({ ...state, ...newState }));
   }
 }

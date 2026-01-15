@@ -7,18 +7,19 @@ export type SearchHistoryItem = SearchState & { timestamp: number };
   providedIn: 'root',
 })
 export class SearchHistoryService {
-  private readonly STORAGE_KEY = 'booked_recent_searches';
+  private readonly STORAGE_KEY: string = 'booked_recent_searches';
 
-  getHistory(): SearchHistoryItem[] {
-    const history = localStorage.getItem(this.STORAGE_KEY);
-    return history ? JSON.parse(history) : [];
+  public getHistory(): SearchHistoryItem[] {
+    const history: string | null = localStorage.getItem(this.STORAGE_KEY);
+
+    return history ? (JSON.parse(history) as SearchHistoryItem[]) : [];
   }
 
-  addToHistory(search: SearchState): void {
-    let history = this.getHistory();
+  public addToHistory(search: SearchState): void {
+    let history: SearchHistoryItem[] = this.getHistory();
 
     history = history.filter(
-      (item) =>
+      (item: SearchHistoryItem) =>
         item.location !== search.location ||
         item.guests !== search.guests ||
         item.rooms !== search.rooms,
@@ -38,7 +39,7 @@ export class SearchHistoryService {
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(history));
   }
 
-  clearHistory(): void {
+  public clearHistory(): void {
     localStorage.removeItem(this.STORAGE_KEY);
   }
 }

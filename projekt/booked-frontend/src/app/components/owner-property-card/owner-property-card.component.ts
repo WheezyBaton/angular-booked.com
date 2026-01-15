@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { SlicePipe } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
@@ -6,31 +13,29 @@ import { ButtonModule } from 'primeng/button';
 import { environment } from '../../../environments/environment';
 import { PropertyDto } from '../../interfaces/dtos/property-dto';
 import { OwnerPropertyRoomsListComponent } from '../owner-property-rooms-list/owner-property-rooms-list.component';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { PropertyLabelPipe } from '../../shared/ui/pipes/property-label.pipe';
 
 @Component({
   selector: 'app-owner-property-card',
-  imports: [CardModule, TagModule, ButtonModule, SlicePipe, OwnerPropertyRoomsListComponent],
+  imports: [
+    CardModule,
+    TagModule,
+    ButtonModule,
+    SlicePipe,
+    OwnerPropertyRoomsListComponent,
+    SeverityPipe,
+    PropertyLabelPipe,
+  ],
   templateUrl: './owner-property-card.component.html',
   styleUrl: './owner-property-card.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerPropertyCardComponent {
-  property = input.required<PropertyDto>();
+  public readonly property: InputSignal<PropertyDto> = input.required<PropertyDto>();
 
-  edit = output<number>();
-  manageRooms = output<number>();
+  public readonly edit: OutputEmitterRef<number> = output<number>();
+  public readonly manageRooms: OutputEmitterRef<number> = output<number>();
 
-  environment = environment;
-
-  getStatusSeverity(status: string): 'success' | 'info' | 'warn' | 'danger' | 'secondary' {
-    switch (status) {
-      case 'APPROVED':
-        return 'success';
-      case 'PENDING':
-        return 'warn';
-      case 'REJECTED':
-        return 'danger';
-      default:
-        return 'info';
-    }
-  }
+  public readonly environment: typeof environment = environment;
 }

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy, InputSignal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { MultiSelectModule } from 'primeng/multiselect';
@@ -8,9 +8,10 @@ import { MultiSelectModule } from 'primeng/multiselect';
   imports: [ReactiveFormsModule, InputTextModule, MultiSelectModule],
   templateUrl: './property-basic-info.component.html',
   styleUrl: './property-basic-info.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyBasicInfoComponent {
-  form = input.required<FormGroup>();
-  amenitiesOptions = input<string[]>([]);
-  loadingAmenities = input(false);
+  public readonly form: InputSignal<FormGroup> = input.required<FormGroup>();
+  public readonly amenitiesOptions: InputSignal<string[]> = input<string[]>([]);
+  public readonly loadingAmenities: InputSignal<boolean> = input<boolean>(false);
 }

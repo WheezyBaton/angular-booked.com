@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy, InputSignal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { environment } from '../../../environments/environment';
 import { ReviewDto } from '../../interfaces/dtos/review-dto';
@@ -8,8 +8,9 @@ import { ReviewDto } from '../../interfaces/dtos/review-dto';
   imports: [DatePipe],
   templateUrl: './property-reviews.component.html',
   styleUrl: './property-reviews.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyReviewsComponent {
-  reviews = input<ReviewDto[]>([]);
-  environment = environment;
+  public readonly reviews: InputSignal<ReviewDto[]> = input<ReviewDto[]>([]);
+  public readonly environment: typeof environment = environment;
 }

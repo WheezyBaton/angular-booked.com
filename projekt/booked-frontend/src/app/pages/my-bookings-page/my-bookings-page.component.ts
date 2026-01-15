@@ -1,4 +1,12 @@
-import { Component, inject, resource, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  resource,
+  signal,
+  ChangeDetectionStrategy,
+  ResourceRef,
+  WritableSignal,
+} from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MessageModule } from 'primeng/message';
@@ -7,6 +15,7 @@ import { BookingService } from '../../services/booking/booking.service';
 import { MyBookingsListComponent } from '../../components/my-bookings-list/my-bookings-list.component';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
 import { ReviewFormComponent } from '../../components/review-form/review-form.component';
+import { BookingResponse } from '../../interfaces/dtos/booking-response';
 
 @Component({
   selector: 'app-my-bookings-page',
@@ -18,40 +27,43 @@ import { ReviewFormComponent } from '../../components/review-form/review-form.co
     ReviewFormComponent,
   ],
   templateUrl: './my-bookings-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ConfirmationService],
 })
 export class MyBookingsPageComponent {
-  private bookingService = inject(BookingService);
-  private messageService = inject(MessageService);
-  private confirmationService = inject(ConfirmationService);
+  private readonly bookingService: BookingService = inject(BookingService);
+  private readonly messageService: MessageService = inject(MessageService);
+  private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
 
-  bookingsResource = resource({
-    loader: () => firstValueFrom(this.bookingService.getMyBookings()),
+  public readonly bookingsResource: ResourceRef<BookingResponse[] | undefined> = resource({
+    loader: async (): Promise<BookingResponse[]> =>
+      await firstValueFrom(this.bookingService.getMyBookings()),
   });
 
-  isReportDialogVisible = signal(false);
-  reportBookingId = signal<number | null>(null);
+  public readonly isReportDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly reportBookingId: WritableSignal<number | null> = signal<number | null>(null);
 
-  isReviewDialogVisible = signal(false);
-  reviewBookingId = signal<number | null>(null);
+  public readonly isReviewDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly reviewBookingId: WritableSignal<number | null> = signal<number | null>(null);
 
-  handleReport(bookingId: number) {
+  public handleReport(bookingId: number): void {
     this.reportBookingId.set(bookingId);
     this.isReportDialogVisible.set(true);
   }
 
-  handleReview(bookingId: number) {
+  public handleReview(bookingId: number): void {
     this.reviewBookingId.set(bookingId);
     this.isReviewDialogVisible.set(true);
   }
 
-  handleCancel(bookingId: number) {
+  public handleCancel(bookingId: number): void {
     this.confirmationService.confirm({
       message: 'Czy na pewno chcesz anulować tę rezerwację?',
       header: 'Potwierdzenie',
       icon: 'pi pi-exclamation-triangle',
       acceptLabel: 'Tak',
       rejectLabel: 'Nie',
-      accept: async () => {
+      accept: async (): Promise<void> => {
         try {
           await firstValueFrom(this.bookingService.cancelBooking(bookingId));
 
@@ -62,7 +74,8 @@ export class MyBookingsPageComponent {
           });
 
           this.bookingsResource.reload();
-        } catch {
+        } catch (err: unknown) {
+          console.error(err);
           this.messageService.add({
             severity: 'error',
             summary: 'Błąd',

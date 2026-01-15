@@ -11,6 +11,6 @@ import { ConfirmDialogModule } from 'primeng/confirmdialog';
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
-export class App {
+export class AppComponent {
   protected readonly title = signal('booked-frontend');
 }

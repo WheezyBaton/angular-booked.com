@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TagModule } from 'primeng/tag';
 import { BookingResponse } from '../../interfaces/dtos/booking-response';
@@ -8,8 +15,9 @@ import { BookingResponse } from '../../interfaces/dtos/booking-response';
   imports: [ButtonModule, TagModule],
   templateUrl: './booking-success.component.html',
   styleUrl: './booking-success.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookingSuccessComponent {
-  booking = input.required<BookingResponse>();
-  closed = output<void>();
+  public readonly booking: InputSignal<BookingResponse> = input.required<BookingResponse>();
+  public readonly closed: OutputEmitterRef<void> = output<void>();
 }

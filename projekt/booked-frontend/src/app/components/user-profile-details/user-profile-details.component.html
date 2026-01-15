@@ -7,34 +7,46 @@
     >
     </app-personal-data-edit>
   } @else {
-    <ng-template pTemplate="subtitle"> Panel użytkownika </ng-template>
+    <ng-template pTemplate="subtitle"> Panel zarządzania kontem </ng-template>
 
-    <header>
-      <div aria-hidden="true">{{ user().firstName.charAt(0) }}{{ user().lastName.charAt(0) }}</div>
-      <div>
-        <h2>{{ user().firstName }} {{ user().lastName }}</h2>
-        <p>{{ user().email }}</p>
-      </div>
-    </header>
+    <div>
+      <header>
+        <div aria-hidden="true">
+          {{ user().firstName.charAt(0) }}{{ user().lastName.charAt(0) }}
+        </div>
+        <div>
+          <h2>{{ user().firstName }} {{ user().lastName }}</h2>
+          <p>{{ user().email }}</p>
+        </div>
+      </header>
 
-    <section>
-      <div>
-        <span>Status konta:</span>
-        <p-tag
-          [value]="getRoleLabel(user().role)"
-          [severity]="user().role === 'ADMIN' ? 'danger' : 'info'"
-        ></p-tag>
-      </div>
+      <section>
+        <div>
+          <span>Status konta:</span>
+          <p-tag
+            [value]="user().role | userLabel"
+            [severity]="user().role | severity: 'role'"
+            [rounded]="true"
+          ></p-tag>
+        </div>
 
-      <div>
-        <span>Numer identyfikacyjny:</span>
-        <strong>#{{ user().id }}</strong>
-      </div>
-    </section>
+        <div>
+          <span>Numer identyfikacyjny:</span>
+          <span> #{{ user().id }} </span>
+        </div>
+      </section>
 
-    <footer>
-      <p-button label="Edytuj dane osobowe" icon="pi pi-user-edit" (onClick)="isEditing.set(true)">
-      </p-button>
-    </footer>
+      <footer>
+        <p-button
+          label="Edytuj dane osobowe"
+          icon="pi pi-user-edit"
+          severity="primary"
+          [outlined]="true"
+          (onClick)="isEditing.set(true)"
+          aria-label="Otwórz formularz edycji danych osobowych"
+        >
+        </p-button>
+      </footer>
+    </div>
   }
 </p-card>

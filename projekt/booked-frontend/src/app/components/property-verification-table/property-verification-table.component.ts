@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { SlicePipe } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -10,10 +17,13 @@ import { AdminPropertyResponse } from '../../interfaces/dtos/admin-property-resp
   imports: [TableModule, ButtonModule, TagModule, SlicePipe],
   templateUrl: './property-verification-table.component.html',
   styleUrl: './property-verification-table.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyVerificationTableComponent {
-  properties = input.required<AdminPropertyResponse[]>();
-  loading = input(false);
+  public readonly properties: InputSignal<AdminPropertyResponse[]> =
+    input.required<AdminPropertyResponse[]>();
+  public readonly loading: InputSignal<boolean> = input<boolean>(false);
 
-  verify = output<{ id: number; status: 'APPROVED' | 'REJECTED' }>();
+  public readonly verify: OutputEmitterRef<{ id: number; status: 'APPROVED' | 'REJECTED' }> =
+    output<{ id: number; status: 'APPROVED' | 'REJECTED' }>();
 }

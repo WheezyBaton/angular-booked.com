@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, model, ChangeDetectionStrategy, ModelSignal } from '@angular/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 
@@ -7,8 +7,9 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule, InputNumberModule],
   templateUrl: './person-counter.component.html',
   styleUrl: './person-counter.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PersonCounterComponent {
-  guests = model(2);
-  rooms = model(1);
+  public readonly guests: ModelSignal<number> = model<number>(2);
+  public readonly rooms: ModelSignal<number> = model<number>(1);
 }

@@ -9,9 +9,9 @@ import { ReviewDto } from '../../interfaces/dtos/review-dto';
   providedIn: 'root',
 })
 export class ReviewService {
-  private http = inject(HttpClient);
+  private readonly http: HttpClient = inject(HttpClient);
 
-  createReview(data: ReviewRequest): Observable<ReviewDto> {
-    return this.http.post<ReviewDto>(environment.url + `/reviews`, data);
+  public createReview(data: ReviewRequest): Observable<ReviewDto> {
+    return this.http.post<ReviewDto>(`${environment.url}/reviews`, data);
   }
 }

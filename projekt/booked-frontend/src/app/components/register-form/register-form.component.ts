@@ -1,11 +1,22 @@
-import { Component, inject, output, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators,
   AbstractControl,
   ValidationErrors,
+  FormGroup,
+  FormControl,
 } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { PasswordModule } from 'primeng/password';
@@ -27,38 +38,66 @@ import { MessageService } from 'primeng/api';
   ],
   templateUrl: './register-form.component.html',
   styleUrl: './register-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterFormComponent {
-  private fb = inject(FormBuilder);
-  private authService = inject(AuthService);
-  private messageService = inject(MessageService);
+  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly authService: AuthService = inject(AuthService);
+  private readonly messageService: MessageService = inject(MessageService);
 
-  success = output<void>();
+  public readonly success: OutputEmitterRef<void> = output<void>();
 
-  isLoading = signal(false);
-  errorMessage = signal<string | null>(null);
+  public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  form = this.fb.nonNullable.group(
+  public readonly form: FormGroup<{
+    firstName: FormControl<string>;
+    lastName: FormControl<string>;
+    email: FormControl<string>;
+    password: FormControl<string>;
+    confirmPassword: FormControl<string>;
+    role: FormControl<'CLIENT' | 'OWNER'>;
+  }> = this.fb.nonNullable.group(
     {
-      firstName: ['', [Validators.required, Validators.minLength(2)]],
-      lastName: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required],
-      role: ['CLIENT' as const, Validators.required],
+      firstName: this.fb.nonNullable.control('', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.minLength(2)(c),
+      ]),
+      lastName: this.fb.nonNullable.control('', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.minLength(2)(c),
+      ]),
+      email: this.fb.nonNullable.control('', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.email(c),
+      ]),
+      password: this.fb.nonNullable.control('', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.minLength(6)(c),
+      ]),
+      confirmPassword: this.fb.nonNullable.control('', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      ]),
+      role: this.fb.nonNullable.control<'CLIENT' | 'OWNER'>('CLIENT', [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      ]),
     },
-    { validators: this.passwordMatchValidator },
+    {
+      validators: (c: AbstractControl): ValidationErrors | null => this.passwordMatchValidator(c),
+    },
   );
 
-  passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
-    const password = control.get('password')?.value;
-    const confirm = control.get('confirmPassword')?.value;
+  public passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('password')?.value as string | undefined;
+    const confirm = control.get('confirmPassword')?.value as string | undefined;
+
     return password === confirm ? null : { passwordMismatch: true };
   }
 
-  onSubmit() {
+  public onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+
       return;
     }
 
@@ -71,11 +110,11 @@ export class RegisterFormComponent {
       lastName: raw.lastName,
       email: raw.email,
       password: raw.password,
-      role: raw.role as 'CLIENT' | 'OWNER',
+      role: raw.role,
     };
 
     this.authService.register(request).subscribe({
-      next: () => {
+      next: (): void => {
         this.messageService.add({
           severity: 'success',
           summary: 'Sukces',
@@ -84,7 +123,7 @@ export class RegisterFormComponent {
         this.success.emit();
         this.isLoading.set(false);
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse): void => {
         this.isLoading.set(false);
         if (err.status === 409) {
           this.errorMessage.set('Ten email jest już zajęty.');

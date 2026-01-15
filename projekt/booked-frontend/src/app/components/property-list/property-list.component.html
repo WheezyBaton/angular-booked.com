@@ -7,9 +7,9 @@
       <p>Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
   } @else if (propertiesResource.error()) {
-    <p-message severity="error"
-      >Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message
-    >
+    <p-message severity="error">
+      Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.
+    </p-message>
   } @else {
     @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">
@@ -19,13 +19,15 @@
               <article>
                 <div>
                   <img
-                    [src]="
+                    [ngSrc]="
                       item.photoUrls?.[0]
                         ? 'http://localhost:8080/uploads/' + item.photoUrls[0]
                         : 'https://placehold.co/600x400?text=Brak+Zdjecia'
                     "
                     [alt]="'Zdjęcie obiektu ' + item.name"
-                    loading="lazy"
+                    width="600"
+                    height="400"
+                    priority
                   />
                 </div>
 
@@ -38,10 +40,7 @@
                     </address>
                   </header>
 
-                  <p>
-                    {{ item.description | slice: 0 : 150
-                    }}{{ item.description.length > 150 ? '...' : '' }}
-                  </p>
+                  <p>{{ item.description }}</p>
 
                   <div aria-label="Udogodnienia">
                     @for (amenity of item.amenities; track amenity) {

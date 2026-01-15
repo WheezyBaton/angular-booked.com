@@ -9,12 +9,18 @@
       <i class="pi pi-calendar-times"></i>
       <h3>Brak rezerwacji</h3>
       <p>Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!</p>
-      <p-button type="button" label="Szukaj noclegów" icon="pi pi-search" routerLink="/properties">
+      <p-button
+        type="button"
+        label="Szukaj noclegów"
+        icon="pi pi-search"
+        routerLink="/properties"
+        severity="primary"
+      >
       </p-button>
     </div>
   } @else {
     <p-card>
-      <p-table [value]="bookings()" [rowHover]="true">
+      <p-table [value]="bookings()" [rowHover]="true" [breakpoint]="'960px'">
         <ng-template pTemplate="header">
           <tr>
             <th scope="col">Obiekt / Pokój</th>
@@ -34,28 +40,33 @@
                 >
                   {{ booking.property.name }}
                 </a>
-              </div>
-              <div>
-                <i class="pi pi-key" aria-hidden="true"></i>
-                {{ booking.roomName }}
+                <div>
+                  <i class="pi pi-key" aria-hidden="true"></i>
+                  {{ booking.roomName }}
+                </div>
               </div>
             </td>
             <td>
               <div>
-                <time [attr.datetime]="booking.checkInDate">{{
-                  booking.checkInDate | date: 'dd.MM.yyyy'
-                }}</time>
+                <time [attr.datetime]="booking.checkInDate">
+                  {{ booking.checkInDate | date: 'dd.MM.yyyy' }}
+                </time>
                 <span> do </span>
-                <time [attr.datetime]="booking.checkOutDate">{{
-                  booking.checkOutDate | date: 'dd.MM.yyyy'
-                }}</time>
+                <time [attr.datetime]="booking.checkOutDate">
+                  {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
+                </time>
               </div>
             </td>
             <td>
-              <p-tag [value]="getStatusLabel(booking.status)"></p-tag>
+              <p-tag
+                [value]="booking.status | bookingLabel"
+                [severity]="booking.status | severity: 'status'"
+              ></p-tag>
             </td>
             <td>
-              <strong>{{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}</strong>
+              <span>
+                {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+              </span>
             </td>
             <td>
               <div>
@@ -64,10 +75,11 @@
                     type="button"
                     icon="pi pi-star"
                     label="Oceń"
+                    severity="success"
                     (onClick)="review.emit(booking.id)"
-                    aria-label="Dodaj opinię o pobycie"
-                  >
-                  </p-button>
+                    pTooltip="Dodaj opinię o pobycie"
+                    tooltipPosition="top"
+                  ></p-button>
                 }
 
                 @if (booking.status !== 'CANCELLED') {
@@ -76,21 +88,25 @@
                       type="button"
                       label="Anuluj"
                       icon="pi pi-times"
+                      severity="danger"
+                      [outlined]="true"
                       (onClick)="cancelBooking.emit(booking.id)"
-                      aria-label="Anuluj rezerwację"
-                    >
-                    </p-button>
+                      pTooltip="Anuluj rezerwację"
+                      tooltipPosition="top"
+                    ></p-button>
                   }
 
                   <p-button
                     type="button"
                     icon="pi pi-flag"
+                    severity="secondary"
+                    [outlined]="true"
                     (onClick)="report.emit(booking.id)"
-                    aria-label="Zgłoś problem z rezerwacją"
-                  >
-                  </p-button>
+                    pTooltip="Zgłoś problem"
+                    tooltipPosition="top"
+                  ></p-button>
                 } @else {
-                  <span>Brak dostępnych akcji</span>
+                  <span>Rezerwacja zakończona</span>
                 }
               </div>
             </td>

@@ -1,4 +1,13 @@
-import { Component, input, output, signal } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { PersonalDataEditComponent } from '../personal-data-edit/personal-data-edit.component';
 import { UserDto } from '../../interfaces/dtos/user-dto';
@@ -8,16 +17,17 @@ import { UserDto } from '../../interfaces/dtos/user-dto';
   imports: [ButtonModule, PersonalDataEditComponent],
   templateUrl: './booking-user-step.component.html',
   styleUrl: './booking-user-step.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookingUserStepComponent {
-  user = input.required<UserDto>();
+  public readonly user: InputSignal<UserDto> = input.required<UserDto>();
 
-  next = output<void>();
-  dataChanged = output<void>();
+  public readonly next: OutputEmitterRef<void> = output<void>();
+  public readonly dataChanged: OutputEmitterRef<void> = output<void>();
 
-  isEditing = signal(false);
+  public readonly isEditing: WritableSignal<boolean> = signal<boolean>(false);
 
-  onUserUpdated() {
+  public onUserUpdated(): void {
     this.isEditing.set(false);
     this.dataChanged.emit();
   }

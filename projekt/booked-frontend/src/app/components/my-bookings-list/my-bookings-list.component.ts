@@ -1,4 +1,11 @@
-import { Component, input, output } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+} from '@angular/core';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { TableModule } from 'primeng/table';
@@ -7,6 +14,8 @@ import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { CardModule } from 'primeng/card';
 import { BookingResponse } from '../../interfaces/dtos/booking-response';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { BookingLabelPipe } from '../../shared/ui/pipes/booking-label.pipe';
 
 @Component({
   selector: 'app-my-bookings-list',
@@ -19,42 +28,18 @@ import { BookingResponse } from '../../interfaces/dtos/booking-response';
     RouterModule,
     DatePipe,
     CurrencyPipe,
+    SeverityPipe,
+    BookingLabelPipe,
   ],
   templateUrl: './my-bookings-list.component.html',
   styleUrl: './my-bookings-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MyBookingsListComponent {
-  bookings = input.required<BookingResponse[]>();
-  isLoading = input(false);
+  public readonly bookings: InputSignal<BookingResponse[]> = input.required<BookingResponse[]>();
+  public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
 
-  cancelBooking = output<number>();
-  report = output<number>();
-  review = output<number>();
-
-  getStatusSeverity(status: string): 'success' | 'info' | 'warn' | 'danger' | 'secondary' {
-    switch (status) {
-      case 'CONFIRMED':
-      case 'PAID':
-        return 'success';
-      case 'PENDING':
-        return 'warn';
-      case 'CANCELLED':
-        return 'danger';
-      case 'COMPLETED':
-        return 'info';
-      default:
-        return 'info';
-    }
-  }
-
-  getStatusLabel(status: string): string {
-    const labels: Record<string, string> = {
-      PENDING: 'Oczekująca',
-      CONFIRMED: 'Potwierdzona',
-      PAID: 'Opłacona',
-      CANCELLED: 'Anulowana',
-      COMPLETED: 'Zakończona',
-    };
-    return labels[status] || status;
-  }
+  public readonly cancelBooking: OutputEmitterRef<number> = output<number>();
+  public readonly report: OutputEmitterRef<number> = output<number>();
+  public readonly review: OutputEmitterRef<number> = output<number>();
 }

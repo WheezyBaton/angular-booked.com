@@ -1,4 +1,4 @@
-import { Component, inject, resource } from '@angular/core';
+import { Component, inject, resource, ChangeDetectionStrategy, ResourceRef } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
@@ -13,21 +13,24 @@ import { BannedUsersListComponent } from '../../components/banned-users-list/ban
   imports: [ToastModule, ConfirmDialogModule, BannedUsersListComponent, MessageModule],
   templateUrl: './banned-users-page.component.html',
   styleUrl: './banned-users-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [MessageService, ConfirmationService],
 })
 export class BannedUsersPageComponent {
-  private csService = inject(CustomerServiceService);
-  private messageService = inject(MessageService);
-  private confirmationService = inject(ConfirmationService);
+  private readonly csService: CustomerServiceService = inject(CustomerServiceService);
+  private readonly messageService: MessageService = inject(MessageService);
+  private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
 
-  usersResource = resource({
-    loader: () => firstValueFrom(this.csService.getBannedUsers()),
+  public readonly usersResource: ResourceRef<BannedUserDto[] | undefined> = resource({
+    loader: async (): Promise<BannedUserDto[]> =>
+      await firstValueFrom(this.csService.getBannedUsers()),
   });
 
-  handleReload() {
+  public handleReload(): void {
     this.usersResource.reload();
   }
 
-  handleUnban(user: BannedUserDto) {
+  public handleUnban(user: BannedUserDto): void {
     this.confirmationService.confirm({
       message: `Czy na pewno chcesz odblokować użytkownika ${user.firstName} ${user.lastName} (${user.email})?`,
       header: 'Potwierdzenie odblokowania',
@@ -35,7 +38,7 @@ export class BannedUsersPageComponent {
       acceptLabel: 'Odblokuj',
       rejectLabel: 'Anuluj',
       acceptButtonStyleClass: 'p-button-success',
-      accept: async () => {
+      accept: async (): Promise<void> => {
         try {
           await firstValueFrom(this.csService.banUser(user.id, false));
 
@@ -46,7 +49,7 @@ export class BannedUsersPageComponent {
           });
 
           this.usersResource.reload();
-        } catch (err) {
+        } catch (err: unknown) {
           console.error(err);
           this.messageService.add({
             severity: 'error',

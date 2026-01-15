@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -10,32 +10,34 @@ import { AuthResponse } from '../../interfaces/dtos/auth-response';
   providedIn: 'root',
 })
 export class AuthService {
-  private http = inject(HttpClient);
+  private readonly http: HttpClient = inject(HttpClient);
 
-  isAuthenticated = signal<boolean>(!!localStorage.getItem('jwt_token'));
+  public readonly isAuthenticated: WritableSignal<boolean> = signal<boolean>(
+    !!localStorage.getItem('jwt_token'),
+  );
 
-  register(data: RegisterRequest): Observable<AuthResponse> {
+  public register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(environment.url + `/auth/register`, data)
-      .pipe(tap((response) => this.saveToken(response)));
+      .pipe(tap((response: AuthResponse): void => this.saveToken(response)));
   }
 
-  login(data: LoginRequest): Observable<AuthResponse> {
+  public login(data: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(environment.url + `/auth/login`, data)
-      .pipe(tap((response) => this.saveToken(response)));
+      .pipe(tap((response: AuthResponse): void => this.saveToken(response)));
   }
 
-  isLoggedIn(): boolean {
+  public isLoggedIn(): boolean {
     return !!localStorage.getItem('jwt_token');
   }
 
-  logout(): void {
+  public logout(): void {
     localStorage.removeItem('jwt_token');
     this.isAuthenticated.set(false);
   }
 
-  private saveToken(response: AuthResponse) {
+  private saveToken(response: AuthResponse): void {
     if (response.token) {
       localStorage.setItem('jwt_token', response.token);
       this.isAuthenticated.set(true);

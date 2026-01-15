@@ -6,6 +6,11 @@ import {
   computed,
   resource,
   signal,
+  ChangeDetectionStrategy,
+  InputSignalWithTransform,
+  ResourceRef,
+  WritableSignal,
+  Signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
@@ -19,6 +24,8 @@ import { PropertyReviewsComponent } from '../../components/property-reviews/prop
 import { AvailabilitySearchComponent } from '../../components/availability-search/availability-search.component';
 import { BookingProcessComponent } from '../../components/booking-process/booking-process.component';
 import { Room } from '../../interfaces/room';
+import { PropertyDto } from '../../interfaces/dtos/property-dto';
+import { ReviewDto } from '../../interfaces/dtos/review-dto';
 
 @Component({
   selector: 'app-property-details-page',
@@ -32,54 +39,68 @@ import { Room } from '../../interfaces/room';
     PropertyReviewsComponent,
   ],
   templateUrl: './property-details-page.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyDetailsPageComponent {
-  private propertyService = inject(PropertyService);
-  private searchService = inject(SearchService);
-  private messageService = inject(MessageService);
+  private readonly propertyService: PropertyService = inject(PropertyService);
+  private readonly searchService: SearchService = inject(SearchService);
+  private readonly messageService: MessageService = inject(MessageService);
 
-  id = input.required<number, string>({ transform: numberAttribute });
-
-  propertyResource = resource({
-    params: () => this.id(),
-    loader: ({ params: id }) => firstValueFrom(this.propertyService.getProperty(id)),
+  public readonly id: InputSignalWithTransform<number, string | number> = input.required<
+    number,
+    string | number
+  >({
+    transform: (value: string | number): number => numberAttribute(value),
   });
 
-  reviewsResource = resource({
-    params: () => this.id(),
-    loader: ({ params: id }) => firstValueFrom(this.propertyService.getReviews(id)),
+  public readonly propertyResource: ResourceRef<PropertyDto | undefined> = resource({
+    params: (): number => this.id(),
+    loader: ({ params: id }): Promise<PropertyDto> =>
+      firstValueFrom(this.propertyService.getProperty(id)),
   });
 
-  roomsResource = resource({
+  public readonly reviewsResource: ResourceRef<ReviewDto[] | undefined> = resource({
+    params: (): number => this.id(),
+    loader: ({ params: id }): Promise<ReviewDto[]> =>
+      firstValueFrom(this.propertyService.getReviews(id)),
+  });
+
+  public readonly roomsResource: ResourceRef<Room[] | undefined> = resource({
     params: () => ({
       id: this.id(),
       dates: this.searchService.searchState().dates,
     }),
-    loader: async ({ params }) => {
+    loader: async ({ params }): Promise<Room[]> => {
       const { id, dates } = params;
       if (dates && dates[0] && dates[1]) {
-        return await firstValueFrom(this.propertyService.getAvailableRooms(id, dates[0], dates[1]));
+        return await firstValueFrom(
+          this.propertyService.getAvailableRooms(id, new Date(dates[0]), new Date(dates[1])),
+        );
       }
+
       return [];
     },
   });
 
-  isBookingDialogVisible = signal(false);
-  selectedRoom = signal<Room | null>(null);
-  selectedDates = computed(() => {
-    const dates = this.searchService.searchState().dates;
-    return dates ? [dates[0], dates[1]] : [];
+  public readonly isBookingDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly selectedRoom: WritableSignal<Room | null> = signal<Room | null>(null);
+
+  public readonly selectedDates: Signal<Date[]> = computed((): Date[] => {
+    const dates: Date[] | null = this.searchService.searchState().dates;
+
+    return dates && dates[0] && dates[1] ? [dates[0], dates[1]] : [];
   });
 
-  initiateBooking(room: Room) {
-    const dates = this.selectedDates();
+  public initiateBooking(room: Room): void {
+    const dates: Date[] = this.selectedDates();
 
-    if (!dates[0] || !dates[1]) {
+    if (dates.length < 2) {
       this.messageService.add({
         severity: 'warn',
         summary: 'Brak dat',
         detail: 'Wybierz termin pobytu, aby dokonać rezerwacji.',
       });
+
       return;
     }
 
@@ -87,7 +108,7 @@ export class PropertyDetailsPageComponent {
     this.isBookingDialogVisible.set(true);
   }
 
-  onBookingCompleted() {
+  public onBookingCompleted(): void {
     this.isBookingDialogVisible.set(false);
   }
 }

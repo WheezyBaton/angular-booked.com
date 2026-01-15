@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { RegisterFormComponent } from '../../components/register-form/register-form.component';
@@ -8,11 +8,12 @@ import { RegisterFormComponent } from '../../components/register-form/register-f
   imports: [CardModule, RouterModule, RegisterFormComponent],
   templateUrl: './register-page.component.html',
   styleUrl: './register-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RegisterPageComponent {
-  private router = inject(Router);
+  private readonly router: Router = inject(Router);
 
-  onSuccess() {
-    this.router.navigate(['/']);
+  public onSuccess(): void {
+    void this.router.navigate(['/']);
   }
 }

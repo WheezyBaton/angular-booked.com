@@ -1,5 +1,23 @@
-import { Component, inject, input, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  Component,
+  inject,
+  input,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+  FormGroup,
+  FormControl,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { ReviewService } from '../../services/review/review.service';
 import { MessageService } from 'primeng/api';
 import { DialogModule } from 'primeng/dialog';
@@ -21,49 +39,69 @@ import { ReviewRequest } from '../../interfaces/dtos/review-request';
   ],
   templateUrl: './review-form.component.html',
   styleUrl: './review-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReviewFormComponent {
-  private fb = inject(FormBuilder);
-  private reviewService = inject(ReviewService);
-  private messageService = inject(MessageService);
+  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly reviewService: ReviewService = inject(ReviewService);
+  private readonly messageService: MessageService = inject(MessageService);
 
-  visible = input.required<boolean>();
-  bookingId = input.required<number | null>();
+  public readonly visible: InputSignal<boolean> = input.required<boolean>();
+  public readonly bookingId: InputSignal<number | null> = input.required<number | null>();
 
-  visibleChange = output<boolean>();
-  reviewSubmitted = output<void>();
+  public readonly visibleChange: OutputEmitterRef<boolean> = output<boolean>();
+  public readonly reviewSubmitted: OutputEmitterRef<void> = output<void>();
 
-  isLoading = signal(false);
-  uploadedPhotos = signal<string[]>([]);
+  public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly uploadedPhotos: WritableSignal<string[]> = signal<string[]>([]);
 
-  form = this.fb.group({
-    rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]],
-    comment: ['', [Validators.required, Validators.minLength(10)]],
+  public readonly form: FormGroup<{
+    rating: FormControl<number>;
+    comment: FormControl<string>;
+  }> = this.fb.group({
+    rating: new FormControl<number>(5, {
+      nonNullable: true,
+      validators: [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.min(1)(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.max(5)(c),
+      ],
+    }),
+    comment: new FormControl<string>('', {
+      nonNullable: true,
+      validators: [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
+      ],
+    }),
   });
 
-  close() {
+  public close(): void {
     this.visibleChange.emit(false);
     this.form.reset({ rating: 5 });
     this.uploadedPhotos.set([]);
   }
 
-  submit() {
-    if (this.form.invalid || !this.bookingId()) {
+  public submit(): void {
+    const bookingIdValue: number | null = this.bookingId();
+    if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
+
       return;
     }
 
     this.isLoading.set(true);
 
+    const formValue = this.form.getRawValue();
     const request: ReviewRequest = {
-      bookingId: this.bookingId()!,
-      rating: this.form.get('rating')?.value || 5,
-      comment: this.form.get('comment')?.value || '',
+      bookingId: bookingIdValue,
+      rating: formValue.rating,
+      comment: formValue.comment,
       photoUrls: this.uploadedPhotos(),
     };
 
     this.reviewService.createReview(request).subscribe({
-      next: () => {
+      next: (): void => {
         this.messageService.add({
           severity: 'success',
           summary: 'Dziękujemy',
@@ -72,7 +110,7 @@ export class ReviewFormComponent {
         this.reviewSubmitted.emit();
         this.close();
       },
-      error: (err) => {
+      error: (err: unknown): void => {
         console.error(err);
         this.messageService.add({
           severity: 'error',
@@ -81,7 +119,9 @@ export class ReviewFormComponent {
         });
         this.isLoading.set(false);
       },
-      complete: () => this.isLoading.set(false),
+      complete: (): void => {
+        this.isLoading.set(false);
+      },
     });
   }
 }

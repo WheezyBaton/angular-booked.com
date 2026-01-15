@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { LoginFormComponent } from '../../components/login-form/login-form.component';
@@ -8,11 +8,12 @@ import { LoginFormComponent } from '../../components/login-form/login-form.compo
   imports: [CardModule, RouterModule, LoginFormComponent],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPageComponent {
-  private router = inject(Router);
+  private readonly router: Router = inject(Router);
 
-  onSuccess() {
-    this.router.navigate(['/']);
+  public onSuccess(): void {
+    void this.router.navigate(['/']);
   }
 }

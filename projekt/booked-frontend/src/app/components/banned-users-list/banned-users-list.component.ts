@@ -1,4 +1,15 @@
-import { Component, input, output, signal, computed } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  signal,
+  computed,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
+  Signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -10,6 +21,7 @@ import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { TooltipModule } from 'primeng/tooltip';
 import { BannedUserDto } from '../../interfaces/dtos/banned-user-dto';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
 
 @Component({
   selector: 'app-banned-users-list',
@@ -24,35 +36,37 @@ import { BannedUserDto } from '../../interfaces/dtos/banned-user-dto';
     IconFieldModule,
     InputIconModule,
     TooltipModule,
+    SeverityPipe,
   ],
   templateUrl: './banned-users-list.component.html',
   styleUrl: './banned-users-list.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BannedUsersListComponent {
-  users = input.required<BannedUserDto[]>();
-  isLoading = input(false);
+  public readonly users: InputSignal<BannedUserDto[]> = input.required<BannedUserDto[]>();
+  public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
 
-  reload = output<void>();
-  unbanAction = output<BannedUserDto>();
+  public readonly reload: OutputEmitterRef<void> = output<void>();
+  public readonly unbanAction: OutputEmitterRef<BannedUserDto> = output<BannedUserDto>();
 
-  searchText = signal('');
-  filterClient = signal(false);
-  filterOwner = signal(false);
+  public readonly searchText: WritableSignal<string> = signal<string>('');
+  public readonly filterClient: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly filterOwner: WritableSignal<boolean> = signal<boolean>(false);
 
-  filteredUsers = computed(() => {
-    const rawUsers = this.users();
-    const text = this.searchText().toLowerCase();
-    const showClients = this.filterClient();
-    const showOwners = this.filterOwner();
-    const showAllRoles = !showClients && !showOwners;
+  public readonly filteredUsers: Signal<BannedUserDto[]> = computed(() => {
+    const rawUsers: BannedUserDto[] = this.users();
+    const text: string = this.searchText().toLowerCase();
+    const showClients: boolean = this.filterClient();
+    const showOwners: boolean = this.filterOwner();
+    const showAllRoles: boolean = !showClients && !showOwners;
 
-    return rawUsers.filter((user) => {
-      const matchesText =
+    return rawUsers.filter((user: BannedUserDto) => {
+      const matchesText: boolean =
         user.firstName.toLowerCase().includes(text) ||
         user.lastName.toLowerCase().includes(text) ||
         user.email.toLowerCase().includes(text);
 
-      const matchesRole =
+      const matchesRole: boolean =
         showAllRoles ||
         (showClients && user.role === 'CLIENT') ||
         (showOwners && user.role === 'OWNER');
@@ -60,17 +74,4 @@ export class BannedUsersListComponent {
       return matchesText && matchesRole;
     });
   });
-
-  getRoleSeverity(role: string): 'success' | 'info' | 'warn' | 'danger' | 'secondary' {
-    switch (role) {
-      case 'OWNER':
-        return 'warn';
-      case 'CLIENT':
-        return 'info';
-      case 'ADMIN':
-        return 'danger';
-      default:
-        return 'secondary';
-    }
-  }
 }

@@ -1,5 +1,23 @@
-import { Component, inject, input, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators, FormControl } from '@angular/forms';
+import {
+  Component,
+  inject,
+  input,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
+import {
+  FormBuilder,
+  ReactiveFormsModule,
+  Validators,
+  FormControl,
+  FormGroup,
+  AbstractControl,
+  ValidationErrors,
+} from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
@@ -23,22 +41,23 @@ import { ReasonOption } from '../../interfaces/reason-option';
   ],
   templateUrl: './report-form.component.html',
   styleUrl: './report-form.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ReportFormComponent {
-  private fb = inject(FormBuilder);
-  private reportService = inject(ReportService);
-  private messageService = inject(MessageService);
+  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly reportService: ReportService = inject(ReportService);
+  private readonly messageService: MessageService = inject(MessageService);
 
-  visible = input.required<boolean>();
-  bookingId = input.required<number | null>();
+  public readonly visible: InputSignal<boolean> = input.required<boolean>();
+  public readonly bookingId: InputSignal<number | null> = input.required<number | null>();
 
-  visibleChange = output<boolean>();
-  reportSubmitted = output<void>();
+  public readonly visibleChange: OutputEmitterRef<boolean> = output<boolean>();
+  public readonly reportSubmitted: OutputEmitterRef<void> = output<void>();
 
-  isLoading = signal(false);
-  uploadedPhotos = signal<string[]>([]);
+  public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly uploadedPhotos: WritableSignal<string[]> = signal<string[]>([]);
 
-  readonly allReasons: ReasonOption[] = [
+  public readonly allReasons: ReasonOption[] = [
     { label: 'Oszustwo (Fraud)', value: 'FRAUD' },
     { label: 'Zniszczenia', value: 'DAMAGE' },
     { label: 'Niestosowne zachowanie', value: 'BEHAVIOR' },
@@ -46,41 +65,53 @@ export class ReportFormComponent {
     { label: 'Inne', value: 'OTHER' },
   ];
 
-  filteredReasons = signal<ReasonOption[]>([]);
+  public readonly filteredReasons: WritableSignal<ReasonOption[]> = signal<ReasonOption[]>([]);
 
-  form = this.fb.group({
-    reason: new FormControl<ReasonOption | null>(null, Validators.required),
+  public readonly form: FormGroup<{
+    reason: FormControl<ReasonOption | null>;
+    description: FormControl<string>;
+  }> = this.fb.group({
+    reason: new FormControl<ReasonOption | null>(null, [
+      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+    ]),
     description: new FormControl<string>('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.minLength(10)],
+      validators: [
+        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+        (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
+      ],
     }),
   });
 
-  searchReasons(event: AutoCompleteCompleteEvent) {
-    const query = event.query.toLowerCase();
-    const filtered = this.allReasons.filter((item) => item.label.toLowerCase().includes(query));
+  public searchReasons(event: AutoCompleteCompleteEvent): void {
+    const query: string = event.query.toLowerCase();
+    const filtered: ReasonOption[] = this.allReasons.filter((item: ReasonOption): boolean =>
+      item.label.toLowerCase().includes(query),
+    );
     this.filteredReasons.set(filtered);
   }
 
-  close() {
+  public close(): void {
     this.visibleChange.emit(false);
     this.form.reset();
     this.uploadedPhotos.set([]);
   }
 
-  async submit() {
-    if (this.form.invalid || !this.bookingId()) {
+  public async submit(): Promise<void> {
+    const bookingIdValue: number | null = this.bookingId();
+    if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
+
       return;
     }
 
     this.isLoading.set(true);
 
     const formValue = this.form.getRawValue();
-    const reasonValue = formValue.reason?.value || 'OTHER';
+    const reasonValue: string = formValue.reason?.value || 'OTHER';
 
     const request: ReportRequest = {
-      bookingId: this.bookingId()!,
+      bookingId: bookingIdValue,
       reason: reasonValue,
       description: formValue.description,
       photoUrls: this.uploadedPhotos(),
@@ -97,7 +128,7 @@ export class ReportFormComponent {
 
       this.reportSubmitted.emit();
       this.close();
-    } catch (err) {
+    } catch (err: unknown) {
       console.error(err);
       this.messageService.add({
         severity: 'error',

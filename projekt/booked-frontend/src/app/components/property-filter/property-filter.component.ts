@@ -1,5 +1,13 @@
-import { Component, inject, model, effect } from '@angular/core';
-import { resource } from '@angular/core';
+import {
+  Component,
+  inject,
+  model,
+  effect,
+  resource,
+  ChangeDetectionStrategy,
+  ModelSignal,
+  ResourceRef,
+} from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -11,23 +19,25 @@ import { Router, ActivatedRoute } from '@angular/router';
   imports: [FormsModule, CheckboxModule],
   templateUrl: './property-filter.component.html',
   styleUrl: './property-filter.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyFilterComponent {
-  private propertyService = inject(PropertyService);
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  private readonly propertyService: PropertyService = inject(PropertyService);
+  private readonly router: Router = inject(Router);
+  private readonly route: ActivatedRoute = inject(ActivatedRoute);
 
-  selectedCategories = model<string[]>([]);
+  public readonly selectedCategories: ModelSignal<string[]> = model<string[]>([]);
 
-  categories = resource({
-    loader: () => firstValueFrom(this.propertyService.getAllAmenities()),
+  public readonly categories: ResourceRef<string[] | undefined> = resource({
+    loader: async (): Promise<string[]> =>
+      await firstValueFrom(this.propertyService.getAllAmenities()),
   });
 
-  constructor() {
-    effect(() => {
-      const amenities = this.selectedCategories();
+  public constructor() {
+    effect((): void => {
+      const amenities: string[] = this.selectedCategories();
 
-      this.router.navigate([], {
+      void this.router.navigate([], {
         relativeTo: this.route,
         queryParams: { amenities },
         queryParamsHandling: 'merge',

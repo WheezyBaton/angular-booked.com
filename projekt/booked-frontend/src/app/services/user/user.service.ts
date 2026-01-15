@@ -9,13 +9,13 @@ import { UpdateUserRequest } from '../../interfaces/dtos/update-user-request';
   providedIn: 'root',
 })
 export class UserService {
-  private http = inject(HttpClient);
+  private readonly http: HttpClient = inject(HttpClient);
 
-  getMe(): Observable<UserDto> {
-    return this.http.get<UserDto>(environment.url + `/users/me`);
+  public getMe(): Observable<UserDto> {
+    return this.http.get<UserDto>(`${environment.url}/users/me`);
   }
 
-  updateMe(data: UpdateUserRequest): Observable<UserDto> {
-    return this.http.patch<UserDto>(environment.url + `/users/me`, data);
+  public updateMe(data: UpdateUserRequest): Observable<UserDto> {
+    return this.http.patch<UserDto>(`${environment.url}/users/me`, data);
   }
 }

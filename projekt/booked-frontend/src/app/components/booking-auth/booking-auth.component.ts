@@ -1,4 +1,11 @@
-import { Component, output, signal } from '@angular/core';
+import {
+  Component,
+  output,
+  signal,
+  ChangeDetectionStrategy,
+  OutputEmitterRef,
+  WritableSignal,
+} from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { LoginFormComponent } from '../login-form/login-form.component';
 import { RegisterFormComponent } from '../register-form/register-form.component';
@@ -8,8 +15,9 @@ import { RegisterFormComponent } from '../register-form/register-form.component'
   imports: [ButtonModule, LoginFormComponent, RegisterFormComponent],
   templateUrl: './booking-auth.component.html',
   styleUrl: './booking-auth.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BookingAuthComponent {
-  authSuccess = output<void>();
-  isLoginMode = signal(true);
+  public readonly authSuccess: OutputEmitterRef<void> = output<void>();
+  public readonly isLoginMode: WritableSignal<boolean> = signal<boolean>(true);
 }

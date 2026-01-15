@@ -1,5 +1,5 @@
 @if (bookings().length > 0) {
-  <p-table [value]="bookings()" [rowHover]="true">
+  <p-table [value]="bookings()" [rowHover]="true" [breakpoint]="'960px'">
     <ng-template pTemplate="header">
       <tr>
         <th scope="col">ID</th>
@@ -13,30 +13,46 @@
     <ng-template pTemplate="body" let-booking>
       <tr>
         <td>
-          <strong>#{{ booking.id }}</strong>
-        </td>
-        <td>{{ booking.roomName }}</td>
-        <td>
-          <time [attr.datetime]="booking.checkInDate">{{
-            booking.checkInDate | date: 'dd.MM'
-          }}</time>
-          <span> - </span>
-          <time [attr.datetime]="booking.checkOutDate">{{
-            booking.checkOutDate | date: 'dd.MM.yyyy'
-          }}</time>
+          <span class="p-column-title">ID</span>
+          <span>#{{ booking.id }}</span>
         </td>
         <td>
-          <p-tag [value]="booking.status"></p-tag>
+          <span class="p-column-title">Pokój</span>
+          {{ booking.roomName }}
         </td>
         <td>
-          {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+          <span class="p-column-title">Termin</span>
+          <div>
+            <time [attr.datetime]="booking.checkInDate">
+              {{ booking.checkInDate | date: 'dd.MM' }}
+            </time>
+            <span>-</span>
+            <time [attr.datetime]="booking.checkOutDate">
+              {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
+            </time>
+          </div>
         </td>
         <td>
+          <span class="p-column-title">Status</span>
+          <p-tag
+            [value]="booking.status | bookingLabel"
+            [severity]="booking.status | severity: 'status'"
+          ></p-tag>
+        </td>
+        <td>
+          <span class="p-column-title">Kwota</span>
+          <span>
+            {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+          </span>
+        </td>
+        <td>
+          <span class="p-column-title">Akcje</span>
           <div role="group" aria-label="Akcje zarządzania rezerwacją">
             @if (booking.status === 'PENDING' || booking.status === 'PAID') {
               <p-button
                 type="button"
                 icon="pi pi-check"
+                severity="success"
                 pTooltip="Potwierdź rezerwację"
                 tooltipPosition="top"
                 aria-label="Potwierdź rezerwację"
@@ -47,6 +63,7 @@
               <p-button
                 type="button"
                 icon="pi pi-check-circle"
+                severity="info"
                 pTooltip="Zakończ (Check-out)"
                 tooltipPosition="top"
                 aria-label="Zakończ rezerwację i wymelduj gościa"
@@ -57,6 +74,8 @@
               <p-button
                 type="button"
                 icon="pi pi-flag"
+                severity="secondary"
+                [outlined]="true"
                 pTooltip="Zgłoś problem"
                 tooltipPosition="top"
                 aria-label="Zgłoś problem z tą rezerwacją"
@@ -69,5 +88,8 @@
     </ng-template>
   </p-table>
 } @else {
-  <p role="status">Brak rezerwacji dla tego obiektu.</p>
+  <div role="status">
+    <i class="pi pi-info-circle"></i>
+    <p>Brak rezerwacji dla tego obiektu.</p>
+  </div>
 }
