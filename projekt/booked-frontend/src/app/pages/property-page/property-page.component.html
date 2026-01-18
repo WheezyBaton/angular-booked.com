@@ -8,7 +8,7 @@
   </aside>
 
   <section aria-labelledby="results-header">
-    <h1 id="results-header" style="display: none">Dostępne obiekty noclegowe</h1>
+    <h1 id="results-header">Dostępne obiekty noclegowe</h1>
 
     <app-property-list
       [first]="first()"
@@ -24,6 +24,8 @@
           [rows]="rows()"
           [totalRecords]="totalRecords()"
           [rowsPerPageOptions]="[5, 10, 20]"
+          [showCurrentPageReport]="true"
+          currentPageReportTemplate="{first} - {last} z {totalRecords}"
         />
       </nav>
     }

@@ -23,9 +23,9 @@ import { AvailableRoomsListComponent } from '../../components/available-rooms-li
 import { PropertyReviewsComponent } from '../../components/property-reviews/property-reviews.component';
 import { AvailabilitySearchComponent } from '../../components/availability-search/availability-search.component';
 import { BookingProcessComponent } from '../../components/booking-process/booking-process.component';
-import { Room } from '../../interfaces/room';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
-import { ReviewDto } from '../../interfaces/dtos/review-dto';
+import { RoomDto } from '../../interfaces/property/room/room-dto';
+import { PropertyDto } from '../../interfaces/property/property-dto';
+import { ReviewDto } from '../../interfaces/review/review-dto';
 
 @Component({
   selector: 'app-property-details-page',
@@ -65,17 +65,17 @@ export class PropertyDetailsPageComponent {
       firstValueFrom(this.propertyService.getReviews(id)),
   });
 
-  public readonly roomsResource: ResourceRef<Room[] | undefined> = resource({
+  public readonly roomsResource: ResourceRef<RoomDto[] | undefined> = resource({
     params: () => ({
       id: this.id(),
       dates: this.searchService.searchState().dates,
     }),
-    loader: async ({ params }): Promise<Room[]> => {
+    loader: async ({ params }): Promise<RoomDto[]> => {
       const { id, dates } = params;
       if (dates && dates[0] && dates[1]) {
         return await firstValueFrom(
           this.propertyService.getAvailableRooms(id, new Date(dates[0]), new Date(dates[1])),
-        );
+        )as RoomDto[];
       }
 
       return [];
@@ -83,7 +83,7 @@ export class PropertyDetailsPageComponent {
   });
 
   public readonly isBookingDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly selectedRoom: WritableSignal<Room | null> = signal<Room | null>(null);
+  public readonly selectedRoom: WritableSignal<RoomDto | null> = signal<RoomDto | null>(null);
 
   public readonly selectedDates: Signal<Date[]> = computed((): Date[] => {
     const dates: Date[] | null = this.searchService.searchState().dates;
@@ -91,7 +91,7 @@ export class PropertyDetailsPageComponent {
     return dates && dates[0] && dates[1] ? [dates[0], dates[1]] : [];
   });
 
-  public initiateBooking(room: Room): void {
+  public initiateBooking(room: RoomDto): void {
     const dates: Date[] = this.selectedDates();
 
     if (dates.length < 2) {

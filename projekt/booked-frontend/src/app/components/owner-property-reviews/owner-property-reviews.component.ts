@@ -1,16 +1,16 @@
+import { DatePipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RatingModule } from 'primeng/rating';
-import { ReviewDto } from '../../interfaces/dtos/review-dto';
+import { ReviewDto } from '../../interfaces/review/review-dto';
 
 @Component({
   selector: 'app-owner-property-reviews',

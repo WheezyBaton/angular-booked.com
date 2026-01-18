@@ -63,12 +63,21 @@
     }
   </div>
 
-  @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!"></p-message>
+  @if (errorMessage(); as error) {
+    <p-message severity="error">
+      {{ error }}
+    </p-message>
   }
 
   <div role="group" aria-label="Akcje formularza">
-    <p-button label="Anuluj" icon="pi pi-times" (onClick)="onCancel()" type="button"> </p-button>
+    <p-button
+      label="Anuluj"
+      icon="pi pi-times"
+      severity="secondary"
+      [outlined]="true"
+      type="button"
+      (onClick)="onCancel()"
+    />
 
     <p-button
       label="Zapisz zmiany"
@@ -76,7 +85,6 @@
       type="submit"
       [loading]="isSaving()"
       [disabled]="form.invalid || isSaving()"
-    >
-    </p-button>
+    />
   </div>
 </form>

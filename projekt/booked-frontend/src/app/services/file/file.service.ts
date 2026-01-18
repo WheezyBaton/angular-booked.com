@@ -8,12 +8,13 @@ import { environment } from '../../../environments/environment';
 })
 export class FileService {
   private readonly http: HttpClient = inject(HttpClient);
+  private readonly UPLOAD_URL = `${environment.url}/files/upload`;
 
   public uploadFile(file: File): Observable<string> {
     const formData: FormData = new FormData();
     formData.append('file', file);
 
-    return this.http.post(`${environment.url}/files/upload`, formData, {
+    return this.http.post(this.UPLOAD_URL, formData, {
       responseType: 'text',
     });
   }

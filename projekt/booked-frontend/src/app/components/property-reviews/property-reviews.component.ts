@@ -1,7 +1,7 @@
-import { Component, input, ChangeDetectionStrategy, InputSignal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, input, InputSignal } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { ReviewDto } from '../../interfaces/dtos/review-dto';
+import { ReviewDto } from '../../interfaces/review/review-dto';
 
 @Component({
   selector: 'app-property-reviews',
@@ -11,6 +11,9 @@ import { ReviewDto } from '../../interfaces/dtos/review-dto';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyReviewsComponent {
-  public readonly reviews: InputSignal<ReviewDto[]> = input<ReviewDto[]>([]);
-  public readonly environment: typeof environment = environment;
+  public readonly reviews: InputSignal<ReviewDto[]> = input.required<ReviewDto[]>();
+
+  protected getReviewImageUrl(photoUrl: string): string {
+    return environment.url + `/uploads/` + photoUrl;
+  }
 }

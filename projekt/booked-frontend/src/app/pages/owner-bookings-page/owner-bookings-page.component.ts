@@ -5,10 +5,8 @@ import {
   signal,
   ChangeDetectionStrategy,
   ResourceRef,
-  WritableSignal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { AccordionModule } from 'primeng/accordion';
 import { TagModule } from 'primeng/tag';
 import { DividerModule } from 'primeng/divider';
@@ -16,8 +14,8 @@ import { ButtonModule } from 'primeng/button';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
 import { PropertyService } from '../../services/property/property.service';
-import { ReviewDto } from '../../interfaces/dtos/review-dto';
-import { OwnerBookingResponse } from '../../interfaces/dtos/owner-booking-response';
+import { ReviewDto } from '../../interfaces/review/review-dto';
+import { OwnerBookingResponse } from '../../interfaces/booking/owner-booking-response';
 import { OwnerBookingsTableComponent } from '../../components/owner-bookings-table/owner-bookings-table.component';
 import { OwnerPropertyReviewsComponent } from '../../components/owner-property-reviews/owner-property-reviews.component';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
@@ -25,7 +23,6 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
 @Component({
   selector: 'app-owner-bookings-page',
   imports: [
-    ConfirmDialogModule,
     AccordionModule,
     TagModule,
     DividerModule,
@@ -38,24 +35,21 @@ import { ReportFormComponent } from '../../components/report-form/report-form.co
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerBookingsPageComponent {
-  private readonly bookingService: BookingService = inject(BookingService);
-  private readonly propertyService: PropertyService = inject(PropertyService);
-  private readonly messageService: MessageService = inject(MessageService);
-  private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
+  private readonly bookingService = inject(BookingService);
+  private readonly propertyService = inject(PropertyService);
+  private readonly messageService = inject(MessageService);
+  private readonly confirmationService = inject(ConfirmationService);
 
   public readonly bookingsResource: ResourceRef<OwnerBookingResponse[] | undefined> = resource({
-    loader: async (): Promise<OwnerBookingResponse[]> =>
-      await firstValueFrom(this.bookingService.getOwnerBookings()),
+    loader: () => firstValueFrom(this.bookingService.getOwnerBookings()),
   });
 
-  public readonly reviewsCache: WritableSignal<Record<number, ReviewDto[] | undefined>> = signal(
-    {},
-  );
-  public readonly reviewsVisible: WritableSignal<Set<number>> = signal(new Set<number>());
-  public readonly reviewsLoading: WritableSignal<Set<number>> = signal(new Set<number>());
+  public readonly reviewsCache = signal<Record<number, ReviewDto[] | undefined>>({});
+  public readonly reviewsVisible = signal<Set<number>>(new Set());
+  public readonly reviewsLoading = signal<Set<number>>(new Set());
 
-  public readonly isReportDialogVisible: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly reportBookingId: WritableSignal<number | null> = signal<number | null>(null);
+  public readonly isReportDialogVisible = signal<boolean>(false);
+  public readonly reportBookingId = signal<number | null>(null);
 
   public handleReload(): void {
     this.bookingsResource.reload();
@@ -75,97 +69,96 @@ export class OwnerBookingsPageComponent {
   }
 
   private confirmAction(bookingId: number, type: 'CONFIRM' | 'COMPLETE'): void {
-    const messages = {
+    const config = {
       CONFIRM: {
-        header: 'Potwierdzenie',
-        message: 'Czy chcesz potwierdzić tę rezerwację?',
+        header: 'Potwierdzenie rezerwacji',
+        message: 'Czy na pewno chcesz potwierdzić tę rezerwację?',
         action: () => this.bookingService.confirmBooking(bookingId),
       },
       COMPLETE: {
-        header: 'Zakończenie',
-        message: 'Czy zakończyć pobyt (Check-out)?',
+        header: 'Zakończenie pobytu',
+        message: 'Czy zakończyć pobyt gości (Check-out)?',
         action: () => this.bookingService.completeBooking(bookingId),
       },
-    };
-
-    const config = messages[type];
+    }[type];
 
     this.confirmationService.confirm({
       header: config.header,
       message: config.message,
       icon: 'pi pi-info-circle',
-      accept: (): void => {
-        config.action().subscribe({
-          next: (): void => {
-            this.messageService.add({
-              severity: 'success',
-              summary: 'Sukces',
-              detail: 'Zaktualizowano status.',
-            });
-            this.bookingsResource.reload();
-          },
-          error: (): void => {
-            this.messageService.add({
-              severity: 'error',
-              summary: 'Błąd',
-              detail: 'Operacja nieudana.',
-            });
-          },
-        });
+      acceptLabel: 'Tak',
+      rejectLabel: 'Anuluj',
+      acceptButtonStyleClass: 'p-button-primary',
+      rejectButtonStyleClass: 'p-button-text',
+      accept: async () => {
+        try {
+          await firstValueFrom(config.action());
+
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Sukces',
+            detail: 'Status rezerwacji został zaktualizowany.',
+          });
+
+          this.bookingsResource.reload();
+        } catch (err) {
+          console.error(err);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Błąd',
+            detail: 'Operacja nie powiodła się. Spróbuj ponownie.',
+          });
+        }
       },
     });
   }
 
   public toggleReviews(propertyId: number): void {
-    const visibleSet: Set<number> = new Set<number>(this.reviewsVisible());
-
-    if (visibleSet.has(propertyId)) {
-      visibleSet.delete(propertyId);
-    } else {
-      visibleSet.add(propertyId);
-      const cacheValue = this.reviewsCache()[propertyId];
-      if (!cacheValue) {
-        this.loadReviews(propertyId);
+    this.reviewsVisible.update((currentSet) => {
+      const newSet = new Set(currentSet);
+      if (newSet.has(propertyId)) {
+        newSet.delete(propertyId);
+      } else {
+        newSet.add(propertyId);
+        if (!this.reviewsCache()[propertyId]) {
+          void this.loadReviews(propertyId);
+        }
       }
-    }
-
-    this.reviewsVisible.set(visibleSet);
+      
+return newSet;
+    });
   }
 
-  private loadReviews(propertyId: number): void {
-    this.reviewsLoading.update((s: Set<number>): Set<number> => {
-      const n: Set<number> = new Set<number>(s);
-      n.add(propertyId);
-
-      return n;
+  private async loadReviews(propertyId: number): Promise<void> {
+    this.reviewsLoading.update((s) => {
+        const n = new Set(s);
+        n.add(propertyId);
+        
+return n;
     });
 
-    this.propertyService.getReviews(propertyId).subscribe({
-      next: (reviews: ReviewDto[]): void => {
-        this.reviewsCache.update((cache: Record<number, ReviewDto[] | undefined>) => ({
-          ...cache,
-          [propertyId]: reviews,
-        }));
-        this.reviewsLoading.update((s: Set<number>): Set<number> => {
-          const n: Set<number> = new Set<number>(s);
-          n.delete(propertyId);
+    try {
+      const reviews = await firstValueFrom(this.propertyService.getReviews(propertyId));
 
-          return n;
-        });
-      },
-      error: (): void => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się pobrać opinii.',
-        });
-        this.reviewsLoading.update((s: Set<number>): Set<number> => {
-          const n: Set<number> = new Set<number>(s);
-          n.delete(propertyId);
+      this.reviewsCache.update((cache) => ({
+        ...cache,
+        [propertyId]: reviews,
+      }));
 
-          return n;
-        });
-      },
-    });
+    } catch (err) {
+      console.error(err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd pobierania',
+        detail: 'Nie udało się pobrać opinii dla tego obiektu.',
+      });
+    } finally {
+      this.reviewsLoading.update((s) => {
+        const n = new Set(s);
+        n.delete(propertyId);
+        
+return n;
+      });
+    }
   }
 }

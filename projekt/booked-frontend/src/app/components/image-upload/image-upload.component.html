@@ -34,15 +34,13 @@
           <img [src]="getImageUrl(imgName)" [alt]="imgName" loading="lazy" />
 
           <div>
-            <button
-              type="button"
-              pButton
-              (click)="removeImage($index)"
+            <p-button
+              icon="pi pi-trash"
+              severity="danger"
               pTooltip="Usuń zdjęcie"
               aria-label="Usuń zdjęcie"
-            >
-              <i class="pi pi-trash"></i>
-            </button>
+              (onClick)="removeImage($index)"
+            />
           </div>
         </li>
       }

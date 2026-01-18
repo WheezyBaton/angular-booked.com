@@ -1,5 +1,5 @@
 <div>
-  <p-steps [model]="stepsItems" [(activeIndex)]="currentStep" [readonly]="true"></p-steps>
+  <p-steps [model]="stepsItems" [activeIndex]="currentStep()" [readonly]="true" />
 
   <div role="region" aria-live="polite" aria-label="Treść kroku rezerwacji">
     @switch (currentStep()) {
@@ -14,12 +14,9 @@
             <span>Ładowanie danych...</span>
           </div>
         }
+
         @if (userResource.value(); as user) {
-          <app-booking-user-step
-            [user]="user"
-            (dataChanged)="userResource.reload()"
-            (next)="currentStep.set(2)"
-          />
+          <app-booking-user-step [user]="user" (dataChanged)="reloadUser()" (next)="nextStep()" />
         }
       }
 
@@ -28,7 +25,7 @@
           [roomName]="room().name"
           [totalPrice]="totalPrice()"
           [isLoading]="isPaymentLoading()"
-          (back)="currentStep.set(1)"
+          (back)="prevStep()"
           (paymentDecision)="processPayment($event)"
         />
       }

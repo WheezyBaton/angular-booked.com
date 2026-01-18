@@ -10,8 +10,9 @@
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div>
       <span id="rating-label">Twoja ocena</span>
-      <p-rating formControlName="rating" [stars]="5" ariaLabelledBy="rating-label"></p-rating>
-      @if (form.get('rating')?.invalid && form.get('rating')?.touched) {
+      <p-rating formControlName="rating" [stars]="5" ariaLabelledBy="rating-label" />
+
+      @if (form.controls.rating.invalid && form.controls.rating.touched) {
         <small>Proszę wybrać ocenę.</small>
       }
     </div>
@@ -20,21 +21,22 @@
       <label for="comment">Komentarz</label>
       <textarea
         id="comment"
-        pInputTextarea
+        pInputText
         formControlName="comment"
         rows="5"
         placeholder="Co Ci się podobało? Co można poprawić?"
-        [attr.aria-invalid]="form.get('comment')?.invalid && form.get('comment')?.touched"
+        [attr.aria-invalid]="form.controls.comment.invalid && form.controls.comment.touched"
         [attr.aria-describedby]="'comment-error'"
       ></textarea>
-      @if (form.get('comment')?.invalid && form.get('comment')?.touched) {
+
+      @if (form.controls.comment.invalid && form.controls.comment.touched) {
         <small id="comment-error">Komentarz jest wymagany (min. 10 znaków).</small>
       }
     </div>
 
     <div>
       <span>Zdjęcia (opcjonalnie)</span>
-      <app-image-upload [(images)]="uploadedPhotos"></app-image-upload>
+      <app-image-upload [(images)]="uploadedPhotos" />
     </div>
 
     <div>
@@ -45,7 +47,7 @@
         [text]="true"
         (onClick)="close()"
         [disabled]="isLoading()"
-      ></p-button>
+      />
 
       <p-button
         type="submit"
@@ -53,7 +55,7 @@
         icon="pi pi-check"
         [loading]="isLoading()"
         [disabled]="form.invalid || isLoading()"
-      ></p-button>
+      />
     </div>
   </form>
 </p-dialog>

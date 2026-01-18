@@ -2,7 +2,7 @@
   <div>
     <div>
       <p-iconfield>
-        <p-inputicon class="pi pi-search"></p-inputicon>
+        <p-inputicon styleClass="pi pi-search" />
         <input
           type="text"
           pInputText
@@ -21,7 +21,7 @@
             inputId="client_check"
             [ngModel]="filterClient()"
             (ngModelChange)="filterClient.set($event)"
-          ></p-checkbox>
+          />
           <label for="client_check">Klient</label>
         </div>
         <div>
@@ -30,7 +30,7 @@
             inputId="owner_check"
             [ngModel]="filterOwner()"
             (ngModelChange)="filterOwner.set($event)"
-          ></p-checkbox>
+          />
           <label for="owner_check">Właściciel</label>
         </div>
       </fieldset>
@@ -41,7 +41,7 @@
       label="Odśwież"
       (onClick)="reload.emit()"
       [loading]="isLoading()"
-    ></p-button>
+    />
   </div>
 
   <p-table [value]="filteredUsers()" [loading]="isLoading()" [paginator]="true" [rows]="10">
@@ -61,7 +61,7 @@
         <td>{{ user.firstName }} {{ user.lastName }}</td>
         <td>{{ user.email }}</td>
         <td>
-          <p-tag [value]="user.role" [severity]="user.role | severity: 'role'"></p-tag>
+          <p-tag [value]="user.role" [severity]="user.role | severity: 'role'" />
         </td>
         <td>
           <p-button
@@ -70,17 +70,17 @@
             pTooltip="Przywróć dostęp użytkownikowi"
             tooltipPosition="left"
             (onClick)="unbanAction.emit(user)"
-          ></p-button>
+          />
         </td>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="emptymessage">
       <tr>
-        <td>
+        <td colspan="5">
           @if (!isLoading()) {
             <div>
-              <i></i>
+              <i class="pi pi-info-circle"></i>
               <span>Brak zbanowanych użytkowników spełniających kryteria.</span>
             </div>
           } @else {

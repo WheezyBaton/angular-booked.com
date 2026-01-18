@@ -1,5 +1,5 @@
-<div [formGroup]="form()" role="form" aria-labelledby="form-title">
-  <h3 id="form-title">Dane podstawowe obiektu</h3>
+<fieldset [formGroup]="form()">
+  <legend>Dane podstawowe obiektu</legend>
 
   <div>
     <label for="name">Nazwa obiektu</label>
@@ -8,12 +8,10 @@
       id="name"
       formControlName="name"
       placeholder="np. Apartamenty Słoneczne"
-      [attr.aria-invalid]="form().get('name')?.invalid && form().get('name')?.touched"
-      [attr.aria-describedby]="
-        form().get('name')?.invalid && form().get('name')?.touched ? 'name-error' : null
-      "
+      [attr.aria-invalid]="isInvalid('name')"
+      [attr.aria-describedby]="isInvalid('name') ? 'name-error' : null"
     />
-    @if (form().get('name')?.invalid && form().get('name')?.touched) {
+    @if (isInvalid('name')) {
       <small id="name-error">Nazwa jest wymagana (min. 3 znaki).</small>
     }
   </div>
@@ -25,12 +23,10 @@
       id="city"
       formControlName="city"
       autocomplete="address-level2"
-      [attr.aria-invalid]="form().get('city')?.invalid && form().get('city')?.touched"
-      [attr.aria-describedby]="
-        form().get('city')?.invalid && form().get('city')?.touched ? 'city-error' : null
-      "
+      [attr.aria-invalid]="isInvalid('city')"
+      [attr.aria-describedby]="isInvalid('city') ? 'city-error' : null"
     />
-    @if (form().get('city')?.invalid && form().get('city')?.touched) {
+    @if (isInvalid('city')) {
       <small id="city-error">Miasto jest wymagane.</small>
     }
   </div>
@@ -43,12 +39,10 @@
       formControlName="address"
       placeholder="Ulica i numer"
       autocomplete="street-address"
-      [attr.aria-invalid]="form().get('address')?.invalid && form().get('address')?.touched"
-      [attr.aria-describedby]="
-        form().get('address')?.invalid && form().get('address')?.touched ? 'address-error' : null
-      "
+      [attr.aria-invalid]="isInvalid('address')"
+      [attr.aria-describedby]="isInvalid('address') ? 'address-error' : null"
     />
-    @if (form().get('address')?.invalid && form().get('address')?.touched) {
+    @if (isInvalid('address')) {
       <small id="address-error">Adres jest wymagany.</small>
     }
   </div>
@@ -60,14 +54,10 @@
       id="description"
       formControlName="description"
       rows="4"
-      [attr.aria-invalid]="form().get('description')?.invalid && form().get('description')?.touched"
-      [attr.aria-describedby]="
-        form().get('description')?.invalid && form().get('description')?.touched
-          ? 'description-error'
-          : null
-      "
+      [attr.aria-invalid]="isInvalid('description')"
+      [attr.aria-describedby]="isInvalid('description') ? 'description-error' : null"
     ></textarea>
-    @if (form().get('description')?.invalid && form().get('description')?.touched) {
+    @if (isInvalid('description')) {
       <small id="description-error">Opis jest wymagany (min. 10 znaków).</small>
     }
   </div>
@@ -83,7 +73,6 @@
       [showClear]="true"
       [loading]="loadingAmenities()"
       ariaLabelledBy="amenities-label"
-    >
-    </p-multiSelect>
+    />
   </div>
-</div>
+</fieldset>

@@ -17,28 +17,27 @@
             [form]="form"
             [amenitiesOptions]="amenitiesResource.value() || []"
             [loadingAmenities]="amenitiesResource.isLoading()"
-          ></app-property-basic-info>
+          />
         </section>
 
-        <p-divider></p-divider>
+        <p-divider />
 
         <section aria-labelledby="gallery-title">
           <h3 id="gallery-title">Galeria zdjęć</h3>
-          <app-image-upload [(images)]="uploadedPhotoUrls"></app-image-upload>
+          <app-image-upload [(images)]="uploadedPhotoUrls" />
         </section>
 
-        <p-divider></p-divider>
+        <p-divider />
 
         <section aria-labelledby="rooms-title">
-          <div>
-            <h3 id="rooms-title">Pokoje</h3>
+          <div class="flex align-items-center justify-content-between mb-3">
+            <h3 id="rooms-title" class="m-0">Pokoje</h3>
             <p-button
-              type="button"
               label="Dodaj pokój"
               icon="pi pi-plus"
-              (onClick)="addRoom()"
               aria-controls="rooms-list"
-            ></p-button>
+              (onClick)="addRoom()"
+            />
           </div>
 
           <div
@@ -48,10 +47,10 @@
           >
             @for (roomGroup of roomsArray.controls; track $index) {
               <app-property-room-item
-                [form]="$any(roomGroup)"
+                [form]="asFormGroup(roomGroup)"
                 [index]="$index"
                 (remove)="removeRoom($index)"
-              ></app-property-room-item>
+              />
             } @empty {
               <div role="status">
                 <p>Brak dodanych pokoi. Kliknij "Dodaj pokój", aby rozpocząć.</p>
@@ -60,16 +59,10 @@
           </div>
         </section>
 
-        <p-divider></p-divider>
+        <p-divider />
 
-        <footer>
-          <p-button
-            type="button"
-            label="Anuluj"
-            severity="secondary"
-            [outlined]="true"
-            [routerLink]="['/']"
-          ></p-button>
+        <footer class="flex justify-content-end gap-2">
+          <p-button label="Anuluj" severity="secondary" [outlined]="true" [routerLink]="['/']" />
 
           <p-button
             type="submit"
@@ -77,7 +70,7 @@
             icon="pi pi-check"
             [loading]="isSaving()"
             [disabled]="form.invalid || isSaving()"
-          ></p-button>
+          />
         </footer>
       </form>
     }

@@ -1,30 +1,38 @@
 <main>
-  <section role="alert">
+  <section aria-labelledby="error-title">
     <header>
-      <i aria-hidden="true">404</i>
-      <h1>Nie znaleziono strony</h1>
+      <span aria-hidden="true">404</span>
+      <h1>Strona nie została znaleziona</h1>
     </header>
 
     <article>
       <p>
-        Przepraszamy, ale strona, której szukasz, nie istnieje lub została przeniesiona pod inny
-        adres.
+        Przepraszamy, ale strona, której szukasz, nie istnieje, została przeniesiona lub usunięta.
       </p>
 
-      <p>Co możesz zrobić?</p>
-      <ul>
-        <li>Sprawdź, czy wpisany adres URL jest poprawny.</li>
-        <li>Wróć do poprzedniej strony w przeglądarce.</li>
-        <li>Skorzystaj z menu nawigacyjnego powyżej.</li>
-      </ul>
+      <div>
+        <p><strong>Co możesz zrobić?</strong></p>
+        <ul>
+          <li>Sprawdź poprawność adresu URL.</li>
+          <li>Skorzystaj z wyszukiwarki noclegów.</li>
+        </ul>
+      </div>
     </article>
 
     <footer>
-      <nav>
-        <a routerLink="/">Wróć do strony głównej</a>
-        <br />
-        <a routerLink="/search">Wyszukaj nocleg</a>
-      </nav>
+      <p-button
+        label="Strona Główna"
+        icon="pi pi-home"
+        routerLink="/"
+      ></p-button>
+
+      <p-button
+        label="Wyszukaj nocleg"
+        icon="pi pi-search"
+        severity="secondary"
+        variant="outlined"
+        routerLink="/search"
+      ></p-button>
     </footer>
   </section>
 </main>

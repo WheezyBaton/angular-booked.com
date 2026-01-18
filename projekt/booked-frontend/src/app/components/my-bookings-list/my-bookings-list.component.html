@@ -9,14 +9,8 @@
       <i class="pi pi-calendar-times"></i>
       <h3>Brak rezerwacji</h3>
       <p>Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!</p>
-      <p-button
-        type="button"
-        label="Szukaj noclegów"
-        icon="pi pi-search"
-        routerLink="/properties"
-        severity="primary"
-      >
-      </p-button>
+
+      <p-button label="Szukaj noclegów" icon="pi pi-search" routerLink="/properties" />
     </div>
   } @else {
     <p-card>
@@ -30,6 +24,7 @@
             <th scope="col">Akcje</th>
           </tr>
         </ng-template>
+
         <ng-template pTemplate="body" let-booking>
           <tr>
             <td>
@@ -46,67 +41,68 @@
                 </div>
               </div>
             </td>
+
             <td>
               <div>
                 <time [attr.datetime]="booking.checkInDate">
                   {{ booking.checkInDate | date: 'dd.MM.yyyy' }}
                 </time>
-                <span> do </span>
+                <span> - </span>
                 <time [attr.datetime]="booking.checkOutDate">
                   {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
                 </time>
               </div>
             </td>
+
             <td>
               <p-tag
                 [value]="booking.status | bookingLabel"
                 [severity]="booking.status | severity: 'status'"
-              ></p-tag>
+              />
             </td>
+
             <td>
               <span>
                 {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
               </span>
             </td>
+
             <td>
               <div>
                 @if (booking.status === 'COMPLETED') {
                   <p-button
-                    type="button"
                     icon="pi pi-star"
                     label="Oceń"
                     severity="success"
-                    (onClick)="review.emit(booking.id)"
                     pTooltip="Dodaj opinię o pobycie"
                     tooltipPosition="top"
-                  ></p-button>
+                    (onClick)="review.emit(booking.id)"
+                  />
                 }
 
                 @if (booking.status !== 'CANCELLED') {
                   @if (booking.status !== 'COMPLETED') {
                     <p-button
-                      type="button"
                       label="Anuluj"
                       icon="pi pi-times"
                       severity="danger"
                       [outlined]="true"
-                      (onClick)="cancelBooking.emit(booking.id)"
                       pTooltip="Anuluj rezerwację"
                       tooltipPosition="top"
-                    ></p-button>
+                      (onClick)="cancelBooking.emit(booking.id)"
+                    />
                   }
 
                   <p-button
-                    type="button"
                     icon="pi pi-flag"
                     severity="secondary"
                     [outlined]="true"
-                    (onClick)="report.emit(booking.id)"
                     pTooltip="Zgłoś problem"
                     tooltipPosition="top"
-                  ></p-button>
+                    (onClick)="report.emit(booking.id)"
+                  />
                 } @else {
-                  <span>Rezerwacja zakończona</span>
+                  <span>Rezerwacja anulowana</span>
                 }
               </div>
             </td>

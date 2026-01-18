@@ -1,43 +1,53 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
+import { formatDate } from '@angular/common';
+import { PropertyDto } from '../../interfaces/property/property-dto';
 import { environment } from '../../../environments/environment';
-import { ReviewDto } from '../../interfaces/dtos/review-dto';
-import { Room } from '../../interfaces/room';
-import { PropertyRequest } from '../../interfaces/dtos/property-request';
+import { ReviewDto } from '../../interfaces/review/review-dto';
+import { BaseRoom } from '../../interfaces/property/room/base-room';
+import { PropertyRequest } from '../../interfaces/property/property-request';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PropertyService {
   private readonly httpClient: HttpClient = inject(HttpClient);
+  private readonly API_URL = `${environment.url}/properties`;
 
   public getAllActive(): Observable<PropertyDto[]> {
-    return this.httpClient.get<PropertyDto[]>(`${environment.url}/properties/active`);
+    return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/active`);
   }
 
   public getProperty(id: number): Observable<PropertyDto> {
-    return this.httpClient.get<PropertyDto>(`${environment.url}/properties/${id}`);
+    return this.httpClient.get<PropertyDto>(`${this.API_URL}/${id}`);
   }
 
   public getReviews(propertyId: number): Observable<ReviewDto[]> {
     return this.httpClient.get<ReviewDto[]>(`${environment.url}/reviews/property/${propertyId}`);
   }
 
-  public getAvailableRooms(propertyId: number, start: Date, end: Date): Observable<Room[]> {
+  public getAvailableRooms(propertyId: number, start: Date, end: Date): Observable<BaseRoom[]> {
     const params: HttpParams = new HttpParams()
-      .set('checkIn', formatDate(start))
-      .set('checkOut', formatDate(end));
+      .set('checkIn', this.formatDateParam(start))
+      .set('checkOut', this.formatDateParam(end));
 
-    return this.httpClient.get<Room[]>(
-      `${environment.url}/properties/${propertyId}/available-rooms`,
+    return this.httpClient.get<BaseRoom[]>(
+      `${this.API_URL}/${propertyId}/available-rooms`,
       { params },
     );
   }
 
   public getAllAmenities(): Observable<string[]> {
-    return this.httpClient.get<string[]>(`${environment.url}/properties/amenities`);
+    return this.httpClient.get<string[]>(`${this.API_URL}/amenities`);
+  }
+
+  public getCities(): Observable<string[]> {
+    return this.httpClient.get<string[]>(`${this.API_URL}/cities`);
+  }
+
+  public getOwnerProperties(ownerId: number): Observable<PropertyDto[]> {
+    return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/owner/${ownerId}`);
   }
 
   public searchProperties(
@@ -51,34 +61,26 @@ export class PropertyService {
     let params: HttpParams = this.buildBaseSearchParams(city, checkIn, checkOut);
 
     if (guests && guests > 0) {
-      params = params.set('guests', guests);
+      params = params.set('guests', guests.toString());
     }
     if (rooms && rooms > 0) {
-      params = params.set('rooms', rooms);
+      params = params.set('rooms', rooms.toString());
     }
     if (amenities && amenities.length > 0) {
       amenities.forEach((a: string) => (params = params.append('amenities', a)));
     }
 
-    return this.httpClient.get<PropertyDto[]>(`${environment.url}/properties/search`, { params });
-  }
-
-  public getCities(): Observable<string[]> {
-    return this.httpClient.get<string[]>(`${environment.url}/properties/cities`);
+    return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/search`, { params });
   }
 
   public createProperty(data: PropertyRequest): Observable<PropertyDto> {
-    const params: HttpParams = new HttpParams().set('ownerId', data.ownerId);
+    const params: HttpParams = new HttpParams().set('ownerId', data.ownerId.toString());
 
-    return this.httpClient.post<PropertyDto>(`${environment.url}/properties`, data, { params });
+    return this.httpClient.post<PropertyDto>(this.API_URL, data, { params });
   }
 
   public updateProperty(id: number, data: PropertyRequest): Observable<PropertyDto> {
-    return this.httpClient.put<PropertyDto>(`${environment.url}/properties/${id}`, data);
-  }
-
-  public getOwnerProperties(ownerId: number): Observable<PropertyDto[]> {
-    return this.httpClient.get<PropertyDto[]>(`${environment.url}/properties/owner/${ownerId}`);
+    return this.httpClient.put<PropertyDto>(`${this.API_URL}/${id}`, data);
   }
 
   private buildBaseSearchParams(city?: string, checkIn?: Date, checkOut?: Date): HttpParams {
@@ -88,20 +90,16 @@ export class PropertyService {
       params = params.set('city', city);
     }
     if (checkIn) {
-      params = params.set('checkIn', formatDate(checkIn));
+      params = params.set('checkIn', this.formatDateParam(checkIn));
     }
     if (checkOut) {
-      params = params.set('checkOut', formatDate(checkOut));
+      params = params.set('checkOut', this.formatDateParam(checkOut));
     }
 
     return params;
   }
-}
 
-function formatDate(date: Date): string {
-  const day: string = date.getDate().toString().padStart(2, '0');
-  const month: string = (date.getMonth() + 1).toString().padStart(2, '0');
-  const year: number = date.getFullYear();
-
-  return `${day}.${month}.${year}`;
+  private formatDateParam(date: Date): string {
+    return formatDate(date, 'dd.MM.yyyy', 'en-US');
+  }
 }

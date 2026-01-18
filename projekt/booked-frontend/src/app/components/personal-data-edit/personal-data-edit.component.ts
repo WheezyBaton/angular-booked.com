@@ -1,23 +1,23 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import {
-  Component,
-  inject,
-  input,
-  output,
-  signal,
-  linkedSignal,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
   WritableSignal,
+  inject,
+  input,
+  linkedSignal,
+  output,
+  signal,
 } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
-import { UserService } from '../../services/user/user.service';
-import { UserDto } from '../../interfaces/dtos/user-dto';
-import { UpdateUserRequest } from '../../interfaces/dtos/update-user-request';
-import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
+import { UpdateUserRequest } from '../../interfaces/user/update-user-request';
+import { UserDto } from '../../interfaces/user/user-dto';
+import { UserService } from '../../services/user/user.service';
 
 @Component({
   selector: 'app-personal-data-edit',
@@ -34,18 +34,14 @@ export class PersonalDataEditComponent {
   public readonly userUpdated: OutputEmitterRef<void> = output<void>();
   public readonly cancelEdit: OutputEmitterRef<void> = output<void>();
 
-  public readonly firstName: WritableSignal<string> = linkedSignal(
-    () => this.currentUser().firstName,
-  );
-  public readonly lastName: WritableSignal<string> = linkedSignal(
-    () => this.currentUser().lastName,
-  );
-  public readonly email: WritableSignal<string> = linkedSignal(() => this.currentUser().email);
+  protected readonly firstName = linkedSignal(() => this.currentUser().firstName);
+  protected readonly lastName = linkedSignal(() => this.currentUser().lastName);
+  protected readonly email = linkedSignal(() => this.currentUser().email);
 
-  public readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
+  protected readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
+  protected readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  public onSubmit(form: NgForm): void {
+  protected onSubmit(form: NgForm): void {
     if (form.invalid) {
       Object.values(form.controls).forEach((control) => control.markAsTouched());
 
@@ -77,7 +73,7 @@ export class PersonalDataEditComponent {
     });
   }
 
-  public onCancel(): void {
+  protected onCancel(): void {
     this.firstName.set(this.currentUser().firstName);
     this.lastName.set(this.currentUser().lastName);
     this.email.set(this.currentUser().email);

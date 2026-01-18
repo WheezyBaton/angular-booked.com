@@ -7,7 +7,10 @@
         <article>
           <header>
             <h4>Pokój {{ room.name }}</h4>
-            <span> <i class="pi pi-users"></i> {{ room.capacity }} os. </span>
+            <span>
+              <i class="pi pi-users"></i>
+              {{ room.capacity }} os.
+            </span>
           </header>
 
           <footer>
@@ -16,7 +19,12 @@
               <span> / noc</span>
             </div>
 
-            <button type="button" (click)="book.emit(room)">Rezerwuj</button>
+            <p-button
+              label="Rezerwuj"
+              icon="pi pi-check"
+              size="small"
+              (onClick)="book.emit(room)"
+            />
           </footer>
         </article>
       }

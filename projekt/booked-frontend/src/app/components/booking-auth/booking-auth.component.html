@@ -1,29 +1,23 @@
 <div>
   <div role="tablist">
-    <button
-      type="button"
-      pButton
+    <p-button
+      label="Logowanie"
       role="tab"
       [attr.aria-selected]="isLoginMode()"
-      (click)="isLoginMode.set(true)"
-    >
-      Logowanie
-    </button>
+      (onClick)="isLoginMode.set(true)"
+    />
 
-    <button
-      type="button"
-      pButton
+    <p-button
+      label="Rejestracja"
       role="tab"
       [attr.aria-selected]="!isLoginMode()"
-      (click)="isLoginMode.set(false)"
-    >
-      Rejestracja
-    </button>
+      (onClick)="isLoginMode.set(false)"
+    />
   </div>
 
   @if (isLoginMode()) {
-    <app-login-form (success)="authSuccess.emit()"></app-login-form>
+    <app-login-form (success)="authSuccess.emit()" />
   } @else {
-    <app-register-form (success)="authSuccess.emit()"></app-register-form>
+    <app-register-form (success)="authSuccess.emit()" />
   }
 </div>

@@ -2,33 +2,29 @@
   <div>
     <i class="pi pi-check-circle"></i>
   </div>
+
   <h2>Rezerwacja gotowa!</h2>
 
   <dl>
-    <div>
-      <dt>Nr rezerwacji:</dt>
-      <dd>#{{ booking().id }}</dd>
-    </div>
+    <dt>Nr rezerwacji:</dt>
+    <dd>#{{ booking().id }}</dd>
 
-    <div>
-      <dt>Pokój:</dt>
-      <dd>{{ booking().roomName }}</dd>
-    </div>
+    <dt>Pokój:</dt>
+    <dd>{{ booking().roomName }}</dd>
 
-    <div>
-      <dt>Termin:</dt>
-      <dd>{{ booking().checkInDate }} - {{ booking().checkOutDate }}</dd>
-    </div>
+    <dt>Termin:</dt>
+    <dd>{{ booking().checkInDate }} - {{ booking().checkOutDate }}</dd>
 
-    <div>
-      <dt>Status:</dt>
-      <dd>
-        <p-tag [value]="booking().status"></p-tag>
-      </dd>
-    </div>
+    <dt>Status:</dt>
+    <dd>
+      <p-tag
+        [value]="booking().status | bookingLabel"
+        [severity]="booking().status | severity: 'status'"
+      />
+    </dd>
   </dl>
 
   <div>
-    <p-button type="button" label="Zamknij" (onClick)="closed.emit()"></p-button>
+    <p-button label="Zamknij" (onClick)="closed.emit()" />
   </div>
 </div>

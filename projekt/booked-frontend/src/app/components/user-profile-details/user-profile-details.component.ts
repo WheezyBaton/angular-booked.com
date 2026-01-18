@@ -1,20 +1,22 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  InputSignal,
+  OutputEmitterRef,
+  Signal,
+  WritableSignal,
+  computed,
   input,
   output,
   signal,
-  ChangeDetectionStrategy,
-  InputSignal,
-  OutputEmitterRef,
-  WritableSignal,
 } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
-import { ButtonModule } from 'primeng/button';
-import { UserDto } from '../../interfaces/dtos/user-dto';
-import { PersonalDataEditComponent } from '../personal-data-edit/personal-data-edit.component';
-import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { UserDto } from '../../interfaces/user/user-dto';
 import { UserLabelPipe } from '../../shared/ui/pipes/user-label.pipe';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { PersonalDataEditComponent } from '../personal-data-edit/personal-data-edit.component';
 
 @Component({
   selector: 'app-user-profile-details',
@@ -35,6 +37,20 @@ export class UserProfileDetailsComponent {
   public readonly userUpdated: OutputEmitterRef<void> = output<void>();
 
   public readonly isEditing: WritableSignal<boolean> = signal<boolean>(false);
+
+  public readonly cardHeader: Signal<string> = computed(() =>
+    this.isEditing() ? 'Edycja Profilu' : `Witaj, ${this.user().firstName}!`,
+  );
+
+  public readonly fullName: Signal<string> = computed(
+    () => `${this.user().firstName} ${this.user().lastName}`,
+  );
+
+  public readonly initials: Signal<string> = computed(() => {
+    const { firstName, lastName } = this.user();
+
+    return `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
+  });
 
   public handleUpdateSuccess(): void {
     this.isEditing.set(false);

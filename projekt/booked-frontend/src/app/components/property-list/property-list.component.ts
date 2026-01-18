@@ -18,61 +18,66 @@ import { ButtonModule } from 'primeng/button';
 import { DataViewModule } from 'primeng/dataview';
 import { TagModule } from 'primeng/tag';
 import { MessageModule } from 'primeng/message';
+import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
-import { SearchState } from '../../interfaces/search-state';
-import { firstValueFrom } from 'rxjs';
+import { PropertyDto } from '../../interfaces/property/property-dto';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-property-list',
-  imports: [RouterModule, ButtonModule, DataViewModule, TagModule, MessageModule, NgOptimizedImage],
+  imports: [
+    RouterModule,
+    NgOptimizedImage,
+    ButtonModule,
+    DataViewModule,
+    TagModule,
+    MessageModule
+  ],
   templateUrl: './property-list.component.html',
   styleUrl: './property-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyListComponent {
-  private readonly propertyService: PropertyService = inject(PropertyService);
-  private readonly searchService: SearchService = inject(SearchService);
+  private readonly propertyService = inject(PropertyService);
+  private readonly searchService = inject(SearchService);
 
   public readonly first: InputSignal<number> = input<number>(0);
   public readonly rows: InputSignal<number> = input<number>(10);
   public readonly totalRecordsChange: OutputEmitterRef<number> = output<number>();
 
   public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
-    params: (): SearchState => this.searchService.searchState(),
+    params: () => this.searchService.searchState(),
+    loader: async ({ params: state }) => {
+      const { location, dates, amenities, guests, roomCount } = state;
+      const [start, end] = dates || [];
 
-    loader: async ({ params: state }): Promise<PropertyDto[]> => {
-      const start: Date | undefined = state.dates?.[0];
-      const end: Date | undefined = state.dates?.[1];
-
-      return await firstValueFrom(
-        this.propertyService.searchProperties(
-          state.location,
-          start,
-          end,
-          state.amenities,
-          state.guests,
-          state.rooms,
-        ),
+      return firstValueFrom(
+        this.propertyService.searchProperties(location, start, end, amenities, guests, roomCount)
       );
     },
   });
 
-  public readonly paginatedProperties: Signal<PropertyDto[]> = computed((): PropertyDto[] => {
-    const allItems: PropertyDto[] = this.propertiesResource.value() || [];
-    const start: number = this.first();
-    const end: number = start + this.rows();
+  public readonly paginatedProperties: Signal<PropertyDto[]> = computed(() => {
+    const allItems = this.propertiesResource.value() ?? [];
+    const start = this.first();
+    const end = start + this.rows();
 
     return allItems.slice(start, end);
   });
 
   public constructor() {
-    effect((): void => {
-      if (this.propertiesResource.hasValue()) {
-        const count: number = this.propertiesResource.value().length;
-        this.totalRecordsChange.emit(count);
+    effect(() => {
+      const properties = this.propertiesResource.value();
+      if (properties !== undefined) {
+        this.totalRecordsChange.emit(properties.length);
       }
     });
+  }
+
+  public getPropertyImageUrl(property: PropertyDto): string {
+    const mainPhoto = property.photoUrls[0];
+
+    return mainPhoto ? `${environment.url}${mainPhoto}` : 'https://placehold.co/600x400?text=Brak+Zdjecia';
   }
 }

@@ -1,12 +1,12 @@
+import { CurrencyPipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 

@@ -13,7 +13,7 @@
         <div>
           <img
             src="https://primefaces.org/cdn/primeng/images/card-ng.jpg"
-            [alt]="''"
+            alt=""
             aria-hidden="true"
             loading="lazy"
           />
@@ -26,16 +26,25 @@
 
           <span>
             <time [attr.datetime]="item.dates?.[0]">
-              {{ item.dates ? (item.dates[0] | date: 'd MMM') : 'Kiedykolwiek' }}
+              @if (item.dates && item.dates[0]) {
+                {{ item.dates[0] | date: 'd MMM' }}
+              } @else {
+                Kiedykolwiek
+              }
             </time>
+
             @if (item.dates && item.dates[1]) {
               <span> - </span>
               <time [attr.datetime]="item.dates[1]">
                 {{ item.dates[1] | date: 'd MMM' }}
               </time>
             }
+
             <span aria-hidden="true"> • </span>
-            <span>{{ item.guests }} {{ item.guests === 1 ? 'osoba' : 'osoby' }}</span>
+            <span>
+              {{ item.guests }}
+              {{ item.guests === 1 ? 'osoba' : 'osoby' }}
+            </span>
           </span>
         </div>
       </button>
@@ -53,8 +62,7 @@
         [text]="true"
         (onClick)="clear()"
         aria-label="Usuń wszystkie ostatnie wyszukiwania"
-      >
-      </p-button>
+      />
     </footer>
   }
 </section>

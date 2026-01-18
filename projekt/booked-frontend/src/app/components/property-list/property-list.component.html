@@ -2,28 +2,27 @@
   <h2 id="results-title">Wyniki wyszukiwania noclegów</h2>
 
   @if (propertiesResource.isLoading()) {
-    <div role="status">
+    <div role="status" class="loading-container">
       <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
       <p>Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
-  } @else if (propertiesResource.error()) {
-    <p-message severity="error">
-      Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.
-    </p-message>
-  } @else {
+  }
+
+  @else if (propertiesResource.error()) {
+    <p-message severity="error">Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message>
+  }
+
+  @else {
     @if (paginatedProperties(); as properties) {
       <p-dataview #dv [value]="properties">
         <ng-template #list let-items>
-          <div>
+          <div class="properties-grid">
+
             @for (item of items; track item.id) {
-              <article>
-                <div>
+              <article class="property-card">
+                <div class="image-wrapper">
                   <img
-                    [ngSrc]="
-                      item.photoUrls?.[0]
-                        ? 'http://localhost:8080/uploads/' + item.photoUrls[0]
-                        : 'https://placehold.co/600x400?text=Brak+Zdjecia'
-                    "
+                    [ngSrc]="getPropertyImageUrl(item)"
                     [alt]="'Zdjęcie obiektu ' + item.name"
                     width="600"
                     height="400"
@@ -31,7 +30,7 @@
                   />
                 </div>
 
-                <div>
+                <div class="content-wrapper">
                   <header>
                     <h3>{{ item.name }}</h3>
                     <address>
@@ -40,9 +39,9 @@
                     </address>
                   </header>
 
-                  <p>{{ item.description }}</p>
+                  <p class="description">{{ item.description }}</p>
 
-                  <div aria-label="Udogodnienia">
+                  <div class="amenities" aria-label="Udogodnienia">
                     @for (amenity of item.amenities; track amenity) {
                       <p-tag [value]="amenity" severity="secondary"></p-tag>
                     }
@@ -60,11 +59,12 @@
                 </div>
               </article>
             } @empty {
-              <div role="status">
+              <div role="status" class="empty-state">
                 <i class="pi pi-search-minus" aria-hidden="true"></i>
                 <p>Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.</p>
               </div>
             }
+
           </div>
         </ng-template>
       </p-dataview>

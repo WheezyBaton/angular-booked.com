@@ -1,10 +1,10 @@
 import {
-  Component,
-  output,
-  signal,
   ChangeDetectionStrategy,
+  Component,
   OutputEmitterRef,
   WritableSignal,
+  output,
+  signal,
 } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { LoginFormComponent } from '../login-form/login-form.component';
@@ -19,5 +19,5 @@ import { RegisterFormComponent } from '../register-form/register-form.component'
 })
 export class BookingAuthComponent {
   public readonly authSuccess: OutputEmitterRef<void> = output<void>();
-  public readonly isLoginMode: WritableSignal<boolean> = signal<boolean>(true);
+  protected readonly isLoginMode: WritableSignal<boolean> = signal<boolean>(true);
 }

@@ -1,5 +1,4 @@
 <section aria-labelledby="reviews-heading">
-  <h2 id="reviews-heading">Opinie gości</h2>
 
   <div>
     @for (review of reviews(); track review.id) {
@@ -22,19 +21,21 @@
           <p>{{ review.comment }}</p>
         </blockquote>
 
-        @if (review.photoUrls.length) {
+        @if (review.photoUrls.length > 0) {
           <div>
             @for (photo of review.photoUrls; track photo) {
               <img
-                [src]="environment.url + '/uploads/' + photo"
+                [src]="getReviewImageUrl(photo)"
                 [alt]="'Zdjęcie do opinii użytkownika ' + review.authorEmail"
                 loading="lazy"
-                class="review-thumbnail"
+                width="150"
+                height="150"
               />
             }
           </div>
         }
       </article>
+      <hr />
     } @empty {
       <div role="status">
         <i class="pi pi-comment" aria-hidden="true"></i>

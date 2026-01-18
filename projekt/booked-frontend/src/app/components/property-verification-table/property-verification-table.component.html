@@ -27,7 +27,8 @@
             <strong>{{ prop.name }}</strong>
           </div>
           <div>
-            {{ prop.description | slice: 0 : 100 }}{{ prop.description.length > 100 ? '...' : '' }}
+            {{ prop.description | slice: 0 : 100 }}
+            @if (prop.description.length > 100) { ... }
           </div>
         </td>
         <td>
@@ -46,7 +47,7 @@
         <td>
           <div aria-label="Lista udogodnień">
             @for (amenity of prop.amenities; track amenity) {
-              <p-tag [value]="amenity" severity="secondary"></p-tag>
+              <p-tag [value]="amenity" severity="secondary" />
             }
           </div>
         </td>
@@ -57,15 +58,15 @@
               icon="pi pi-check"
               label="Zatwierdź"
               severity="success"
-              (onClick)="verify.emit({ id: prop.id, status: 'APPROVED' })"
-            ></p-button>
+              (onClick)="onVerify(prop.id, 'APPROVED')"
+            />
             <p-button
               type="button"
               icon="pi pi-times"
               label="Odrzuć"
               severity="danger"
-              (onClick)="verify.emit({ id: prop.id, status: 'REJECTED' })"
-            ></p-button>
+              (onClick)="onVerify(prop.id, 'REJECTED')"
+            />
           </div>
         </td>
       </tr>

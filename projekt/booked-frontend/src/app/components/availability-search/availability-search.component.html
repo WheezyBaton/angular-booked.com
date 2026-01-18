@@ -12,7 +12,7 @@
       placeholder="Zameldowanie - Wymeldowanie"
       [minDate]="minDate"
       inputId="calendar"
-    ></p-datepicker>
+    />
   </div>
 
   <div>
@@ -27,7 +27,9 @@
       role="button"
       [attr.aria-expanded]="isPersonCounterVisible()"
     >
-      <i class="pi pi-users"></i>
+      <span>
+        <i class="pi pi-users"></i>
+      </span>
 
       <input
         id="guestsInput"
@@ -41,10 +43,10 @@
 
     @if (isPersonCounterVisible()) {
       <div>
-        <app-person-counter [(guests)]="guests" [(rooms)]="rooms"> </app-person-counter>
+        <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
 
         <div>
-          <p-button label="Gotowe" (onClick)="togglePersonCounter()" />
+          <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />
         </div>
       </div>
     }

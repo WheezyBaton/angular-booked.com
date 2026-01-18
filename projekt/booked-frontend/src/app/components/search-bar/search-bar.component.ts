@@ -1,27 +1,25 @@
+import { DatePipe } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
+  Signal,
+  WritableSignal,
+  computed,
   inject,
   signal,
-  computed,
-  OnInit,
-  ChangeDetectionStrategy,
-  WritableSignal,
-  Signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { DatePipe } from '@angular/common';
-import { Router, Params } from '@angular/router';
-import { DatePicker } from 'primeng/datepicker';
-import { AutoCompleteModule } from 'primeng/autocomplete';
+import { Router } from '@angular/router';
+import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
+import { DatePicker } from 'primeng/datepicker';
 import { InputTextModule } from 'primeng/inputtext';
-
-import { AutoCompleteEvent } from '../../interfaces/auto-complete-event';
-import { SearchState } from '../../interfaces/search-state';
-import { PersonCounterComponent } from './../person-counter/person-counter.component';
+import { SearchState } from '../../interfaces/shared/search-state';
+import { PropertyService } from '../../services/property/property.service';
 import { SearchHistoryService } from '../../services/search-history/search-history.service';
 import { SearchService } from '../../services/search/search.service';
-import { PropertyService } from '../../services/property/property.service';
+import { PersonCounterComponent } from '../person-counter/person-counter.component';
 
 @Component({
   selector: 'app-search-bar',
@@ -36,9 +34,8 @@ import { PropertyService } from '../../services/property/property.service';
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [DatePipe],
 })
-export class SearchBarComponent implements OnInit {
+export class SearchBarComponent {
   private readonly searchHistoryService: SearchHistoryService = inject(SearchHistoryService);
   private readonly searchService: SearchService = inject(SearchService);
   private readonly propertyService: PropertyService = inject(PropertyService);
@@ -48,69 +45,60 @@ export class SearchBarComponent implements OnInit {
   public readonly minDate: Date = new Date();
 
   public readonly rangeDates: WritableSignal<Date[] | null> = signal<Date[] | null>(null);
-  public readonly items: WritableSignal<string[]> = signal<string[]>([]);
-  private availableCities: string[] = [];
-
-  public readonly locationValue: WritableSignal<string | undefined> = signal<string | undefined>(
-    undefined,
-  );
+  public readonly locationValue: WritableSignal<string | undefined> = signal<string | undefined>(undefined);
   public readonly guests: WritableSignal<number> = signal<number>(2);
   public readonly rooms: WritableSignal<number> = signal<number>(1);
   public readonly isPersonCounterVisible: WritableSignal<boolean> = signal<boolean>(false);
+  public readonly items: WritableSignal<string[]> = signal<string[]>([]);
 
-  public readonly guestsSummary: Signal<string> = computed((): string => {
-    return `${this.guests()} gości, ${this.rooms()} pokój`;
-  });
+  private readonly availableCities: Signal<string[]> = toSignal(
+    this.propertyService.getCities(),
+    { initialValue: [] }
+  );
 
-  public ngOnInit(): void {
-    this.propertyService.getCities().subscribe({
-      next: (cities: string[]): void => {
-        this.availableCities = cities;
-      },
-      error: (err: unknown): void => console.error('Nie udało się pobrać listy miast', err),
-    });
-  }
+  public readonly guestsSummary: Signal<string> = computed(() =>
+    `${this.guests()} gości, ${this.rooms()} pokój`
+  );
 
   public togglePersonCounter(): void {
-    this.isPersonCounterVisible.update((v: boolean): boolean => !v);
+    this.isPersonCounterVisible.update((v) => !v);
   }
 
-  public search(event: AutoCompleteEvent): void {
-    const query: string = event.query.toLowerCase();
-    const filtered: string[] = this.availableCities.filter((city: string): boolean =>
+  public search(event: AutoCompleteCompleteEvent): void {
+    const query = event.query.toLowerCase();
+    const filtered = this.availableCities().filter((city) =>
       city.toLowerCase().includes(query),
     );
     this.items.set(filtered);
   }
 
   public submitSearch(): void {
-    const dates: Date[] | null = this.rangeDates();
-    const loc: string | undefined = this.locationValue();
-    const locationStr: string | undefined = typeof loc === 'string' ? loc : undefined;
+    const dates = this.rangeDates();
+    const locationStr = this.locationValue() || undefined;
 
     const searchState: SearchState = {
       location: locationStr,
       dates: dates,
       guests: this.guests(),
-      rooms: this.rooms(),
+      roomCount: this.rooms(),
       amenities: [],
     };
 
     this.searchService.updateSearch(searchState);
     this.searchHistoryService.addToHistory(searchState);
 
-    const queryParams: Params = {
-      city: locationStr || null,
+    const queryParams: Record<string, string | number | undefined> = {
+      city: locationStr,
       guests: this.guests(),
       rooms: this.rooms(),
     };
 
-    if (dates && dates[0]) {
-      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd');
+    if (dates?.[0]) {
+      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd') ?? undefined;
     }
 
-    if (dates && dates[1]) {
-      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
+    if (dates?.[1]) {
+      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd') ?? undefined;
     }
 
     void this.router.navigate(['/properties'], { queryParams });

@@ -4,40 +4,31 @@
   @if (!isEditing()) {
     <div>
       <dl>
-        <div>
-          <dt>Imię i Nazwisko</dt>
-          <dd>{{ user().firstName }} {{ user().lastName }}</dd>
-        </div>
-        <div>
-          <dt>Email</dt>
-          <dd>{{ user().email }}</dd>
-        </div>
+        <dt>Imię i Nazwisko</dt>
+        <dd>{{ user().firstName }} {{ user().lastName }}</dd>
+
+        <dt>Email</dt>
+        <dd>{{ user().email }}</dd>
       </dl>
 
       <div>
         <p-button
-          type="button"
           label="Edytuj"
           icon="pi pi-pencil"
+          severity="secondary"
           (onClick)="isEditing.set(true)"
-        ></p-button>
+        />
       </div>
     </div>
 
     <div>
-      <p-button
-        type="button"
-        label="Przejdź do płatności"
-        icon="pi pi-arrow-right"
-        (onClick)="next.emit()"
-      ></p-button>
+      <p-button label="Przejdź do płatności" icon="pi pi-arrow-right" (onClick)="next.emit()" />
     </div>
   } @else {
     <app-personal-data-edit
       [currentUser]="user()"
       (userUpdated)="onUserUpdated()"
       (cancelEdit)="isEditing.set(false)"
-    >
-    </app-personal-data-edit>
+    />
   }
 </div>

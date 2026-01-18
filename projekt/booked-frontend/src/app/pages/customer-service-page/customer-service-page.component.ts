@@ -1,20 +1,15 @@
-import { Component, inject, resource, ChangeDetectionStrategy, ResourceRef } from '@angular/core';
+import { Component, inject, resource, computed, ChangeDetectionStrategy } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ToastModule } from 'primeng/toast';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { TabsModule } from 'primeng/tabs';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CustomerServiceService } from '../../services/customer-service/customer-service.service';
 import { ReportsTableComponent } from '../../components/reports-table/reports-table.component';
 import { PropertyVerificationTableComponent } from '../../components/property-verification-table/property-verification-table.component';
-import { ReportResponse } from '../../interfaces/dtos/report-response';
-import { AdminPropertyResponse } from '../../interfaces/dtos/admin-property-response';
+import { DecisionEvent } from '../../interfaces/shared/decision-event';
 
 @Component({
   selector: 'app-customer-service-page',
   imports: [
-    ToastModule,
-    ConfirmDialogModule,
     TabsModule,
     ReportsTableComponent,
     PropertyVerificationTableComponent,
@@ -23,38 +18,49 @@ import { AdminPropertyResponse } from '../../interfaces/dtos/admin-property-resp
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomerServicePageComponent {
-  private readonly csService: CustomerServiceService = inject(CustomerServiceService);
-  private readonly messageService: MessageService = inject(MessageService);
-  private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
+  private readonly csService = inject(CustomerServiceService);
+  private readonly messageService = inject(MessageService);
+  private readonly confirmationService = inject(ConfirmationService);
 
-  public readonly reportsResource: ResourceRef<ReportResponse[] | undefined> = resource({
-    loader: async (): Promise<ReportResponse[]> =>
-      await firstValueFrom(this.csService.getReports()),
+  public readonly reportsResource = resource({
+    loader: () => firstValueFrom(this.csService.getReports()),
   });
 
-  public readonly propertiesResource: ResourceRef<AdminPropertyResponse[] | undefined> = resource({
-    loader: async (): Promise<AdminPropertyResponse[]> =>
-      await firstValueFrom(this.csService.getPendingProperties()),
+  public readonly propertiesResource = resource({
+    loader: () => firstValueFrom(this.csService.getPendingProperties()),
   });
 
-  public handleReportStatusChange(event: { id: number; status: 'RESOLVED' | 'REJECTED' }): void {
-    this.csService.updateReportStatus(event.id, event.status).subscribe({
-      next: (): void => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Sukces',
-          detail: `Status zmieniony na ${event.status}`,
-        });
-        this.reportsResource.reload();
-      },
-      error: (): void => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się zaktualizować statusu.',
-        });
-      },
-    });
+  public readonly reportsCountLabel = computed(() => {
+    if (this.reportsResource.isLoading()) return '...';
+
+return this.reportsResource.value()?.length ?? 0;
+  });
+
+  public readonly propertiesCountLabel = computed(() => {
+    if (this.propertiesResource.isLoading()) return '...';
+
+return this.propertiesResource.value()?.length ?? 0;
+  });
+
+  public async handleReportStatusChange(event: DecisionEvent): Promise<void> {
+    try {
+      await firstValueFrom(this.csService.updateReportStatus(event));
+
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Sukces',
+        detail: `Status zgłoszenia zmieniony na ${event.decisionStatus}`,
+      });
+
+      this.reportsResource.reload();
+    } catch (err) {
+      console.error(err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd',
+        detail: 'Nie udało się zaktualizować statusu zgłoszenia.',
+      });
+    }
   }
 
   public handleBanUser(userId: number): void {
@@ -65,42 +71,48 @@ export class CustomerServicePageComponent {
       acceptLabel: 'Banuj',
       rejectLabel: 'Anuluj',
       acceptButtonStyleClass: 'p-button-danger',
-      accept: async (): Promise<void> => {
+      rejectButtonStyleClass: 'p-button-text',
+      accept: async () => {
         try {
           await firstValueFrom(this.csService.banUser(userId, true));
+
           this.messageService.add({
             severity: 'success',
             summary: 'Zbanowano',
-            detail: 'Użytkownik zablokowany.',
+            detail: `Użytkownik ID: ${userId} został zablokowany.`,
           });
-        } catch {
+
+          this.reportsResource.reload();
+        } catch (err) {
+          console.error(err);
           this.messageService.add({
             severity: 'error',
             summary: 'Błąd',
-            detail: 'Nie udało się zbanować użytkownika.',
+            detail: 'Operacja banowania nie powiodła się.',
           });
         }
       },
     });
   }
 
-  public handlePropertyVerification(event: { id: number; status: 'APPROVED' | 'REJECTED' }): void {
-    this.csService.verifyProperty(event.id, event.status).subscribe({
-      next: (): void => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Zweryfikowano',
-          detail: `Obiekt ${event.status}`,
-        });
-        this.propertiesResource.reload();
-      },
-      error: (): void => {
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Weryfikacja nie powiodła się.',
-        });
-      },
-    });
+  public async handlePropertyVerification(event: DecisionEvent): Promise<void> {
+    try {
+      await firstValueFrom(this.csService.verifyProperty(event));
+
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Weryfikacja zakończona',
+        detail: `Obiekt został oznaczony jako: ${event.decisionStatus}`,
+      });
+
+      this.propertiesResource.reload();
+    } catch (err) {
+      console.error(err);
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd',
+        detail: 'Nie udało się zapisać weryfikacji obiektu.',
+      });
+    }
   }
 }

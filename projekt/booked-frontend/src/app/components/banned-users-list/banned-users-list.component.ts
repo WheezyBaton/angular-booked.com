@@ -1,26 +1,26 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  InputSignal,
+  OutputEmitterRef,
+  Signal,
+  WritableSignal,
+  computed,
   input,
   output,
   signal,
-  computed,
-  ChangeDetectionStrategy,
-  InputSignal,
-  OutputEmitterRef,
-  WritableSignal,
-  Signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { CheckboxModule } from 'primeng/checkbox';
-import { TagModule } from 'primeng/tag';
 import { CardModule } from 'primeng/card';
+import { CheckboxModule } from 'primeng/checkbox';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
+import { InputTextModule } from 'primeng/inputtext';
+import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { BannedUserDto } from '../../interfaces/dtos/banned-user-dto';
+import { UserDto } from '../../interfaces/user/user-dto';
 import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
 
 @Component({
@@ -43,24 +43,23 @@ import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BannedUsersListComponent {
-  public readonly users: InputSignal<BannedUserDto[]> = input.required<BannedUserDto[]>();
+  public readonly users: InputSignal<UserDto[]> = input.required<UserDto[]>();
   public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
 
   public readonly reload: OutputEmitterRef<void> = output<void>();
-  public readonly unbanAction: OutputEmitterRef<BannedUserDto> = output<BannedUserDto>();
+  public readonly unbanAction: OutputEmitterRef<UserDto> = output<UserDto>();
+  protected readonly searchText: WritableSignal<string> = signal<string>('');
+  protected readonly filterClient: WritableSignal<boolean> = signal<boolean>(false);
+  protected readonly filterOwner: WritableSignal<boolean> = signal<boolean>(false);
 
-  public readonly searchText: WritableSignal<string> = signal<string>('');
-  public readonly filterClient: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly filterOwner: WritableSignal<boolean> = signal<boolean>(false);
-
-  public readonly filteredUsers: Signal<BannedUserDto[]> = computed(() => {
-    const rawUsers: BannedUserDto[] = this.users();
+  protected readonly filteredUsers: Signal<UserDto[]> = computed(() => {
+    const rawUsers: UserDto[] = this.users();
     const text: string = this.searchText().toLowerCase();
     const showClients: boolean = this.filterClient();
     const showOwners: boolean = this.filterOwner();
     const showAllRoles: boolean = !showClients && !showOwners;
 
-    return rawUsers.filter((user: BannedUserDto) => {
+    return rawUsers.filter((user: UserDto) => {
       const matchesText: boolean =
         user.firstName.toLowerCase().includes(text) ||
         user.lastName.toLowerCase().includes(text) ||

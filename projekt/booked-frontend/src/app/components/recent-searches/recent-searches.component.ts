@@ -1,12 +1,12 @@
-import { Component, inject, signal, ChangeDetectionStrategy, WritableSignal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import {
-  SearchHistoryService,
   SearchHistoryItem,
+  SearchHistoryService,
 } from '../../services/search-history/search-history.service';
 import { SearchService } from '../../services/search/search.service';
-import { Router, Params } from '@angular/router';
 
 @Component({
   selector: 'app-recent-searches',
@@ -21,40 +21,35 @@ export class RecentSearchesComponent {
   private readonly router: Router = inject(Router);
   private readonly datePipe: DatePipe = inject(DatePipe);
 
-  public readonly recentSearches: WritableSignal<SearchHistoryItem[]> = signal<SearchHistoryItem[]>(
-    this.searchHistoryService.getHistory(),
-  );
+  public readonly recentSearches = this.searchHistoryService.history;
 
   public clear(): void {
     this.searchHistoryService.clearHistory();
-    this.recentSearches.set([]);
   }
 
   public reuseSearch(item: SearchHistoryItem): void {
-    const dates: Date[] | undefined = item.dates
-      ? item.dates.map((d: Date | string) => new Date(d))
-      : undefined;
+    const dates: Date[] | undefined = item.dates?.map((d) => new Date(d));
 
     this.searchService.updateSearch({
       location: item.location,
       dates: dates,
       guests: item.guests,
-      rooms: item.rooms,
+      roomCount: item.roomCount,
       amenities: item.amenities,
     });
 
-    const queryParams: Params = {
+    const queryParams: Record<string, string | number | undefined> = {
       city: item.location,
       guests: item.guests,
-      rooms: item.rooms,
+      roomCount: item.roomCount,
     };
 
-    if (dates && dates[0]) {
-      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd');
+    if (dates?.[0]) {
+      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd') ?? undefined;
     }
 
-    if (dates && dates[1]) {
-      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
+    if (dates?.[1]) {
+      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd') ?? undefined;
     }
 
     void this.router.navigate(['/properties'], { queryParams });

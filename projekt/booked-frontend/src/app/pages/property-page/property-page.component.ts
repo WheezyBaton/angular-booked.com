@@ -6,10 +6,9 @@ import {
   effect,
   signal,
   ChangeDetectionStrategy,
-  InputSignal,
-  InputSignalWithTransform,
   WritableSignal,
 } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { MenuItem } from 'primeng/api';
 import { Breadcrumb } from 'primeng/breadcrumb';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
@@ -25,30 +24,17 @@ import { SearchService } from '../../services/search/search.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyPageComponent {
-  private readonly searchService: SearchService = inject(SearchService);
+  private readonly searchService = inject(SearchService);
+  private readonly viewportScroller = inject(ViewportScroller);
 
-  public readonly city: InputSignal<string | undefined> = input<string | undefined>(undefined);
-  public readonly location: InputSignal<string | undefined> = input<string | undefined>(undefined);
-  public readonly start: InputSignal<string | undefined> = input<string | undefined>(undefined);
-  public readonly end: InputSignal<string | undefined> = input<string | undefined>(undefined);
+  public readonly city = input<string>();
+  public readonly location = input<string>();
+  public readonly start = input<string>();
+  public readonly end = input<string>();
+  public readonly amenities = input<string | string[]>();
 
-  public readonly guests: InputSignalWithTransform<number, string | number> = input<
-    number,
-    string | number
-  >(2, {
-    transform: numberAttribute,
-  });
-
-  public readonly rooms: InputSignalWithTransform<number, string | number> = input<
-    number,
-    string | number
-  >(1, {
-    transform: numberAttribute,
-  });
-
-  public readonly amenities: InputSignal<string | string[] | undefined> = input<
-    string | string[] | undefined
-  >(undefined);
+  public readonly guests = input(2, { transform: numberAttribute });
+  public readonly rooms = input(1, { transform: numberAttribute });
 
   public readonly first: WritableSignal<number> = signal(0);
   public readonly rows: WritableSignal<number> = signal(10);
@@ -58,35 +44,8 @@ export class PropertyPageComponent {
   public readonly home: MenuItem = { icon: 'pi pi-home', routerLink: '/' };
 
   public constructor() {
-    effect((): void => {
-      let dates: Date[] | undefined = undefined;
-      const startStr: string | undefined = this.start();
-      const endStr: string | undefined = this.end();
-
-      if (startStr) {
-        const start: Date = new Date(startStr);
-        const end: Date = endStr ? new Date(endStr) : start;
-        dates = [start, end];
-      }
-
-      const rawAmenities: string | string[] | undefined = this.amenities();
-      let amenitiesArr: string[] = [];
-
-      if (Array.isArray(rawAmenities)) {
-        amenitiesArr = rawAmenities;
-      } else if (rawAmenities) {
-        amenitiesArr = [rawAmenities];
-      }
-
-      this.searchService.updateSearch({
-        location: this.city() || this.location() || '',
-        guests: this.guests(),
-        rooms: this.rooms(),
-        dates: dates,
-        amenities: amenitiesArr,
-      });
-
-      this.first.set(0);
+    effect(() => {
+      this.syncSearchState();
     });
   }
 
@@ -94,10 +53,42 @@ export class PropertyPageComponent {
     this.first.set(event.first ?? 0);
     this.rows.set(event.rows ?? 10);
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.viewportScroller.scrollToPosition([0, 0]);
   }
 
   public onTotalRecordsChange(count: number): void {
     this.totalRecords.set(count);
+  }
+
+  private syncSearchState(): void {
+    const dates = this.parseDates(this.start(), this.end());
+    const amenitiesArr = this.parseAmenities(this.amenities());
+    const locationQuery = this.city() || this.location() || '';
+
+    this.first.set(0);
+
+    this.searchService.updateSearch({
+      location: locationQuery,
+      guests: this.guests(),
+      roomCount: this.rooms(),
+      dates: dates,
+      amenities: amenitiesArr,
+    });
+  }
+
+  private parseDates(startStr?: string, endStr?: string): Date[] | undefined {
+    if (!startStr) return undefined;
+
+    const start = new Date(startStr);
+    const end = endStr ? new Date(endStr) : start;
+
+    return [start, end];
+  }
+
+  private parseAmenities(raw?: string | string[]): string[] {
+    if (Array.isArray(raw)) return raw;
+    if (raw) return [raw];
+    
+return [];
   }
 }

@@ -1,21 +1,20 @@
-<p-card [header]="isEditing() ? 'Edycja Profilu' : 'Witaj, ' + user().firstName + '!'">
+<p-card [header]="cardHeader()">
   @if (isEditing()) {
     <app-personal-data-edit
       [currentUser]="user()"
       (userUpdated)="handleUpdateSuccess()"
       (cancelEdit)="isEditing.set(false)"
-    >
-    </app-personal-data-edit>
+    />
   } @else {
     <ng-template pTemplate="subtitle"> Panel zarządzania kontem </ng-template>
 
     <div>
       <header>
         <div aria-hidden="true">
-          {{ user().firstName.charAt(0) }}{{ user().lastName.charAt(0) }}
+          {{ initials() }}
         </div>
         <div>
-          <h2>{{ user().firstName }} {{ user().lastName }}</h2>
+          <h2>{{ fullName() }}</h2>
           <p>{{ user().email }}</p>
         </div>
       </header>
@@ -27,7 +26,7 @@
             [value]="user().role | userLabel"
             [severity]="user().role | severity: 'role'"
             [rounded]="true"
-          ></p-tag>
+          />
         </div>
 
         <div>
@@ -44,8 +43,7 @@
           [outlined]="true"
           (onClick)="isEditing.set(true)"
           aria-label="Otwórz formularz edycji danych osobowych"
-        >
-        </p-button>
+        />
       </footer>
     </div>
   }

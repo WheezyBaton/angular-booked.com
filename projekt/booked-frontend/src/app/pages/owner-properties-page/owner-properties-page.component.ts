@@ -1,14 +1,11 @@
-import { Component, inject, ChangeDetectionStrategy, Signal } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, resource, ResourceRef } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { switchMap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
+import { ButtonModule } from 'primeng/button';
 import { UserService } from '../../services/user/user.service';
 import { PropertyService } from '../../services/property/property.service';
-import { ButtonModule } from 'primeng/button';
 import { OwnerPropertyCardComponent } from '../../components/owner-property-card/owner-property-card.component';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
-import { UserDto } from '../../interfaces/dtos/user-dto';
+import { PropertyDto } from '../../interfaces/property/property-dto';
 
 @Component({
   selector: 'app-owner-properties-page',
@@ -18,21 +15,17 @@ import { UserDto } from '../../interfaces/dtos/user-dto';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerPropertiesPageComponent {
-  private readonly userService: UserService = inject(UserService);
-  private readonly propertyService: PropertyService = inject(PropertyService);
-  private readonly router: Router = inject(Router);
+  private readonly userService = inject(UserService);
+  private readonly propertyService = inject(PropertyService);
+  private readonly router = inject(Router);
 
-  public readonly properties: Signal<PropertyDto[]> = toSignal(
-    this.userService
-      .getMe()
-      .pipe(
-        switchMap(
-          (user: UserDto): Observable<PropertyDto[]> =>
-            this.propertyService.getOwnerProperties(user.id),
-        ),
-      ),
-    { initialValue: [] },
-  );
+  public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
+    loader: async () => {
+      const user = await firstValueFrom(this.userService.getMe());
+      
+return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
+    },
+  });
 
   public onEditProperty(id: number): void {
     void this.router.navigate(['/edit-property', id]);

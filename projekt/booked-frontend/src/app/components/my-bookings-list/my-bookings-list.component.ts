@@ -1,21 +1,21 @@
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
+import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { CardModule } from 'primeng/card';
-import { BookingResponse } from '../../interfaces/dtos/booking-response';
-import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { BookingResponse } from '../../interfaces/booking/booking-response';
 import { BookingLabelPipe } from '../../shared/ui/pipes/booking-label.pipe';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
 
 @Component({
   selector: 'app-my-bookings-list',

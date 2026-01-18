@@ -1,14 +1,25 @@
 <main>
   <header>
     <h1>Moje Obiekty</h1>
-    <p-button label="Dodaj nowy obiekt" icon="pi pi-plus" routerLink="/add-property"></p-button>
+    <p-button
+      label="Dodaj nowy obiekt"
+      icon="pi pi-plus"
+      routerLink="/add-property"
+    ></p-button>
   </header>
 
-  @if (properties().length > 0) {
+  @if (propertiesResource.isLoading()) {
+    <div role="status" class="loading-state">
+      <i class="pi pi-spin pi-spinner"></i>
+      <p>Pobieranie listy obiektów...</p>
+    </div>
+  }
+
+  @else if (propertiesResource.value()?.length) {
     <section aria-label="Lista Twoich obiektów">
-      <ul style="list-style: none; padding: 0">
-        @for (property of properties(); track property.id) {
-          <li style="margin-bottom: 1rem">
+      <ul class="property-list">
+        @for (property of propertiesResource.value()!; track property.id) {
+          <li>
             <app-owner-property-card
               [property]="property"
               (edit)="onEditProperty($event)"
@@ -18,12 +29,18 @@
         }
       </ul>
     </section>
-  } @else {
-    <section role="status" aria-labelledby="empty-state-title">
-      <i class="pi pi-home" aria-hidden="true"></i>
+  }
+
+  @else {
+    <section role="status" aria-labelledby="empty-state-title" class="empty-state">
+      <i class="pi pi-home empty-icon" aria-hidden="true"></i>
       <h2 id="empty-state-title">Nie masz jeszcze żadnych obiektów</h2>
       <p>Dodaj swój pierwszy obiekt, aby zacząć przyjmować rezerwacje.</p>
-      <p-button label="Dodaj obiekt teraz" icon="pi pi-plus" routerLink="/add-property"></p-button>
+      <p-button
+        label="Dodaj obiekt teraz"
+        icon="pi pi-plus"
+        routerLink="/add-property"
+      ></p-button>
     </section>
   }
 </main>

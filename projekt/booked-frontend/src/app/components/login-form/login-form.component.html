@@ -7,12 +7,10 @@
       pInputText
       formControlName="email"
       autocomplete="username"
-      [attr.aria-describedby]="
-        form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null
-      "
+      [attr.aria-describedby]="hasEmailError ? 'email-error' : null"
     />
 
-    @if (form.controls.email.invalid && form.controls.email.touched; as isInvalid) {
+    @if (hasEmailError) {
       <small id="email-error">Podaj poprawny email.</small>
     }
   </div>
@@ -25,14 +23,14 @@
       [feedback]="false"
       [toggleMask]="true"
       autocomplete="current-password"
-    ></p-password>
+    />
   </div>
 
-  @if (errorMessage()) {
+  @if (errorMessage(); as error) {
     <p-message severity="error">
-      {{ errorMessage() }}
+      {{ error }}
     </p-message>
   }
 
-  <p-button label="Zaloguj się" type="submit" [loading]="isLoading()"></p-button>
+  <p-button label="Zaloguj się" type="submit" [loading]="isLoading()" />
 </form>

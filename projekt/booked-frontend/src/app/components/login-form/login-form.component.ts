@@ -1,70 +1,64 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import {
+  ChangeDetectionStrategy,
   Component,
+  OutputEmitterRef,
+  WritableSignal,
   inject,
   output,
   signal,
-  ChangeDetectionStrategy,
-  OutputEmitterRef,
-  WritableSignal,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
-  FormBuilder,
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  NonNullableFormBuilder,
   ReactiveFormsModule,
   Validators,
-  FormGroup,
-  FormControl,
-  AbstractControl,
-  ValidationErrors,
 } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
+import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
 import { MessageModule } from 'primeng/message';
-import { MessageService } from 'primeng/api';
+import { PasswordModule } from 'primeng/password';
+import { LoginRequest } from '../../interfaces/auth/login-request';
 import { AuthService } from '../../services/auth/auth.service';
-import { LoginRequest } from '../../interfaces/dtos/login-request';
 
 @Component({
   selector: 'app-login-form',
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    ButtonModule,
-    InputTextModule,
-    PasswordModule,
-    MessageModule,
-  ],
+  imports: [ReactiveFormsModule, ButtonModule, InputTextModule, PasswordModule, MessageModule],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginFormComponent {
-  private readonly fb: FormBuilder = inject(FormBuilder);
+  private readonly fb: NonNullableFormBuilder = inject(NonNullableFormBuilder);
   private readonly authService: AuthService = inject(AuthService);
   private readonly messageService: MessageService = inject(MessageService);
 
   public readonly success: OutputEmitterRef<void> = output<void>();
 
-  public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
+  protected readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
+  protected readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  public readonly form: FormGroup<{
+  protected readonly form: FormGroup<{
     email: FormControl<string>;
     password: FormControl<string>;
-  }> = this.fb.nonNullable.group({
+  }> = this.fb.group({
     email: [
       '',
-      [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.email(c),
-      ],
+      [(c: AbstractControl) => Validators.required(c), (c: AbstractControl) => Validators.email(c)],
     ],
-    password: ['', [(c: AbstractControl): ValidationErrors | null => Validators.required(c)]],
+    password: ['', [(c: AbstractControl) => Validators.required(c)]],
   });
 
-  public onSubmit(): void {
+  protected get hasEmailError(): boolean {
+    const control = this.form.controls.email;
+
+    return control.invalid && control.touched;
+  }
+
+  protected onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
 
@@ -77,23 +71,27 @@ export class LoginFormComponent {
     const request: LoginRequest = this.form.getRawValue();
 
     this.authService.login(request).subscribe({
-      next: (): void => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Witaj!',
-          detail: 'Zalogowano pomyślnie.',
-        });
-        this.success.emit();
-        this.isLoading.set(false);
-      },
-      error: (err: HttpErrorResponse): void => {
-        this.isLoading.set(false);
-        if (err.status === 401 || err.status === 403) {
-          this.errorMessage.set('Nieprawidłowy email lub hasło.');
-        } else {
-          this.errorMessage.set('Wystąpił błąd serwera.');
-        }
-      },
+      next: () => this.handleLoginSuccess(),
+      error: (err: HttpErrorResponse) => this.handleLoginError(err),
     });
+  }
+
+  private handleLoginSuccess(): void {
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Witaj!',
+      detail: 'Zalogowano pomyślnie.',
+    });
+    this.success.emit();
+    this.isLoading.set(false);
+  }
+
+  private handleLoginError(err: HttpErrorResponse): void {
+    this.isLoading.set(false);
+    if (err.status === 401 || err.status === 403) {
+      this.errorMessage.set('Nieprawidłowy email lub hasło.');
+    } else {
+      this.errorMessage.set('Wystąpił błąd serwera.');
+    }
   }
 }

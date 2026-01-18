@@ -1,6 +1,9 @@
 <section>
   <header>
-    <h3><i class="pi pi-key" aria-hidden="true"></i> Dostępne Pokoje</h3>
+    <h3>
+      <i class="pi pi-key" aria-hidden="true"></i>
+      Dostępne Pokoje
+    </h3>
   </header>
 
   @if (rooms().length > 0) {
@@ -23,18 +26,24 @@
           <td>
             <strong>{{ room.name }}</strong>
           </td>
+
           <td>
             <span [attr.aria-label]="'Pojemność: ' + room.capacity + ' osób'">
-              <i class="pi pi-users" aria-hidden="true"></i> {{ room.capacity }} os.
+              <i class="pi pi-users" aria-hidden="true"></i>
+              {{ room.capacity }} os.
             </span>
           </td>
+
           <td>
             <span [attr.aria-label]="'Liczba dostępnych jednostek: ' + room.quantity">
               {{ room.quantity }}
             </span>
           </td>
+
           <td>
-            <strong>{{ room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0' }}</strong>
+            <strong>
+              {{ room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0' }}
+            </strong>
           </td>
         </tr>
       </ng-template>

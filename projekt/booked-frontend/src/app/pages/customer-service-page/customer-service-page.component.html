@@ -9,15 +9,15 @@
       <p-tablist aria-label="Opcje moderacji">
         <p-tab value="reports">
           <span>Zgłoszenia</span>
-          <span aria-hidden="true">
-            ({{ reportsResource.isLoading() ? '...' : reportsResource.value()?.length || 0 }})
+          <span aria-hidden="true" class="badge">
+            ({{ reportsCountLabel() }})
           </span>
         </p-tab>
 
         <p-tab value="properties">
           <span>Weryfikacja Obiektów</span>
-          <span aria-hidden="true">
-            ({{ propertiesResource.isLoading() ? '...' : propertiesResource.value()?.length || 0 }})
+          <span aria-hidden="true" class="badge">
+            ({{ propertiesCountLabel() }})
           </span>
         </p-tab>
       </p-tablist>
@@ -25,7 +25,7 @@
       <p-tabpanels>
         <p-tabpanel value="reports">
           <app-reports-table
-            [reports]="reportsResource.value() || []"
+            [reports]="reportsResource.value() ?? []"
             [loading]="reportsResource.isLoading()"
             (statusChange)="handleReportStatusChange($event)"
             (banUser)="handleBanUser($event)"
@@ -34,7 +34,7 @@
 
         <p-tabpanel value="properties">
           <app-property-verification-table
-            [properties]="propertiesResource.value() || []"
+            [properties]="propertiesResource.value() ?? []"
             [loading]="propertiesResource.isLoading()"
             (verify)="handlePropertyVerification($event)"
           ></app-property-verification-table>

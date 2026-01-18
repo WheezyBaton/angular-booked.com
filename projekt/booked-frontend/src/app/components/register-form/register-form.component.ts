@@ -1,30 +1,32 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import {
+  ChangeDetectionStrategy,
   Component,
+  OutputEmitterRef,
+  WritableSignal,
   inject,
   output,
   signal,
-  ChangeDetectionStrategy,
-  OutputEmitterRef,
-  WritableSignal,
 } from '@angular/core';
 import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators,
   AbstractControl,
-  ValidationErrors,
+  FormBuilder,
   FormGroup,
-  FormControl,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
 } from '@angular/forms';
-import { HttpErrorResponse } from '@angular/common/http';
+import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { PasswordModule } from 'primeng/password';
 import { MessageModule } from 'primeng/message';
+import { PasswordModule } from 'primeng/password';
 import { RadioButtonModule } from 'primeng/radiobutton';
+import { finalize } from 'rxjs';
+import { RegisterRequest } from '../../interfaces/auth/register-request';
 import { AuthService } from '../../services/auth/auth.service';
-import { RegisterRequest } from '../../interfaces/dtos/register-request';
-import { MessageService } from 'primeng/api';
+import { RegisterForm } from '../../interfaces/auth/register-form';
+import { UserRole } from '../../interfaces/user/role';
 
 @Component({
   selector: 'app-register-form',
@@ -50,44 +52,43 @@ export class RegisterFormComponent {
   public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
   public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  public readonly form: FormGroup<{
-    firstName: FormControl<string>;
-    lastName: FormControl<string>;
-    email: FormControl<string>;
-    password: FormControl<string>;
-    confirmPassword: FormControl<string>;
-    role: FormControl<'CLIENT' | 'OWNER'>;
-  }> = this.fb.nonNullable.group(
+  public readonly form: FormGroup<RegisterForm> = this.fb.group(
     {
-      firstName: this.fb.nonNullable.control('', [
+      firstName: [
+        '',
+        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(2)],
+      ],
+      lastName: [
+        '',
+        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(2)],
+      ],
+      email: [
+        '',
+        [
+          (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+          (c: AbstractControl): ValidationErrors | null => Validators.email(c),
+        ],
+      ],
+      password: [
+        '',
+        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(6)],
+      ],
+      confirmPassword: [
+        '',
+        [(c: AbstractControl): ValidationErrors | null => Validators.required(c)],
+      ],
+      role: this.fb.control<UserRole>(
+        'CLIENT',
         (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.minLength(2)(c),
-      ]),
-      lastName: this.fb.nonNullable.control('', [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.minLength(2)(c),
-      ]),
-      email: this.fb.nonNullable.control('', [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.email(c),
-      ]),
-      password: this.fb.nonNullable.control('', [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.minLength(6)(c),
-      ]),
-      confirmPassword: this.fb.nonNullable.control('', [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-      ]),
-      role: this.fb.nonNullable.control<'CLIENT' | 'OWNER'>('CLIENT', [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-      ]),
+      ),
     },
     {
-      validators: (c: AbstractControl): ValidationErrors | null => this.passwordMatchValidator(c),
+      validators: (control: AbstractControl): ValidationErrors | null =>
+        this.passwordMatchValidator(control),
     },
   );
 
-  public passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+  private passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.get('password')?.value as string | undefined;
     const confirm = control.get('confirmPassword')?.value as string | undefined;
 
@@ -105,32 +106,34 @@ export class RegisterFormComponent {
     this.errorMessage.set(null);
 
     const raw = this.form.getRawValue();
+
     const request: RegisterRequest = {
-      firstName: raw.firstName,
-      lastName: raw.lastName,
-      email: raw.email,
-      password: raw.password,
-      role: raw.role,
+      firstName: raw.firstName ?? '',
+      lastName: raw.lastName ?? '',
+      email: raw.email ?? '',
+      password: raw.password ?? '',
+      role: raw.role ?? 'CLIENT',
     };
 
-    this.authService.register(request).subscribe({
-      next: (): void => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Sukces',
-          detail: 'Konto utworzone pomyślnie.',
-        });
-        this.success.emit();
-        this.isLoading.set(false);
-      },
-      error: (err: HttpErrorResponse): void => {
-        this.isLoading.set(false);
-        if (err.status === 409) {
-          this.errorMessage.set('Ten email jest już zajęty.');
-        } else {
-          this.errorMessage.set('Wystąpił błąd rejestracji.');
-        }
-      },
-    });
+    this.authService
+      .register(request)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (): void => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Sukces',
+            detail: 'Konto utworzone pomyślnie.',
+          });
+          this.success.emit();
+        },
+        error: (err: HttpErrorResponse): void => {
+          if (err.status === 409) {
+            this.errorMessage.set('Ten email jest już zajęty.');
+          } else {
+            this.errorMessage.set('Wystąpił błąd rejestracji.');
+          }
+        },
+      });
   }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RecentSearchesComponent } from '../../components/recent-searches/recent-searches.component';
 
 @Component({
@@ -6,5 +6,6 @@ import { RecentSearchesComponent } from '../../components/recent-searches/recent
   imports: [RecentSearchesComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent {}

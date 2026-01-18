@@ -1,19 +1,19 @@
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
+import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { BookingResponse } from '../../interfaces/dtos/booking-response';
-import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { BookingResponse } from '../../interfaces/booking/booking-response';
 import { BookingLabelPipe } from '../../shared/ui/pipes/booking-label.pipe';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
 
 @Component({
   selector: 'app-owner-bookings-table',

@@ -11,7 +11,7 @@
       placeholder="Dokąd jedziesz?"
       [dropdown]="false"
       name="location"
-    ></p-autoComplete>
+    />
   </div>
 
   <div>
@@ -27,7 +27,7 @@
       name="dates"
       [showIcon]="true"
       iconDisplay="input"
-    ></p-datepicker>
+    />
   </div>
 
   <div>
@@ -43,16 +43,19 @@
 
     @if (isPersonCounterVisible()) {
       <div role="dialog" aria-label="Wybór liczby osób">
-        <app-person-counter [(guests)]="guests" [(rooms)]="rooms"></app-person-counter>
+        <app-person-counter
+          [(guests)]="guests"
+          [(rooms)]="rooms"
+        />
 
         <div>
-          <p-button label="Gotowe" (onClick)="togglePersonCounter()" type="button"></p-button>
+          <p-button label="Gotowe" (onClick)="togglePersonCounter()" type="button" />
         </div>
       </div>
     }
   </div>
 
   <div>
-    <p-button label="Szukaj" icon="pi pi-search" type="submit"></p-button>
+    <p-button label="Szukaj" icon="pi pi-search" type="submit" />
   </div>
 </form>

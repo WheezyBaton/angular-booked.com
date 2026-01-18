@@ -1,15 +1,17 @@
 <section>
   <header>
-    <h4><i class="pi pi-comments" aria-hidden="true"></i> Opinie gości</h4>
+    <h4>
+      <i class="pi pi-comments" aria-hidden="true"></i>
+      Opinie gości
+    </h4>
 
     <p-button
-      type="button"
       [label]="isVisible() ? 'Ukryj opinie' : 'Pokaż opinie'"
       [icon]="isVisible() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
-      (onClick)="toggleVisibility.emit()"
       [attr.aria-expanded]="isVisible()"
       aria-controls="reviews-list"
-    ></p-button>
+      (onClick)="toggleVisibility.emit()"
+    />
   </header>
 
   @if (isVisible()) {
@@ -32,7 +34,7 @@
                 </div>
 
                 <div [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'">
-                  <p-rating [ngModel]="review.rating" [readonly]="true"></p-rating>
+                  <p-rating [ngModel]="review.rating" [readonly]="true" />
                 </div>
               </header>
 

@@ -1,14 +1,15 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
-  Component,
-  input,
-  computed,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   Signal,
+  computed,
+  input,
 } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { GalleriaModule } from 'primeng/galleria';
 import { environment } from '../../../environments/environment';
+import { GalleryItem } from '../../interfaces/property/gallery-item';
 
 @Component({
   selector: 'app-property-gallery',
@@ -21,21 +22,18 @@ export class PropertyGalleryComponent {
   public readonly photoUrls: InputSignal<string[]> = input<string[]>([]);
   public readonly propertyName: InputSignal<string> = input<string>('');
 
-  public readonly images: Signal<
-    { itemImageSrc: string; thumbnailImageSrc: string; alt: string }[]
-  > = computed((): { itemImageSrc: string; thumbnailImageSrc: string; alt: string }[] => {
-    const urls: string[] = this.photoUrls();
+  protected readonly images: Signal<GalleryItem[]> = computed(() => {
+    const urls = this.photoUrls();
+    const altText = this.propertyName();
 
-    return urls.map(
-      (url: string): { itemImageSrc: string; thumbnailImageSrc: string; alt: string } => ({
-        itemImageSrc: `${environment.url}/uploads/${url}`,
-        thumbnailImageSrc: `${environment.url}/uploads/${url}`,
-        alt: this.propertyName(),
-      }),
-    );
+    return urls.map((url) => ({
+      itemImageSrc: environment.url + `/uploads/` + url,
+      thumbnailImageSrc: environment.url + `/uploads/` + url,
+      alt: altText,
+    }));
   });
 
-  public readonly responsiveOptions: { breakpoint: string; numVisible: number }[] = [
+  protected readonly responsiveOptions = [
     { breakpoint: '1024px', numVisible: 5 },
     { breakpoint: '768px', numVisible: 3 },
     { breakpoint: '560px', numVisible: 1 },

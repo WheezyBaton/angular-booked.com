@@ -9,7 +9,7 @@
         [id]="'name-' + index()"
         formControlName="name"
         placeholder="np. Pokój 2-osobowy"
-        [attr.aria-invalid]="form().get('name')?.invalid && form().get('name')?.touched"
+        [attr.aria-invalid]="form().controls.name.invalid && form().controls.name.touched"
       />
     </div>
 
@@ -38,7 +38,7 @@
         formControlName="capacity"
         [min]="1"
         suffix=" os."
-      ></p-inputNumber>
+      />
     </div>
 
     <div>
@@ -50,8 +50,7 @@
         currency="PLN"
         locale="pl-PL"
         [min]="0"
-      >
-      </p-inputNumber>
+      />
     </div>
   </div>
 
@@ -64,7 +63,7 @@
       type="button"
       pTooltip="Usuń ten pokój"
       tooltipPosition="left"
-      [ariaLabel]="'Usuń pokój ' + (form().get('name')?.value || index() + 1)"
-    ></p-button>
+      [ariaLabel]="'Usuń pokój ' + (form().controls.name.value || index() + 1)"
+    />
   </div>
 </fieldset>

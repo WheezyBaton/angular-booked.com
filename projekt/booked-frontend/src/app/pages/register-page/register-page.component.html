@@ -1,5 +1,12 @@
 <main>
-  <p-card header="Zarejestruj się">
+  <p-card>
+    <ng-template pTemplate="header">
+      <div>
+        <i class="pi pi-user-plus mr-2" aria-hidden="true"></i>
+        <h2>Zarejestruj się</h2>
+      </div>
+    </ng-template>
+
     <app-register-form (success)="onSuccess()"></app-register-form>
 
     <ng-template pTemplate="footer">

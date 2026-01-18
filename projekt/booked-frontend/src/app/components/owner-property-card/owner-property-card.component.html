@@ -3,7 +3,7 @@
     <div role="region" [attr.aria-label]="'Galeria zdjęć obiektu ' + property().name">
       @if (property().photoUrls.length > 0) {
         <img
-          [src]="environment.url + '/uploads/' + property().photoUrls[0]"
+          [src]="getPropertyImageUrl(property().photoUrls[0])"
           [alt]="'Zdjęcie główne obiektu ' + property().name"
           loading="lazy"
         />
@@ -27,10 +27,11 @@
           <span>{{ property().city }}, {{ property().address }}</span>
         </address>
       </div>
+
       <p-tag
-        [value]="property().verificationStatus | propertyLabel"
-        [severity]="property().verificationStatus | severity: 'status'"
-      ></p-tag>
+        [value]="property().decisionStatus | propertyLabel"
+        [severity]="property().decisionStatus | severity: 'status'"
+      />
     </header>
 
     <p>
@@ -43,9 +44,7 @@
     @if (property().amenities.length > 0) {
       <div aria-label="Udogodnienia">
         @for (amenity of property().amenities | slice: 0 : 5; track amenity) {
-          <span>
-            {{ amenity }}
-          </span>
+          <span>{{ amenity }}</span>
         }
         @if (property().amenities.length > 5) {
           <span>+{{ property().amenities.length - 5 }} więcej</span>
@@ -55,27 +54,26 @@
   </section>
 
   <div>
-    <app-owner-property-rooms-list [rooms]="property().rooms"></app-owner-property-rooms-list>
+    <app-owner-property-rooms-list [rooms]="property().rooms" />
   </div>
 
   <ng-template pTemplate="footer">
     <div role="toolbar" aria-label="Opcje zarządzania obiektem">
       <p-button
-        type="button"
         label="Edytuj obiekt"
         icon="pi pi-pencil"
         severity="primary"
         [outlined]="true"
         (onClick)="edit.emit(property().id)"
-      ></p-button>
+      />
+
       <p-button
-        type="button"
         label="Pokoje"
         icon="pi pi-cog"
         severity="secondary"
         [outlined]="true"
         (onClick)="manageRooms.emit(property().id)"
-      ></p-button>
+      />
     </div>
   </ng-template>
 </p-card>

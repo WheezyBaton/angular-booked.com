@@ -1,16 +1,18 @@
+import { SlicePipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { SlicePipe } from '@angular/common';
-import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
+import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
-import { AdminPropertyResponse } from '../../interfaces/dtos/admin-property-response';
+import { AdminPropertyResponse } from '../../interfaces/property/admin-property-response';
+import { DecisionEvent } from '../../interfaces/shared/decision-event';
+import { DecisionStatus } from '../../interfaces/shared/decision-status';
 
 @Component({
   selector: 'app-property-verification-table',
@@ -22,8 +24,15 @@ import { AdminPropertyResponse } from '../../interfaces/dtos/admin-property-resp
 export class PropertyVerificationTableComponent {
   public readonly properties: InputSignal<AdminPropertyResponse[]> =
     input.required<AdminPropertyResponse[]>();
+
   public readonly loading: InputSignal<boolean> = input<boolean>(false);
 
-  public readonly verify: OutputEmitterRef<{ id: number; status: 'APPROVED' | 'REJECTED' }> =
-    output<{ id: number; status: 'APPROVED' | 'REJECTED' }>();
+  public readonly verify: OutputEmitterRef<DecisionEvent> =
+    output<DecisionEvent>();
+
+  public onVerify(id: number, decisionStatus: DecisionStatus): void {
+    const event: DecisionEvent = { id, decisionStatus };
+
+    this.verify.emit(event);
+  }
 }

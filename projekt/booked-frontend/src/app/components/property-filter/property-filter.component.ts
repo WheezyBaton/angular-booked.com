@@ -1,18 +1,18 @@
 import {
-  Component,
-  inject,
-  model,
-  effect,
-  resource,
   ChangeDetectionStrategy,
+  Component,
   ModelSignal,
   ResourceRef,
+  effect,
+  inject,
+  model,
+  resource,
 } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CheckboxModule } from 'primeng/checkbox';
+import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
-import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-property-filter',
@@ -34,7 +34,9 @@ export class PropertyFilterComponent {
   });
 
   public constructor() {
-    effect((): void => {
+    this.initializeFromUrl();
+
+    effect(() => {
       const amenities: string[] = this.selectedCategories();
 
       void this.router.navigate([], {
@@ -43,5 +45,12 @@ export class PropertyFilterComponent {
         queryParamsHandling: 'merge',
       });
     });
+  }
+
+  private initializeFromUrl(): void {
+    const params = this.route.snapshot.queryParamMap.getAll('amenities');
+    if (params.length > 0) {
+      this.selectedCategories.set(params);
+    }
   }
 }

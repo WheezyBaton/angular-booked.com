@@ -1,31 +1,33 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
   inject,
   input,
   output,
   signal,
-  ChangeDetectionStrategy,
-  InputSignal,
-  OutputEmitterRef,
-  WritableSignal,
 } from '@angular/core';
 import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators,
-  FormGroup,
-  FormControl,
   AbstractControl,
   ValidationErrors,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
-import { ReviewService } from '../../services/review/review.service';
 import { MessageService } from 'primeng/api';
-import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { RatingModule } from 'primeng/rating';
+import { finalize } from 'rxjs';
+import { BaseReview } from '../../interfaces/review/base-review';
+import { ReviewService } from '../../services/review/review.service';
 import { ImageUploadComponent } from '../image-upload/image-upload.component';
-import { ReviewRequest } from '../../interfaces/dtos/review-request';
+import { ReviewForm } from '../../interfaces/review/review-form';
+import { StarRating } from '../../interfaces/review/star-rating';
 
 @Component({
   selector: 'app-review-form',
@@ -55,25 +57,16 @@ export class ReviewFormComponent {
   public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
   public readonly uploadedPhotos: WritableSignal<string[]> = signal<string[]>([]);
 
-  public readonly form: FormGroup<{
-    rating: FormControl<number>;
-    comment: FormControl<string>;
-  }> = this.fb.group({
-    rating: new FormControl<number>(5, {
-      nonNullable: true,
-      validators: [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.min(1)(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.max(5)(c),
-      ],
-    }),
-    comment: new FormControl<string>('', {
-      nonNullable: true,
-      validators: [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
-      ],
-    }),
+  public readonly form: FormGroup<ReviewForm> = this.fb.group({
+    rating: this.fb.control<StarRating | null>(5, [
+      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      (c: AbstractControl): ValidationErrors | null => Validators.min(1)(c),
+      (c: AbstractControl): ValidationErrors | null => Validators.max(5)(c),
+    ]),
+    comment: this.fb.control<string | null>('', [
+      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
+    ]),
   });
 
   public close(): void {
@@ -83,45 +76,46 @@ export class ReviewFormComponent {
   }
 
   public submit(): void {
-    const bookingIdValue: number | null = this.bookingId();
+    const bookingIdValue = this.bookingId();
+
     if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
 
-      return;
+return;
     }
 
     this.isLoading.set(true);
 
-    const formValue = this.form.getRawValue();
-    const request: ReviewRequest = {
+    const raw = this.form.getRawValue();
+
+    const request: BaseReview = {
       bookingId: bookingIdValue,
-      rating: formValue.rating,
-      comment: formValue.comment,
+      rating: raw.rating as StarRating,
+      comment: raw.comment || '',
       photoUrls: this.uploadedPhotos(),
     };
 
-    this.reviewService.createReview(request).subscribe({
-      next: (): void => {
-        this.messageService.add({
-          severity: 'success',
-          summary: 'Dziękujemy',
-          detail: 'Twoja opinia została dodana.',
-        });
-        this.reviewSubmitted.emit();
-        this.close();
-      },
-      error: (err: unknown): void => {
-        console.error(err);
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Błąd',
-          detail: 'Nie udało się dodać opinii.',
-        });
-        this.isLoading.set(false);
-      },
-      complete: (): void => {
-        this.isLoading.set(false);
-      },
-    });
+    this.reviewService
+      .createReview(request)
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (): void => {
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Dziękujemy',
+            detail: 'Twoja opinia została dodana.',
+          });
+          this.reviewSubmitted.emit();
+          this.close();
+        },
+        error: (err: unknown): void => {
+          console.error(err);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Błąd',
+            detail: 'Nie udało się dodać opinii.',
+          });
+        },
+      });
   }
 }

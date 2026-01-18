@@ -1,21 +1,43 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
-import { SearchState } from '../../interfaces/search-state';
+import { Injectable, signal, computed, WritableSignal, Signal } from '@angular/core';
+import { SearchState } from '../../interfaces/shared/search-state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SearchService {
-  private readonly initialState: SearchState = {
+  private readonly INITIAL_STATE: SearchState = {
     dates: null,
     guests: 2,
-    rooms: 1,
+    roomCount: 1,
     amenities: [],
     location: '',
   };
 
-  public readonly searchState: WritableSignal<SearchState> = signal<SearchState>(this.initialState);
+  private readonly searchStateSignal: WritableSignal<SearchState> = signal<SearchState>(
+    this.INITIAL_STATE,
+  );
+
+  public readonly searchState: Signal<SearchState> = this.searchStateSignal.asReadonly();
+
+  public readonly locationQuery: Signal<string> = computed(
+    (): string => this.searchState().location ?? '',
+  );
+
+  public readonly dateRange: Signal<Date[] | null> = computed(
+    (): Date[] | null => this.searchState().dates,
+  );
+
+  public readonly guestCount: Signal<number> = computed(
+    (): number => this.searchState().guests,
+  );
 
   public updateSearch(newState: Partial<SearchState>): void {
-    this.searchState.update((state: SearchState) => ({ ...state, ...newState }));
+    this.searchStateSignal.update(
+      (state: SearchState): SearchState => ({ ...state, ...newState }),
+    );
+  }
+
+  public resetSearch(): void {
+    this.searchStateSignal.set(this.INITIAL_STATE);
   }
 }

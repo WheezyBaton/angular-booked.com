@@ -1,6 +1,6 @@
-import { Component, model, ChangeDetectionStrategy, ModelSignal } from '@angular/core';
-import { InputNumberModule } from 'primeng/inputnumber';
+import { ChangeDetectionStrategy, Component, ModelSignal, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { InputNumberModule } from 'primeng/inputnumber';
 
 @Component({
   selector: 'app-person-counter',

@@ -1,7 +1,7 @@
-import { Component, input, ChangeDetectionStrategy, InputSignal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, InputSignal, input } from '@angular/core';
 import { TableModule } from 'primeng/table';
-import { Room } from '../../interfaces/room';
+import { RoomDto } from '../../interfaces/property/room/room-dto';
 
 @Component({
   selector: 'app-owner-property-rooms-list',
@@ -11,5 +11,5 @@ import { Room } from '../../interfaces/room';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OwnerPropertyRoomsListComponent {
-  public readonly rooms: InputSignal<Room[]> = input.required<Room[]>();
+  public readonly rooms: InputSignal<RoomDto[]> = input.required<RoomDto[]>();
 }

@@ -1,20 +1,20 @@
+import { SlicePipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { SlicePipe } from '@angular/common';
+import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
-import { ButtonModule } from 'primeng/button';
 import { environment } from '../../../environments/environment';
-import { PropertyDto } from '../../interfaces/dtos/property-dto';
-import { OwnerPropertyRoomsListComponent } from '../owner-property-rooms-list/owner-property-rooms-list.component';
-import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { PropertyDto } from '../../interfaces/property/property-dto';
 import { PropertyLabelPipe } from '../../shared/ui/pipes/property-label.pipe';
+import { SeverityPipe } from '../../shared/ui/severity/severity.pipe';
+import { OwnerPropertyRoomsListComponent } from '../owner-property-rooms-list/owner-property-rooms-list.component';
 
 @Component({
   selector: 'app-owner-property-card',
@@ -37,5 +37,7 @@ export class OwnerPropertyCardComponent {
   public readonly edit: OutputEmitterRef<number> = output<number>();
   public readonly manageRooms: OutputEmitterRef<number> = output<number>();
 
-  public readonly environment: typeof environment = environment;
+  protected getPropertyImageUrl(photoUrl: string): string {
+    return environment.url + `/uploads/` + photoUrl;
+  }
 }

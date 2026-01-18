@@ -1,22 +1,22 @@
+import { CurrencyPipe } from '@angular/common';
 import {
-  Component,
-  input,
-  output,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
+  input,
+  output,
 } from '@angular/core';
-import { CurrencyPipe } from '@angular/common';
-import { Room } from '../../interfaces/room';
+import { ButtonModule } from 'primeng/button';
+import { RoomDto } from '../../interfaces/property/room/room-dto';
 
 @Component({
   selector: 'app-available-rooms-list',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, ButtonModule],
   templateUrl: './available-rooms-list.component.html',
-  styleUrl: './available-rooms-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvailableRoomsListComponent {
-  public readonly rooms: InputSignal<Room[]> = input<Room[]>([]);
-  public readonly book: OutputEmitterRef<Room> = output<Room>();
+  public readonly rooms: InputSignal<RoomDto[]> = input<RoomDto[]>([]);
+  public readonly book: OutputEmitterRef<RoomDto> = output<RoomDto>();
 }

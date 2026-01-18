@@ -1,20 +1,22 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  ModelSignal,
+  Signal,
   inject,
   model,
-  ViewChild,
-  ChangeDetectionStrategy,
-  ModelSignal,
+  viewChild,
 } from '@angular/core';
-import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
-import { ButtonModule } from 'primeng/button';
 import { MessageService } from 'primeng/api';
-import { FileService } from '../../services/file/file.service';
+import { ButtonModule } from 'primeng/button';
+import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import { TooltipModule } from 'primeng/tooltip';
 import { environment } from '../../../environments/environment';
+import { FileService } from '../../services/file/file.service';
 
 @Component({
   selector: 'app-image-upload',
-  imports: [FileUploadModule, ButtonModule],
+  imports: [FileUploadModule, ButtonModule, TooltipModule],
   templateUrl: './image-upload.component.html',
   styleUrl: './image-upload.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,15 +27,15 @@ export class ImageUploadComponent {
 
   public readonly images: ModelSignal<string[]> = model<string[]>([]);
 
-  @ViewChild('fileUpload') public fileUpload!: FileUpload;
+  protected readonly fileUpload: Signal<FileUpload> = viewChild.required<FileUpload>('fileUpload');
 
-  public onFileUpload(event: FileUploadHandlerEvent): void {
+  protected onFileUpload(event: FileUploadHandlerEvent): void {
     const files: File[] = event.files;
 
     for (const file of files) {
       this.fileService.uploadFile(file).subscribe({
         next: (fileName: string): void => {
-          this.images.update((current: string[]): string[] => [...current, fileName]);
+          this.images.update((current) => [...current, fileName]);
           this.messageService.add({
             severity: 'success',
             summary: 'Sukces',
@@ -50,16 +52,14 @@ export class ImageUploadComponent {
       });
     }
 
-    this.fileUpload.clear();
+    this.fileUpload().clear();
   }
 
-  public removeImage(index: number): void {
-    this.images.update((current: string[]): string[] =>
-      current.filter((_: string, i: number): boolean => i !== index),
-    );
+  protected removeImage(index: number): void {
+    this.images.update((current) => current.filter((_, i) => i !== index));
   }
 
-  public getImageUrl(fileName: string): string {
-    return environment.url + `/uploads/` + fileName;
+  protected getImageUrl(fileName: string): string {
+    return `${environment.url}/uploads/${fileName}`;
   }
 }

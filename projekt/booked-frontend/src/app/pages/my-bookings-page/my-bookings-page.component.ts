@@ -8,19 +8,17 @@ import {
   WritableSignal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmDialogModule } from 'primeng/confirmdialog';
 import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
 import { MyBookingsListComponent } from '../../components/my-bookings-list/my-bookings-list.component';
 import { ReportFormComponent } from '../../components/report-form/report-form.component';
 import { ReviewFormComponent } from '../../components/review-form/review-form.component';
-import { BookingResponse } from '../../interfaces/dtos/booking-response';
+import { BookingResponse } from '../../interfaces/booking/booking-response';
 
 @Component({
   selector: 'app-my-bookings-page',
   imports: [
-    ConfirmDialogModule,
     MessageModule,
     MyBookingsListComponent,
     ReportFormComponent,
@@ -28,7 +26,6 @@ import { BookingResponse } from '../../interfaces/dtos/booking-response';
   ],
   templateUrl: './my-bookings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ConfirmationService],
 })
 export class MyBookingsPageComponent {
   private readonly bookingService: BookingService = inject(BookingService);

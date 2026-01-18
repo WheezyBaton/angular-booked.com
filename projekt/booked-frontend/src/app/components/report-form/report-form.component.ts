@@ -1,33 +1,34 @@
 import {
+  ChangeDetectionStrategy,
   Component,
+  InputSignal,
+  OutputEmitterRef,
+  WritableSignal,
   inject,
   input,
   output,
   signal,
-  ChangeDetectionStrategy,
-  InputSignal,
-  OutputEmitterRef,
-  WritableSignal,
 } from '@angular/core';
 import {
-  FormBuilder,
-  ReactiveFormsModule,
-  Validators,
-  FormControl,
-  FormGroup,
   AbstractControl,
   ValidationErrors,
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
-import { firstValueFrom } from 'rxjs';
-import { DialogModule } from 'primeng/dialog';
+import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { AutoCompleteModule, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
+import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageService } from 'primeng/api';
+import { firstValueFrom } from 'rxjs';
+import { BaseReport } from '../../interfaces/report/base-report';
+import { ReasonOption } from '../../interfaces/report/reason-option';
 import { ReportService } from '../../services/report/report.service';
 import { ImageUploadComponent } from '../image-upload/image-upload.component';
-import { ReportRequest } from '../../interfaces/dtos/report-request';
-import { ReasonOption } from '../../interfaces/reason-option';
+import { ReportForm } from '../../interfaces/report/report-form';
+import { ReportReason } from '../../interfaces/report/report-reason';
 
 @Component({
   selector: 'app-report-form',
@@ -56,6 +57,7 @@ export class ReportFormComponent {
 
   public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
   public readonly uploadedPhotos: WritableSignal<string[]> = signal<string[]>([]);
+  public readonly filteredReasons: WritableSignal<ReasonOption[]> = signal<ReasonOption[]>([]);
 
   public readonly allReasons: ReasonOption[] = [
     { label: 'Oszustwo (Fraud)', value: 'FRAUD' },
@@ -65,29 +67,20 @@ export class ReportFormComponent {
     { label: 'Inne', value: 'OTHER' },
   ];
 
-  public readonly filteredReasons: WritableSignal<ReasonOption[]> = signal<ReasonOption[]>([]);
-
-  public readonly form: FormGroup<{
-    reason: FormControl<ReasonOption | null>;
-    description: FormControl<string>;
-  }> = this.fb.group({
-    reason: new FormControl<ReasonOption | null>(null, [
+  public readonly form: FormGroup<ReportForm> = this.fb.group({
+    reason: this.fb.control<ReasonOption | null>(null, (c: AbstractControl): ValidationErrors | null =>
+      Validators.required(c),
+    ),
+    description: this.fb.control<string | null>('', [
       (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
     ]),
-    description: new FormControl<string>('', {
-      nonNullable: true,
-      validators: [
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-        (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
-      ],
-    }),
   });
 
   public searchReasons(event: AutoCompleteCompleteEvent): void {
-    const query: string = event.query.toLowerCase();
-    const filtered: ReasonOption[] = this.allReasons.filter((item: ReasonOption): boolean =>
-      item.label.toLowerCase().includes(query),
-    );
+    const query = event.query.toLowerCase();
+    const filtered = this.allReasons.filter((item) => item.label.toLowerCase().includes(query));
+
     this.filteredReasons.set(filtered);
   }
 
@@ -98,22 +91,22 @@ export class ReportFormComponent {
   }
 
   public async submit(): Promise<void> {
-    const bookingIdValue: number | null = this.bookingId();
+    const bookingIdValue = this.bookingId();
+
     if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
 
-      return;
+return;
     }
 
     this.isLoading.set(true);
 
-    const formValue = this.form.getRawValue();
-    const reasonValue: string = formValue.reason?.value || 'OTHER';
+    const { reason, description } = this.form.getRawValue();
 
-    const request: ReportRequest = {
+    const request: BaseReport = {
       bookingId: bookingIdValue,
-      reason: reasonValue,
-      description: formValue.description,
+      reason: (reason!.value as ReportReason),
+      description: description || '',
       photoUrls: this.uploadedPhotos(),
     };
 

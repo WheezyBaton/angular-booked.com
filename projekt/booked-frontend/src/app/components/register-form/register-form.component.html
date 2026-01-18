@@ -7,7 +7,7 @@
         pInputText
         formControlName="firstName"
         autocomplete="given-name"
-        [attr.aria-invalid]="form.get('firstName')?.invalid && form.get('firstName')?.touched"
+        [attr.aria-invalid]="form.controls.firstName.invalid && form.controls.firstName.touched"
       />
     </div>
 
@@ -18,7 +18,7 @@
         pInputText
         formControlName="lastName"
         autocomplete="family-name"
-        [attr.aria-invalid]="form.get('lastName')?.invalid && form.get('lastName')?.touched"
+        [attr.aria-invalid]="form.controls.lastName.invalid && form.controls.lastName.touched"
       />
     </div>
   </div>
@@ -32,10 +32,10 @@
       formControlName="email"
       autocomplete="email"
       [attr.aria-describedby]="
-        form.get('email')?.invalid && form.get('email')?.touched ? 'email-error' : null
+        form.controls.email.invalid && form.controls.email.touched ? 'email-error' : null
       "
     />
-    @if (form.get('email')?.invalid && form.get('email')?.touched) {
+    @if (form.controls.email.invalid && form.controls.email.touched) {
       <small id="email-error" class="p-error">Podaj poprawny adres email.</small>
     }
   </div>
@@ -52,7 +52,7 @@
       weakLabel="Słabe"
       mediumLabel="Średnie"
       strongLabel="Mocne"
-    ></p-password>
+    />
   </div>
 
   <div class="field">
@@ -64,8 +64,8 @@
       [toggleMask]="true"
       autocomplete="new-password"
       [attr.aria-describedby]="form.hasError('passwordMismatch') ? 'mismatch-error' : null"
-    ></p-password>
-    @if (form.hasError('passwordMismatch') && form.get('confirmPassword')?.dirty) {
+    />
+    @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.dirty) {
       <small id="mismatch-error" class="p-error">Hasła muszą być identyczne.</small>
     }
   </div>
@@ -79,7 +79,7 @@
           value="CLIENT"
           formControlName="role"
           inputId="roleClient"
-        ></p-radioButton>
+        />
         <label for="roleClient">Wynajmować (Klient)</label>
       </div>
       <div>
@@ -88,14 +88,14 @@
           value="OWNER"
           formControlName="role"
           inputId="roleOwner"
-        ></p-radioButton>
+        />
         <label for="roleOwner">Udostępniać (Właściciel)</label>
       </div>
     </div>
   </fieldset>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!"></p-message>
+    <p-message severity="error" [text]="errorMessage()!" />
   }
 
   <p-button
@@ -103,5 +103,5 @@
     type="submit"
     [loading]="isLoading()"
     [disabled]="form.invalid || isLoading()"
-  ></p-button>
+  />
 </form>

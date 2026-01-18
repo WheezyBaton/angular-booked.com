@@ -1,45 +1,89 @@
-import { Injectable } from '@angular/core';
-import { SearchState } from '../../interfaces/search-state';
+import { Injectable, signal, Signal, WritableSignal } from '@angular/core';
+import { SearchState } from '../../interfaces/shared/search-state';
 
 export type SearchHistoryItem = SearchState & { timestamp: number };
+
+type SearchHistoryItemJson = Omit<SearchHistoryItem, 'dates'> & {
+  dates?: string[] | null;
+};
 
 @Injectable({
   providedIn: 'root',
 })
 export class SearchHistoryService {
   private readonly STORAGE_KEY: string = 'booked_recent_searches';
+  private readonly MAX_ITEMS: number = 5;
 
-  public getHistory(): SearchHistoryItem[] {
-    const history: string | null = localStorage.getItem(this.STORAGE_KEY);
+  private readonly historySignal: WritableSignal<SearchHistoryItem[]> = signal<SearchHistoryItem[]>(
+    [],
+  );
 
-    return history ? (JSON.parse(history) as SearchHistoryItem[]) : [];
+  public readonly history: Signal<SearchHistoryItem[]> = this.historySignal.asReadonly();
+
+  public constructor() {
+    this.loadFromStorage();
   }
 
   public addToHistory(search: SearchState): void {
-    let history: SearchHistoryItem[] = this.getHistory();
-
-    history = history.filter(
-      (item: SearchHistoryItem) =>
-        item.location !== search.location ||
-        item.guests !== search.guests ||
-        item.rooms !== search.rooms,
-    );
-
     const newItem: SearchHistoryItem = {
       ...search,
       timestamp: Date.now(),
     };
 
-    history.unshift(newItem);
+    this.historySignal.update((current: SearchHistoryItem[]): SearchHistoryItem[] => {
+      const filtered: SearchHistoryItem[] = current.filter(
+        (item: SearchHistoryItem): boolean => !this.isSameSearch(item, search),
+      );
 
-    if (history.length > 5) {
-      history = history.slice(0, 5);
-    }
+      const updated: SearchHistoryItem[] = [newItem, ...filtered].slice(0, this.MAX_ITEMS);
 
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(history));
+      this.saveToStorage(updated);
+
+      return updated;
+    });
   }
 
   public clearHistory(): void {
+    this.historySignal.set([]);
     localStorage.removeItem(this.STORAGE_KEY);
+  }
+
+  private loadFromStorage(): void {
+    const rawData: string | null = localStorage.getItem(this.STORAGE_KEY);
+    if (!rawData) {
+      return;
+    }
+
+    try {
+      const parsed: unknown = JSON.parse(rawData);
+
+      if (Array.isArray(parsed)) {
+        const rawItems: SearchHistoryItemJson[] = parsed as SearchHistoryItemJson[];
+
+        const hydrated: SearchHistoryItem[] = rawItems.map(
+          (item: SearchHistoryItemJson): SearchHistoryItem => ({
+            ...item,
+            dates: item.dates ? item.dates.map((d: string) => new Date(d)) : null,
+          }),
+        );
+
+        this.historySignal.set(hydrated);
+      }
+    } catch (error) {
+      console.error('Błąd parsowania historii wyszukiwania:', error);
+      localStorage.removeItem(this.STORAGE_KEY);
+    }
+  }
+
+  private saveToStorage(items: SearchHistoryItem[]): void {
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+  }
+
+  private isSameSearch(item: SearchHistoryItem, search: SearchState): boolean {
+    return (
+      item.location === search.location &&
+      item.guests === search.guests &&
+      item.roomCount === search.roomCount
+    );
   }
 }
