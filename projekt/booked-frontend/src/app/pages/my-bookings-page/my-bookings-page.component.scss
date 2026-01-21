@@ -1,0 +1,91 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.bookings-page-wrapper {
+  animation: fade-in-up $transition ease-out; // Użyto systemowej animacji
+  background-color: $bg-body; // Zmieniono z $bg-page
+  min-height: 100vh;
+  padding: 2.5rem 1rem;
+}
+
+.bookings-container {
+  margin: 0 auto;
+  max-width: $max-width; // Ujednolicono do standardu 1100px
+}
+
+.bookings-header {
+  margin-bottom: 2.5rem;
+
+  .bookings-title {
+    color: $text-main;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.5rem;
+  }
+
+  .bookings-subtitle {
+    color: $text-muted;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}
+
+.error-container {
+  margin-bottom: 2rem;
+
+  ::ng-deep .bookings-error-message {
+    width: 100%;
+
+    .p-message {
+      // Zgodność z kolorem błędu w systemie
+      border-left: 6px solid $state-error;
+      border-radius: $radius-sm; // Zmieniono z 8px
+      justify-content: flex-start;
+    }
+  }
+}
+
+.bookings-list-wrapper {
+  display: block;
+  width: 100%;
+}
+
+// Globalne style dla dialogów
+.report-form-dialog,
+.review-form-dialog {
+  display: block;
+}
+
+// Animacja wejścia strony (Timing zsynchronizowany z tokenem)
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsywność
+@media (width <= 768px) {
+  .bookings-page-wrapper {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .bookings-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+
+    .bookings-title {
+      font-size: 1.5rem;
+    }
+
+    .bookings-subtitle {
+      font-size: 1rem;
+    }
+  }
+}

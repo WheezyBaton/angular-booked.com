@@ -1,0 +1,111 @@
+@use 'variables' as *;
+
+.success-card {
+  animation: slide-up 0.4s ease-out;
+  background-color: $bg-surface; // Zmieniono z $white
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Ujednolicono (z 16px na 12px)
+  box-shadow: $shadow-lg; // Użyto systemowego cienia "uniesienia"
+  margin: 3rem auto;
+  max-width: 450px;
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.success-icon-container {
+  margin-bottom: 1.5rem;
+
+  .success-icon {
+    animation: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    color: $state-success; // Zmieniono z $success-green
+    font-size: 4.5rem;
+  }
+}
+
+.success-title {
+  color: $text-main;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+.success-details {
+  background-color: $bg-subtle; // Zmieniono z $bg-light (#f8fafc -> #f1f5f9)
+  border-radius: $radius-lg; // Zmieniono z 12px (tożsame z tokenem)
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-columns: auto 1fr;
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  text-align: left;
+
+  .detail-label {
+    align-self: center;
+    color: $text-muted;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .detail-value {
+    color: $text-main;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.success-actions {
+  display: flex;
+  justify-content: center;
+
+  ::ng-deep .p-button {
+    border-radius: $radius-sm; // Ujednolicono (z 8px na 6px)
+    font-weight: 600;
+    padding: 0.75rem 3rem;
+  }
+}
+
+// Animacje
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsywność
+@media (width <= 500px) {
+  .success-card {
+    margin: 1rem;
+    padding: 1.5rem;
+
+    .success-details {
+      gap: 0.25rem;
+      grid-template-columns: 1fr;
+      text-align: center;
+
+      .detail-value {
+        margin-bottom: 0.75rem;
+        text-align: center;
+      }
+    }
+  }
+}

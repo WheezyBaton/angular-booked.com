@@ -1,0 +1,203 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.results-container {
+  margin: 0 auto;
+  max-width: $max-width; // Ujednolicono do standardu 1100px
+  padding: 2rem 1rem;
+
+  .results-title {
+    color: $text-main; // Zmieniono z $text-dark
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+}
+
+// Stany ładowania i błędu
+.loading-container {
+  align-items: center;
+  color: $primary; // Zmieniono z $primary-blue
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 0;
+
+  .loading-spinner {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .loading-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+}
+
+::ng-deep .error-message {
+  margin: 2rem 0;
+  width: 100%;
+}
+
+// Grid i Karty
+.properties-grid {
+  animation: fade-in-up 0.4s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.property-card {
+  background-color: $bg-surface; // Zmieniono z $white
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg;
+  display: flex;
+  overflow: hidden;
+  transition: transform $transition, box-shadow $transition; // Użyto globalnego tokenu animacji
+
+  &:hover {
+    box-shadow: $shadow-lg; // Zmieniono z hardcodowanej wartości
+    transform: translateY(-4px);
+  }
+
+  .image-wrapper {
+    flex: 0 0 350px;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+
+    .property-image {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease; // Zachowano specyficzny timing dla obrazu
+      width: 100%;
+    }
+  }
+
+  &:hover .property-image {
+    transform: scale(1.05);
+  }
+}
+
+.content-wrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+
+  .card-header {
+    margin-bottom: 1rem;
+
+    .property-name {
+      color: $text-main;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+    }
+
+    .property-address {
+      align-items: center;
+      color: $text-muted;
+      display: flex;
+      font-size: 0.9rem;
+      font-style: normal;
+      gap: 0.4rem;
+
+      .address-icon {
+        color: $action; // Zmieniono z $primary-blue na kolor akcji
+      }
+    }
+  }
+
+  .description {
+    -webkit-box-orient: vertical;
+    color: $text-main; // Zastąpiono color.adjust gotowym tokenem dla czytelności
+    display: -webkit-box;
+    font-size: 1rem;
+    line-clamp: 2;
+    line-height: 1.5;
+    margin: 0 0 1.5rem;
+    overflow: hidden;
+  }
+
+  .amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: auto;
+
+    ::ng-deep .amenity-tag {
+      .p-tag {
+        background-color: $bg-subtle; // Zmieniono z $bg-light
+        border: 1px solid $border-light;
+        color: $text-muted;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+
+    ::ng-deep .details-button {
+      .p-button {
+        background-color: $action; // Zastosowano kolor akcji (Booking Blue)
+        border: none;
+        border-radius: $radius-sm;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        transition: background-color $transition;
+
+        &:hover {
+          background-color: color.adjust($action, $lightness: -10%);
+        }
+      }
+    }
+  }
+}
+
+// Stan pusty
+.empty-state {
+  background-color: $bg-subtle; // Zmieniono z $bg-light
+  border: 2px dashed $border-strong; // Zastosowano mocniejsze obramowanie dla dashed
+  border-radius: $radius-lg;
+  padding: 6rem 2rem;
+  text-align: center;
+
+  .empty-icon {
+    color: $border-strong;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .empty-text {
+    color: $text-muted;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width <= 900px) {
+  .property-card {
+    flex-direction: column;
+
+    .image-wrapper {
+      flex: 0 0 250px;
+    }
+  }
+}

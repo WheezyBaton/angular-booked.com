@@ -1,33 +1,33 @@
-<article>
-  <header>
-    <h1>{{ property().name }}</h1>
+<article class="property-detail-card">
+  <header class="property-header">
+    <h1 class="property-main-title">{{ property().name }}</h1>
 
-    <address>
-      <i class="pi pi-map-marker" aria-hidden="true"></i>
-      <span>{{ property().address }}, {{ property().city }}</span>
+    <address class="property-address-info">
+      <i class="pi pi-map-marker address-icon" aria-hidden="true"></i>
+      <span class="address-text">{{ property().address }}, {{ property().city }}</span>
     </address>
   </header>
 
-  <section aria-labelledby="about-heading">
-    <h3 id="about-heading">O miejscu</h3>
-    <p>
+  <section class="property-info-section" aria-labelledby="about-heading">
+    <h3 class="section-title" id="about-heading">O miejscu</h3>
+    <p class="property-description-text">
       {{ property().description }}
     </p>
   </section>
 
   @if (property().amenities.length > 0) {
-    <section aria-labelledby="amenities-heading">
-      <h3 id="amenities-heading">Udogodnienia</h3>
+    <section class="property-info-section" aria-labelledby="amenities-heading">
+      <h3 class="section-title" id="amenities-heading">Udogodnienia</h3>
 
-      <div>
+      <div class="amenities-chip-container">
         @for (amenity of property().amenities; track amenity) {
-          <p-chip [label]="amenity" icon="pi pi-check" />
+          <p-chip [label]="amenity" icon="pi pi-check" styleClass="amenity-chip" />
         }
       </div>
     </section>
   }
 
-  <footer>
-    <small>ID ogłoszenia: #{{ property().id }}</small>
+  <footer class="property-detail-footer">
+    <small class="property-id-label">ID ogłoszenia: #{{ property().id }}</small>
   </footer>
 </article>

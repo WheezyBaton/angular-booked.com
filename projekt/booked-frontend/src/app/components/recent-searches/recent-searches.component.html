@@ -1,7 +1,7 @@
-<section aria-labelledby="recent-searches-title">
-  <h2 id="recent-searches-title">Twoje ostatnie wyszukiwania</h2>
+<section class="recent-searches-section" aria-labelledby="recent-searches-title">
+  <h2 class="recent-searches-title" id="recent-searches-title">Twoje ostatnie wyszukiwania</h2>
 
-  <div role="list">
+  <div class="searches-grid" role="list">
     @for (item of recentSearches(); track item.timestamp) {
       <button
         type="button"
@@ -10,8 +10,9 @@
         (click)="reuseSearch(item)"
         [attr.aria-label]="'Wyszukaj ponownie dla: ' + (item.location || 'Wszędzie')"
       >
-        <div>
+        <div class="item-image-wrapper">
           <img
+            class="item-thumbnail"
             src="https://primefaces.org/cdn/primeng/images/card-ng.jpg"
             alt=""
             aria-hidden="true"
@@ -19,13 +20,13 @@
           />
         </div>
 
-        <div>
-          <span>
+        <div class="item-info-wrapper">
+          <span class="location-name">
             {{ item.location || 'Wszędzie' }}
           </span>
 
-          <span>
-            <time [attr.datetime]="item.dates?.[0]">
+          <span class="search-details">
+            <time class="detail-time" [attr.datetime]="item.dates?.[0]">
               @if (item.dates && item.dates[0]) {
                 {{ item.dates[0] | date: 'd MMM' }}
               } @else {
@@ -34,14 +35,14 @@
             </time>
 
             @if (item.dates && item.dates[1]) {
-              <span> - </span>
-              <time [attr.datetime]="item.dates[1]">
+              <span class="detail-separator"> - </span>
+              <time class="detail-time" [attr.datetime]="item.dates[1]">
                 {{ item.dates[1] | date: 'd MMM' }}
               </time>
             }
 
-            <span aria-hidden="true"> • </span>
-            <span>
+            <span class="detail-dot" aria-hidden="true"> • </span>
+            <span class="detail-guests">
               {{ item.guests }}
               {{ item.guests === 1 ? 'osoba' : 'osoby' }}
             </span>
@@ -49,12 +50,12 @@
         </div>
       </button>
     } @empty {
-      <p role="status">Brak ostatnich wyszukiwań.</p>
+      <p class="empty-history-text" role="status">Brak ostatnich wyszukiwań.</p>
     }
   </div>
 
   @if (recentSearches().length > 0) {
-    <footer>
+    <footer class="recent-searches-footer">
       <p-button
         label="Wyczyść historię"
         icon="pi pi-trash"
@@ -62,6 +63,7 @@
         [text]="true"
         (onClick)="clear()"
         aria-label="Usuń wszystkie ostatnie wyszukiwania"
+        styleClass="clear-history-btn"
       />
     </footer>
   }

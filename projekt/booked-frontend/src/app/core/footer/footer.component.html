@@ -1,55 +1,59 @@
-<footer>
-  <section>
-    <div>
-      <h3>Booked.com</h3>
-      <p>
+<footer class="main-footer">
+  <section class="footer-top">
+    <div class="footer-brand">
+      <h3 class="brand-name">Booked.com</h3>
+      <p class="brand-pitch">
         Twój zaufany partner w podróży. Znajdź i zarezerwuj idealne miejsce na nocleg w kilka minut.
       </p>
     </div>
 
-    <nav aria-label="Nawigacja w stopce">
-      <div>
-        <h4>Podróżuj z nami</h4>
-        <ul>
-          <li><a routerLink="/search">Wyszukaj nocleg</a></li>
-          <li><a routerLink="/promotions">Promocje</a></li>
-          <li><a routerLink="/cities">Odkryj miasta</a></li>
+    <nav class="footer-nav" aria-label="Nawigacja w stopce">
+      <div class="nav-group">
+        <h4 class="nav-title">Podróżuj z nami</h4>
+        <ul class="nav-list">
+          <li><a routerLink="/search" class="nav-link">Wyszukaj nocleg</a></li>
+          <li><a routerLink="/promotions" class="nav-link">Promocje</a></li>
+          <li><a routerLink="/cities" class="nav-link">Odkryj miasta</a></li>
         </ul>
       </div>
 
-      <div>
-        <h4>Dla Właścicieli</h4>
-        <ul>
-          <li><a routerLink="/share-property">Dodaj swój obiekt</a></li>
-          <li><a routerLink="/owner-help">Centrum pomocy dla gospodarzy</a></li>
-          <li><a routerLink="/regulations">Regulamin współpracy</a></li>
+      <div class="nav-group">
+        <h4 class="nav-title">Dla Właścicieli</h4>
+        <ul class="nav-list">
+          <li><a routerLink="/share-property" class="nav-link">Dodaj swój obiekt</a></li>
+          <li><a routerLink="/owner-help" class="nav-link">Centrum pomocy dla gospodarzy</a></li>
+          <li><a routerLink="/regulations" class="nav-link">Regulamin współpracy</a></li>
         </ul>
       </div>
 
-      <div>
-        <h4>Pomoc i kontakt</h4>
-        <ul>
-          <li><a routerLink="/faq">Często zadawane pytania</a></li>
-          <li><a routerLink="/contact">Centrum obsługi klienta</a></li>
-          <li><a routerLink="/privacy">Polityka prywatności</a></li>
+      <div class="nav-group">
+        <h4 class="nav-title">Pomoc i kontakt</h4>
+        <ul class="nav-list">
+          <li><a routerLink="/faq" class="nav-link">Często zadawane pytania</a></li>
+          <li><a routerLink="/contact" class="nav-link">Centrum obsługi klienta</a></li>
+          <li><a routerLink="/privacy" class="nav-link">Polityka prywatności</a></li>
         </ul>
       </div>
     </nav>
   </section>
 
-  <hr aria-hidden="true" />
+  <hr class="footer-divider" aria-hidden="true" />
 
-  <section>
-    <div>
-      <span>Śledź nas:</span>
-      <nav aria-label="Media społecznościowe">
-        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+  <section class="footer-bottom">
+    <div class="social-media">
+      <span class="social-label">Śledź nas:</span>
+      <nav class="social-nav" aria-label="Media społecznościowe">
+        <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener"
+          >Facebook</a
+        >
+        <a href="https://instagram.com" class="social-link" target="_blank" rel="noopener"
+          >Instagram</a
+        >
+        <a href="https://twitter.com" class="social-link" target="_blank" rel="noopener">Twitter</a>
       </nav>
     </div>
 
-    <div>
+    <div class="copyright">
       <p>&copy; {{ currentYear }} Booked.com. Wszelkie prawa zastrzeżone.</p>
     </div>
   </section>

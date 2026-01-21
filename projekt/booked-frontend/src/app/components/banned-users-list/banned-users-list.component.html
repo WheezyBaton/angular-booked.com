@@ -1,11 +1,12 @@
-<p-card>
-  <div>
-    <div>
-      <p-iconfield>
+<p-card styleClass="admin-users-card">
+  <div class="admin-toolbar">
+    <div class="filters-group">
+      <p-iconfield class="search-box">
         <p-inputicon styleClass="pi pi-search" />
         <input
           type="text"
           pInputText
+          class="search-input"
           aria-label="Szukaj użytkownika po emailu lub imieniu"
           placeholder="Szukaj (email, imię...)"
           [ngModel]="searchText()"
@@ -13,63 +14,74 @@
         />
       </p-iconfield>
 
-      <fieldset>
-        <legend>Filtrowanie ról</legend>
-        <div>
+      <fieldset class="role-filters">
+        <legend class="filters-legend">Filtrowanie ról</legend>
+        <div class="checkbox-wrapper">
           <p-checkbox
             [binary]="true"
             inputId="client_check"
             [ngModel]="filterClient()"
             (ngModelChange)="filterClient.set($event)"
           />
-          <label for="client_check">Klient</label>
+          <label for="client_check" class="checkbox-label">Klient</label>
         </div>
-        <div>
+        <div class="checkbox-wrapper">
           <p-checkbox
             [binary]="true"
             inputId="owner_check"
             [ngModel]="filterOwner()"
             (ngModelChange)="filterOwner.set($event)"
           />
-          <label for="owner_check">Właściciel</label>
+          <label for="owner_check" class="checkbox-label">Właściciel</label>
         </div>
       </fieldset>
     </div>
 
     <p-button
+      class="refresh-button"
       icon="pi pi-refresh"
       label="Odśwież"
       (onClick)="reload.emit()"
       [loading]="isLoading()"
+      styleClass="p-button-outlined"
     />
   </div>
 
-  <p-table [value]="filteredUsers()" [loading]="isLoading()" [paginator]="true" [rows]="10">
+  <p-table
+    [value]="filteredUsers()"
+    [loading]="isLoading()"
+    [paginator]="true"
+    [rows]="10"
+    styleClass="p-datatable-striped admin-table"
+  >
     <ng-template pTemplate="header">
       <tr>
-        <th>ID</th>
-        <th>Użytkownik</th>
-        <th>Email</th>
-        <th>Rola</th>
-        <th>Akcje</th>
+        <th class="col-id">ID</th>
+        <th class="col-user">Użytkownik</th>
+        <th class="col-email">Email</th>
+        <th class="col-role">Rola</th>
+        <th class="col-actions">Akcje</th>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="body" let-user>
-      <tr>
-        <td>#{{ user.id }}</td>
-        <td>{{ user.firstName }} {{ user.lastName }}</td>
-        <td>{{ user.email }}</td>
+      <tr class="table-row">
+        <td>
+          <span class="id-badge">#{{ user.id }}</span>
+        </td>
+        <td class="user-name">{{ user.firstName }} {{ user.lastName }}</td>
+        <td class="user-email">{{ user.email }}</td>
         <td>
           <p-tag [value]="user.role" [severity]="user.role | severity: 'role'" />
         </td>
-        <td>
+        <td class="actions-cell">
           <p-button
             label="Odbanuj"
             icon="pi pi-lock-open"
             pTooltip="Przywróć dostęp użytkownikowi"
             tooltipPosition="left"
             (onClick)="unbanAction.emit(user)"
+            styleClass="p-button-success p-button-sm"
           />
         </td>
       </tr>
@@ -77,16 +89,16 @@
 
     <ng-template pTemplate="emptymessage">
       <tr>
-        <td colspan="5">
+        <td colspan="5" class="empty-message-cell">
           @if (!isLoading()) {
-            <div>
-              <i class="pi pi-info-circle"></i>
-              <span>Brak zbanowanych użytkowników spełniających kryteria.</span>
+            <div class="status-container">
+              <i class="pi pi-info-circle status-icon"></i>
+              <span class="status-text">Brak zbanowanych użytkowników spełniających kryteria.</span>
             </div>
           } @else {
-            <div>
-              <i class="pi pi-spin pi-spinner"></i>
-              <span>Ładowanie danych...</span>
+            <div class="status-container">
+              <i class="pi pi-spin pi-spinner status-icon"></i>
+              <span class="status-text">Ładowanie danych...</span>
             </div>
           }
         </td>

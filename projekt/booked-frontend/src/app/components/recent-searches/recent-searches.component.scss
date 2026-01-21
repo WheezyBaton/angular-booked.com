@@ -1,0 +1,146 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.recent-searches-section {
+  animation: fade-in 0.4s ease-out;
+  padding: 2rem 0;
+
+  .recent-searches-title {
+    color: $text-main;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.searches-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-item-card {
+  align-items: center;
+  background-color: $bg-surface; // Zmieniono z $bg-card
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Zmieniono z 12px
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 calc(33.333% - 1rem);
+  gap: 1rem;
+  min-width: 280px;
+  padding: 0.75rem;
+  text-align: left;
+  transition: box-shadow $transition, transform $transition; // Użyto systemowych animacji
+
+  &:hover {
+    box-shadow: $shadow-lg; // Zastosowano systemowy cień hover
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary; // Zmieniono z $text-main na kolor marki
+    outline-offset: 2px;
+  }
+
+  .item-image-wrapper {
+    border-radius: $radius-sm; // Zmieniono z 8px
+    flex-shrink: 0;
+    height: 64px;
+    overflow: hidden;
+    width: 64px;
+
+    .item-thumbnail {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+}
+
+.item-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow: hidden;
+
+  .location-name {
+    color: $text-main;
+    font-size: 1rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .search-details {
+    align-items: center;
+    color: $text-muted;
+    display: flex;
+    font-size: 0.875rem;
+    white-space: nowrap;
+
+    .detail-dot {
+      margin: 0 0.4rem;
+    }
+  }
+}
+
+.recent-searches-footer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 1rem;
+
+  ::ng-deep .clear-history-btn {
+    .p-button {
+      color: $text-muted;
+      font-weight: 600;
+      padding: 0.5rem 0;
+      text-decoration: underline;
+
+      &:hover {
+        background: transparent;
+        color: $action; // Zmieniono z $text-main na kolor akcji
+      }
+    }
+  }
+}
+
+.empty-history-text {
+  color: $text-muted;
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width <= 992px) {
+  .search-item-card {
+    flex: 1 1 calc(50% - 1rem);
+  }
+}
+
+@media (width <= 600px) {
+  .search-item-card {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+
+  .recent-searches-section {
+    .recent-searches-title {
+      font-size: 1.25rem;
+    }
+  }
+}

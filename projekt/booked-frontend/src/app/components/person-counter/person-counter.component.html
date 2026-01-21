@@ -1,9 +1,10 @@
-<fieldset>
-  <legend>Wybór liczby osób i pokoi</legend>
+<fieldset class="person-counter-fieldset">
+  <legend class="counter-legend">Wybór liczby osób i pokoi</legend>
 
-  <div>
-    <label for="guests-count">Goście</label>
+  <div class="counter-row">
+    <label class="counter-label" for="guests-count">Goście</label>
     <p-inputNumber
+      class="counter-input"
       inputId="guests-count"
       [ngModel]="guests()"
       (ngModelChange)="guests.set($event)"
@@ -11,6 +12,7 @@
       buttonLayout="horizontal"
       [min]="1"
       ariaLabel="Liczba gości"
+      styleClass="counter-input-style"
     >
       <ng-template pTemplate="incrementbuttonicon">
         <span class="pi pi-plus" aria-hidden="true"></span>
@@ -21,9 +23,10 @@
     </p-inputNumber>
   </div>
 
-  <div>
-    <label for="rooms-count">Pokoje</label>
+  <div class="counter-row">
+    <label class="counter-label" for="rooms-count">Pokoje</label>
     <p-inputNumber
+      class="counter-input"
       inputId="rooms-count"
       [ngModel]="rooms()"
       (ngModelChange)="rooms.set($event)"
@@ -31,6 +34,7 @@
       buttonLayout="horizontal"
       [min]="1"
       ariaLabel="Liczba pokoi"
+      styleClass="counter-input-style"
     >
       <ng-template pTemplate="incrementbuttonicon">
         <span class="pi pi-plus" aria-hidden="true"></span>

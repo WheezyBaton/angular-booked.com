@@ -4,49 +4,58 @@
   [modal]="true"
   [draggable]="false"
   [resizable]="false"
+  styleClass="booking-process-dialog"
 >
   @if (isBookingDialogVisible() && selectedRoom()) {
-    <app-booking-process
-      [room]="selectedRoom()!"
-      [dates]="selectedDates()"
-      (completed)="onBookingCompleted()"
-    >
-    </app-booking-process>
+    <div class="booking-dialog-content">
+      <app-booking-process
+        [room]="selectedRoom()!"
+        [dates]="selectedDates()"
+        (completed)="onBookingCompleted()"
+      >
+      </app-booking-process>
+    </div>
   }
 </p-dialog>
 
-<main>
+<main class="property-details-page">
   @if (propertyResource.isLoading()) {
-    <div role="status">
-      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-      <p>Ładowanie danych ogłoszenia...</p>
+    <div class="loading-state-wrapper" role="status">
+      <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
+      <p class="loading-text">Ładowanie danych ogłoszenia...</p>
     </div>
   } @else if (propertyResource.value(); as property) {
-    <article>
-      <header>
-        <h1>{{ property.name }}</h1>
-        <app-property-gallery
-          [photoUrls]="property.photoUrls || []"
-          [propertyName]="property.name"
-        ></app-property-gallery>
+    <article class="property-content-article">
+      <header class="property-header">
+        <h1 class="property-main-title">{{ property.name }}</h1>
+        <div class="gallery-container">
+          <app-property-gallery
+            [photoUrls]="property.photoUrls || []"
+            [propertyName]="property.name"
+          ></app-property-gallery>
+        </div>
       </header>
 
-      <section aria-label="Informacje o obiekcie">
+      <section class="property-info-section" aria-label="Informacje o obiekcie">
         <app-property-info [property]="property"></app-property-info>
       </section>
 
-      <section aria-labelledby="availability-title">
-        <h2 id="availability-title">Sprawdź dostępność i zarezerwuj</h2>
-        <app-availability-search></app-availability-search>
+      <section class="availability-section" aria-labelledby="availability-title">
+        <h2 class="section-title" id="availability-title">Sprawdź dostępność i zarezerwuj</h2>
+        <div class="search-bar-wrapper">
+          <app-availability-search></app-availability-search>
+        </div>
 
-        <app-available-rooms-list
-          [rooms]="roomsResource.value() || []"
-          (book)="initiateBooking($event)"
-        ></app-available-rooms-list>
+        <div class="rooms-list-wrapper">
+          <app-available-rooms-list
+            [rooms]="roomsResource.value() || []"
+            (book)="initiateBooking($event)"
+          ></app-available-rooms-list>
+        </div>
       </section>
 
-      <section aria-labelledby="reviews-title">
-        <h2 id="reviews-title">Opinie gości</h2>
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <h2 class="section-title" id="reviews-title">Opinie gości</h2>
         <app-property-reviews [reviews]="reviewsResource.value() || []"></app-property-reviews>
       </section>
     </article>

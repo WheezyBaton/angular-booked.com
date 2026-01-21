@@ -1,9 +1,10 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-  <div>
-    <div>
-      <label for="firstName">Imię</label>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="auth-form registration-card">
+  <div class="form-row">
+    <div class="form-field">
+      <label class="form-label" for="firstName">Imię</label>
       <input
         id="firstName"
+        class="form-input"
         pInputText
         formControlName="firstName"
         autocomplete="given-name"
@@ -11,10 +12,11 @@
       />
     </div>
 
-    <div>
-      <label for="lastName">Nazwisko</label>
+    <div class="form-field">
+      <label class="form-label" for="lastName">Nazwisko</label>
       <input
         id="lastName"
+        class="form-input"
         pInputText
         formControlName="lastName"
         autocomplete="family-name"
@@ -23,10 +25,11 @@
     </div>
   </div>
 
-  <div>
-    <label for="email">Email</label>
+  <div class="form-field">
+    <label class="form-label" for="email">Email</label>
     <input
       id="email"
+      class="form-input"
       pInputText
       type="email"
       formControlName="email"
@@ -36,12 +39,12 @@
       "
     />
     @if (form.controls.email.invalid && form.controls.email.touched) {
-      <small id="email-error" class="p-error">Podaj poprawny adres email.</small>
+      <small id="email-error" class="error-text">Podaj poprawny adres email.</small>
     }
   </div>
 
-  <div>
-    <label for="password">Hasło</label>
+  <div class="form-field">
+    <label class="form-label" for="password">Hasło</label>
     <p-password
       id="password"
       formControlName="password"
@@ -52,56 +55,51 @@
       weakLabel="Słabe"
       mediumLabel="Średnie"
       strongLabel="Mocne"
+      styleClass="password-full-width"
     />
   </div>
 
-  <div class="field">
-    <label for="confirmPassword">Powtórz hasło</label>
+  <div class="form-field">
+    <label class="form-label" for="confirmPassword">Powtórz hasło</label>
     <p-password
       id="confirmPassword"
       formControlName="confirmPassword"
       [feedback]="false"
       [toggleMask]="true"
       autocomplete="new-password"
+      styleClass="password-full-width"
       [attr.aria-describedby]="form.hasError('passwordMismatch') ? 'mismatch-error' : null"
     />
     @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.dirty) {
-      <small id="mismatch-error" class="p-error">Hasła muszą być identyczne.</small>
+      <small id="mismatch-error" class="error-text">Hasła muszą być identyczne.</small>
     }
   </div>
 
-  <fieldset>
-    <legend>Chcę:</legend>
-    <div>
-      <div>
-        <p-radioButton
-          name="role"
-          value="CLIENT"
-          formControlName="role"
-          inputId="roleClient"
-        />
-        <label for="roleClient">Wynajmować (Klient)</label>
+  <fieldset class="role-fieldset">
+    <legend class="role-legend">Chcę:</legend>
+    <div class="role-options">
+      <div class="role-option-item">
+        <p-radioButton name="role" value="CLIENT" formControlName="role" inputId="roleClient" />
+        <label class="role-label" for="roleClient">Wynajmować (Klient)</label>
       </div>
-      <div>
-        <p-radioButton
-          name="role"
-          value="OWNER"
-          formControlName="role"
-          inputId="roleOwner"
-        />
-        <label for="roleOwner">Udostępniać (Właściciel)</label>
+      <div class="role-option-item">
+        <p-radioButton name="role" value="OWNER" formControlName="role" inputId="roleOwner" />
+        <label class="role-label" for="roleOwner">Udostępniać (Właściciel)</label>
       </div>
     </div>
   </fieldset>
 
   @if (errorMessage()) {
-    <p-message severity="error" [text]="errorMessage()!" />
+    <p-message severity="error" [text]="errorMessage()!" styleClass="form-alert" />
   }
 
-  <p-button
-    label="Utwórz konto"
-    type="submit"
-    [loading]="isLoading()"
-    [disabled]="form.invalid || isLoading()"
-  />
+  <div class="form-actions">
+    <p-button
+      label="Utwórz konto"
+      type="submit"
+      styleClass="submit-btn"
+      [loading]="isLoading()"
+      [disabled]="form.invalid || isLoading()"
+    />
+  </div>
 </form>

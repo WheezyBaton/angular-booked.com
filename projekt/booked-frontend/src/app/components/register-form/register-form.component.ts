@@ -56,11 +56,17 @@ export class RegisterFormComponent {
     {
       firstName: [
         '',
-        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(2)],
+        [
+          (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+          Validators.minLength(2),
+        ],
       ],
       lastName: [
         '',
-        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(2)],
+        [
+          (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+          Validators.minLength(2),
+        ],
       ],
       email: [
         '',
@@ -71,15 +77,17 @@ export class RegisterFormComponent {
       ],
       password: [
         '',
-        [(c: AbstractControl): ValidationErrors | null => Validators.required(c), Validators.minLength(6)],
+        [
+          (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+          Validators.minLength(6),
+        ],
       ],
       confirmPassword: [
         '',
         [(c: AbstractControl): ValidationErrors | null => Validators.required(c)],
       ],
-      role: this.fb.control<UserRole>(
-        'CLIENT',
-        (c: AbstractControl): ValidationErrors | null => Validators.required(c),
+      role: this.fb.control<UserRole>('CLIENT', (c: AbstractControl): ValidationErrors | null =>
+        Validators.required(c),
       ),
     },
     {

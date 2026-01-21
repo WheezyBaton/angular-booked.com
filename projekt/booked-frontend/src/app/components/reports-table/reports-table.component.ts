@@ -39,8 +39,7 @@ export class ReportsTableComponent {
   public readonly reports: InputSignal<ReportResponse[]> = input.required<ReportResponse[]>();
   public readonly loading: InputSignal<boolean> = input<boolean>(false);
 
-  public readonly statusChange: OutputEmitterRef<DecisionEvent> =
-    output<DecisionEvent>();
+  public readonly statusChange: OutputEmitterRef<DecisionEvent> = output<DecisionEvent>();
 
   public readonly banUser: OutputEmitterRef<number> = output<number>();
 
@@ -51,7 +50,7 @@ export class ReportsTableComponent {
   protected onDecision(id: number, decisionStatus: DecisionStatus): void {
     this.statusChange.emit({
       id,
-      decisionStatus: decisionStatus
+      decisionStatus: decisionStatus,
     });
   }
 }

@@ -6,10 +6,11 @@
   [draggable]="false"
   [resizable]="false"
   [closable]="!isLoading()"
+  styleClass="report-dialog"
 >
-  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div class="field">
-      <label for="reason">Powód zgłoszenia</label>
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="report-issue-form">
+    <div class="form-field-group">
+      <label class="form-field-label" for="reason">Powód zgłoszenia</label>
       <p-autocomplete
         inputId="reason"
         formControlName="reason"
@@ -21,17 +22,19 @@
         placeholder="Wybierz lub wyszukaj powód"
         [attr.aria-invalid]="form.get('reason')?.invalid && form.get('reason')?.touched"
         [attr.aria-describedby]="'reason-error'"
+        styleClass="report-autocomplete"
       >
       </p-autocomplete>
       @if (form.get('reason')?.invalid && form.get('reason')?.touched) {
-        <small id="reason-error" class="p-error">Wybierz powód z listy.</small>
+        <small id="reason-error" class="error-text">Wybierz powód z listy.</small>
       }
     </div>
 
-    <div class="field">
-      <label for="desc">Opis sytuacji</label>
+    <div class="form-field-group">
+      <label class="form-field-label" for="desc">Opis sytuacji</label>
       <textarea
         id="desc"
+        class="report-textarea"
         pInputText
         formControlName="description"
         rows="5"
@@ -41,19 +44,20 @@
       >
       </textarea>
       @if (form.get('description')?.invalid && form.get('description')?.touched) {
-        <small id="desc-error" class="p-error">Opis jest wymagany (min. 10 znaków).</small>
+        <small id="desc-error" class="error-text">Opis jest wymagany (min. 10 znaków).</small>
       }
     </div>
 
-    <div class="field">
-      <span class="field-title" id="photos-label">Dowody (Zdjęcia)</span>
-      <div aria-labelledby="photos-label">
+    <div class="form-field-group">
+      <span class="form-field-title" id="photos-label">Dowody (Zdjęcia)</span>
+      <div class="evidence-upload-wrapper" aria-labelledby="photos-label">
         <app-image-upload [(images)]="uploadedPhotos"></app-image-upload>
       </div>
     </div>
 
-    <div class="dialog-footer">
+    <div class="dialog-footer-actions">
       <p-button
+        class="action-btn-secondary"
         type="button"
         label="Anuluj"
         severity="secondary"
@@ -62,6 +66,7 @@
         [disabled]="isLoading()"
       ></p-button>
       <p-button
+        class="action-btn-submit"
         type="submit"
         label="Wyślij zgłoszenie"
         icon="pi pi-send"

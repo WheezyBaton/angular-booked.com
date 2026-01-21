@@ -81,7 +81,7 @@ export class ReviewFormComponent {
     if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
 
-return;
+      return;
     }
 
     this.isLoading.set(true);

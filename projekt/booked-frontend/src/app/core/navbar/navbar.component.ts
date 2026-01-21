@@ -1,13 +1,15 @@
-import { Component, inject, computed, ChangeDetectionStrategy, Signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  computed,
+  ChangeDetectionStrategy,
+  Signal,
+  signal,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 import { AuthService } from '../../services/auth/auth.service';
-
-interface JwtPayload {
-  sub?: string;
-  [key: string]: unknown;
-}
 
 @Component({
   selector: 'app-navbar',
@@ -20,34 +22,36 @@ export class NavbarComponent {
   public readonly authService: AuthService = inject(AuthService);
   private readonly router: Router = inject(Router);
 
-  public readonly userEmail: Signal<string> = computed((): string => {
-    if (!this.authService.isAuthenticated()) {
-      return '';
-    }
+  public isMobileMenuOpen = signal(false);
 
-    const token: string | null = localStorage.getItem('jwt_token');
-    if (!token) {
-      return '';
-    }
+  public readonly isAdmin: Signal<boolean> = computed(
+    () => this.authService.currentUser()?.role === 'ADMIN',
+  );
 
-    return this.decodeEmailFromToken(token);
+  public readonly isOwner: Signal<boolean> = computed(
+    () => this.authService.currentUser()?.role === 'OWNER',
+  );
+
+  public readonly isCsorAdmin: Signal<boolean> = computed(() => {
+    const role = this.authService.currentUser()?.role;
+
+    return role === 'CUSTOMER_SERVICE' || role === 'ADMIN';
   });
+
+  public readonly userEmail: Signal<string> = computed(
+    () => this.authService.currentUser()?.email ?? '',
+  );
+
+  public toggleMobileMenu(): void {
+    this.isMobileMenuOpen.update((val) => !val);
+  }
+
+  public closeMobileMenu(): void {
+    this.isMobileMenuOpen.set(false);
+  }
 
   public logout(): void {
     this.authService.logout();
     void this.router.navigate(['/']);
-  }
-
-  private decodeEmailFromToken(token: string): string {
-    try {
-      const payloadPart: string = token.split('.')[1];
-      const payload: JwtPayload = JSON.parse(atob(payloadPart)) as JwtPayload;
-
-      return payload.sub ?? 'Twój Profil';
-    } catch (e: unknown) {
-      console.error('Błąd dekodowania tokena', e);
-
-      return 'Twój Profil';
-    }
   }
 }

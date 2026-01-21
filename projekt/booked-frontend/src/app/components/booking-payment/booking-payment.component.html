@@ -1,21 +1,31 @@
-<div>
-  <h3>Płatność</h3>
+<div class="payment-card">
+  <h3 class="payment-title">Płatność</h3>
 
-  <dl>
-    <dt>Pokój:</dt>
-    <dd>{{ roomName() }}</dd>
+  <dl class="payment-receipt">
+    <div class="receipt-row">
+      <dt class="receipt-label">Pokój:</dt>
+      <dd class="receipt-value">{{ roomName() }}</dd>
+    </div>
 
-    <p-divider />
+    <p-divider styleClass="receipt-divider" />
 
-    <dt>Do zapłaty:</dt>
-    <dd>{{ totalPrice() | currency: 'PLN' : 'symbol' : '1.0-0' }}</dd>
+    <div class="receipt-row total-row">
+      <dt class="receipt-label">Do zapłaty:</dt>
+      <dd class="receipt-amount">{{ totalPrice() | currency: 'PLN' : 'symbol' : '1.0-0' }}</dd>
+    </div>
   </dl>
 
-  <div>
-    <p>Czy płatność przebiegła pomyślnie? (Symulacja)</p>
+  <div class="simulation-box">
+    <p class="simulation-hint">Czy płatność przebiegła pomyślnie? (Symulacja)</p>
 
-    <div>
-      <p-button label="Wróć" icon="pi pi-arrow-left" severity="secondary" (onClick)="back.emit()" />
+    <div class="action-buttons">
+      <p-button
+        label="Wróć"
+        icon="pi pi-arrow-left"
+        severity="secondary"
+        (onClick)="back.emit()"
+        styleClass="p-button-outlined"
+      />
 
       <p-button
         label="Nie (Błąd)"

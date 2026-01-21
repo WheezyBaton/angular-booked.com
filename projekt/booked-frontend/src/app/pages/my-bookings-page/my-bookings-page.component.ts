@@ -18,12 +18,7 @@ import { BookingResponse } from '../../interfaces/booking/booking-response';
 
 @Component({
   selector: 'app-my-bookings-page',
-  imports: [
-    MessageModule,
-    MyBookingsListComponent,
-    ReportFormComponent,
-    ReviewFormComponent,
-  ],
+  imports: [MessageModule, MyBookingsListComponent, ReportFormComponent, ReviewFormComponent],
   templateUrl: './my-bookings-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

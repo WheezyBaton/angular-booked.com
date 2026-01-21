@@ -9,11 +9,7 @@ import { DecisionEvent } from '../../interfaces/shared/decision-event';
 
 @Component({
   selector: 'app-customer-service-page',
-  imports: [
-    TabsModule,
-    ReportsTableComponent,
-    PropertyVerificationTableComponent,
-  ],
+  imports: [TabsModule, ReportsTableComponent, PropertyVerificationTableComponent],
   templateUrl: './customer-service-page.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -33,13 +29,13 @@ export class CustomerServicePageComponent {
   public readonly reportsCountLabel = computed(() => {
     if (this.reportsResource.isLoading()) return '...';
 
-return this.reportsResource.value()?.length ?? 0;
+    return this.reportsResource.value()?.length ?? 0;
   });
 
   public readonly propertiesCountLabel = computed(() => {
     if (this.propertiesResource.isLoading()) return '...';
 
-return this.propertiesResource.value()?.length ?? 0;
+    return this.propertiesResource.value()?.length ?? 0;
   });
 
   public async handleReportStatusChange(event: DecisionEvent): Promise<void> {

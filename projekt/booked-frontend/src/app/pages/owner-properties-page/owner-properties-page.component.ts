@@ -22,8 +22,8 @@ export class OwnerPropertiesPageComponent {
   public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
     loader: async () => {
       const user = await firstValueFrom(this.userService.getMe());
-      
-return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
+
+      return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
     },
   });
 

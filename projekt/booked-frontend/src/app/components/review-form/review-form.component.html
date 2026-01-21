@@ -6,21 +6,28 @@
   [draggable]="false"
   [resizable]="false"
   [closable]="!isLoading()"
+  styleClass="review-submit-dialog"
 >
-  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
-    <div>
-      <span id="rating-label">Twoja ocena</span>
-      <p-rating formControlName="rating" [stars]="5" ariaLabelledBy="rating-label" />
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="review-form">
+    <div class="field-group">
+      <span class="field-title" id="rating-label">Twoja ocena</span>
+      <p-rating
+        formControlName="rating"
+        [stars]="5"
+        ariaLabelledBy="rating-label"
+        styleClass="review-rating-input"
+      />
 
       @if (form.controls.rating.invalid && form.controls.rating.touched) {
-        <small>Proszę wybrać ocenę.</small>
+        <small class="error-message">Proszę wybrać ocenę.</small>
       }
     </div>
 
-    <div>
-      <label for="comment">Komentarz</label>
+    <div class="field-group">
+      <label class="field-label" for="comment">Komentarz</label>
       <textarea
         id="comment"
+        class="field-textarea"
         pInputText
         formControlName="comment"
         rows="5"
@@ -30,17 +37,22 @@
       ></textarea>
 
       @if (form.controls.comment.invalid && form.controls.comment.touched) {
-        <small id="comment-error">Komentarz jest wymagany (min. 10 znaków).</small>
+        <small class="error-message" id="comment-error"
+          >Komentarz jest wymagany (min. 10 znaków).</small
+        >
       }
     </div>
 
-    <div>
-      <span>Zdjęcia (opcjonalnie)</span>
-      <app-image-upload [(images)]="uploadedPhotos" />
+    <div class="field-group">
+      <span class="field-title">Zdjęcia (opcjonalnie)</span>
+      <div class="upload-container">
+        <app-image-upload [(images)]="uploadedPhotos" />
+      </div>
     </div>
 
-    <div>
+    <div class="form-actions">
       <p-button
+        class="btn-cancel"
         type="button"
         label="Anuluj"
         severity="secondary"
@@ -50,6 +62,7 @@
       />
 
       <p-button
+        class="btn-submit"
         type="submit"
         label="Wyślij opinię"
         icon="pi pi-check"

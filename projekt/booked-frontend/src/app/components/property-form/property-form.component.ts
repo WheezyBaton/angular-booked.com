@@ -118,11 +118,9 @@ export class PropertyFormComponent {
   public constructor() {
     effect(() => {
       const data = this.propertyResource.value();
-      const isLoading = this.propertyResource.isLoading();
-
       if (data) {
         this.patchFormData(data);
-      } else if (!isLoading) {
+      } else if (!this.propertyResource.isLoading() && !this.id()) {
         this.initializeNewForm();
       }
     });
@@ -204,7 +202,7 @@ export class PropertyFormComponent {
       this.messageService.add({ severity: 'success', summary: 'Utworzono' });
     }
 
-    setTimeout(() => void this.router.navigate(['/my-properties']), 1500);
+    setTimeout(() => void this.router.navigate(['/owner/properties']), 1500);
   }
 
   private patchFormData(data: PropertyDto): void {

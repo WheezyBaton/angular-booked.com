@@ -1,0 +1,110 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.person-counter-fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  min-width: 280px;
+  padding: 0;
+
+  .counter-legend {
+    color: $text-main;
+    float: left;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    width: 100%;
+  }
+}
+
+.counter-row {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+
+  .counter-label {
+    color: $text-main;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+}
+
+// Głęboka integracja z komponentem PrimeNG InputNumber
+::ng-deep .counter-input-style {
+  align-items: center;
+  display: flex;
+
+  .p-inputnumber-input {
+    background: transparent;
+    border: none;
+    color: $text-main;
+    font-size: 1rem;
+    font-weight: 600;
+    order: 2; // Wartość w środku
+    text-align: center;
+    width: 3rem;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  // Stylowanie przycisków plus/minus
+  .p-button {
+    background: transparent;
+    border: 1px solid $action; // Zmieniono z $accent-blue
+    border-radius: 50%;
+    color: $action;
+    height: 2.25rem;
+
+    // Użyto globalnego tokenu animacji
+    transition: background-color $transition, color $transition;
+    width: 2.25rem;
+
+    &:hover {
+      background-color: color.adjust($action, $alpha: -0.9);
+      color: color.adjust($action, $lightness: -10%);
+    }
+
+    &:active {
+      background-color: color.adjust($action, $alpha: -0.8);
+    }
+
+    .pi {
+      font-size: 0.8rem;
+    }
+  }
+
+  .p-inputnumber-button-decrement {
+    order: 1;
+  }
+
+  .p-inputnumber-button-increment {
+    order: 3;
+  }
+
+  // Obsługa stanu zablokowanego
+  .p-button:disabled {
+    background: transparent;
+    border-color: $border-strong; // Użyto tokenu mocniejszej ramki dla disabled
+    color: $text-muted;
+    opacity: 0.3;
+  }
+}
+
+@media (width <= 320px) {
+  .counter-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .counter-input {
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+}

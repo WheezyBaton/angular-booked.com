@@ -1,0 +1,81 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.profile-layout-wrapper {
+  background-color: $bg-body; // Zmieniono z #f8fafc
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+// 1. STANY STATUSU (Ładowanie i Błąd)
+.status-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 800px;
+  padding: 4rem 0;
+  width: 100%;
+
+  &.loading-state {
+    color: $primary; // Zmieniono z $primary-color
+
+    .loading-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .status-text {
+      color: $text-muted;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+  }
+
+  &.error-state {
+    ::ng-deep .profile-error-msg {
+      width: 100%;
+
+      .p-message {
+        border-left: 6px solid $state-error; // Akcent koloru błędu
+        border-radius: $radius-lg; // Zmieniono z 12px
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// 2. KONTENER GŁÓWNY (Po załadowaniu)
+.profile-content-container {
+  animation: profile-fade-in $transition ease-out; // Użyto systemowej animacji
+  margin: 0 auto;
+  max-width: 800px;
+  width: 100%;
+}
+
+// Animacje
+@keyframes profile-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsywność
+@media (width <= 768px) {
+  .profile-layout-wrapper {
+    padding: 1rem 0.5rem;
+  }
+
+  .status-container {
+    padding: 2rem 0;
+  }
+}

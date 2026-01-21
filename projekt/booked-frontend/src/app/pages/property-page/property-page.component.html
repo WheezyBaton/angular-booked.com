@@ -1,24 +1,27 @@
-<nav aria-label="Ścieżka powrotu">
-  <p-breadcrumb [model]="items" [home]="home" />
+<nav class="breadcrumb-wrapper" aria-label="Ścieżka powrotu">
+  <p-breadcrumb styleClass="custom-breadcrumb" [model]="items" [home]="home" />
 </nav>
 
-<main>
-  <aside aria-label="Filtry wyszukiwania">
-    <app-property-filter></app-property-filter>
+<main class="search-main-layout">
+  <aside class="filter-sidebar" aria-label="Filtry wyszukiwania">
+    <app-property-filter class="filter-component"></app-property-filter>
   </aside>
 
-  <section aria-labelledby="results-header">
-    <h1 id="results-header">Dostępne obiekty noclegowe</h1>
+  <section class="results-content" aria-labelledby="results-header">
+    <h1 class="results-main-title" id="results-header">Dostępne obiekty noclegowe</h1>
 
-    <app-property-list
-      [first]="first()"
-      [rows]="rows()"
-      (totalRecordsChange)="onTotalRecordsChange($event)"
-    ></app-property-list>
+    <div class="list-container">
+      <app-property-list
+        [first]="first()"
+        [rows]="rows()"
+        (totalRecordsChange)="onTotalRecordsChange($event)"
+      ></app-property-list>
+    </div>
 
     @if (totalRecords() > 0) {
-      <nav aria-label="Nawigacja stronami wyników">
+      <nav class="pagination-wrapper" aria-label="Nawigacja stronami wyników">
         <p-paginator
+          styleClass="custom-paginator"
           (onPageChange)="onPageChange($event)"
           [first]="first()"
           [rows]="rows()"

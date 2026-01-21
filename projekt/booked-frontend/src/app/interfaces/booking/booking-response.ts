@@ -1,6 +1,6 @@
-import { BookingStatus } from "./booking-status";
-import { PropertySummaryDto } from "../property/property-summary-dto";
-import { BaseBookingDates } from "./base-booking-dates";
+import { BookingStatus } from './booking-status';
+import { PropertySummaryDto } from '../property/property-summary-dto';
+import { BaseBookingDates } from './base-booking-dates';
 
 export interface BookingResponse extends BaseBookingDates {
   readonly id: number;

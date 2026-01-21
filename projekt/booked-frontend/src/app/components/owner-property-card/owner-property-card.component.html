@@ -1,28 +1,33 @@
-<p-card>
+<p-card styleClass="property-management-card">
   <ng-template pTemplate="header">
-    <div role="region" [attr.aria-label]="'Galeria zdjęć obiektu ' + property().name">
+    <div class="property-gallery" [attr.aria-label]="'Galeria zdjęć obiektu ' + property().name">
       @if (property().photoUrls.length > 0) {
         <img
+          class="main-property-photo"
           [src]="getPropertyImageUrl(property().photoUrls[0])"
           [alt]="'Zdjęcie główne obiektu ' + property().name"
           loading="lazy"
         />
         @if (property().photoUrls.length > 1) {
-          <div aria-hidden="true">+{{ property().photoUrls.length - 1 }} zdjęć</div>
+          <div class="photo-count-badge" aria-hidden="true">
+            <i class="pi pi-images"></i>
+            +{{ property().photoUrls.length - 1 }} zdjęć
+          </div>
         }
       } @else {
-        <div>
+        <div class="no-photo-placeholder">
           <i class="pi pi-image" aria-hidden="true"></i>
+          <span>Brak zdjęć</span>
         </div>
       }
     </div>
   </ng-template>
 
-  <section>
-    <header>
-      <div>
-        <h2>{{ property().name }}</h2>
-        <address>
+  <section class="property-content">
+    <header class="property-info-header">
+      <div class="title-address-group">
+        <h2 class="property-title">{{ property().name }}</h2>
+        <address class="property-address">
           <i class="pi pi-map-marker" aria-hidden="true"></i>
           <span>{{ property().city }}, {{ property().address }}</span>
         </address>
@@ -31,40 +36,42 @@
       <p-tag
         [value]="property().decisionStatus | propertyLabel"
         [severity]="property().decisionStatus | severity: 'status'"
+        styleClass="status-badge"
       />
     </header>
 
-    <p>
+    <p class="property-description">
       {{ property().description | slice: 0 : 200 }}
       @if (property().description.length > 200) {
-        <span aria-hidden="true">...</span>
+        <span class="ellipsis" aria-hidden="true">...</span>
       }
     </p>
 
     @if (property().amenities.length > 0) {
-      <div aria-label="Udogodnienia">
+      <div class="amenities-container" aria-label="Udogodnienia">
         @for (amenity of property().amenities | slice: 0 : 5; track amenity) {
-          <span>{{ amenity }}</span>
+          <span class="amenity-chip">{{ amenity }}</span>
         }
         @if (property().amenities.length > 5) {
-          <span>+{{ property().amenities.length - 5 }} więcej</span>
+          <span class="amenity-more">+{{ property().amenities.length - 5 }} więcej</span>
         }
       </div>
     }
   </section>
 
-  <div>
+  <div class="rooms-section">
     <app-owner-property-rooms-list [rooms]="property().rooms" />
   </div>
 
   <ng-template pTemplate="footer">
-    <div role="toolbar" aria-label="Opcje zarządzania obiektem">
+    <div class="management-toolbar" role="toolbar" aria-label="Opcje zarządzania obiektem">
       <p-button
         label="Edytuj obiekt"
         icon="pi pi-pencil"
         severity="primary"
         [outlined]="true"
         (onClick)="edit.emit(property().id)"
+        styleClass="p-button-sm action-btn"
       />
 
       <p-button
@@ -73,6 +80,7 @@
         severity="secondary"
         [outlined]="true"
         (onClick)="manageRooms.emit(property().id)"
+        styleClass="p-button-sm action-btn"
       />
     </div>
   </ng-template>

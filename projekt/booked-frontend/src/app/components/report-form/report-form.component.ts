@@ -68,8 +68,9 @@ export class ReportFormComponent {
   ];
 
   public readonly form: FormGroup<ReportForm> = this.fb.group({
-    reason: this.fb.control<ReasonOption | null>(null, (c: AbstractControl): ValidationErrors | null =>
-      Validators.required(c),
+    reason: this.fb.control<ReasonOption | null>(
+      null,
+      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
     ),
     description: this.fb.control<string | null>('', [
       (c: AbstractControl): ValidationErrors | null => Validators.required(c),
@@ -96,7 +97,7 @@ export class ReportFormComponent {
     if (this.form.invalid || !bookingIdValue) {
       this.form.markAllAsTouched();
 
-return;
+      return;
     }
 
     this.isLoading.set(true);
@@ -105,7 +106,7 @@ return;
 
     const request: BaseReport = {
       bookingId: bookingIdValue,
-      reason: (reason!.value as ReportReason),
+      reason: reason!.value as ReportReason,
       description: description || '',
       photoUrls: this.uploadedPhotos(),
     };

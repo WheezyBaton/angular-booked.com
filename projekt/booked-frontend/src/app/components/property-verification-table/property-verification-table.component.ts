@@ -27,8 +27,7 @@ export class PropertyVerificationTableComponent {
 
   public readonly loading: InputSignal<boolean> = input<boolean>(false);
 
-  public readonly verify: OutputEmitterRef<DecisionEvent> =
-    output<DecisionEvent>();
+  public readonly verify: OutputEmitterRef<DecisionEvent> = output<DecisionEvent>();
 
   public onVerify(id: number, decisionStatus: DecisionStatus): void {
     const event: DecisionEvent = { id, decisionStatus };

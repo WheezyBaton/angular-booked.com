@@ -1,32 +1,40 @@
-<main>
-  <section aria-labelledby="bookings-title">
-    <header>
-      <h2 id="bookings-title">Moje Rezerwacje</h2>
-      <p>Historia i status Twoich pobytów</p>
+<main class="bookings-page-wrapper">
+  <section class="bookings-container" aria-labelledby="bookings-title">
+    <header class="bookings-header">
+      <h2 class="bookings-title" id="bookings-title">Moje Rezerwacje</h2>
+      <p class="bookings-subtitle">Historia i status Twoich pobytów</p>
     </header>
 
     @if (bookingsResource.error()) {
-      <p-message severity="error"
-        >Nie udało się załadować Twoich rezerwacji. Spróbuj odświeżyć stronę.
-      </p-message>
+      <div class="error-container">
+        <p-message
+          severity="error"
+          styleClass="bookings-error-message"
+          text="Nie udało się załadować Twoich rezerwacji. Spróbuj odświeżyć stronę."
+        ></p-message>
+      </div>
     }
 
-    <app-my-bookings-list
-      [bookings]="bookingsResource.value() || []"
-      [isLoading]="bookingsResource.isLoading()"
-      (cancelBooking)="handleCancel($event)"
-      (report)="handleReport($event)"
-      (review)="handleReview($event)"
-    ></app-my-bookings-list>
+    <div class="bookings-list-wrapper">
+      <app-my-bookings-list
+        [bookings]="bookingsResource.value() || []"
+        [isLoading]="bookingsResource.isLoading()"
+        (cancelBooking)="handleCancel($event)"
+        (report)="handleReport($event)"
+        (review)="handleReview($event)"
+      ></app-my-bookings-list>
+    </div>
   </section>
 </main>
 
 <app-report-form
+  class="report-form-dialog"
   [(visible)]="isReportDialogVisible"
   [bookingId]="reportBookingId()"
 ></app-report-form>
 
 <app-review-form
+  class="review-form-dialog"
   [(visible)]="isReviewDialogVisible"
   [bookingId]="reviewBookingId()"
 ></app-review-form>

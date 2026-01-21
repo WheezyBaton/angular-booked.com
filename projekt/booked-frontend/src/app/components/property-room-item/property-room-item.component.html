@@ -1,11 +1,12 @@
-<fieldset [formGroup]="form()">
-  <legend>Dane pokoju nr {{ index() + 1 }}</legend>
+<fieldset class="room-item-fieldset" [formGroup]="form()">
+  <legend class="room-item-legend">Dane pokoju nr {{ index() + 1 }}</legend>
 
-  <div>
-    <div>
-      <label [for]="'name-' + index()">Nazwa pokoju</label>
+  <div class="room-fields-grid">
+    <div class="field-wrapper field-name">
+      <label class="field-label" [for]="'name-' + index()">Nazwa pokoju</label>
       <input
         pInputText
+        class="field-input"
         [id]="'name-' + index()"
         formControlName="name"
         placeholder="np. Pokój 2-osobowy"
@@ -13,9 +14,10 @@
       />
     </div>
 
-    <div>
-      <label [for]="'quantity-' + index()">Ilość</label>
+    <div class="field-wrapper field-quantity">
+      <label class="field-label" [for]="'quantity-' + index()">Ilość</label>
       <p-inputNumber
+        styleClass="field-input-number"
         [inputId]="'quantity-' + index()"
         formControlName="quantity"
         [min]="1"
@@ -31,9 +33,10 @@
       </p-inputNumber>
     </div>
 
-    <div>
-      <label [for]="'capacity-' + index()">Osoby</label>
+    <div class="field-wrapper field-capacity">
+      <label class="field-label" [for]="'capacity-' + index()">Osoby</label>
       <p-inputNumber
+        styleClass="field-input-number"
         [inputId]="'capacity-' + index()"
         formControlName="capacity"
         [min]="1"
@@ -41,9 +44,10 @@
       />
     </div>
 
-    <div>
-      <label [for]="'price-' + index()">Cena/noc</label>
+    <div class="field-wrapper field-price">
+      <label class="field-label" [for]="'price-' + index()">Cena/noc</label>
       <p-inputNumber
+        styleClass="field-input-number"
         [inputId]="'price-' + index()"
         formControlName="pricePerNight"
         mode="currency"
@@ -54,7 +58,7 @@
     </div>
   </div>
 
-  <div>
+  <div class="room-item-actions">
     <p-button
       icon="pi pi-trash"
       severity="danger"
@@ -64,6 +68,7 @@
       pTooltip="Usuń ten pokój"
       tooltipPosition="left"
       [ariaLabel]="'Usuń pokój ' + (form().controls.name.value || index() + 1)"
+      styleClass="delete-room-btn"
     />
   </div>
 </fieldset>

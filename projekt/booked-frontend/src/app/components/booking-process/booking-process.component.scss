@@ -1,0 +1,111 @@
+@use 'variables' as *;
+
+.booking-flow-container {
+  margin: 2rem auto;
+  max-width: $max-width; // Ujednolicono szerokość do standardu (1100px)
+  min-height: 500px;
+  padding: 0 1rem;
+
+  .stepper-wrapper {
+    margin-bottom: 3rem;
+    padding: 1rem 0;
+
+    // Customizacja PrimeNG Steps
+    ::ng-deep .booking-steps {
+      .p-steps-item {
+        .p-menuitem-link {
+          background: transparent;
+
+          .p-steps-number {
+            border-color: $primary; // Zastąpiono $primary-blue
+            color: $primary;
+            font-weight: 700;
+          }
+
+          .p-steps-title {
+            color: $text-main;
+            font-weight: 500;
+          }
+        }
+
+        &.p-highlight .p-steps-number {
+          background-color: $primary;
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+.step-content-region {
+  animation: step-fade-in 0.4s ease-out;
+  background-color: $bg-surface; // Zastąpiono $white
+  border-radius: $radius-lg;     // Zastąpiono 12px
+  box-shadow: $shadow-md;        // Użyto systemowego cienia dla kart
+  min-height: 300px;
+  padding: 2rem;
+  position: relative;
+
+  // Głębokie stylowanie komponentów wewnętrznych dla spójności
+  ::ng-deep {
+    app-booking-auth,
+    app-booking-user-step,
+    app-booking-payment,
+    app-booking-success {
+      display: block;
+    }
+  }
+}
+
+.loading-overlay {
+  align-items: center;
+  color: $primary; // Zastąpiono $primary-blue
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+
+  .loading-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .loading-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+}
+
+// Animacja przejścia kroku
+@keyframes step-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsywność
+@media (width <= 768px) {
+  .booking-flow-container {
+    margin: 1rem auto;
+  }
+
+  .step-content-region {
+    border-radius: 0;
+    border-top: 1px solid $border-light; // Zastąpiono $border-color
+    box-shadow: none;
+    padding: 1rem;
+  }
+
+  ::ng-deep .booking-steps {
+    .p-steps-title {
+      display: none; // Ukrywamy napisy na mobile dla czytelności ikon
+    }
+  }
+}

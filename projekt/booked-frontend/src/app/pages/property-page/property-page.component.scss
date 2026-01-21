@@ -1,0 +1,138 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+// 1. STYLE GLOBALNE DLA LAYOUTU
+.breadcrumb-wrapper {
+  background-color: $bg-body;
+  border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+  padding: 1rem 2rem;
+}
+
+.search-main-layout {
+  background-color: $bg-body;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 300px 1fr;
+  margin: 0 auto;
+  max-width: $max-width; // Zsynchronizowano z systemowym 1100px
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+// 2. PASEK BOCZNY (Sidebar)
+.filter-sidebar {
+  background-color: $bg-surface; // Zmieniono z $white
+  border: 1px solid $border-light;
+  border-radius: $radius-lg; // Zmieniono z 12px
+  box-shadow: $shadow-sm;
+  height: fit-content;
+  padding: 1.5rem;
+  position: sticky;
+  top: 1rem;
+}
+
+// 3. SEKCJA WYNIKÓW
+.results-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .results-main-title {
+    color: $text-main;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+}
+
+.list-container {
+  width: 100%;
+}
+
+// 4. INTEGRACJA Z PRIMENG (Deep overrides)
+::ng-deep {
+  // Breadcrumb
+  .custom-breadcrumb {
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    .p-breadcrumb-list {
+      gap: 0.5rem;
+    }
+
+    .p-menuitem-link {
+      .p-menuitem-text {
+        color: $text-muted;
+        font-size: 0.875rem;
+        transition: color $transition;
+
+        &:hover {
+          color: $action;
+        }
+      }
+    }
+  }
+
+  // Paginator
+  .custom-paginator {
+    background-color: $bg-surface;
+    border: 1px solid $border-light;
+    border-radius: $radius-sm; // Zmieniono z 8px
+    margin-top: 1rem;
+    padding: 0.75rem;
+
+    .p-paginator-current {
+      color: $text-muted;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .p-paginator-pages .p-paginator-page {
+      transition: background-color $transition, color $transition;
+
+      &.p-highlight {
+        background-color: color.change($action, $alpha: 0.1); // Użyto koloru akcji z przezroczystością
+        color: $action;
+      }
+    }
+  }
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+// 5. RESPONSYWNOŚĆ
+@media (width <= 1024px) {
+  .search-main-layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .filter-sidebar {
+    margin-bottom: 1rem;
+    position: static;
+  }
+
+  .breadcrumb-wrapper {
+    padding: 1rem;
+  }
+}
+
+@media (width <= 640px) {
+  .results-content {
+    .results-main-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  ::ng-deep .custom-paginator {
+    .p-paginator-current {
+      display: none;
+    }
+  }
+}

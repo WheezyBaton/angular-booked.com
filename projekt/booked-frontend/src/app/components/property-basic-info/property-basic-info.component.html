@@ -1,10 +1,11 @@
-<fieldset [formGroup]="form()">
-  <legend>Dane podstawowe obiektu</legend>
+<fieldset class="property-form-fieldset" [formGroup]="form()">
+  <legend class="property-form-legend">Dane podstawowe obiektu</legend>
 
-  <div>
-    <label for="name">Nazwa obiektu</label>
+  <div class="form-field-group">
+    <label class="form-field-label" for="name">Nazwa obiektu</label>
     <input
       pInputText
+      class="form-field-control"
       id="name"
       formControlName="name"
       placeholder="np. Apartamenty Słoneczne"
@@ -12,14 +13,15 @@
       [attr.aria-describedby]="isInvalid('name') ? 'name-error' : null"
     />
     @if (isInvalid('name')) {
-      <small id="name-error">Nazwa jest wymagana (min. 3 znaki).</small>
+      <small class="form-field-error" id="name-error">Nazwa jest wymagana (min. 3 znaki).</small>
     }
   </div>
 
-  <div>
-    <label for="city">Miasto</label>
+  <div class="form-field-group">
+    <label class="form-field-label" for="city">Miasto</label>
     <input
       pInputText
+      class="form-field-control"
       id="city"
       formControlName="city"
       autocomplete="address-level2"
@@ -27,14 +29,15 @@
       [attr.aria-describedby]="isInvalid('city') ? 'city-error' : null"
     />
     @if (isInvalid('city')) {
-      <small id="city-error">Miasto jest wymagane.</small>
+      <small class="form-field-error" id="city-error">Miasto jest wymagane.</small>
     }
   </div>
 
-  <div>
-    <label for="address">Adres</label>
+  <div class="form-field-group">
+    <label class="form-field-label" for="address">Adres</label>
     <input
       pInputText
+      class="form-field-control"
       id="address"
       formControlName="address"
       placeholder="Ulica i numer"
@@ -43,14 +46,15 @@
       [attr.aria-describedby]="isInvalid('address') ? 'address-error' : null"
     />
     @if (isInvalid('address')) {
-      <small id="address-error">Adres jest wymagany.</small>
+      <small class="form-field-error" id="address-error">Adres jest wymagany.</small>
     }
   </div>
 
-  <div>
-    <label for="description">Opis</label>
+  <div class="form-field-group">
+    <label class="form-field-label" for="description">Opis</label>
     <textarea
       pInputTextarea
+      class="form-field-control form-field-textarea"
       id="description"
       formControlName="description"
       rows="4"
@@ -58,21 +62,25 @@
       [attr.aria-describedby]="isInvalid('description') ? 'description-error' : null"
     ></textarea>
     @if (isInvalid('description')) {
-      <small id="description-error">Opis jest wymagany (min. 10 znaków).</small>
+      <small class="form-field-error" id="description-error"
+        >Opis jest wymagany (min. 10 znaków).</small
+      >
     }
   </div>
 
-  <div>
-    <label id="amenities-label" for="amenities">Udogodnienia</label>
+  <div class="form-field-group">
+    <label class="form-field-label" id="amenities-label" for="amenities">Udogodnienia</label>
     <p-multiSelect
+      class="form-field-multiselect"
       id="amenities"
       [options]="amenitiesOptions()"
-      formControlName="amenityNames"
+      formControlName="amenities"
       placeholder="Wybierz udogodnienia"
       display="chip"
       [showClear]="true"
       [loading]="loadingAmenities()"
       ariaLabelledBy="amenities-label"
+      styleClass="w-full"
     />
   </div>
 </fieldset>

@@ -1,24 +1,27 @@
-<main>
+<main class="profile-layout-wrapper">
   @if (userResource.isLoading()) {
-    <div role="status" aria-live="polite">
-      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-      <p>Pobieranie danych profilu...</p>
+    <div class="status-container loading-state" role="status" aria-live="polite">
+      <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
+      <p class="status-text">Pobieranie danych profilu...</p>
     </div>
   }
 
   @if (userResource.error()) {
-    <div>
+    <div class="status-container error-state">
       <p-message
         severity="error"
+        styleClass="profile-error-msg"
         text="Nie udało się pobrać danych użytkownika. Spróbuj odświeżyć stronę."
       ></p-message>
     </div>
   }
 
   @if (userResource.value(); as user) {
-    <app-user-profile-details
-      [user]="user"
-      (userUpdated)="handleUserUpdate()"
-    ></app-user-profile-details>
+    <div class="profile-content-container">
+      <app-user-profile-details
+        [user]="user"
+        (userUpdated)="handleUserUpdate()"
+      ></app-user-profile-details>
+    </div>
   }
 </main>

@@ -27,14 +27,10 @@ export class SearchService {
     (): Date[] | null => this.searchState().dates,
   );
 
-  public readonly guestCount: Signal<number> = computed(
-    (): number => this.searchState().guests,
-  );
+  public readonly guestCount: Signal<number> = computed((): number => this.searchState().guests);
 
   public updateSearch(newState: Partial<SearchState>): void {
-    this.searchStateSignal.update(
-      (state: SearchState): SearchState => ({ ...state, ...newState }),
-    );
+    this.searchStateSignal.update((state: SearchState): SearchState => ({ ...state, ...newState }));
   }
 
   public resetSearch(): void {

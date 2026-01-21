@@ -124,17 +124,17 @@ export class OwnerBookingsPageComponent {
           void this.loadReviews(propertyId);
         }
       }
-      
-return newSet;
+
+      return newSet;
     });
   }
 
   private async loadReviews(propertyId: number): Promise<void> {
     this.reviewsLoading.update((s) => {
-        const n = new Set(s);
-        n.add(propertyId);
-        
-return n;
+      const n = new Set(s);
+      n.add(propertyId);
+
+      return n;
     });
 
     try {
@@ -144,7 +144,6 @@ return n;
         ...cache,
         [propertyId]: reviews,
       }));
-
     } catch (err) {
       console.error(err);
       this.messageService.add({
@@ -156,8 +155,8 @@ return n;
       this.reviewsLoading.update((s) => {
         const n = new Set(s);
         n.delete(propertyId);
-        
-return n;
+
+        return n;
       });
     }
   }

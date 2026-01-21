@@ -1,29 +1,30 @@
-<main>
-  <section aria-labelledby="error-title">
-    <header>
-      <span aria-hidden="true">404</span>
-      <h1>Strona nie została znaleziona</h1>
+<main class="error-page-wrapper">
+  <section class="error-container" aria-labelledby="error-title">
+    <header class="error-header">
+      <span class="error-code" aria-hidden="true">404</span>
+      <h1 class="error-title" id="error-title">Strona nie została znaleziona</h1>
     </header>
 
-    <article>
-      <p>
+    <article class="error-content">
+      <p class="error-description">
         Przepraszamy, ale strona, której szukasz, nie istnieje, została przeniesiona lub usunięta.
       </p>
 
-      <div>
-        <p><strong>Co możesz zrobić?</strong></p>
-        <ul>
-          <li>Sprawdź poprawność adresu URL.</li>
-          <li>Skorzystaj z wyszukiwarki noclegów.</li>
+      <div class="error-suggestions">
+        <p class="suggestions-title"><strong>Co możesz zrobić?</strong></p>
+        <ul class="suggestions-list">
+          <li class="suggestion-item">Sprawdź poprawność adresu URL.</li>
+          <li class="suggestion-item">Skorzystaj z wyszukiwarki noclegów.</li>
         </ul>
       </div>
     </article>
 
-    <footer>
+    <footer class="error-footer">
       <p-button
         label="Strona Główna"
         icon="pi pi-home"
         routerLink="/"
+        styleClass="home-btn"
       ></p-button>
 
       <p-button
@@ -32,6 +33,7 @@
         severity="secondary"
         variant="outlined"
         routerLink="/search"
+        styleClass="search-btn"
       ></p-button>
     </footer>
   </section>

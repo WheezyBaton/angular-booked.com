@@ -1,0 +1,146 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+::ng-deep .property-management-card {
+  border-radius: $radius-lg; // Zmieniono z 12px
+  box-shadow: $shadow-md;    // Zmieniono z hardcodowanego cienia
+  overflow: hidden;
+
+  .p-card-header {
+    position: relative;
+  }
+}
+
+.property-gallery {
+  background-color: $bg-subtle; // Zmieniono z $bg-light
+  height: 200px;
+  position: relative;
+
+  .main-property-photo {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .photo-count-badge {
+    align-items: center;
+    background-color: rgb(0 0 0 / 70%);
+    border-radius: 20px;
+    bottom: 12px;
+    color: $white;
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 600;
+    gap: 6px;
+    padding: 4px 10px;
+    position: absolute;
+    right: 12px;
+  }
+
+  .no-photo-placeholder {
+    align-items: center;
+    color: $text-muted;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    justify-content: center;
+
+    i {
+      font-size: 2.5rem;
+    }
+  }
+}
+
+.property-content {
+  padding: 1rem 0;
+
+  .property-info-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+
+    .property-title {
+      color: $text-main;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .property-address {
+      align-items: center;
+      color: $text-muted;
+      display: flex;
+      font-size: 0.875rem;
+      font-style: normal;
+      gap: 4px;
+    }
+  }
+
+  .property-description {
+    color: $text-muted; // Zmieniono z #475569 dla spójności
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.amenities-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+
+  .amenity-chip {
+    background-color: $bg-subtle; // Zmieniono z color.adjust
+    border: 1px solid $border-light; // Zmieniono z $border-color
+    border-radius: 16px;
+    color: $text-main;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 12px;
+  }
+
+  .amenity-more {
+    align-self: center;
+    color: $action; // Zmieniono z $primary-blue
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+}
+
+.rooms-section {
+  border-top: 1px solid $border-light;
+  padding-top: 1rem;
+}
+
+.management-toolbar {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+
+  .action-btn {
+    min-width: 120px;
+  }
+}
+
+@media (width <= 768px) {
+  .property-info-header {
+    align-items: stretch !important;
+    flex-direction: column;
+
+    .status-badge {
+      align-self: flex-start;
+    }
+  }
+
+  .management-toolbar {
+    flex-direction: column;
+
+    .action-btn {
+      width: 100%;
+    }
+  }
+}

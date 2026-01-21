@@ -1,0 +1,169 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.main-header {
+  background-color: $primary; // Zmieniono z $primary-color
+  box-shadow: $shadow-sm; // Zmieniono z 0 2px 10px...
+  color: $text-inverse; // Zmieniono z $text-light
+  display: flex;
+  flex-direction: column;
+  font-family: inherit; // Zalecane użycie dziedziczenia z globalnego fontu
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+}
+
+.navbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: $max-width; // Zmieniono z 1200px
+  width: 100%;
+}
+
+.logo-wrapper {
+  flex-shrink: 0;
+
+  .logo-link {
+    color: $text-inverse;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    transition: opacity $transition; // Użyto systemowej animacji
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.nav-menu {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  .nav-item {
+    align-items: center;
+    display: flex;
+  }
+}
+
+.profile-link {
+  align-items: center;
+  border-radius: $radius-sm; // Zmieniono z 4px
+  color: $text-inverse;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  transition: background-color $transition;
+
+  &:hover {
+    background-color: color.change($white, $alpha: 0.1);
+  }
+
+  .profile-icon {
+    font-size: 1.2rem;
+  }
+
+  .user-email {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+:host ::ng-deep {
+  .p-button.p-button-text {
+    color: $text-inverse;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+
+    &:hover {
+      background-color: color.change($white, $alpha: 0.1);
+      color: $text-inverse;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 2px color.change($white, $alpha: 0.5);
+    }
+  }
+
+  .p-button.p-button-raised {
+    background-color: $text-inverse;
+    border: 1px solid $text-inverse;
+    color: $action; // Zmieniono z $accent-color
+    font-weight: 600;
+
+    &:hover {
+      background-color: color.adjust($white, $lightness: -5%);
+      color: color.adjust($action, $lightness: -10%);
+    }
+  }
+
+  .p-button-outlined {
+    border: 1px solid $text-inverse;
+    color: $text-inverse;
+
+    &:hover {
+      background-color: color.change($white, $alpha: 0.1);
+    }
+  }
+
+  .p-button-warning.p-button-text {
+    color: $state-warn !important; // Zmieniono z $warning-color
+
+    &:hover {
+      background-color: color.change($state-warn, $alpha: 0.1) !important;
+    }
+  }
+
+  .p-button-danger.p-button-text {
+    color: color.adjust($state-error, $lightness: 20%) !important; // Zmieniono z $danger-color
+
+    &:hover {
+      background-color: color.change($state-error, $alpha: 0.2) !important;
+    }
+  }
+
+  .p-button-outlined.p-button-danger {
+    border-color: color.adjust($state-error, $lightness: 20%);
+    color: color.adjust($state-error, $lightness: 20%);
+
+    &:hover {
+      background-color: color.change($state-error, $alpha: 0.1);
+      border-color: color.adjust($state-error, $lightness: 10%);
+      color: color.adjust($state-error, $lightness: 10%);
+    }
+  }
+}
+
+.search-container {
+  margin: 0 auto;
+  max-width: 1000px;
+  padding-bottom: 0.5rem;
+  position: relative;
+  width: 100%;
+  z-index: 10;
+}
+
+@media (width <= 768px) {
+  .main-header {
+    padding: 1rem;
+
+    .navbar {
+      flex-direction: column;
+      gap: 1rem;
+
+      .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  }
+}

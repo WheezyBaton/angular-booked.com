@@ -1,47 +1,52 @@
-<section>
-  <header>
-    <h3>
-      <i class="pi pi-key" aria-hidden="true"></i>
+<section class="rooms-display-section">
+  <header class="section-header">
+    <h3 class="section-title">
+      <i class="pi pi-key title-icon" aria-hidden="true"></i>
       Dostępne Pokoje
     </h3>
   </header>
 
   @if (rooms().length > 0) {
-    <p-table [value]="rooms()" [rowHover]="true">
+    <p-table [value]="rooms()" [rowHover]="true" styleClass="p-datatable-striped rooms-table">
       <ng-template pTemplate="caption">
-        <span>Lista pokoi w obiekcie wraz z ich pojemnością i cenami</span>
+        <span class="table-description"
+          >Lista pokoi w obiekcie wraz z ich pojemnością i cenami</span
+        >
       </ng-template>
 
       <ng-template pTemplate="header">
         <tr>
-          <th scope="col">Nazwa pokoju</th>
-          <th scope="col">Pojemność</th>
-          <th scope="col">Liczba sztuk</th>
-          <th scope="col">Cena / noc</th>
+          <th scope="col" class="col-name">Nazwa pokoju</th>
+          <th scope="col" class="col-capacity">Pojemność</th>
+          <th scope="col" class="col-quantity">Liczba sztuk</th>
+          <th scope="col" class="col-price">Cena / noc</th>
         </tr>
       </ng-template>
 
       <ng-template pTemplate="body" let-room>
-        <tr>
-          <td>
-            <strong>{{ room.name }}</strong>
+        <tr class="room-row">
+          <td class="cell-name">
+            <strong class="room-name-text">{{ room.name }}</strong>
           </td>
 
-          <td>
-            <span [attr.aria-label]="'Pojemność: ' + room.capacity + ' osób'">
-              <i class="pi pi-users" aria-hidden="true"></i>
+          <td class="cell-capacity">
+            <span class="capacity-info" [attr.aria-label]="'Pojemność: ' + room.capacity + ' osób'">
+              <i class="pi pi-users icon-users" aria-hidden="true"></i>
               {{ room.capacity }} os.
             </span>
           </td>
 
-          <td>
-            <span [attr.aria-label]="'Liczba dostępnych jednostek: ' + room.quantity">
+          <td class="cell-quantity">
+            <span
+              class="quantity-badge"
+              [attr.aria-label]="'Liczba dostępnych jednostek: ' + room.quantity"
+            >
               {{ room.quantity }}
             </span>
           </td>
 
-          <td>
-            <strong>
+          <td class="cell-price">
+            <strong class="price-text">
               {{ room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0' }}
             </strong>
           </td>
@@ -49,8 +54,8 @@
       </ng-template>
     </p-table>
   } @else {
-    <div role="status">
-      <p>Brak zdefiniowanych pokoi dla tego obiektu.</p>
+    <div class="empty-rooms-state" role="status">
+      <p class="empty-text">Brak zdefiniowanych pokoi dla tego obiektu.</p>
     </div>
   }
 </section>

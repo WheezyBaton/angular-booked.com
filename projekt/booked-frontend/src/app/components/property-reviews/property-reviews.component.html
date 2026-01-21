@@ -1,30 +1,33 @@
-<section aria-labelledby="reviews-heading">
-
-  <div>
+<section class="property-reviews" aria-labelledby="reviews-heading">
+  <div class="reviews-list">
     @for (review of reviews(); track review.id) {
-      <article>
-        <header>
-          <div>
-            <strong>{{ review.authorEmail }}</strong>
-            <time [attr.datetime]="review.createdAt">
+      <article class="review-item">
+        <header class="review-header">
+          <div class="author-details">
+            <strong class="author-email">{{ review.authorEmail }}</strong>
+            <time class="review-date" [attr.datetime]="review.createdAt">
               {{ review.createdAt | date: 'mediumDate' }}
             </time>
           </div>
 
-          <div [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'">
-            <span aria-hidden="true">{{ review.rating }}/5</span>
-            <i class="pi pi-star-fill" aria-hidden="true"></i>
+          <div
+            class="rating-badge"
+            [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'"
+          >
+            <span class="rating-text" aria-hidden="true">{{ review.rating }}/5</span>
+            <i class="pi pi-star-fill star-icon" aria-hidden="true"></i>
           </div>
         </header>
 
-        <blockquote>
-          <p>{{ review.comment }}</p>
+        <blockquote class="review-quote">
+          <p class="review-comment">{{ review.comment }}</p>
         </blockquote>
 
         @if (review.photoUrls.length > 0) {
-          <div>
+          <div class="review-gallery">
             @for (photo of review.photoUrls; track photo) {
               <img
+                class="review-photo-thumbnail"
                 [src]="getReviewImageUrl(photo)"
                 [alt]="'Zdjęcie do opinii użytkownika ' + review.authorEmail"
                 loading="lazy"
@@ -35,11 +38,11 @@
           </div>
         }
       </article>
-      <hr />
+      <hr class="review-divider" />
     } @empty {
-      <div role="status">
-        <i class="pi pi-comment" aria-hidden="true"></i>
-        <p>Ten obiekt nie ma jeszcze opinii. Bądź pierwszym, który ją doda!</p>
+      <div class="empty-reviews" role="status">
+        <i class="pi pi-comment empty-icon" aria-hidden="true"></i>
+        <p class="empty-text">Ten obiekt nie ma jeszcze opinii. Bądź pierwszym, który ją doda!</p>
       </div>
     }
   </div>

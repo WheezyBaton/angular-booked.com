@@ -73,9 +73,9 @@ export class PropertyDetailsPageComponent {
     loader: async ({ params }): Promise<RoomDto[]> => {
       const { id, dates } = params;
       if (dates && dates[0] && dates[1]) {
-        return await firstValueFrom(
+        return (await firstValueFrom(
           this.propertyService.getAvailableRooms(id, new Date(dates[0]), new Date(dates[1])),
-        )as RoomDto[];
+        )) as RoomDto[];
       }
 
       return [];

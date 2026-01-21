@@ -1,74 +1,88 @@
 @if (isLoading()) {
-  <div role="status" aria-live="polite">
-    <i class="pi pi-spin pi-spinner"></i>
-    <p>Ładowanie rezerwacji...</p>
+  <div class="loading-state" role="status" aria-live="polite">
+    <i class="pi pi-spin pi-spinner loading-icon"></i>
+    <p class="loading-text">Ładowanie rezerwacji...</p>
   </div>
 } @else {
   @if (bookings().length === 0) {
-    <div>
-      <i class="pi pi-calendar-times"></i>
-      <h3>Brak rezerwacji</h3>
-      <p>Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!</p>
+    <div class="empty-state">
+      <i class="pi pi-calendar-times empty-icon"></i>
+      <h3 class="empty-title">Brak rezerwacji</h3>
+      <p class="empty-text">
+        Nie masz jeszcze żadnych rezerwacji. Znajdź idealne miejsce dla siebie!
+      </p>
 
-      <p-button label="Szukaj noclegów" icon="pi pi-search" routerLink="/properties" />
+      <p-button
+        label="Szukaj noclegów"
+        icon="pi pi-search"
+        routerLink="/properties"
+        styleClass="empty-action-btn"
+      />
     </div>
   } @else {
-    <p-card>
-      <p-table [value]="bookings()" [rowHover]="true" [breakpoint]="'960px'">
+    <p-card styleClass="bookings-card">
+      <p-table
+        [value]="bookings()"
+        [rowHover]="true"
+        [breakpoint]="'960px'"
+        styleClass="p-datatable-striped bookings-table"
+      >
         <ng-template pTemplate="header">
           <tr>
-            <th scope="col">Obiekt / Pokój</th>
-            <th scope="col">Termin</th>
-            <th scope="col">Status</th>
-            <th scope="col">Cena</th>
-            <th scope="col">Akcje</th>
+            <th scope="col" class="col-property">Obiekt / Pokój</th>
+            <th scope="col" class="col-dates">Termin</th>
+            <th scope="col" class="col-status">Status</th>
+            <th scope="col" class="col-price">Cena</th>
+            <th scope="col" class="col-actions">Akcje</th>
           </tr>
         </ng-template>
 
         <ng-template pTemplate="body" let-booking>
-          <tr>
-            <td>
-              <div>
+          <tr class="booking-row">
+            <td class="property-cell">
+              <div class="property-info">
                 <a
+                  class="property-link"
                   [routerLink]="['/properties', booking.property.id]"
                   [attr.aria-label]="'Zobacz szczegóły obiektu ' + booking.property.name"
                 >
                   {{ booking.property.name }}
                 </a>
-                <div>
-                  <i class="pi pi-key" aria-hidden="true"></i>
-                  {{ booking.roomName }}
+                <div class="room-details">
+                  <i class="pi pi-key room-icon" aria-hidden="true"></i>
+                  <span class="room-name">{{ booking.roomName }}</span>
                 </div>
               </div>
             </td>
 
-            <td>
-              <div>
-                <time [attr.datetime]="booking.checkInDate">
+            <td class="date-cell">
+              <div class="date-range">
+                <time class="date-val" [attr.datetime]="booking.checkInDate">
                   {{ booking.checkInDate | date: 'dd.MM.yyyy' }}
                 </time>
-                <span> - </span>
-                <time [attr.datetime]="booking.checkOutDate">
+                <span class="date-separator"> - </span>
+                <time class="date-val" [attr.datetime]="booking.checkOutDate">
                   {{ booking.checkOutDate | date: 'dd.MM.yyyy' }}
                 </time>
               </div>
             </td>
 
-            <td>
+            <td class="status-cell">
               <p-tag
                 [value]="booking.status | bookingLabel"
                 [severity]="booking.status | severity: 'status'"
+                styleClass="status-tag"
               />
             </td>
 
-            <td>
-              <span>
+            <td class="price-cell">
+              <span class="total-price">
                 {{ booking.totalPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
               </span>
             </td>
 
-            <td>
-              <div>
+            <td class="actions-cell">
+              <div class="actions-wrapper">
                 @if (booking.status === 'COMPLETED') {
                   <p-button
                     icon="pi pi-star"
@@ -77,6 +91,7 @@
                     pTooltip="Dodaj opinię o pobycie"
                     tooltipPosition="top"
                     (onClick)="review.emit(booking.id)"
+                    styleClass="p-button-sm action-btn"
                   />
                 }
 
@@ -90,6 +105,7 @@
                       pTooltip="Anuluj rezerwację"
                       tooltipPosition="top"
                       (onClick)="cancelBooking.emit(booking.id)"
+                      styleClass="p-button-sm action-btn"
                     />
                   }
 
@@ -100,9 +116,10 @@
                     pTooltip="Zgłoś problem"
                     tooltipPosition="top"
                     (onClick)="report.emit(booking.id)"
+                    styleClass="p-button-sm action-btn"
                   />
                 } @else {
-                  <span>Rezerwacja anulowana</span>
+                  <span class="cancelled-label">Rezerwacja anulowana</span>
                 }
               </div>
             </td>

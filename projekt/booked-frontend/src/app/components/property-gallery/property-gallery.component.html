@@ -1,14 +1,17 @@
-<section aria-label="Galeria zdjęć">
+<section class="property-galleria-section" aria-label="Galeria zdjęć">
   <p-galleria
+    class="property-galleria"
     [value]="images()"
     [responsiveOptions]="responsiveOptions"
     [numVisible]="5"
     [circular]="true"
     [showItemNavigators]="true"
     [showThumbnails]="true"
+    styleClass="custom-galleria"
   >
     <ng-template pTemplate="item" let-item>
       <img
+        class="galleria-main-img"
         [ngSrc]="item.itemImageSrc"
         [alt]="item.alt"
         width="800"
@@ -19,8 +22,9 @@
     </ng-template>
 
     <ng-template pTemplate="thumbnail" let-item>
-      <div>
+      <div class="thumbnail-wrapper">
         <img
+          class="galleria-thumb-img"
           [ngSrc]="item.thumbnailImageSrc"
           [alt]="'Miniatura: ' + item.alt"
           width="150"

@@ -1,35 +1,56 @@
-<section>
-  <header>
-    <h3>Filtry:</h3>
+<section class="filter-sidebar">
+  <header class="filter-header">
+    <h3 class="filter-title">Filtry:</h3>
   </header>
 
-  <div role="region">
+  <div class="filter-content" role="region">
+    <fieldset class="filter-fieldset">
+      <legend class="filter-legend">Cena za noc (PLN):</legend>
+      <div class="price-filter-container">
+        <div class="price-labels" aria-live="polite">
+          <span class="price-value">{{ priceRangeValues[0] }} zł</span>
+          <span class="price-value">{{ priceRangeValues[1] }} zł</span>
+        </div>
+        <p-slider
+          [(ngModel)]="priceRangeValues"
+          [range]="true"
+          [min]="minPriceLimit"
+          [max]="maxPriceLimit"
+          [step]="10"
+          (onSlideEnd)="onSliderChange($event)"
+        />
+      </div>
+    </fieldset>
+
+    <div class="filter-separator" aria-hidden="true"></div>
+
     @if (categories.isLoading()) {
-      <div role="status" aria-live="polite">
+      <div class="filter-status loading" role="status" aria-live="polite">
         <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-        <span>Ładowanie filtrów...</span>
+        <span>Ładowanie udogodnień...</span>
       </div>
     }
 
     @if (categories.error()) {
-      <div role="alert" aria-live="assertive">
+      <div class="filter-status error" role="alert" aria-live="assertive">
         <p>Nie udało się pobrać udogodnień.</p>
       </div>
     }
 
     @if (categories.value(); as amenities) {
-      <fieldset>
-        <legend>Wybierz udogodnienia:</legend>
-        <ul>
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Udogodnienia:</legend>
+        <ul class="filter-list">
           @for (amenity of amenities; track amenity) {
-            <li>
+            <li class="filter-item">
               <p-checkbox
+                class="filter-checkbox"
                 [inputId]="amenity"
                 name="amenitiesGroup"
                 [value]="amenity"
                 [(ngModel)]="selectedCategories"
               />
-              <label [for]="amenity">
+              <label class="filter-label" [for]="amenity">
                 {{ amenity }}
               </label>
             </li>

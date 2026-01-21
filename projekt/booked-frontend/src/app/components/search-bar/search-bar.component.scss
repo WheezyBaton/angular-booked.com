@@ -1,0 +1,212 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.search-form {
+  align-items: stretch;
+  background-color: $brand-yellow; // Zmieniono z $accent-yellow
+  border-radius: $radius-sm; // Zmieniono z 8px
+  box-shadow: $shadow-md; // Użyto systemowego cienia dla paska
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+
+  ::ng-deep {
+    .p-button {
+      justify-content: center;
+      transition: background-color $transition, box-shadow $transition;
+    }
+
+    .p-datepicker-trigger {
+      color: $primary; // Zmieniono z $primary-blue
+    }
+
+    .search-form-autocomplete,
+    .search-form-datepicker {
+      width: 100%;
+
+      .p-autocomplete,
+      .p-calendar {
+        width: 100%;
+      }
+
+      .search-form-input {
+        background: transparent;
+        border: none;
+        color: $text-main;
+        font-size: 0.95rem;
+        font-weight: 500;
+        padding: 0;
+        width: 100%;
+
+        &:focus {
+          box-shadow: none;
+          outline: none;
+        }
+
+        &::placeholder {
+          color: $text-muted;
+        }
+      }
+    }
+
+    .search-form-guests-close-btn {
+      &.p-button {
+        background-color: $primary;
+        border: 1px solid $primary;
+        padding: 0.5rem 1.5rem;
+
+        &:hover {
+          background-color: color.adjust($primary, $lightness: -10%);
+        }
+      }
+    }
+
+    .search-form-submit {
+      &.p-button {
+        align-items: center;
+        background-color: $action; // Użyto koloru akcji dla głównego przycisku
+        border: none;
+        border-radius: $radius-sm;
+        color: $white;
+        display: flex;
+        font-size: 1.25rem;
+        font-weight: 700;
+        gap: 0.5rem;
+        height: 100%;
+        justify-content: center;
+        padding: 0 1.5rem;
+        width: 100%;
+
+        &:focus-visible {
+          box-shadow: inset 0 0 0 3px color.adjust($action, $lightness: 20%);
+          outline: none;
+        }
+
+        &:hover {
+          background-color: color.adjust($action, $lightness: 5%);
+        }
+      }
+    }
+  }
+}
+
+.search-form-field {
+  background-color: $white;
+  border-radius: $radius-sm; // Zmieniono z 4px
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.5rem 1rem;
+  position: relative;
+
+  .search-form-label {
+    color: $text-main;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+}
+
+.search-form-input-wrapper {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+
+  .search-form-icon {
+    color: $text-muted;
+    font-size: 1rem;
+  }
+}
+
+.search-form-guests-container {
+  cursor: pointer;
+
+  .search-form-guests-trigger {
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+
+    .search-form-guests-text {
+      color: $text-main;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+  }
+}
+
+.search-form-guests-dialog {
+  animation: slide-up $transition;
+  background-color: $white;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg; // Zmieniono z 8px
+  box-shadow: $shadow-lg; // Zastosowano systemowy cień dla pływających menu
+  left: 0;
+  min-width: 300px;
+  padding: 1.5rem;
+  position: absolute;
+  top: calc(100% + 1rem);
+  z-index: 1000;
+
+  .search-form-guests-actions {
+    border-top: 1px solid $border-light;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+}
+
+.search-form-actions {
+  display: flex;
+  min-width: 120px;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width <= 992px) {
+  .search-form {
+    border-radius: $radius-sm;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+
+  .search-form-field {
+    padding: 0.75rem 1rem;
+  }
+
+  .search-form-guests-dialog {
+    border-radius: 20px 20px 0 0;
+    bottom: 0;
+    left: 0;
+    min-width: 100%;
+    position: fixed;
+    top: auto;
+    width: 100%;
+  }
+
+  .search-form-actions {
+    ::ng-deep .search-form-submit.p-button {
+      font-size: 1.1rem;
+      padding: 1rem;
+      width: 100%;
+    }
+  }
+}

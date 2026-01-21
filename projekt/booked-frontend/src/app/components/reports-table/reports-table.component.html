@@ -4,40 +4,41 @@
   dataKey="id"
   [rowHover]="true"
   [breakpoint]="'960px'"
+  styleClass="reports-table"
 >
   <ng-template pTemplate="header">
     <tr>
-      <th scope="col">ID</th>
-      <th scope="col">Zgłaszający</th>
-      <th scope="col">Zgłoszony</th>
-      <th scope="col">Powód</th>
-      <th scope="col">Szczegóły & Dowody</th>
-      <th scope="col">Status</th>
-      <th scope="col">Decyzja</th>
+      <th scope="col" class="col-id">ID</th>
+      <th scope="col" class="col-reporter">Zgłaszający</th>
+      <th scope="col" class="col-reported">Zgłoszony</th>
+      <th scope="col" class="col-reason">Powód</th>
+      <th scope="col" class="col-details">Szczegóły & Dowody</th>
+      <th scope="col" class="col-status">Status</th>
+      <th scope="col" class="col-actions">Decyzja</th>
     </tr>
   </ng-template>
 
   <ng-template pTemplate="body" let-report>
-    <tr>
-      <td>
+    <tr class="report-row">
+      <td class="cell-id">
         <span class="p-column-title">ID</span>
-        <span>#{{ report.id }}</span>
+        <span class="id-badge">#{{ report.id }}</span>
       </td>
-      <td>
+      <td class="cell-reporter">
         <span class="p-column-title">Zgłaszający</span>
-        <div>
-          <span>{{ report.reporterEmail }}</span>
-          <small>
+        <div class="user-info-stack">
+          <span class="user-email">{{ report.reporterEmail }}</span>
+          <small class="timestamp">
             <i class="pi pi-calendar-plus" aria-hidden="true"></i>
             {{ report.createdAt | date: 'dd.MM.yyyy HH:mm' }}
           </small>
         </div>
       </td>
-      <td>
+      <td class="cell-reported">
         <span class="p-column-title">Zgłoszony</span>
-        <div>
-          <span>{{ report.reportedUserEmail }}</span>
-          <small>ID: {{ report.reportedUserId }}</small>
+        <div class="user-info-stack">
+          <span class="user-email">{{ report.reportedUserEmail }}</span>
+          <small class="user-id-hint">ID: {{ report.reportedUserId }}</small>
           <p-button
             icon="pi pi-ban"
             label="Banuj"
@@ -47,41 +48,43 @@
             pTooltip="Trwale zablokuj użytkownika"
             tooltipPosition="top"
             (onClick)="banUser.emit(report.reportedUserId)"
+            styleClass="btn-ban-action"
           />
         </div>
       </td>
-      <td>
+      <td class="cell-reason">
         <span class="p-column-title">Powód</span>
         <p-tag [value]="report.reason" severity="warn" [rounded]="true" />
       </td>
-      <td>
+      <td class="cell-details">
         <span class="p-column-title">Szczegóły & Dowody</span>
-        <div>
-          <p>{{ report.description }}</p>
+        <div class="details-content">
+          <p class="description-text">{{ report.description }}</p>
           @if (report.photoUrls.length) {
-            <div>
+            <div class="evidence-gallery">
               @for (url of report.photoUrls; track url) {
                 <p-image
                   [src]="getEvidenceUrl(url)"
                   alt="Dowód incydentu"
                   width="50"
                   [preview]="true"
+                  styleClass="evidence-thumb"
                 />
               }
             </div>
           }
         </div>
       </td>
-      <td>
+      <td class="cell-status">
         <span class="p-column-title">Status</span>
         <p-tag
           [value]="report.status | reportLabel"
           [severity]="report.status | severity: 'status'"
         />
       </td>
-      <td>
+      <td class="cell-actions">
         <span class="p-column-title">Decyzja</span>
-        <div>
+        <div class="action-buttons-wrapper">
           @if (report.status === 'PENDING') {
             <p-button
               label="Rozwiąż"
@@ -100,7 +103,7 @@
               (onClick)="onDecision(report.id, 'REJECTED')"
             />
           } @else {
-            <span>
+            <span class="archived-label">
               <i class="pi pi-lock" aria-hidden="true"></i>
               Zarchiwizowane
             </span>
@@ -112,10 +115,10 @@
 
   <ng-template pTemplate="emptymessage">
     <tr>
-      <td>
-        <div>
-          <i class="pi pi-inbox" aria-hidden="true"></i>
-          <p>Brak zgłoszeń wymagających uwagi.</p>
+      <td colspan="7" class="empty-table-cell">
+        <div class="empty-state-wrapper" role="status">
+          <i class="pi pi-inbox empty-icon" aria-hidden="true"></i>
+          <p class="empty-text">Brak zgłoszeń wymagających uwagi.</p>
         </div>
       </td>
     </tr>

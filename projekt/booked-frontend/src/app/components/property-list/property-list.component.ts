@@ -11,8 +11,9 @@ import {
   OutputEmitterRef,
   ResourceRef,
   Signal,
+  signal,
 } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, CurrencyPipe, DecimalPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { DataViewModule } from 'primeng/dataview';
@@ -23,6 +24,8 @@ import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
 import { PropertyDto } from '../../interfaces/property/property-dto';
 import { environment } from '../../../environments/environment';
+import { PropertySortComponent } from '../property-sort/property-sort.component';
+import { SortOption } from '../../interfaces/shared/sort-option';
 
 @Component({
   selector: 'app-property-list',
@@ -32,7 +35,10 @@ import { environment } from '../../../environments/environment';
     ButtonModule,
     DataViewModule,
     TagModule,
-    MessageModule
+    MessageModule,
+    CurrencyPipe,
+    DecimalPipe,
+    PropertySortComponent,
   ],
   templateUrl: './property-list.component.html',
   styleUrl: './property-list.component.scss',
@@ -45,25 +51,49 @@ export class PropertyListComponent {
   public readonly first: InputSignal<number> = input<number>(0);
   public readonly rows: InputSignal<number> = input<number>(10);
   public readonly totalRecordsChange: OutputEmitterRef<number> = output<number>();
+  public readonly currentSort = signal<SortOption | null>(null);
 
   public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
     params: () => this.searchService.searchState(),
     loader: async ({ params: state }) => {
-      const { location, dates, amenities, guests, roomCount } = state;
+      const { location, dates, amenities, guests, roomCount, minPrice, maxPrice } = state;
       const [start, end] = dates || [];
 
       return firstValueFrom(
-        this.propertyService.searchProperties(location, start, end, amenities, guests, roomCount)
+        this.propertyService.searchProperties(
+          location,
+          start,
+          end,
+          amenities,
+          guests,
+          roomCount,
+          minPrice,
+          maxPrice,
+        ),
       );
     },
   });
 
   public readonly paginatedProperties: Signal<PropertyDto[]> = computed(() => {
-    const allItems = this.propertiesResource.value() ?? [];
-    const start = this.first();
-    const end = start + this.rows();
+    const items = [...(this.propertiesResource.value() ?? [])];
+    const sort = this.currentSort();
 
-    return allItems.slice(start, end);
+    if (sort) {
+      items.sort((a, b) => {
+        const aValue = a[sort.field];
+        const bValue = b[sort.field];
+
+        if (typeof aValue === 'number' && typeof bValue === 'number') {
+          return (aValue - bValue) * sort.order;
+        }
+
+        return 0;
+      });
+    }
+
+    const start = this.first();
+
+    return items.slice(start, start + this.rows());
   });
 
   public constructor() {
@@ -75,9 +105,15 @@ export class PropertyListComponent {
     });
   }
 
+  public handleSort(option: SortOption): void {
+    this.currentSort.set(option);
+  }
+
   public getPropertyImageUrl(property: PropertyDto): string {
     const mainPhoto = property.photoUrls[0];
 
-    return mainPhoto ? `${environment.url}${mainPhoto}` : 'https://placehold.co/600x400?text=Brak+Zdjecia';
+    return mainPhoto
+      ? `${environment.url}/uploads/${mainPhoto}`
+      : 'https://placehold.co/600x400?text=Brak+Zdjecia';
   }
 }

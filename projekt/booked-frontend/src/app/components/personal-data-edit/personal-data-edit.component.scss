@@ -1,0 +1,115 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.edit-profile-form {
+  background-color: $bg-surface; // Zmieniono z #fff
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 500px;
+  padding: 1.5rem;
+
+  .form-title {
+    color: $text-main; // Zmieniono z $text-dark
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  .field-label {
+    color: $text-main;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .field-input {
+    border: 1px solid $border-strong; // Dodano explicite obramowanie z tokenu
+    border-radius: $radius-sm; // Zastosowano systemowy promień
+    font-size: 1rem;
+    padding: 0.75rem;
+    transition: border-color $transition, box-shadow $transition; // Użyto globalnego tokenu animacji
+    width: 100%;
+
+    &:focus {
+      border-color: $action; // Zmieniono z $primary-blue
+      box-shadow: 0 0 0 1px $action;
+      outline: none;
+    }
+  }
+
+  .error-text {
+    color: $state-error; // Zmieniono z $error-red
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+}
+
+::ng-deep .form-alert {
+  margin: 0.5rem 0;
+  width: 100%;
+
+  .p-inline-message {
+    justify-content: flex-start;
+  }
+}
+
+.form-actions {
+  align-items: center;
+  border-top: 1px solid $border-light; // Zmieniono z $bg-light
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+
+  ::ng-deep .action-btn-cancel {
+    .p-button {
+      border-radius: $radius-sm;
+      padding: 0.75rem 1.5rem;
+    }
+  }
+
+  ::ng-deep .action-btn-submit {
+    .p-button {
+      background-color: $action; // Zastosowano kolor akcji
+      border: 1px solid $action;
+      border-radius: $radius-sm;
+      padding: 0.75rem 1.5rem;
+      transition: background-color $transition, border-color $transition;
+
+      &:hover {
+        background-color: color.adjust($action, $lightness: -10%);
+        border-color: color.adjust($action, $lightness: -10%);
+      }
+
+      &:disabled {
+        opacity: 0.6;
+      }
+    }
+  }
+}
+
+.field-input.ng-invalid.ng-touched {
+  border-color: $state-error;
+
+  &:focus {
+    box-shadow: 0 0 0 1px $state-error;
+  }
+}
+
+@media (width <= 480px) {
+  .form-actions {
+    flex-direction: column-reverse;
+
+    ::ng-deep .p-button {
+      width: 100%;
+    }
+  }
+}

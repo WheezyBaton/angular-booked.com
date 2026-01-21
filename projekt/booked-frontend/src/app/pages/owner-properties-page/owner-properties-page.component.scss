@@ -1,0 +1,170 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.owner-properties-wrapper {
+  margin: 0 auto;
+  max-width: $max-width; // Ujednolicono do standardu 1100px
+  min-height: 100vh;
+  padding: 2rem 1rem;
+
+  ::ng-deep {
+    // Styl bazowy dla wszystkich przycisków w tym komponencie
+    .p-button {
+      border-radius: $radius-sm;
+      font-weight: 600;
+      transition: background-color $transition, border-color $transition;
+    }
+
+    // Specyficzny przycisk w nagłówku
+    .header-add-btn .p-button {
+      background-color: $action; // Zmieniono z $primary-blue na kolor akcji
+      border: 1px solid $action;
+      padding: 0.75rem 1.5rem;
+    }
+
+    // Specyficzny przycisk w stanie pustym
+    .empty-state-btn .p-button {
+      border-radius: $radius-lg;
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 1rem 2rem;
+    }
+
+    // STANY HOVER
+    .header-add-btn .p-button:hover {
+      background-color: color.adjust($action, $lightness: -10%);
+      border-color: color.adjust($action, $lightness: -10%);
+    }
+
+    .empty-state-btn .p-button:hover {
+      background-color: color.adjust($action, $lightness: -5%);
+    }
+  }
+}
+
+// 2. STRUKTURA STRONY
+.owner-properties-header {
+  align-items: center;
+  border-bottom: 1px solid $border-light;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+
+  .page-title {
+    color: $text-main;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+}
+
+.loading-container {
+  align-items: center;
+  color: $primary; // Zmieniono z $primary-blue
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 0;
+
+  .loading-spinner {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .loading-text {
+    color: $text-muted;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+}
+
+.property-list-section {
+  animation: fade-in $transition ease-out;
+}
+
+.property-list {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.property-list-item {
+  display: block;
+  width: 100%;
+}
+
+.empty-state-container {
+  align-items: center;
+  background-color: $bg-surface;
+  border: 2px dashed $border-strong; // Użyto mocniejszego borderu dla dashed
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm; // Dodano systemowy cień
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 2rem;
+  text-align: center;
+
+  .empty-state-icon {
+    color: $border-strong;
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .empty-state-title {
+    color: $text-main;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  .empty-state-description {
+    color: $text-muted;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+    max-width: 400px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 3. RESPONSYWNOŚĆ
+@media (width <= 768px) {
+  .owner-properties-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    ::ng-deep .header-add-btn {
+      width: 100%;
+
+      .p-button {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+  }
+
+  .empty-state-container {
+    border-left: none;
+    border-radius: 0;
+    border-right: none;
+    padding: 4rem 1rem;
+  }
+}

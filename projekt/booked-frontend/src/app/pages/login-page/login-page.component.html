@@ -1,12 +1,14 @@
-<main>
-  <p-card header="Zaloguj się">
-    <app-login-form (success)="onSuccess()"></app-login-form>
+<main class="login-page-wrapper">
+  <p-card header="Zaloguj się" styleClass="auth-card">
+    <app-login-form class="login-form-container" (success)="onSuccess()"></app-login-form>
 
     <ng-template pTemplate="footer">
-      <nav aria-label="Nawigacja rejestracji">
-        <p>
+      <nav class="auth-footer-nav" aria-label="Nawigacja rejestracji">
+        <p class="auth-footer-text">
           Nie masz konta?
-          <a routerLink="/register" title="Przejdź do formularza rejestracji"> Zarejestruj się </a>
+          <a class="auth-link" routerLink="/register" title="Przejdź do formularza rejestracji">
+            Zarejestruj się
+          </a>
         </p>
       </nav>
     </ng-template>

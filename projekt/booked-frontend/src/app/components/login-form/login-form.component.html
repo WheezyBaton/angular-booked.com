@@ -1,36 +1,44 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
-  <div>
-    <label for="email">Email</label>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="auth-form">
+  <div class="form-field">
+    <label for="email" class="form-label">Email</label>
     <input
       id="email"
       type="email"
       pInputText
       formControlName="email"
       autocomplete="username"
+      class="form-input"
       [attr.aria-describedby]="hasEmailError ? 'email-error' : null"
     />
 
     @if (hasEmailError) {
-      <small id="email-error">Podaj poprawny email.</small>
+      <small id="email-error" class="error-text">Podaj poprawny email.</small>
     }
   </div>
 
-  <div>
-    <label for="password">Hasło</label>
+  <div class="form-field">
+    <label for="password" class="form-label">Hasło</label>
     <p-password
       id="password"
       formControlName="password"
       [feedback]="false"
       [toggleMask]="true"
+      styleClass="password-wrapper"
+      inputStyleClass="form-input"
       autocomplete="current-password"
     />
   </div>
 
   @if (errorMessage(); as error) {
-    <p-message severity="error">
-      {{ error }}
-    </p-message>
+    <p-message severity="error" [text]="error" styleClass="alert-message"></p-message>
   }
 
-  <p-button label="Zaloguj się" type="submit" [loading]="isLoading()" />
+  <div class="form-actions">
+    <p-button
+      label="Zaloguj się"
+      type="submit"
+      [loading]="isLoading()"
+      styleClass="submit-button"
+    />
+  </div>
 </form>

@@ -19,8 +19,7 @@ export class BannedUsersPageComponent {
   private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
 
   public readonly usersResource: ResourceRef<UserDto[] | undefined> = resource({
-    loader: async (): Promise<UserDto[]> =>
-      await firstValueFrom(this.csService.getBannedUsers()),
+    loader: async (): Promise<UserDto[]> => await firstValueFrom(this.csService.getBannedUsers()),
   });
 
   public handleReload(): void {
@@ -50,11 +49,10 @@ export class BannedUsersPageComponent {
         severity: 'success',
         summary: 'Sukces',
         detail: `Użytkownik ${user.firstName} został odblokowany.`,
-        life: 3000
+        life: 3000,
       });
 
       this.usersResource.reload();
-
     } catch (err: unknown) {
       console.error('Błąd podczas odblokowywania użytkownika:', err);
 

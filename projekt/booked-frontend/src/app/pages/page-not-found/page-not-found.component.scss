@@ -1,0 +1,162 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.error-page-wrapper {
+  align-items: center;
+  background-color: $bg-body; // Zmieniono z $bg-page
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+
+.error-container {
+  animation: fade-in-scale $transition ease-out;
+  max-width: 600px;
+  width: 100%;
+
+  ::ng-deep {
+    .p-button {
+      border-radius: $radius-sm; // Zmieniono z 8px
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      transition: transform $transition, background-color $transition;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+.error-header {
+  margin-bottom: 2rem;
+
+  .error-code {
+    // Dynamiczne rozjaśnienie głównego koloru marki
+    color: color.change($primary, $alpha: 0.2);
+    display: block;
+    font-size: 8rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .error-title {
+    color: $text-main;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+}
+
+.error-content {
+  margin-bottom: 3rem;
+
+  .error-description {
+    color: $text-muted;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+}
+
+.error-suggestions {
+  background-color: $bg-surface; // Zmieniono z $white
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Zmieniono z 12px
+  box-shadow: $shadow-sm; // Dodano systemowy cień
+  display: inline-block;
+  margin: 0 auto;
+  padding: 1.5rem;
+  text-align: left;
+
+  .suggestions-title {
+    color: $text-main;
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .suggestions-list {
+    color: $text-muted;
+    margin: 0;
+    padding-left: 1.5rem;
+
+    .suggestion-item {
+      margin-bottom: 0.5rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.error-footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+
+  ::ng-deep {
+    .home-btn .p-button {
+      background-color: $action; // Zastosowano kolor akcji marki
+      border: 1px solid $action;
+      color: $text-inverse;
+    }
+
+    .search-btn .p-button {
+      background-color: transparent;
+      border: 1px solid $border-strong; // Użyto mocniejszego obramowania
+      color: $text-main;
+
+      &:hover {
+        background-color: $bg-subtle;
+        border-color: $action;
+      }
+    }
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (width <= 640px) {
+  .error-page-wrapper {
+    padding: 1rem;
+  }
+
+  .error-header {
+    .error-code {
+      font-size: 6rem;
+    }
+
+    .error-title {
+      font-size: 1.75rem;
+    }
+  }
+
+  .error-footer {
+    flex-direction: column;
+
+    ::ng-deep .p-button {
+      width: 100%;
+    }
+  }
+
+  .error-suggestions {
+    display: block;
+  }
+}

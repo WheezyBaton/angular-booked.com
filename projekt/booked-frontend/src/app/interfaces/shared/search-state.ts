@@ -4,4 +4,6 @@ export interface SearchState {
   readonly guests: number;
   readonly roomCount: number;
   readonly amenities: string[];
+  readonly minPrice?: number;
+  readonly maxPrice?: number;
 }

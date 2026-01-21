@@ -1,0 +1,135 @@
+@use 'variables' as *;
+
+.property-form-wrapper {
+  margin: 2rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+
+  ::ng-deep .property-card {
+    border-radius: $radius-lg; // Zmieniono z 12px
+    box-shadow: $shadow-lg;    // Zmieniono z hardcodowanego cienia
+
+    .p-card-header {
+      background-color: $bg-subtle; // Zmieniono z $bg-light
+      border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+      border-radius: $radius-lg $radius-lg 0 0;
+      color: $primary; // Zmieniono z $primary-blue
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 1.5rem;
+    }
+
+    .p-card-body {
+      padding: 2rem;
+    }
+  }
+}
+
+.loading-container {
+  align-items: center;
+  color: $primary; // Zmieniono z $primary-blue
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+
+  .loading-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .loading-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
+
+.form-section {
+  .section-title {
+    align-items: center;
+    color: $text-main;
+    display: flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.rooms-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .room-item-wrapper {
+    animation: slide-up-in 0.3s ease-out;
+  }
+}
+
+.empty-rooms-message {
+  background-color: $bg-subtle; // Zmieniono z $bg-light
+  border: 2px dashed $border-strong; // Zmieniono z $border-color (użyto border-strong dla lepszej widoczności)
+  border-radius: $radius-sm; // Zmieniono z 8px
+  color: $text-muted;
+  padding: 3rem;
+  text-align: center;
+}
+
+.form-footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding-top: 1rem;
+
+  ::ng-deep .action-btn {
+    min-width: 140px;
+  }
+}
+
+::ng-deep .form-divider {
+  margin: 2.5rem 0;
+}
+
+@keyframes slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width <= 768px) {
+  .property-form-wrapper {
+    margin: 1rem auto;
+
+    ::ng-deep .property-card {
+      .p-card-body {
+        padding: 1rem;
+      }
+    }
+  }
+
+  .form-footer {
+    flex-direction: column-reverse;
+
+    ::ng-deep .action-btn {
+      width: 100%;
+    }
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}

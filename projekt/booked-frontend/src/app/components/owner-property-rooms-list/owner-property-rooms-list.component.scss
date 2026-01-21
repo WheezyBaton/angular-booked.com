@@ -1,0 +1,133 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.rooms-display-section {
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+}
+
+.section-header {
+  border-bottom: 2px solid $bg-subtle;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+
+  .section-title {
+    align-items: center;
+    color: $primary;
+    display: flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    gap: 0.75rem;
+    margin: 0;
+
+    .title-icon {
+      font-size: 1.2rem;
+    }
+  }
+}
+
+.rooms-table {
+  ::ng-deep .p-datatable-header {
+    background: transparent;
+    border: none;
+    padding: 0 0 1rem;
+  }
+
+  .table-description {
+    color: $text-muted;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+
+  // Definicje kolumn
+  .col-name {
+    width: 40%;
+  }
+
+  .col-capacity {
+    width: 20%;
+  }
+
+  .col-quantity {
+    width: 20%;
+  }
+
+  .col-price {
+    width: 20%;
+  }
+
+  // Komórki
+  .room-name-text {
+    color: $text-main;
+    font-size: 1rem;
+  }
+
+  .capacity-info {
+    align-items: center;
+    color: $text-muted;
+    display: flex;
+    gap: 0.5rem;
+
+    .icon-users {
+      font-size: 0.85rem;
+    }
+  }
+
+  .quantity-badge {
+    background-color: $bg-subtle;
+    border-radius: $radius-sm;
+    color: $text-main;
+    font-weight: 500;
+    padding: 2px 8px;
+  }
+
+  .price-text {
+    color: $primary;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .room-row {
+    &:hover {
+      background-color: $bg-subtle !important;
+      transition: background-color $transition;
+    }
+  }
+}
+
+.empty-rooms-state {
+  background-color: $bg-subtle;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-lg;
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+
+  .empty-text {
+    color: $text-muted;
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+// Responsywność
+@media (width <= 768px) {
+  .rooms-display-section {
+    border: none;
+    box-shadow: none;
+    padding: 1rem;
+  }
+
+  .rooms-table {
+    ::ng-deep .p-datatable-thead {
+      display: none;
+    }
+
+    .cell-price {
+      text-align: right;
+    }
+  }
+}

@@ -15,13 +15,7 @@ import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'app-property-room-item',
-  imports: [
-    ReactiveFormsModule,
-    InputTextModule,
-    InputNumberModule,
-    ButtonModule,
-    TooltipModule,
-  ],
+  imports: [ReactiveFormsModule, InputTextModule, InputNumberModule, ButtonModule, TooltipModule],
   templateUrl: './property-room-item.component.html',
   styleUrl: './property-room-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

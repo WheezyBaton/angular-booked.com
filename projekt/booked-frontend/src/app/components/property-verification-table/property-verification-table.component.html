@@ -1,7 +1,7 @@
 @if (properties().length === 0) {
-  <div role="status">
-    <i class="pi pi-check-circle" aria-hidden="true"></i>
-    <p>Wszystko gotowe! Brak obiektów oczekujących na weryfikację.</p>
+  <div class="verify-empty-container" role="status">
+    <i class="pi pi-check-circle verify-empty-icon" aria-hidden="true"></i>
+    <p class="verify-empty-text">Wszystko gotowe! Brak obiektów oczekujących na weryfikację.</p>
   </div>
 } @else {
   <p-table
@@ -9,51 +9,56 @@
     [loading]="loading()"
     [rowHover]="true"
     aria-label="Tabela weryfikacji obiektów"
+    styleClass="verify-table"
   >
     <ng-template pTemplate="header">
       <tr>
-        <th scope="col">Obiekt</th>
-        <th scope="col">Lokalizacja</th>
-        <th scope="col">Właściciel</th>
-        <th scope="col">Udogodnienia</th>
-        <th scope="col">Decyzja</th>
+        <th scope="col" class="col-property">Obiekt</th>
+        <th scope="col" class="col-location">Lokalizacja</th>
+        <th scope="col" class="col-owner">Właściciel</th>
+        <th scope="col" class="col-amenities">Udogodnienia</th>
+        <th scope="col" class="col-actions">Decyzja</th>
       </tr>
     </ng-template>
 
     <ng-template pTemplate="body" let-prop>
-      <tr>
-        <td>
-          <div>
+      <tr class="verify-row">
+        <td class="property-cell">
+          <div class="property-name">
             <strong>{{ prop.name }}</strong>
           </div>
-          <div>
+          <div class="property-description">
             {{ prop.description | slice: 0 : 100 }}
-            @if (prop.description.length > 100) { ... }
-          </div>
-        </td>
-        <td>
-          <address>
-            <i class="pi pi-map-marker" aria-hidden="true"></i>
-            {{ prop.city }}<br />
-            <small>{{ prop.address }}</small>
-          </address>
-        </td>
-        <td>
-          <div>
-            <i class="pi pi-user" aria-hidden="true"></i>
-            <span>ID: {{ prop.ownerId }}</span>
-          </div>
-        </td>
-        <td>
-          <div aria-label="Lista udogodnień">
-            @for (amenity of prop.amenities; track amenity) {
-              <p-tag [value]="amenity" severity="secondary" />
+            @if (prop.description.length > 100) {
+              ...
             }
           </div>
         </td>
-        <td>
-          <div role="group" aria-label="Akcje moderacji">
+        <td class="location-cell">
+          <address class="location-address">
+            <i class="pi pi-map-marker address-icon" aria-hidden="true"></i>
+            <span class="city-name">{{ prop.city }}</span
+            ><br />
+            <small class="street-name">{{ prop.address }}</small>
+          </address>
+        </td>
+        <td class="owner-cell">
+          <div class="owner-info">
+            <i class="pi pi-user owner-icon" aria-hidden="true"></i>
+            <span class="owner-id">ID: {{ prop.ownerId }}</span>
+          </div>
+        </td>
+        <td class="amenities-cell">
+          <div class="amenities-list" aria-label="Lista udogodnień">
+            @for (amenity of prop.amenities; track amenity) {
+              <p-tag [value]="amenity" severity="secondary" styleClass="amenity-tag" />
+            }
+          </div>
+        </td>
+        <td class="actions-cell">
+          <div class="action-group" role="group" aria-label="Akcje moderacji">
             <p-button
+              class="btn-approve"
               type="button"
               icon="pi pi-check"
               label="Zatwierdź"
@@ -61,6 +66,7 @@
               (onClick)="onVerify(prop.id, 'APPROVED')"
             />
             <p-button
+              class="btn-reject"
               type="button"
               icon="pi pi-times"
               label="Odrzuć"

@@ -1,0 +1,126 @@
+@use 'variables' as *;
+
+.main-footer {
+  background-color: $bg-subtle; // Zmieniono z $footer-bg
+  color: $text-main; // Zmieniono z $footer-text-main
+  padding: 3rem 1.5rem 1.5rem;
+
+  .footer-top {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr 2fr;
+    margin: 0 auto;
+    max-width: $max-width;
+
+    .footer-brand {
+      .brand-name {
+        color: $primary; // Zmieniono na Booking Navy dla spójności logotypu
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .brand-pitch {
+        color: $text-muted; // Zastosowano systemową paletę Slate
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+    }
+
+    .footer-nav {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(3, 1fr);
+
+      .nav-title {
+        color: $text-main;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1.2rem;
+      }
+
+      .nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+          margin-bottom: 0.6rem;
+        }
+
+        .nav-link {
+          color: $text-muted;
+          font-size: 0.9rem;
+          text-decoration: none;
+          transition: color $transition; // Użyto systemowej animacji
+
+          &:hover {
+            color: $action; // Użyto koloru akcji marki
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  .footer-divider {
+    border: 0;
+    border-top: 1px solid $border-light; // Zmieniono z $divider-color
+    margin: 2.5rem auto;
+    max-width: $max-width;
+  }
+
+  .footer-bottom {
+    align-items: center;
+    color: $text-muted;
+    display: flex;
+    font-size: 0.85rem;
+    justify-content: space-between;
+    margin: 0 auto;
+    max-width: $max-width;
+
+    .social-media {
+      align-items: center;
+      display: flex;
+      gap: 1rem;
+
+      .social-nav {
+        display: flex;
+        gap: 1rem;
+
+        .social-link {
+          color: $action; // Ujednolicono z kolorem akcji
+          font-weight: 500;
+          text-decoration: none;
+          transition: color $transition;
+
+          &:hover {
+            color: $primary;
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsywność
+@media (width <= 900px) {
+  .main-footer {
+    .footer-top {
+      gap: 2rem;
+      grid-template-columns: 1fr;
+      text-align: center;
+
+      .footer-nav {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+  }
+}

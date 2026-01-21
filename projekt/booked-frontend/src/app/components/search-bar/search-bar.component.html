@@ -1,61 +1,72 @@
-<form (ngSubmit)="submitSearch()">
-  <div>
-    <label for="loc-input" style="display: none">Lokalizacja</label>
-    <i class="pi pi-map-marker" aria-hidden="true"></i>
-    <p-autoComplete
-      inputId="loc-input"
-      [ngModel]="locationValue()"
-      (ngModelChange)="locationValue.set($event)"
-      [suggestions]="items()"
-      (completeMethod)="search($event)"
-      placeholder="Dokąd jedziesz?"
-      [dropdown]="false"
-      name="location"
-    />
+<form (ngSubmit)="submitSearch()" class="search-form">
+  <div class="search-form-field">
+    <label for="loc-input" class="search-form-label">Lokalizacja</label>
+    <div class="search-form-input-wrapper">
+      <i class="pi pi-map-marker search-form-icon" aria-hidden="true"></i>
+      <p-autoComplete
+        inputId="loc-input"
+        [ngModel]="locationValue()"
+        (ngModelChange)="locationValue.set($event)"
+        [suggestions]="items()"
+        (completeMethod)="search($event)"
+        placeholder="Dokąd jedziesz?"
+        [dropdown]="false"
+        name="location"
+        styleClass="search-form-autocomplete"
+        inputStyleClass="search-form-input"
+      />
+    </div>
   </div>
 
-  <div>
-    <label for="date-input" style="display: none">Termin pobytu</label>
-    <p-datepicker
-      inputId="date-input"
-      [ngModel]="rangeDates()"
-      (ngModelChange)="rangeDates.set($event)"
-      selectionMode="range"
-      [readonlyInput]="true"
-      placeholder="Zameldowanie - Wymeldowanie"
-      [minDate]="minDate"
-      name="dates"
-      [showIcon]="true"
-      iconDisplay="input"
-    />
+  <div class="search-form-field">
+    <label for="date-input" class="search-form-label">Termin pobytu</label>
+    <div class="search-form-input-wrapper">
+      <p-datepicker
+        inputId="date-input"
+        [ngModel]="rangeDates()"
+        (ngModelChange)="rangeDates.set($event)"
+        selectionMode="range"
+        [readonlyInput]="true"
+        placeholder="Zameldowanie - Wymeldowanie"
+        [minDate]="minDate"
+        name="dates"
+        [showIcon]="true"
+        iconDisplay="input"
+        styleClass="search-form-datepicker"
+        inputStyleClass="search-form-input"
+      />
+    </div>
   </div>
 
-  <div>
+  <div class="search-form-field search-form-guests-container">
     <button
       type="button"
       (click)="togglePersonCounter()"
+      class="search-form-guests-trigger"
       [attr.aria-expanded]="isPersonCounterVisible()"
       [attr.aria-label]="'Wybierz liczbę gości. Aktualnie: ' + guestsSummary()"
     >
-      <i class="pi pi-users" aria-hidden="true"></i>
-      <span>{{ guestsSummary() || 'Goście' }}</span>
+      <i class="pi pi-users search-form-icon" aria-hidden="true"></i>
+      <span class="search-form-guests-text">{{ guestsSummary() || 'Goście' }}</span>
     </button>
 
     @if (isPersonCounterVisible()) {
-      <div role="dialog" aria-label="Wybór liczby osób">
-        <app-person-counter
-          [(guests)]="guests"
-          [(rooms)]="rooms"
-        />
+      <div role="dialog" aria-label="Wybór liczby osób" class="search-form-guests-dialog">
+        <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
 
-        <div>
-          <p-button label="Gotowe" (onClick)="togglePersonCounter()" type="button" />
+        <div class="search-form-guests-actions">
+          <p-button
+            label="Gotowe"
+            (onClick)="togglePersonCounter()"
+            type="button"
+            styleClass="search-form-guests-close-btn"
+          />
         </div>
       </div>
     }
   </div>
 
-  <div>
-    <p-button label="Szukaj" icon="pi pi-search" type="submit" />
+  <div class="search-form-actions">
+    <p-button label="Szukaj" icon="pi pi-search" type="submit" styleClass="search-form-submit" />
   </div>
 </form>

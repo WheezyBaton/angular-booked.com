@@ -1,34 +1,45 @@
-<div>
-  <h3>Potwierdź swoje dane</h3>
+<div class="data-confirmation-container">
+  <h3 class="data-confirmation-title">Potwierdź swoje dane</h3>
 
   @if (!isEditing()) {
-    <div>
-      <dl>
-        <dt>Imię i Nazwisko</dt>
-        <dd>{{ user().firstName }} {{ user().lastName }}</dd>
+    <div class="view-mode-section">
+      <dl class="data-list">
+        <div class="data-row">
+          <dt class="data-label">Imię i Nazwisko</dt>
+          <dd class="data-value">{{ user().firstName }} {{ user().lastName }}</dd>
+        </div>
 
-        <dt>Email</dt>
-        <dd>{{ user().email }}</dd>
+        <dt class="data-label">Email</dt>
+        <dd class="data-value">{{ user().email }}</dd>
       </dl>
 
-      <div>
+      <div class="edit-action-wrapper">
         <p-button
           label="Edytuj"
           icon="pi pi-pencil"
           severity="secondary"
           (onClick)="isEditing.set(true)"
+          styleClass="p-button-text p-button-sm"
         />
       </div>
     </div>
 
-    <div>
-      <p-button label="Przejdź do płatności" icon="pi pi-arrow-right" (onClick)="next.emit()" />
+    <div class="navigation-footer">
+      <p-button
+        label="Przejdź do płatności"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        (onClick)="next.emit()"
+        styleClass="payment-cta-button"
+      />
     </div>
   } @else {
-    <app-personal-data-edit
-      [currentUser]="user()"
-      (userUpdated)="onUserUpdated()"
-      (cancelEdit)="isEditing.set(false)"
-    />
+    <div class="edit-mode-section">
+      <app-personal-data-edit
+        [currentUser]="user()"
+        (userUpdated)="onUserUpdated()"
+        (cancelEdit)="isEditing.set(false)"
+      />
+    </div>
   }
 </div>

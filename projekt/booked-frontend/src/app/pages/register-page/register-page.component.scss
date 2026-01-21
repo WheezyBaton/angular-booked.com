@@ -1,0 +1,125 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+.auth-layout-container {
+  align-items: center;
+  background: $bg-body; // Zmieniono z gradientu na czysty systemowy Slate 50 dla lekkości
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+// 1. INTEGRACJA PRIME NG (Style ogólne karty)
+::ng-deep .register-card {
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Zmieniono z 16px
+  box-shadow: $shadow-lg; // Zastosowano systemowy cień dla elementów centralnych
+  max-width: 500px;
+  overflow: hidden;
+  width: 100%;
+
+  .p-card-header {
+    background-color: $bg-subtle; // Delikatne wyróżnienie nagłówka
+    border-bottom: 1px solid $border-light;
+    padding: 2.5rem 2rem 1.5rem;
+  }
+
+  .p-card-body {
+    background-color: $bg-surface;
+    padding: 2rem;
+  }
+
+  .p-card-footer {
+    background-color: $bg-surface;
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}
+
+// 2. NAGŁÓWEK KARTY
+.register-header-group {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+
+  .register-header-icon {
+    color: $primary; // Zmieniono z $primary-blue
+    font-size: 1.5rem;
+  }
+
+  .register-header-title {
+    color: $text-main;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+}
+
+// 3. TREŚĆ I FORMULARZ
+.register-form-content {
+  display: block;
+  width: 100%;
+}
+
+// 4. STOPKA I NAWIGACJA
+.auth-footer-navigation {
+  border-top: 1px solid $border-light;
+  display: flex;
+  justify-content: center;
+  padding-top: 1.5rem;
+
+  .auth-footer-prompt {
+    color: $text-muted;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin: 0;
+  }
+}
+
+.auth-redirect-link {
+  color: $action; // Zastosowano kolor akcji marki
+  font-weight: 700;
+  margin-left: 0.25rem;
+  text-decoration: none;
+  transition: color $transition, text-decoration $transition;
+
+  &:hover {
+    color: color.adjust($action, $lightness: -15%);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: $radius-sm;
+    outline: 2px solid $action;
+    outline-offset: 4px;
+  }
+}
+
+// 5. RESPONSYWNOŚĆ
+@media (width <= 480px) {
+  .auth-layout-container {
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  ::ng-deep .register-card {
+    border-radius: $radius-sm; // Ujednolicenie na mobile
+    box-shadow: none; // Na mobile płaski design wygląda czyściej
+
+    .p-card-header {
+      padding: 2rem 1.5rem 1rem;
+    }
+
+    .p-card-body {
+      padding: 1.5rem;
+    }
+  }
+
+  .register-header-group {
+    .register-header-title {
+      font-size: 1.5rem;
+    }
+  }
+}

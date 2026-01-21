@@ -1,19 +1,23 @@
-<main>
-  <p-card>
+<main class="auth-layout-container">
+  <p-card styleClass="register-card">
     <ng-template pTemplate="header">
-      <div>
-        <i class="pi pi-user-plus mr-2" aria-hidden="true"></i>
-        <h2>Zarejestruj się</h2>
+      <div class="register-header-group">
+        <i class="pi pi-user-plus register-header-icon" aria-hidden="true"></i>
+        <h2 class="register-header-title">Zarejestruj się</h2>
       </div>
     </ng-template>
 
-    <app-register-form (success)="onSuccess()"></app-register-form>
+    <div class="register-form-content">
+      <app-register-form (success)="onSuccess()"></app-register-form>
+    </div>
 
     <ng-template pTemplate="footer">
-      <nav aria-label="Nawigacja logowania">
-        <p>
+      <nav class="auth-footer-navigation" aria-label="Nawigacja logowania">
+        <p class="auth-footer-prompt">
           Masz już konto?
-          <a routerLink="/login" title="Przejdź do strony logowania"> Zaloguj się </a>
+          <a class="auth-redirect-link" routerLink="/login" title="Przejdź do strony logowania">
+            Zaloguj się
+          </a>
         </p>
       </nav>
     </ng-template>

@@ -1,0 +1,125 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.room-item-fieldset {
+  animation: slide-in-right 0.3s ease-out;
+  background-color: $bg-surface; // Zmieniono z $bg-item
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Zmieniono z 12px
+  // Opcjonalnie dodanie delikatnego cienia dla lepszego oddzielenia elementów listy
+  box-shadow: $shadow-sm;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  position: relative;
+
+  .room-item-legend {
+    color: $text-muted;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0 0.5rem;
+    text-transform: uppercase;
+  }
+}
+
+.room-fields-grid {
+  align-items: flex-start;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2fr 1.5fr 1fr 1.2fr;
+  padding-right: 3rem; // Miejsce na przycisk usuwania
+
+  .field-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    .field-label {
+      color: $text-main;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .field-input {
+      width: 100%;
+    }
+  }
+}
+
+// Głęboka integracja z PrimeNG
+::ng-deep {
+  .field-input-number {
+    width: 100%;
+
+    .p-inputtext {
+      border-color: $border-strong;
+      border-radius: $radius-sm;
+      width: 100%;
+
+      &:focus {
+        border-color: $action;
+        box-shadow: 0 0 0 1px $action;
+      }
+    }
+
+    &.p-inputnumber-buttons-horizontal {
+      .p-button {
+        background-color: $bg-subtle;
+        border-color: $border-strong;
+        color: $text-main;
+        width: 2.5rem;
+
+        &:hover {
+          background-color: color.adjust($bg-subtle, $lightness: -5%);
+        }
+      }
+    }
+  }
+
+  .delete-room-btn {
+    transition: background-color $transition;
+
+    &:hover {
+      // Dynamiczne tworzenie tła hover na bazie tokenu błędu
+      background-color: color.change($state-error, $alpha: 0.1) !important;
+      color: $state-error !important;
+    }
+  }
+}
+
+.room-item-actions {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (width <= 992px) {
+  .room-fields-grid {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1.5rem;
+    padding-right: 0;
+  }
+
+  .room-item-actions {
+    right: 0.5rem;
+    top: 0.5rem;
+  }
+}
+
+@media (width <= 576px) {
+  .room-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}

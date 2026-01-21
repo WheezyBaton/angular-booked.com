@@ -1,0 +1,102 @@
+@use 'variables' as *;
+
+.payment-card {
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  margin: 2rem auto;
+  max-width: 500px;
+  padding: 2rem;
+
+  .payment-title {
+    color: $text-main;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+}
+
+.payment-receipt {
+  margin: 0 0 2rem;
+
+  .receipt-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+
+    &.total-row {
+      padding-top: 1rem;
+    }
+  }
+
+  .receipt-label {
+    color: $text-muted;
+    font-size: 0.95rem;
+  }
+
+  .receipt-value {
+    color: $text-main;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .receipt-amount {
+    color: $text-main;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  ::ng-deep .receipt-divider {
+    margin: 1rem 0;
+  }
+}
+
+.simulation-box {
+  background-color: $bg-subtle;
+  border: 1px dashed $border-strong;
+  border-radius: 8px;
+  padding: 1.5rem;
+
+  .simulation-hint {
+    color: $text-muted;
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+
+  ::ng-deep .p-button {
+    flex: 1;
+    justify-content: center;
+    min-width: 120px;
+
+    &:first-child {
+      flex: 0 1 auto;
+    }
+  }
+}
+
+@media (width <= 480px) {
+  .payment-card {
+    margin: 1rem;
+    padding: 1.25rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+
+    ::ng-deep .p-button {
+      width: 100%;
+    }
+  }
+}

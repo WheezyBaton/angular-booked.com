@@ -1,29 +1,29 @@
-<main>
-  <section aria-labelledby="admin-panel-title">
-    <header>
-      <h2 id="admin-panel-title">Panel Obsługi Klienta</h2>
-      <p>Zarządzanie zgłoszeniami i weryfikacja obiektów</p>
+<main class="admin-panel-main">
+  <section class="admin-panel-container" aria-labelledby="admin-panel-title">
+    <header class="admin-panel-header">
+      <h2 class="admin-panel-title" id="admin-panel-title">Panel Obsługi Klienta</h2>
+      <p class="admin-panel-subtitle">Zarządzanie zgłoszeniami i weryfikacja obiektów</p>
     </header>
 
-    <p-tabs value="reports">
-      <p-tablist aria-label="Opcje moderacji">
-        <p-tab value="reports">
-          <span>Zgłoszenia</span>
-          <span aria-hidden="true" class="badge">
-            ({{ reportsCountLabel() }})
+    <p-tabs value="reports" class="admin-panel-tabs">
+      <p-tablist class="admin-tablist" aria-label="Opcje moderacji">
+        <p-tab value="reports" class="admin-tab-item">
+          <span class="tab-label">Zgłoszenia</span>
+          <span aria-hidden="true" class="tab-count-badge">
+            {{ reportsCountLabel() }}
           </span>
         </p-tab>
 
-        <p-tab value="properties">
-          <span>Weryfikacja Obiektów</span>
-          <span aria-hidden="true" class="badge">
-            ({{ propertiesCountLabel() }})
+        <p-tab value="properties" class="admin-tab-item">
+          <span class="tab-label">Weryfikacja Obiektów</span>
+          <span aria-hidden="true" class="tab-count-badge">
+            {{ propertiesCountLabel() }}
           </span>
         </p-tab>
       </p-tablist>
 
-      <p-tabpanels>
-        <p-tabpanel value="reports">
+      <p-tabpanels class="admin-tab-panels">
+        <p-tabpanel value="reports" class="admin-tab-panel">
           <app-reports-table
             [reports]="reportsResource.value() ?? []"
             [loading]="reportsResource.isLoading()"
@@ -32,7 +32,7 @@
           ></app-reports-table>
         </p-tabpanel>
 
-        <p-tabpanel value="properties">
+        <p-tabpanel value="properties" class="admin-tab-panel">
           <app-property-verification-table
             [properties]="propertiesResource.value() ?? []"
             [loading]="propertiesResource.isLoading()"

@@ -13,7 +13,7 @@ import { PropertyRequest } from '../../interfaces/property/property-request';
 })
 export class PropertyService {
   private readonly httpClient: HttpClient = inject(HttpClient);
-  private readonly API_URL = `${environment.url}/properties`;
+  private readonly API_URL: string = `${environment.url}/properties`;
 
   public getAllActive(): Observable<PropertyDto[]> {
     return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/active`);
@@ -32,10 +32,9 @@ export class PropertyService {
       .set('checkIn', this.formatDateParam(start))
       .set('checkOut', this.formatDateParam(end));
 
-    return this.httpClient.get<BaseRoom[]>(
-      `${this.API_URL}/${propertyId}/available-rooms`,
-      { params },
-    );
+    return this.httpClient.get<BaseRoom[]>(`${this.API_URL}/${propertyId}/available-rooms`, {
+      params,
+    });
   }
 
   public getAllAmenities(): Observable<string[]> {
@@ -57,18 +56,13 @@ export class PropertyService {
     amenities?: string[],
     guests?: number,
     rooms?: number,
+    minPrice?: number,
+    maxPrice?: number,
   ): Observable<PropertyDto[]> {
     let params: HttpParams = this.buildBaseSearchParams(city, checkIn, checkOut);
-
-    if (guests && guests > 0) {
-      params = params.set('guests', guests.toString());
-    }
-    if (rooms && rooms > 0) {
-      params = params.set('rooms', rooms.toString());
-    }
-    if (amenities && amenities.length > 0) {
-      amenities.forEach((a: string) => (params = params.append('amenities', a)));
-    }
+    params = this.appendCapacityParams(params, guests, rooms);
+    params = this.appendPriceParams(params, minPrice, maxPrice);
+    params = this.appendAmenitiesParams(params, amenities);
 
     return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/search`, { params });
   }
@@ -97,6 +91,41 @@ export class PropertyService {
     }
 
     return params;
+  }
+
+  private appendCapacityParams(params: HttpParams, guests?: number, rooms?: number): HttpParams {
+    let updatedParams: HttpParams = params;
+    if (guests && guests > 0) {
+      updatedParams = updatedParams.set('guests', guests.toString());
+    }
+    if (rooms && rooms > 0) {
+      updatedParams = updatedParams.set('rooms', rooms.toString());
+    }
+
+    return updatedParams;
+  }
+
+  private appendPriceParams(params: HttpParams, minPrice?: number, maxPrice?: number): HttpParams {
+    let updatedParams: HttpParams = params;
+    if (typeof minPrice === 'number') {
+      updatedParams = updatedParams.set('minPrice', minPrice.toString());
+    }
+    if (typeof maxPrice === 'number') {
+      updatedParams = updatedParams.set('maxPrice', maxPrice.toString());
+    }
+
+    return updatedParams;
+  }
+
+  private appendAmenitiesParams(params: HttpParams, amenities?: string[]): HttpParams {
+    let updatedParams: HttpParams = params;
+    if (amenities && amenities.length > 0) {
+      amenities.forEach((amenity: string): void => {
+        updatedParams = updatedParams.append('amenities', amenity);
+      });
+    }
+
+    return updatedParams;
   }
 
   private formatDateParam(date: Date): string {

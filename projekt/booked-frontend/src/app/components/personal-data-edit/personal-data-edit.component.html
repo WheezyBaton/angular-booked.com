@@ -1,10 +1,11 @@
-<form #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate>
-  <h3>Edycja danych osobowych</h3>
+<form #form="ngForm" (ngSubmit)="onSubmit(form)" novalidate class="edit-profile-form">
+  <h3 class="form-title">Edycja danych osobowych</h3>
 
-  <div>
-    <label for="firstName">Imię</label>
+  <div class="form-field">
+    <label class="field-label" for="firstName">Imię</label>
     <input
       pInputText
+      class="field-input"
       id="firstName"
       name="firstName"
       [(ngModel)]="firstName"
@@ -18,14 +19,15 @@
       [attr.aria-invalid]="firstNameModel.invalid && firstNameModel.touched"
     />
     @if (firstNameModel.invalid && firstNameModel.touched) {
-      <small id="firstName-error">Imię jest wymagane (min. 2 znaki).</small>
+      <small class="error-text" id="firstName-error">Imię jest wymagane (min. 2 znaki).</small>
     }
   </div>
 
-  <div>
-    <label for="lastName">Nazwisko</label>
+  <div class="form-field">
+    <label class="field-label" for="lastName">Nazwisko</label>
     <input
       pInputText
+      class="field-input"
       id="lastName"
       name="lastName"
       [(ngModel)]="lastName"
@@ -39,14 +41,15 @@
       [attr.aria-invalid]="lastNameModel.invalid && lastNameModel.touched"
     />
     @if (lastNameModel.invalid && lastNameModel.touched) {
-      <small id="lastName-error">Nazwisko jest wymagane (min. 2 znaki).</small>
+      <small class="error-text" id="lastName-error">Nazwisko jest wymagane (min. 2 znaki).</small>
     }
   </div>
 
-  <div>
-    <label for="email">Email</label>
+  <div class="form-field">
+    <label class="field-label" for="email">Email</label>
     <input
       pInputText
+      class="field-input"
       type="email"
       id="email"
       name="email"
@@ -59,17 +62,15 @@
       [attr.aria-invalid]="emailModel.invalid && emailModel.touched"
     />
     @if (emailModel.invalid && emailModel.touched) {
-      <small id="email-error">Podaj poprawny adres email.</small>
+      <small class="error-text" id="email-error">Podaj poprawny adres email.</small>
     }
   </div>
 
   @if (errorMessage(); as error) {
-    <p-message severity="error">
-      {{ error }}
-    </p-message>
+    <p-message severity="error" [text]="error" styleClass="form-alert"></p-message>
   }
 
-  <div role="group" aria-label="Akcje formularza">
+  <div class="form-actions" role="group" aria-label="Akcje formularza">
     <p-button
       label="Anuluj"
       icon="pi pi-times"
@@ -77,6 +78,7 @@
       [outlined]="true"
       type="button"
       (onClick)="onCancel()"
+      styleClass="action-btn-cancel"
     />
 
     <p-button
@@ -85,6 +87,7 @@
       type="submit"
       [loading]="isSaving()"
       [disabled]="form.invalid || isSaving()"
+      styleClass="action-btn-submit"
     />
   </div>
 </form>

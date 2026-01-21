@@ -1,38 +1,35 @@
-<section>
-  <h2>Dostępne Pokoje</h2>
+<section class="rooms-container">
+  <h2 class="rooms-title">Dostępne Pokoje</h2>
 
   @if (rooms().length > 0) {
-    <div>
+    <div class="rooms-grid">
       @for (room of rooms(); track room.id) {
-        <article>
-          <header>
-            <h4>Pokój {{ room.name }}</h4>
-            <span>
-              <i class="pi pi-users"></i>
+        <article class="room-card">
+          <header class="room-header">
+            <h4 class="room-name">Pokój {{ room.name }}</h4>
+            <span class="room-capacity">
+              <i class="pi pi-users" aria-hidden="true"></i>
               {{ room.capacity }} os.
             </span>
           </header>
 
-          <footer>
-            <div>
-              <strong>{{ room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0' }}</strong>
-              <span> / noc</span>
+          <footer class="room-footer">
+            <div class="room-price-wrapper">
+              <strong class="room-price">{{
+                room.pricePerNight | currency: 'PLN' : 'symbol' : '1.0-0'
+              }}</strong>
+              <span class="room-price-label"> / noc</span>
             </div>
 
-            <p-button
-              label="Rezerwuj"
-              icon="pi pi-check"
-              size="small"
-              (onClick)="book.emit(room)"
-            />
+            <button class="book-button" type="button" (click)="book.emit(room)">Rezerwuj</button>
           </footer>
         </article>
       }
     </div>
   } @else {
-    <div>
-      <i class="pi pi-calendar-times"></i>
-      <p>Brak dostępnych pokoi w wybranym terminie lub nie wybrano dat.</p>
+    <div class="empty-state">
+      <i class="pi pi-calendar-times empty-icon"></i>
+      <p class="empty-message">Brak dostępnych pokoi w wybranym terminie lub nie wybrano dat.</p>
     </div>
   }
 </section>

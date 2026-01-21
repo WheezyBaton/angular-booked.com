@@ -1,22 +1,22 @@
-<div>
-  <div>
-    <i class="pi pi-check-circle"></i>
+<div class="success-card">
+  <div class="success-icon-container">
+    <i class="pi pi-check-circle success-icon"></i>
   </div>
 
-  <h2>Rezerwacja gotowa!</h2>
+  <h2 class="success-title">Rezerwacja gotowa!</h2>
 
-  <dl>
-    <dt>Nr rezerwacji:</dt>
-    <dd>#{{ booking().id }}</dd>
+  <dl class="success-details">
+    <dt class="detail-label">Nr rezerwacji:</dt>
+    <dd class="detail-value">#{{ booking().id }}</dd>
 
-    <dt>Pokój:</dt>
-    <dd>{{ booking().roomName }}</dd>
+    <dt class="detail-label">Pokój:</dt>
+    <dd class="detail-value">{{ booking().roomName }}</dd>
 
-    <dt>Termin:</dt>
-    <dd>{{ booking().checkInDate }} - {{ booking().checkOutDate }}</dd>
+    <dt class="detail-label">Termin:</dt>
+    <dd class="detail-value">{{ booking().checkInDate }} - {{ booking().checkOutDate }}</dd>
 
-    <dt>Status:</dt>
-    <dd>
+    <dt class="detail-label">Status:</dt>
+    <dd class="detail-value">
       <p-tag
         [value]="booking().status | bookingLabel"
         [severity]="booking().status | severity: 'status'"
@@ -24,7 +24,11 @@
     </dd>
   </dl>
 
-  <div>
-    <p-button label="Zamknij" (onClick)="closed.emit()" />
+  <div class="success-actions">
+    <p-button
+      label="Zamknij"
+      (onClick)="closed.emit()"
+      styleClass="p-button-outlined p-button-secondary"
+    />
   </div>
 </div>

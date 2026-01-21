@@ -45,19 +45,20 @@ export class SearchBarComponent {
   public readonly minDate: Date = new Date();
 
   public readonly rangeDates: WritableSignal<Date[] | null> = signal<Date[] | null>(null);
-  public readonly locationValue: WritableSignal<string | undefined> = signal<string | undefined>(undefined);
+  public readonly locationValue: WritableSignal<string | undefined> = signal<string | undefined>(
+    undefined,
+  );
   public readonly guests: WritableSignal<number> = signal<number>(2);
   public readonly rooms: WritableSignal<number> = signal<number>(1);
   public readonly isPersonCounterVisible: WritableSignal<boolean> = signal<boolean>(false);
   public readonly items: WritableSignal<string[]> = signal<string[]>([]);
 
-  private readonly availableCities: Signal<string[]> = toSignal(
-    this.propertyService.getCities(),
-    { initialValue: [] }
-  );
+  private readonly availableCities: Signal<string[]> = toSignal(this.propertyService.getCities(), {
+    initialValue: [],
+  });
 
-  public readonly guestsSummary: Signal<string> = computed(() =>
-    `${this.guests()} gości, ${this.rooms()} pokój`
+  public readonly guestsSummary: Signal<string> = computed(
+    () => `${this.guests()} gości, ${this.rooms()} pokój`,
   );
 
   public togglePersonCounter(): void {
@@ -66,9 +67,7 @@ export class SearchBarComponent {
 
   public search(event: AutoCompleteCompleteEvent): void {
     const query = event.query.toLowerCase();
-    const filtered = this.availableCities().filter((city) =>
-      city.toLowerCase().includes(query),
-    );
+    const filtered = this.availableCities().filter((city) => city.toLowerCase().includes(query));
     this.items.set(filtered);
   }
 

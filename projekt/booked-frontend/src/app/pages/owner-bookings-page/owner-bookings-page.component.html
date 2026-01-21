@@ -1,46 +1,58 @@
-<main>
-  <section aria-labelledby="owner-panel-title">
-    <header>
-      <div>
-        <h2 id="owner-panel-title">Zarządzanie Rezerwacjami</h2>
-        <p>Przegląd rezerwacji i opinii dla Twoich obiektów</p>
+<main class="owner-panel-main">
+  <section class="owner-panel-section" aria-labelledby="owner-panel-title">
+    <header class="owner-panel-header">
+      <div class="header-title-group">
+        <h2 class="panel-title" id="owner-panel-title">Zarządzanie Rezerwacjami</h2>
+        <p class="panel-subtitle">Przegląd rezerwacji i opinii dla Twoich obiektów</p>
       </div>
       <p-button
+        class="reload-button"
         type="button"
         icon="pi pi-refresh"
         (onClick)="handleReload()"
         [loading]="bookingsResource.isLoading()"
         label="Odśwież dane"
+        styleClass="p-button-outlined p-button-secondary"
       ></p-button>
     </header>
 
     @if (bookingsResource.isLoading()) {
-      <div role="status">
-        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-        <p>Ładowanie danych Twoich obiektów...</p>
+      <div class="loading-state-container" role="status">
+        <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
+        <p class="loading-text">Ładowanie danych Twoich obiektów...</p>
       </div>
     } @else if (bookingsResource.value()?.length === 0) {
-      <div role="status">
-        <i class="pi pi-home" aria-hidden="true"></i>
-        <h3>Brak aktywnych obiektów</h3>
-        <p>Nie masz jeszcze żadnych obiektów lub rezerwacji w systemie.</p>
+      <div class="empty-state-container" role="status">
+        <i class="pi pi-home empty-icon" aria-hidden="true"></i>
+        <h3 class="empty-title">Brak aktywnych obiektów</h3>
+        <p class="empty-description">
+          Nie masz jeszcze żadnych obiektów lub rezerwacji w systemie.
+        </p>
       </div>
     } @else {
-      <p-accordion [multiple]="true" [value]="[0]">
+      <p-accordion class="properties-accordion" [multiple]="true" [value]="[0]">
         @for (prop of bookingsResource.value(); track prop.propertyId; let i = $index) {
-          <p-accordion-panel [value]="i">
-            <p-accordion-header>
-              <i class="pi pi-building" aria-hidden="true"></i>
-              <strong>{{ prop.propertyName }}</strong>
-              <span>
-                <i class="pi pi-map-marker" aria-hidden="true"></i>
-                <span class="sr-only">Lokalizacja:</span> {{ prop.city }}, {{ prop.address }}
-              </span>
-              <p-tag [value]="prop.bookings.length + ' rezerwacji'" severity="info"></p-tag>
+          <p-accordion-panel class="property-panel" [value]="i">
+            <p-accordion-header class="property-accordion-header">
+              <div class="header-content-left">
+                <i class="pi pi-building building-icon" aria-hidden="true"></i>
+                <strong class="property-name">{{ prop.propertyName }}</strong>
+              </div>
+              <div class="header-content-right">
+                <span class="property-location">
+                  <i class="pi pi-map-marker" aria-hidden="true"></i>
+                  <span class="sr-only">Lokalizacja:</span> {{ prop.city }}, {{ prop.address }}
+                </span>
+                <p-tag
+                  class="booking-count-tag"
+                  [value]="prop.bookings.length + ' rezerwacji'"
+                  severity="info"
+                ></p-tag>
+              </div>
             </p-accordion-header>
 
-            <p-accordion-content>
-              <section aria-label="Lista rezerwacji">
+            <p-accordion-content class="property-accordion-content">
+              <section class="bookings-table-section" aria-label="Lista rezerwacji">
                 <app-owner-bookings-table
                   [bookings]="prop.bookings"
                   (confirm)="handleConfirm($event)"
@@ -49,9 +61,9 @@
                 ></app-owner-bookings-table>
               </section>
 
-              <p-divider aria-hidden="true"></p-divider>
+              <p-divider class="section-divider" aria-hidden="true"></p-divider>
 
-              <section aria-label="Opinie o obiekcie">
+              <section class="reviews-list-section" aria-label="Opinie o obiekcie">
                 <app-owner-property-reviews
                   [reviews]="reviewsCache()[prop.propertyId] || []"
                   [isVisible]="reviewsVisible().has(prop.propertyId)"
@@ -68,6 +80,7 @@
 </main>
 
 <app-report-form
+  class="report-dialog-form"
   [(visible)]="isReportDialogVisible"
   [bookingId]="reportBookingId()"
 ></app-report-form>

@@ -1,11 +1,12 @@
-<section>
-  <header>
-    <h4>
-      <i class="pi pi-comments" aria-hidden="true"></i>
+<section class="reviews-section">
+  <header class="reviews-header">
+    <h4 class="reviews-title">
+      <i class="pi pi-comments reviews-icon" aria-hidden="true"></i>
       Opinie gości
     </h4>
 
     <p-button
+      class="toggle-reviews-btn"
       [label]="isVisible() ? 'Ukryj opinie' : 'Pokaż opinie'"
       [icon]="isVisible() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
       [attr.aria-expanded]="isVisible()"
@@ -15,37 +16,40 @@
   </header>
 
   @if (isVisible()) {
-    <div id="reviews-list" role="region" aria-live="polite">
+    <div id="reviews-list" class="reviews-content" role="region" aria-live="polite">
       @if (isLoading()) {
-        <div role="status">
-          <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-          <span>Ładowanie opinii...</span>
+        <div class="reviews-loading" role="status">
+          <i class="pi pi-spin pi-spinner loading-spinner" aria-hidden="true"></i>
+          <span class="loading-text">Ładowanie opinii...</span>
         </div>
       } @else if (reviews().length > 0) {
-        <div>
+        <div class="reviews-list">
           @for (review of reviews(); track review.id) {
-            <article>
-              <header>
-                <div>
-                  <strong>{{ review.authorEmail }}</strong>
-                  <time [attr.datetime]="review.createdAt">
+            <article class="review-card">
+              <header class="review-card-header">
+                <div class="author-meta">
+                  <strong class="author-email">{{ review.authorEmail }}</strong>
+                  <time class="review-date" [attr.datetime]="review.createdAt">
                     {{ review.createdAt | date: 'mediumDate' }}
                   </time>
                 </div>
 
-                <div [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'">
+                <div
+                  class="rating-container"
+                  [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'"
+                >
                   <p-rating [ngModel]="review.rating" [readonly]="true" />
                 </div>
               </header>
 
-              <blockquote>
-                <p>{{ review.comment }}</p>
+              <blockquote class="review-body">
+                <p class="review-comment">{{ review.comment }}</p>
               </blockquote>
             </article>
           }
         </div>
       } @else {
-        <p>Brak opinii dla tego obiektu.</p>
+        <p class="no-reviews-message">Brak opinii dla tego obiektu.</p>
       }
     </div>
   }

@@ -1,7 +1,19 @@
-<div>
-  <p-steps [model]="stepsItems" [activeIndex]="currentStep()" [readonly]="true" />
+<div class="booking-flow-container">
+  <div class="stepper-wrapper">
+    <p-steps
+      [model]="stepsItems"
+      [activeIndex]="currentStep()"
+      [readonly]="true"
+      styleClass="booking-steps"
+    />
+  </div>
 
-  <div role="region" aria-live="polite" aria-label="Treść kroku rezerwacji">
+  <div
+    class="step-content-region"
+    role="region"
+    aria-live="polite"
+    aria-label="Treść kroku rezerwacji"
+  >
     @switch (currentStep()) {
       @case (0) {
         <app-booking-auth (authSuccess)="onAuthSuccess()" />
@@ -9,9 +21,9 @@
 
       @case (1) {
         @if (userResource.isLoading()) {
-          <div role="status">
-            <i class="pi pi-spin pi-spinner"></i>
-            <span>Ładowanie danych...</span>
+          <div class="loading-overlay" role="status">
+            <i class="pi pi-spin pi-spinner loading-icon"></i>
+            <span class="loading-text">Ładowanie danych...</span>
           </div>
         }
 

@@ -1,10 +1,11 @@
-<div>
-  <div>
+<div class="search-bar">
+  <div class="search-item date-picker-group">
     @if (!isCompact()) {
-      <label for="calendar">Termin pobytu</label>
+      <label class="search-label" for="calendar">Termin pobytu</label>
     }
 
     <p-datepicker
+      class="search-datepicker"
       [(ngModel)]="rangeDates"
       selectionMode="range"
       [readonlyInput]="true"
@@ -15,23 +16,25 @@
     />
   </div>
 
-  <div>
+  <div class="search-item guests-group">
     @if (!isCompact()) {
-      <label for="guestsInput">Goście i pokoje</label>
+      <label class="search-label" for="guestsInput">Goście i pokoje</label>
     }
 
     <div
+      class="guests-trigger"
       (click)="togglePersonCounter()"
       (keydown.enter)="togglePersonCounter()"
       tabindex="0"
       role="button"
       [attr.aria-expanded]="isPersonCounterVisible()"
     >
-      <span>
+      <span class="icon-wrapper">
         <i class="pi pi-users"></i>
       </span>
 
       <input
+        class="guests-input"
         id="guestsInput"
         pInputText
         readonly
@@ -42,19 +45,31 @@
     </div>
 
     @if (isPersonCounterVisible()) {
-      <div>
-        <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
+      <div class="guests-dropdown">
+        <div class="dropdown-content">
+          <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
+        </div>
 
-        <div>
-          <p-button label="Gotowe" size="small" (onClick)="togglePersonCounter()" />
+        <div class="dropdown-actions">
+          <p-button
+            label="Gotowe"
+            size="small"
+            (onClick)="togglePersonCounter()"
+            styleClass="p-button-primary"
+          />
         </div>
       </div>
     }
   </div>
 
   @if (!isCompact()) {
-    <div>
-      <p-button label="Sprawdź dostępność" icon="pi pi-search" (onClick)="updateSearch()" />
+    <div class="search-item action-group">
+      <p-button
+        label="Sprawdź dostępność"
+        icon="pi pi-search"
+        (onClick)="updateSearch()"
+        styleClass="search-submit-btn"
+      />
     </div>
   }
 </div>

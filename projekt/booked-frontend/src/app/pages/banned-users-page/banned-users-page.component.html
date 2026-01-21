@@ -1,26 +1,30 @@
-<main>
-  <section aria-labelledby="page-title">
-    <header>
-      <h2 id="page-title">
-        <i class="pi pi-ban" aria-hidden="true"></i>
+<main class="management-page-container">
+  <section class="banned-users-section" aria-labelledby="page-title">
+    <header class="page-header">
+      <h2 class="page-title" id="page-title">
+        <i class="pi pi-ban title-icon" aria-hidden="true"></i>
         Zbanowani Użytkownicy
       </h2>
-      <p>Zarządzanie blokadami dostępu do platformy</p>
+      <p class="page-subtitle">Zarządzanie blokadami dostępu do platformy</p>
     </header>
 
     @if (usersResource.error()) {
-      <div role="alert">
-        <p-message severity="error"
-          >Nie udało się pobrać listy użytkowników. Spróbuj odświeżyć stronę.
-        </p-message>
+      <div class="error-wrapper" role="alert">
+        <p-message
+          severity="error"
+          styleClass="full-width-error"
+          text="Nie udało się pobrać listy użytkowników. Spróbuj odświeżyć stronę."
+        ></p-message>
       </div>
     }
 
-    <app-banned-users-list
-      [users]="usersResource.value() || []"
-      [isLoading]="usersResource.isLoading()"
-      (reload)="handleReload()"
-      (unbanAction)="handleUnban($event)"
-    ></app-banned-users-list>
+    <div class="list-container">
+      <app-banned-users-list
+        [users]="usersResource.value() || []"
+        [isLoading]="usersResource.isLoading()"
+        (reload)="handleReload()"
+        (unbanAction)="handleUnban($event)"
+      ></app-banned-users-list>
+    </div>
   </section>
 </main>

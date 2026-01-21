@@ -1,0 +1,210 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.reports-table {
+  // 1. Szerokości kolumn (Zgodne ze Stylelint)
+  .col-id {
+    width: 80px;
+  }
+
+  .col-reporter {
+    width: 180px;
+  }
+
+  .col-reported {
+    width: 180px;
+  }
+
+  .col-reason {
+    width: 120px;
+  }
+
+  .col-details {
+    width: auto;
+  }
+
+  .col-status {
+    width: 120px;
+  }
+
+  .col-actions {
+    width: 160px;
+  }
+
+  // 2. INTEGRACJA PRIME NG
+  ::ng-deep {
+    .p-button {
+      justify-content: center;
+      transition: background-color $transition, border-color $transition;
+    }
+
+    .action-buttons-wrapper .p-button {
+      width: 100%;
+    }
+
+    .user-info-stack .btn-ban-action .p-button {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      width: auto;
+    }
+
+    .p-datatable-thead > tr > th {
+      background-color: $bg-subtle; // Zmieniono z $bg-admin
+      border-bottom: 2px solid $border-light; // Zmieniono z $border-color
+      color: $primary; // Zastosowano Booking Navy
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      padding: 1rem;
+      text-transform: uppercase;
+    }
+
+    .p-datatable-tbody > tr > td {
+      border-bottom: 1px solid $border-light;
+      padding: 1.25rem 1rem;
+      vertical-align: top;
+    }
+  }
+}
+
+// 3. Klasy pomocnicze
+.action-buttons-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .archived-label {
+    align-items: center;
+    color: $text-muted;
+    display: flex;
+    font-size: 0.85rem;
+    font-style: italic;
+    gap: 0.5rem;
+
+    i {
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.user-info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  .user-email {
+    color: $text-main;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .timestamp,
+  .user-id-hint {
+    color: $text-muted;
+    font-size: 0.75rem;
+  }
+
+  .btn-ban-action {
+    margin-top: 0.5rem;
+  }
+}
+
+.id-badge {
+  background-color: $bg-subtle; // Ujednolicono z tłem pomocniczym
+  border-radius: $radius-sm; // Zmieniono z 4px
+  color: $text-muted;
+  font-family: monospace;
+  font-weight: 700;
+  padding: 0.2rem 0.4rem;
+}
+
+.details-content {
+  .description-text {
+    color: $text-main;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+    max-width: 400px;
+  }
+
+  .evidence-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    ::ng-deep .evidence-thumb {
+      img {
+        border: 1px solid $border-light;
+        border-radius: $radius-sm; // Zmieniono z 6px
+        transition: transform $transition, border-color $transition;
+
+        &:hover {
+          border-color: $action; // Zastosowano Booking Blue na hover
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+}
+
+.empty-state-wrapper {
+  align-items: center;
+  color: $text-muted;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0;
+
+  .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+
+  .empty-text {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}
+
+// 4. Responsywność
+@media screen and (width <= 960px) {
+  .reports-table {
+    ::ng-deep .p-datatable-tbody > tr > td {
+      align-items: center;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      text-align: right;
+      width: 100% !important;
+
+      .p-column-title {
+        color: $text-muted;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .details-content {
+    .description-text {
+      max-width: 100%;
+      text-align: right;
+    }
+
+    .evidence-gallery {
+      justify-content: flex-end;
+    }
+  }
+
+  .action-buttons-wrapper {
+    flex-direction: row;
+    width: 100%;
+
+    ::ng-deep .p-button {
+      flex: 1;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+// =============================================================================
+// 1. KOLORY MARKI I INTERFEJSU
+// =============================================================================
+
+// Główne
+$primary: #003580; // Booking Navy
+$action: #006ce4; // Przyciski, Linki (Scalono z $accent-color)
+$brand-yellow: #febb02; // Ostrzeżenia, Border wyszukiwarki (Scalono z $search-border)
+$white: #fff;
+
+// Tekst (Paleta Slate)
+$text-main: #1e293b; // Ciemny tekst (Slate 800)
+$text-muted: #64748b; // Pomocniczy (Slate 500)
+$text-inverse: $white;
+
+// =============================================================================
+// 2. TŁA I OBRAMOWANIA
+// =============================================================================
+
+// Tła
+$bg-body: #f8fafc; // Główne tło (Slate 50)
+$bg-surface: $white;  // Karty, kontenery, sidebar
+$bg-subtle: #f1f5f9; // Hover, chipsy (Slate 100)
+$bg-overlay: rgb(0 0 0 / 5%);
+
+// Obramowania
+$border-light: #e2e8f0; // Linie podziału
+$border-strong: #cbd5e1; // Inputy, aktywne elementy
+
+// =============================================================================
+// 3. STATUSY (Feedback)
+// =============================================================================
+
+$state-success: #22c55e;
+$state-error: #d32f2f;
+$state-warn: $brand-yellow;
+$star-color: #f59e0b; // Musi być bardziej bursztynowy niż żółty warning
+
+// =============================================================================
+// 4. DESIGN TOKENY (Wymiary, Cienie, Animacje)
+// =============================================================================
+
+// Layout
+$max-width: 1100px;
+$radius-sm: 6px;
+$radius-lg: 12px;
+
+// Cienie (Elevation)
+$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
+$shadow-md: 0 4px 12px rgb(0 0 0 / 10%); // Domyślny dla kart
+$shadow-lg: 0 6px 16px rgb(0 0 0 / 12%); // Modale / Hover
+
+// Animacje
+$transition: 0.2s cubic-bezier(0.2, 0, 0, 1);

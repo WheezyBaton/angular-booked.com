@@ -1,27 +1,28 @@
-<div role="main" aria-labelledby="results-title">
-  <h2 id="results-title">Wyniki wyszukiwania noclegów</h2>
+<div class="results-container" role="main" aria-labelledby="results-title">
+  <div class="header-actions">
+    <h2 class="results-title" id="results-title">Wyniki wyszukiwania noclegów</h2>
+    <app-property-sort (sortChange)="handleSort($event)"></app-property-sort>
+  </div>
 
   @if (propertiesResource.isLoading()) {
     <div role="status" class="loading-container">
-      <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-      <p>Ładowanie najlepszych ofert dla Ciebie...</p>
+      <i class="pi pi-spin pi-spinner loading-spinner" aria-hidden="true"></i>
+      <p class="loading-text">Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
-  }
-
-  @else if (propertiesResource.error()) {
-    <p-message severity="error">Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message>
-  }
-
-  @else {
+  } @else if (propertiesResource.error()) {
+    <p-message severity="error" styleClass="error-message"
+      >Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message
+    >
+  } @else {
     @if (paginatedProperties(); as properties) {
-      <p-dataview #dv [value]="properties">
+      <p-dataview #dv [value]="properties" styleClass="properties-dataview">
         <ng-template #list let-items>
           <div class="properties-grid">
-
             @for (item of items; track item.id) {
               <article class="property-card">
                 <div class="image-wrapper">
                   <img
+                    class="property-image"
                     [ngSrc]="getPropertyImageUrl(item)"
                     [alt]="'Zdjęcie obiektu ' + item.name"
                     width="600"
@@ -31,10 +32,19 @@
                 </div>
 
                 <div class="content-wrapper">
-                  <header>
-                    <h3>{{ item.name }}</h3>
-                    <address>
-                      <i class="pi pi-map-marker" aria-hidden="true"></i>
+                  <header class="card-header">
+                    <div class="header-top">
+                      <h3 class="property-name">{{ item.name }}</h3>
+                      <div class="rating-badge" aria-label="Ocena i opinie">
+                        <span class="rating-value">
+                          <i class="pi pi-star-fill rating-icon" aria-hidden="true"></i>
+                          {{ item.averageRating | number: '1.1-1' }}
+                        </span>
+                        <span class="review-count">({{ item.reviewCount }} opinii)</span>
+                      </div>
+                    </div>
+                    <address class="property-address">
+                      <i class="pi pi-map-marker address-icon" aria-hidden="true"></i>
                       {{ item.city }}, {{ item.address }}
                     </address>
                   </header>
@@ -43,28 +53,41 @@
 
                   <div class="amenities" aria-label="Udogodnienia">
                     @for (amenity of item.amenities; track amenity) {
-                      <p-tag [value]="amenity" severity="secondary"></p-tag>
+                      <p-tag
+                        [value]="amenity"
+                        severity="secondary"
+                        styleClass="amenity-tag"
+                      ></p-tag>
                     }
                   </div>
 
-                  <footer>
+                  <footer class="card-footer">
+                    <div class="price-display">
+                      <span class="price-label">Cena za noc:</span>
+                      <span class="price-amount">
+                        {{ item.minPrice | currency: 'PLN' : 'symbol' : '1.0-0' }} -
+                        {{ item.maxPrice | currency: 'PLN' : 'symbol' : '1.0-0' }}
+                      </span>
+                    </div>
                     <p-button
                       label="Zobacz szczegóły"
                       icon="pi pi-chevron-right"
                       iconPos="right"
                       [routerLink]="['/properties', item.id]"
                       [attr.aria-label]="'Zobacz szczegóły oferty: ' + item.name"
+                      styleClass="details-button"
                     ></p-button>
                   </footer>
                 </div>
               </article>
             } @empty {
               <div role="status" class="empty-state">
-                <i class="pi pi-search-minus" aria-hidden="true"></i>
-                <p>Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.</p>
+                <i class="pi pi-search-minus empty-icon" aria-hidden="true"></i>
+                <p class="empty-text">
+                  Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.
+                </p>
               </div>
             }
-
           </div>
         </ng-template>
       </p-dataview>

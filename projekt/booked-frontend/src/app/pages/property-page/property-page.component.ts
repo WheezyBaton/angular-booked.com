@@ -88,7 +88,7 @@ export class PropertyPageComponent {
   private parseAmenities(raw?: string | string[]): string[] {
     if (Array.isArray(raw)) return raw;
     if (raw) return [raw];
-    
-return [];
+
+    return [];
   }
 }

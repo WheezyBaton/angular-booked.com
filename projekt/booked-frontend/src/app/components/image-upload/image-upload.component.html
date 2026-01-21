@@ -1,4 +1,4 @@
-<div>
+<div class="uploader-container">
   <p-fileUpload
     #fileUpload
     mode="advanced"
@@ -11,9 +11,11 @@
     chooseLabel="Wybierz zdjęcia"
     [showUploadButton]="false"
     [showCancelButton]="false"
+    styleClass="custom-file-upload"
   >
     <ng-template pTemplate="content">
       <div
+        class="upload-drop-zone"
         (click)="fileUpload.choose()"
         (keydown.enter)="fileUpload.choose()"
         (keydown.space)="fileUpload.choose()"
@@ -21,26 +23,29 @@
         role="button"
         aria-label="Wybierz pliki do wgrania"
       >
-        <i class="pi pi-cloud-upload"></i>
-        <p>Przeciągnij zdjęcia tutaj lub kliknij, aby wybrać.</p>
+        <i class="pi pi-cloud-upload upload-icon"></i>
+        <p class="upload-text">Przeciągnij zdjęcia tutaj lub kliknij, aby wybrać.</p>
+        <span class="upload-hint">Maksymalny rozmiar pliku: 5MB (JPG, PNG)</span>
       </div>
     </ng-template>
   </p-fileUpload>
 
   @if (images().length > 0) {
-    <ul>
+    <ul class="image-preview-grid">
       @for (imgName of images(); track $index) {
-        <li>
-          <img [src]="getImageUrl(imgName)" [alt]="imgName" loading="lazy" />
-
-          <div>
-            <p-button
-              icon="pi pi-trash"
-              severity="danger"
-              pTooltip="Usuń zdjęcie"
-              aria-label="Usuń zdjęcie"
-              (onClick)="removeImage($index)"
-            />
+        <li class="image-item">
+          <div class="image-wrapper">
+            <img class="preview-img" [src]="getImageUrl(imgName)" [alt]="imgName" loading="lazy" />
+            <div class="image-overlay">
+              <p-button
+                icon="pi pi-trash"
+                severity="danger"
+                pTooltip="Usuń zdjęcie"
+                aria-label="Usuń zdjęcie"
+                (onClick)="removeImage($index)"
+                styleClass="p-button-rounded p-button-text delete-btn"
+              />
+            </div>
           </div>
         </li>
       }

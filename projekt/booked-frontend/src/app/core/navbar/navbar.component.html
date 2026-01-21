@@ -1,34 +1,102 @@
-<header>
-  <nav aria-label="Nawigacja główna">
-    <div>
-      <a routerLink="/" aria-label="Booked.com - Strona główna"> Booked.com </a>
+<header class="main-header">
+  <nav class="navbar" aria-label="Nawigacja główna">
+    <div class="logo-wrapper">
+      <a routerLink="/" class="logo-link" aria-label="Booked.com - Strona główna"> Booked.com </a>
     </div>
 
-    <ul>
-      <li>
-        <p-button label="Udostępnij Obiekt" routerLink="/share-property"></p-button>
-      </li>
-
+    <ul class="nav-menu">
       @if (authService.isAuthenticated()) {
-        <li>
-          <a routerLink="/profile" title="Przejdź do profilu">
-            <i class="pi pi-user" aria-hidden="true"></i>
-            <span>{{ userEmail() }}</span>
+        @if (isOwner()) {
+          <li class="nav-item">
+            <p-button
+              label="Dodaj obiekt"
+              routerLink="/add-property"
+              styleClass="p-button-text"
+            ></p-button>
+          </li>
+          <li class="nav-item">
+            <p-button
+              label="Moje obiekty"
+              routerLink="/owner/properties"
+              styleClass="p-button-text"
+            ></p-button>
+          </li>
+          <li class="nav-item">
+            <p-button
+              label="Rezerwacje"
+              routerLink="/owner/bookings"
+              styleClass="p-button-text"
+            ></p-button>
+          </li>
+        }
+
+        @if (isCsorAdmin()) {
+          <li class="nav-item">
+            <p-button
+              label="Panel CS"
+              routerLink="/cs/dashboard"
+              styleClass="p-button-warning p-button-text"
+            ></p-button>
+          </li>
+        }
+
+        @if (isAdmin()) {
+          <li class="nav-item">
+            <p-button
+              label="Zbanowani"
+              routerLink="/admin/users/banned"
+              styleClass="p-button-danger p-button-text"
+            ></p-button>
+          </li>
+        }
+
+        @if (!isOwner() && !isCsorAdmin()) {
+          <li class="nav-item">
+            <p-button
+              label="Moje podróże"
+              routerLink="/my-bookings"
+              styleClass="p-button-text"
+            ></p-button>
+          </li>
+        }
+
+        <li class="nav-item">
+          <a routerLink="/profile" class="profile-link" title="Przejdź do profilu">
+            <i class="pi pi-user profile-icon" aria-hidden="true"></i>
+            <span class="user-email">{{ userEmail() }}</span>
           </a>
         </li>
-        <li>
-          <p-button label="Wyloguj" icon="pi pi-sign-out" (onClick)="logout()"></p-button>
+        <li class="nav-item">
+          <p-button
+            label="Wyloguj"
+            icon="pi pi-sign-out"
+            (onClick)="logout()"
+            styleClass="p-button-outlined p-button-danger"
+          ></p-button>
         </li>
       } @else {
-        <li>
-          <p-button label="Zaloguj się" routerLink="/login"></p-button>
+        <li class="nav-item">
+          <p-button
+            label="Udostępnij obiekt"
+            routerLink="/add-property"
+            styleClass="p-button-text"
+          ></p-button>
         </li>
-        <li>
-          <p-button label="Zarejestruj się" routerLink="/register"></p-button>
+        <li class="nav-item">
+          <p-button label="Zaloguj się" routerLink="/login" styleClass="p-button-text"></p-button>
+        </li>
+        <li class="nav-item">
+          <p-button
+            label="Zarejestruj się"
+            routerLink="/register"
+            styleClass="p-button-raised"
+          ></p-button>
         </li>
       }
     </ul>
   </nav>
 
-  <app-search-bar></app-search-bar>
+  <div class="search-container">
+    <app-search-bar></app-search-bar>
+  </div>
 </header>

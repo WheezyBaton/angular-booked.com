@@ -1,25 +1,24 @@
-<main>
-  <header>
-    <h1>Moje Obiekty</h1>
+<main class="owner-properties-wrapper">
+  <header class="owner-properties-header">
+    <h1 class="page-title">Moje Obiekty</h1>
     <p-button
       label="Dodaj nowy obiekt"
       icon="pi pi-plus"
       routerLink="/add-property"
+      styleClass="header-add-btn"
     ></p-button>
   </header>
 
   @if (propertiesResource.isLoading()) {
-    <div role="status" class="loading-state">
-      <i class="pi pi-spin pi-spinner"></i>
-      <p>Pobieranie listy obiektów...</p>
+    <div role="status" class="loading-container">
+      <i class="pi pi-spin pi-spinner loading-spinner"></i>
+      <p class="loading-text">Pobieranie listy obiektów...</p>
     </div>
-  }
-
-  @else if (propertiesResource.value()?.length) {
-    <section aria-label="Lista Twoich obiektów">
+  } @else if (propertiesResource.value()?.length) {
+    <section aria-label="Lista Twoich obiektów" class="property-list-section">
       <ul class="property-list">
         @for (property of propertiesResource.value()!; track property.id) {
-          <li>
+          <li class="property-list-item">
             <app-owner-property-card
               [property]="property"
               (edit)="onEditProperty($event)"
@@ -29,17 +28,18 @@
         }
       </ul>
     </section>
-  }
-
-  @else {
-    <section role="status" aria-labelledby="empty-state-title" class="empty-state">
-      <i class="pi pi-home empty-icon" aria-hidden="true"></i>
-      <h2 id="empty-state-title">Nie masz jeszcze żadnych obiektów</h2>
-      <p>Dodaj swój pierwszy obiekt, aby zacząć przyjmować rezerwacje.</p>
+  } @else {
+    <section role="status" aria-labelledby="empty-state-title" class="empty-state-container">
+      <i class="pi pi-home empty-state-icon" aria-hidden="true"></i>
+      <h2 id="empty-state-title" class="empty-state-title">Nie masz jeszcze żadnych obiektów</h2>
+      <p class="empty-state-description">
+        Dodaj swój pierwszy obiekt, aby zacząć przyjmować rezerwacje.
+      </p>
       <p-button
         label="Dodaj obiekt teraz"
         icon="pi pi-plus"
         routerLink="/add-property"
+        styleClass="empty-state-btn"
       ></p-button>
     </section>
   }

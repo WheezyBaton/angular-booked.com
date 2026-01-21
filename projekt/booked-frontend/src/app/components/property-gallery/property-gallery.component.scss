@@ -1,0 +1,90 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.property-galleria-section {
+  margin: 2rem auto;
+  max-width: $max-width; // Ujednolicono do standardu 1100px
+  padding: 0 1rem;
+
+  // Głębokie stylowanie komponentu PrimeNG
+  ::ng-deep .custom-galleria {
+    border-radius: $radius-lg; // Zmieniono z $border-radius-lg
+    box-shadow: $shadow-md;    // Zmieniono z $shadow-main
+    overflow: hidden;
+
+    .p-galleria-item-wrapper {
+      background-color: $bg-overlay;
+      position: relative;
+    }
+
+    // Stylowanie strzałek nawigacji
+    .p-galleria-item-prev,
+    .p-galleria-item-next {
+      background-color: color.change($white, $alpha: 0.8);
+      border-radius: 50%;
+      color: $text-main;
+      margin: 0 1rem;
+      transition: background-color $transition;
+
+      &:hover {
+        background-color: $white;
+      }
+    }
+
+    // Kontener miniatur
+    .p-galleria-thumbnail-container {
+      background: $white;
+      border-top: 1px solid $border-light; // Zastąpiono #eee
+      padding: 1rem 0;
+    }
+  }
+}
+
+.galleria-main-img {
+  border-radius: $radius-lg $radius-lg 0 0;
+  object-fit: cover;
+}
+
+.thumbnail-wrapper {
+  padding: 4px;
+  transition: transform $transition;
+
+  .galleria-thumb-img {
+    border-radius: $radius-sm;
+    height: auto;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity $transition, box-shadow $transition;
+    width: 100%;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// Stylowanie aktywnej miniatury
+::ng-deep .p-galleria-thumbnail-item-current {
+  .thumbnail-wrapper {
+    .galleria-thumb-img {
+      box-shadow: 0 0 0 3px $action; // Zmieniono z $accent-blue
+      opacity: 1;
+    }
+  }
+}
+
+// Responsywność
+@media (width <= 768px) {
+  .property-galleria-section {
+    margin: 1rem auto;
+    padding: 0;
+
+    ::ng-deep .custom-galleria {
+      border-radius: 0;
+    }
+  }
+
+  .galleria-main-img {
+    border-radius: 0;
+  }
+}

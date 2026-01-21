@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { PropertyFormComponent } from '../../components/property-form/property-form.component';
 
 @Component({
@@ -7,4 +7,6 @@ import { PropertyFormComponent } from '../../components/property-form/property-f
   templateUrl: './property-form-page.component.html',
   styleUrl: './property-form-page.component.scss',
 })
-export class PropertyFormPageComponent {}
+export class PropertyFormPageComponent {
+  public readonly id = input<string>();
+}

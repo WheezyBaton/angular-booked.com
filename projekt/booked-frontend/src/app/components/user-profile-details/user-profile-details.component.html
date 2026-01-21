@@ -1,4 +1,4 @@
-<p-card [header]="cardHeader()">
+<p-card [header]="cardHeader()" styleClass="profile-card">
   @if (isEditing()) {
     <app-personal-data-edit
       [currentUser]="user()"
@@ -6,36 +6,39 @@
       (cancelEdit)="isEditing.set(false)"
     />
   } @else {
-    <ng-template pTemplate="subtitle"> Panel zarządzania kontem </ng-template>
+    <ng-template pTemplate="subtitle">
+      <span class="profile-subtitle">Panel zarządzania kontem</span>
+    </ng-template>
 
-    <div>
-      <header>
-        <div aria-hidden="true">
+    <div class="profile-container">
+      <header class="profile-header">
+        <div class="profile-avatar" aria-hidden="true">
           {{ initials() }}
         </div>
-        <div>
-          <h2>{{ fullName() }}</h2>
-          <p>{{ user().email }}</p>
+        <div class="profile-title-group">
+          <h2 class="profile-name">{{ fullName() }}</h2>
+          <p class="profile-email">{{ user().email }}</p>
         </div>
       </header>
 
-      <section>
-        <div>
-          <span>Status konta:</span>
+      <section class="profile-info-grid">
+        <div class="info-row">
+          <span class="info-label">Status konta:</span>
           <p-tag
+            class="info-value"
             [value]="user().role | userLabel"
             [severity]="user().role | severity: 'role'"
             [rounded]="true"
           />
         </div>
 
-        <div>
-          <span>Numer identyfikacyjny:</span>
-          <span> #{{ user().id }} </span>
+        <div class="info-row">
+          <span class="info-label">Numer identyfikacyjny:</span>
+          <span class="info-value id-text"> #{{ user().id }} </span>
         </div>
       </section>
 
-      <footer>
+      <footer class="profile-actions">
         <p-button
           label="Edytuj dane osobowe"
           icon="pi pi-user-edit"
@@ -43,6 +46,7 @@
           [outlined]="true"
           (onClick)="isEditing.set(true)"
           aria-label="Otwórz formularz edycji danych osobowych"
+          styleClass="edit-profile-btn"
         />
       </footer>
     </div>
