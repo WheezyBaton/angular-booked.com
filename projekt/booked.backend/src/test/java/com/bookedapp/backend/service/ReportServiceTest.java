@@ -80,7 +80,7 @@ class ReportServiceTest {
         assertThat(response.getReporterEmail()).isEqualTo("client@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReason()).isEqualTo(ReportReason.FRAUD);
-        assertThat(response.getBookingRoomName()).isEqualTo("Standard Room");
+        assertThat(response.getRoomName()).isEqualTo("Standard Room");
 
         verify(auditLogService).logAction(eq("CREATE_REPORT"), eq(reporterId), eq("Report"), eq(50L), anyString());
     }
@@ -126,7 +126,7 @@ class ReportServiceTest {
 
         assertThat(response.getReporterEmail()).isEqualTo("owner@test.com");
         assertThat(response.getReportedUserEmail()).isEqualTo("client@test.com");
-        assertThat(response.getBookingRoomName()).isEqualTo("Deluxe Room");
+        assertThat(response.getRoomName()).isEqualTo("Deluxe Room");
         verify(reportRepository).save(any(Report.class));
     }
 
@@ -183,16 +183,16 @@ class ReportServiceTest {
                 .reporter(u1)
                 .reportedUser(u2)
                 .booking(b)
-                .status(ReportStatus.PENDING)
+                .decisionStatus(DecisionStatus.PENDING)
                 .build();
 
-        when(reportRepository.findAll()).thenReturn(List.of(report));
+        when(reportRepository.findAllWithDetails()).thenReturn(List.of(report));
 
         List<ReportResponse> results = reportService.getAllReports();
 
         assertThat(results).hasSize(1);
         assertThat(results.get(0).getReporterEmail()).isEqualTo("a@a.com");
-        assertThat(results.get(0).getBookingRoomName()).isEqualTo("Single Room");
+        assertThat(results.get(0).getRoomName()).isEqualTo("Single Room");
     }
 
     @Test
@@ -201,13 +201,13 @@ class ReportServiceTest {
         Long adminId = 5L;
         Report report = new Report();
         report.setId(reportId);
-        report.setStatus(ReportStatus.PENDING);
+        report.setDecisionStatus(DecisionStatus.PENDING);
 
         when(reportRepository.findById(reportId)).thenReturn(Optional.of(report));
 
-        reportService.updateReportStatus(reportId, ReportStatus.RESOLVED, adminId);
+        reportService.updateReportStatus(reportId, DecisionStatus.APPROVED, adminId);
 
-        assertThat(report.getStatus()).isEqualTo(ReportStatus.RESOLVED);
+        assertThat(report.getDecisionStatus()).isEqualTo(DecisionStatus.APPROVED);
         verify(reportRepository).save(report);
         verify(auditLogService).logAction(eq("UPDATE_REPORT"), eq(adminId), eq("Report"), eq(reportId), anyString());
     }
@@ -216,7 +216,7 @@ class ReportServiceTest {
     void updateReportStatus_ShouldThrow_WhenReportNotFound() {
         when(reportRepository.findById(any())).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> reportService.updateReportStatus(1L, ReportStatus.REJECTED, 1L))
+        assertThatThrownBy(() -> reportService.updateReportStatus(1L, DecisionStatus.REJECTED, 1L))
                 .isInstanceOf(RuntimeException.class)
                 .hasMessageContaining("Zgłoszenie nie istnieje");
     }

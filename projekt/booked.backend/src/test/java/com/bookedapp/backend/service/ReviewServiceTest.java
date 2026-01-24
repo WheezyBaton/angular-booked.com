@@ -64,6 +64,7 @@ class ReviewServiceTest {
 
         when(bookingRepository.findById(bookingId)).thenReturn(Optional.of(booking));
         when(reviewRepository.findByBookingId(bookingId)).thenReturn(Optional.empty());
+
         when(reviewRepository.save(any(Review.class))).thenAnswer(i -> {
             Review r = i.getArgument(0);
             r.setId(10L);
@@ -71,9 +72,8 @@ class ReviewServiceTest {
             return r;
         });
 
-        Review newReview = Review.builder().rating(5).build();
-        Review oldReview = Review.builder().rating(3).build();
-        when(reviewRepository.findByPropertyId(propertyId)).thenReturn(List.of(newReview, oldReview));
+        when(reviewRepository.getAverageRating(propertyId)).thenReturn(4.0);
+        when(reviewRepository.countReviews(propertyId)).thenReturn(2);
 
         ReviewResponse response = reviewService.addReview(request, userId);
 
@@ -182,7 +182,7 @@ class ReviewServiceTest {
                 .createdAt(LocalDateTime.now())
                 .build();
 
-        when(reviewRepository.findByPropertyId(10L)).thenReturn(List.of(review));
+        when(reviewRepository.findAllByPropertyIdWithDetails(10L)).thenReturn(List.of(review));
 
         List<ReviewResponse> result = reviewService.getPropertyReviews(10L);
 

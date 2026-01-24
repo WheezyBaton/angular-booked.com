@@ -1,6 +1,7 @@
 package com.bookedapp.backend.controller;
 
 import com.bookedapp.backend.config.ApplicationConfig;
+import com.bookedapp.backend.dto.request.ChangePasswordRequest;
 import com.bookedapp.backend.dto.request.UserUpdateRequest;
 import com.bookedapp.backend.dto.response.UserResponse;
 import com.bookedapp.backend.model.Role;
@@ -25,6 +26,7 @@ import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -73,5 +75,29 @@ class UserControllerTest {
                         .with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.firstName").value("New"));
+    }
+
+    @Test
+    @WithMockUser(username = "user@test.com")
+    void changePassword_ShouldReturnNoContent() throws Exception {
+        User user = User.builder()
+                .id(1L)
+                .email("user@test.com")
+                .build();
+
+        ChangePasswordRequest request = new ChangePasswordRequest();
+        request.setCurrentPassword("oldPass");
+        request.setNewPassword("newPass");
+        request.setConfirmationPassword("newPass");
+
+        when(userRepository.findByEmail("user@test.com")).thenReturn(Optional.of(user));
+
+        mockMvc.perform(patch("/api/users/me/password")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(userService).changePassword(eq(1L), any(ChangePasswordRequest.class));
     }
 }

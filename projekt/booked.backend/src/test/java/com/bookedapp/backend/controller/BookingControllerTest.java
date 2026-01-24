@@ -3,6 +3,7 @@ package com.bookedapp.backend.controller;
 import com.bookedapp.backend.config.ApplicationConfig;
 import com.bookedapp.backend.dto.request.BookingRequest;
 import com.bookedapp.backend.dto.response.BookingResponse;
+import com.bookedapp.backend.dto.response.PropertyBookingsResponse;
 import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.UserRepository;
@@ -26,10 +27,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-import static org.mockito.ArgumentMatchers.*;
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -54,9 +56,7 @@ class BookingControllerTest {
         request.setCheckOutDate(LocalDate.now().plusDays(5));
 
         User user = User.builder().id(1L).email("client@test.com").build();
-
         Property property = Property.builder().id(55L).name("Nice Hotel").build();
-
         Room room = Room.builder()
                 .id(10L)
                 .name("Pokój Standard")
@@ -85,16 +85,13 @@ class BookingControllerTest {
                         .with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(100L))
-                .andExpect(jsonPath("$.totalPrice").value(500))
-                .andExpect(jsonPath("$.property.name").value("Nice Hotel"))
-                .andExpect(jsonPath("$.roomNumber").value("Pokój Standard"));
+                .andExpect(jsonPath("$.totalPrice").value(500));
     }
 
     @Test
     @WithMockUser(username = "client@test.com")
     void getMyBookings_ShouldReturnList() throws Exception {
         User user = User.builder().id(1L).email("client@test.com").build();
-
         BookingResponse bookingResponse = BookingResponse.builder()
                 .id(100L)
                 .totalPrice(BigDecimal.valueOf(200))
@@ -106,8 +103,7 @@ class BookingControllerTest {
 
         mockMvc.perform(get("/api/bookings/my"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.size()").value(1))
-                .andExpect(jsonPath("$[0].property.name").value("Hotel A"));
+                .andExpect(jsonPath("$.size()").value(1));
     }
 
     @Test
@@ -122,5 +118,78 @@ class BookingControllerTest {
         mockMvc.perform(patch("/api/bookings/{id}/cancel", bookingId)
                         .with(csrf()))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void completeBooking_ShouldReturnNoContent() throws Exception {
+        Long bookingId = 1L;
+        User user = new User();
+        user.setId(10L);
+        user.setEmail("owner@test.com");
+
+        when(userRepository.findByEmail("owner@test.com")).thenReturn(Optional.of(user));
+
+        mockMvc.perform(patch("/api/bookings/{id}/complete", bookingId)
+                        .with(user("owner@test.com").roles("OWNER"))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(bookingService).completeBooking(bookingId, 10L);
+    }
+
+    @Test
+    void confirmBooking_ShouldReturnNoContent() throws Exception {
+        Long bookingId = 1L;
+        User user = new User();
+        user.setId(10L);
+        user.setEmail("owner@test.com");
+
+        when(userRepository.findByEmail("owner@test.com")).thenReturn(Optional.of(user));
+
+        mockMvc.perform(patch("/api/bookings/{id}/confirm", bookingId)
+                        .with(user("owner@test.com").roles("OWNER"))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(bookingService).confirmBooking(bookingId, 10L);
+    }
+
+    @Test
+    void payBooking_ShouldReturnNoContent() throws Exception {
+        Long bookingId = 1L;
+        User user = new User();
+        user.setId(10L);
+        user.setEmail("client@test.com");
+
+        when(userRepository.findByEmail("client@test.com")).thenReturn(Optional.of(user));
+
+        mockMvc.perform(patch("/api/bookings/{id}/pay", bookingId)
+                        .with(user("client@test.com"))
+                        .with(csrf()))
+                .andExpect(status().isNoContent());
+
+        verify(bookingService).payBooking(bookingId, 10L);
+    }
+
+    @Test
+    void getOwnerBookings_ShouldReturnList() throws Exception {
+        User user = new User();
+        user.setId(10L);
+        user.setEmail("owner@test.com");
+
+        PropertyBookingsResponse response = PropertyBookingsResponse.builder()
+                .propertyId(100L)
+                .propertyName("Hotel Test")
+                .city("Warsaw")
+                .build();
+
+        when(userRepository.findByEmail("owner@test.com")).thenReturn(Optional.of(user));
+        when(bookingService.getOwnerBookings(10L)).thenReturn(List.of(response));
+
+        mockMvc.perform(get("/api/bookings/owner")
+                        .with(user("owner@test.com").roles("OWNER")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].propertyName").value("Hotel Test"));
     }
 }

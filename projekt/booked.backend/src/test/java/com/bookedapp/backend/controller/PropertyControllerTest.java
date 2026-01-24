@@ -27,8 +27,10 @@ import java.time.LocalDate;
 import java.util.*;
 
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -51,7 +53,7 @@ class PropertyControllerTest {
                 .id(1L)
                 .name("Hotel Grand")
                 .city("Warsaw")
-                .verificationStatus(VerificationStatus.APPROVED)
+                .decisionStatus(DecisionStatus.APPROVED)
                 .amenities(new HashSet<>(Set.of(new Amenity(1L, "WiFi"))))
                 .rooms(List.of())
                 .build();
@@ -81,7 +83,7 @@ class PropertyControllerTest {
         PropertyRequest request = new PropertyRequest();
         request.setName("New Hotel");
         request.setCity("Krakow");
-        request.setAmenityNames(List.of("WiFi"));
+        request.setAmenities(List.of("WiFi"));
 
         Property savedProperty = Property.builder()
                 .id(10L)
@@ -117,6 +119,9 @@ class PropertyControllerTest {
                 .id(1L)
                 .name("Grand Hotel")
                 .rooms(List.of(roomResponse))
+                .photoCount(1)
+                .averageRating(4.0)
+                .reviewCount(5)
                 .build();
 
         when(propertyService.searchAvailableRooms(
@@ -124,6 +129,8 @@ class PropertyControllerTest {
                 any(LocalDate.class),
                 any(LocalDate.class),
                 anyList(),
+                any(),
+                any(),
                 any(),
                 any()
         )).thenReturn(List.of(propertyResponse));
@@ -201,5 +208,156 @@ class PropertyControllerTest {
                 .andExpect(jsonPath("$.name").value("Pokój Deluxe"))
                 .andExpect(jsonPath("$.quantity").value(5))
                 .andExpect(jsonPath("$.pricePerNight").value(350));
+    }
+
+    @Test
+    void addProperty_ShouldMapPhotosAndRooms_WhenProvided() throws Exception {
+        Long ownerId = 1L;
+
+        PropertyRequest request = new PropertyRequest();
+        request.setName("Luxury Villa");
+        request.setCity("Gdańsk");
+        request.setAddress("Długa 1");
+        request.setPhotoUrls(List.of("http://img1.com", "http://img2.com"));
+
+        RoomRequest roomReq = new RoomRequest();
+        roomReq.setName("Suite");
+        roomReq.setQuantity(2);
+        roomReq.setCapacity(4);
+        roomReq.setPricePerNight(BigDecimal.valueOf(500));
+        request.setRooms(List.of(roomReq));
+        request.setAmenities(List.of("WiFi"));
+
+        Property savedProperty = new Property();
+        savedProperty.setId(100L);
+        savedProperty.setName("Luxury Villa");
+        savedProperty.setPhotoUrls(List.of("http://img1.com", "http://img2.com"));
+
+        Room savedRoom = new Room();
+        savedRoom.setId(1L);
+        savedRoom.setName("Suite");
+        savedRoom.setProperty(savedProperty);
+        savedProperty.setRooms(List.of(savedRoom));
+
+        when(propertyService.createProperty(any(Property.class), eq(ownerId), anyList()))
+                .thenReturn(savedProperty);
+
+        mockMvc.perform(post("/api/properties")
+                        .param("ownerId", String.valueOf(ownerId))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request))
+                        .with(user("owner").roles("OWNER"))
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(100L))
+                .andExpect(jsonPath("$.photoUrls.length()").value(2))
+                .andExpect(jsonPath("$.rooms.length()").value(1))
+                .andExpect(jsonPath("$.rooms[0].name").value("Suite"));
+
+        verify(propertyService).createProperty(argThat(p ->
+                p.getPhotoUrls().size() == 2 &&
+                        p.getRooms().size() == 1 &&
+                        p.getRooms().get(0).getName().equals("Suite")
+        ), eq(ownerId), anyList());
+    }
+
+    @Test
+    void getAvailableRoomsForProperty_ShouldReturnList() throws Exception {
+        Long propertyId = 10L;
+        LocalDate checkIn = LocalDate.now().plusDays(1);
+        LocalDate checkOut = LocalDate.now().plusDays(5);
+
+        RoomResponse roomResp = RoomResponse.builder()
+                .id(1L)
+                .name("Deluxe")
+                .pricePerNight(BigDecimal.valueOf(200))
+                .build();
+
+        when(propertyService.getAvailableRoomsForProperty(propertyId, checkIn, checkOut))
+                .thenReturn(List.of(roomResp));
+
+        mockMvc.perform(get("/api/properties/{id}/available-rooms", propertyId)
+                        .param("checkIn", checkIn.toString())
+                        .param("checkOut", checkOut.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Deluxe"));
+    }
+
+    @Test
+    void getPropertyById_ShouldReturnDetails_WhenExists() throws Exception {
+        Long propId = 1L;
+        User owner = new User();
+        owner.setId(55L);
+
+        Property property = new Property();
+        property.setId(propId);
+        property.setName("Hotel");
+        property.setOwner(owner);
+        property.setReviewCount(10);
+        property.setAverageRating(4.5);
+        property.setPhotoUrls(List.of("url1"));
+        property.setAmenities(Set.of(new Amenity(1L, "WiFi")));
+
+        when(propertyService.getPropertyById(propId)).thenReturn(property);
+
+        mockMvc.perform(get("/api/properties/{id}", propId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(propId))
+                .andExpect(jsonPath("$.ownerId").value(55L))
+                .andExpect(jsonPath("$.reviewCount").value(10))
+                .andExpect(jsonPath("$.photoCount").value(1))
+                .andExpect(jsonPath("$.amenities[0]").value("WiFi"));
+    }
+
+    @Test
+    void getPropertyById_ShouldHandleNullFields_InMapping() throws Exception {
+        Long propId = 2L;
+        Property property = new Property();
+        property.setId(propId);
+        property.setName("Empty Hotel");
+        property.setOwner(null);
+        property.setPhotoUrls(null);
+        property.setRooms(null);
+        property.setAverageRating(null);
+        property.setReviewCount(null);
+        property.setAmenities(Collections.emptySet());
+
+        when(propertyService.getPropertyById(propId)).thenReturn(property);
+
+        mockMvc.perform(get("/api/properties/{id}", propId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ownerId").isEmpty())
+                .andExpect(jsonPath("$.photoCount").value(0))
+                .andExpect(jsonPath("$.averageRating").value(0.0))
+                .andExpect(jsonPath("$.reviewCount").value(0))
+                .andExpect(jsonPath("$.rooms").isEmpty());
+    }
+
+    @Test
+    void getPropertiesByOwner_ShouldReturnList() throws Exception {
+        Long ownerId = 5L;
+        Property p1 = new Property();
+        p1.setId(10L);
+        p1.setName("Prop 1");
+        p1.setAmenities(Collections.emptySet());
+
+        when(propertyService.getPropertiesByOwner(ownerId)).thenReturn(List.of(p1));
+
+        mockMvc.perform(get("/api/properties/owner/{ownerId}", ownerId)
+                        .with(user("testUser")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].name").value("Prop 1"));
+    }
+
+    @Test
+    void getCities_ShouldReturnList() throws Exception {
+        when(propertyService.getAllCities()).thenReturn(List.of("Warsaw", "Krakow"));
+
+        mockMvc.perform(get("/api/properties/cities"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0]").value("Warsaw"));
     }
 }

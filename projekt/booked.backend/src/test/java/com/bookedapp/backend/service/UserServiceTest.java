@@ -105,15 +105,25 @@ class UserServiceTest {
     }
 
     @Test
-    void authenticate_ShouldThrowException_WhenUserIsBanned() {
-        LoginRequest request = LoginRequest.builder().email("banned@test.com").password("pass").build();
-        User bannedUser = User.builder().email("banned@test.com").isBanned(true).build();
+    void authenticate_ShouldReturnResponseWithBannedFlag_WhenUserIsBanned() {
+        LoginRequest request = LoginRequest.builder()
+                .email("banned@test.com")
+                .password("pass")
+                .build();
+
+        User bannedUser = User.builder()
+                .email("banned@test.com")
+                .password("encodedPass")
+                .isBanned(true)
+                .build();
 
         when(userRepository.findByEmail(request.getEmail())).thenReturn(Optional.of(bannedUser));
+        when(jwtService.generateToken(bannedUser)).thenReturn("fake-jwt-token");
 
-        assertThatThrownBy(() -> userService.authenticate(request))
-                .isInstanceOf(RuntimeException.class)
-                .hasMessageContaining("Konto jest zablokowane");
+        AuthResponse response = userService.authenticate(request);
+
+        assertThat(response.getToken()).isEqualTo("fake-jwt-token");
+        assertThat(response.isBanned()).isTrue();
     }
 
     @Test

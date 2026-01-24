@@ -3,7 +3,7 @@ package com.bookedapp.backend.controller;
 import com.bookedapp.backend.config.ApplicationConfig;
 import com.bookedapp.backend.dto.request.ReportRequest;
 import com.bookedapp.backend.dto.response.ReportResponse;
-import com.bookedapp.backend.model.ReportStatus;
+import com.bookedapp.backend.model.DecisionStatus;
 import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.security.JwtAuthenticationFilter;
@@ -21,6 +21,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -28,6 +29,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -51,7 +53,7 @@ class ReportControllerTest {
         ReportRequest request = new ReportRequest();
         request.setDescription("Fraud");
 
-        ReportResponse response = ReportResponse.builder().id(50L).status(ReportStatus.PENDING).build();
+        ReportResponse response = ReportResponse.builder().id(50L).decisionStatus(DecisionStatus.PENDING).build();
 
         when(userRepository.findByEmail("reporter@test.com")).thenReturn(Optional.of(user));
         when(reportService.createReport(eq(1L), any(ReportRequest.class))).thenReturn(response);
@@ -59,7 +61,7 @@ class ReportControllerTest {
         mockMvc.perform(post("/api/reports")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(request))
-                        .with(csrf())) // CSRF wymagane przy włączonym security
+                        .with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(50L));
     }
@@ -70,11 +72,38 @@ class ReportControllerTest {
         User admin = User.builder().id(99L).email("admin").build();
         when(userRepository.findByEmail("admin")).thenReturn(Optional.of(admin));
 
-        doNothing().when(reportService).updateReportStatus(eq(1L), eq(ReportStatus.RESOLVED), eq(99L));
+        doNothing().when(reportService).updateReportStatus(eq(1L), eq(DecisionStatus.APPROVED), eq(99L));
 
         mockMvc.perform(patch("/api/reports/1/status")
-                        .param("status", "RESOLVED")
+                        .param("status", "APPROVED")
                         .with(csrf()))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    @WithMockUser(username = "support", roles = "CUSTOMER_SERVICE")
+    void getAllReports_ShouldReturnList_WhenAuthorized() throws Exception {
+        ReportResponse report1 = ReportResponse.builder()
+                .id(10L)
+                .reporterEmail("user1@test.com")
+                .description("First issue")
+                .decisionStatus(DecisionStatus.PENDING)
+                .build();
+
+        ReportResponse report2 = ReportResponse.builder()
+                .id(20L)
+                .reporterEmail("user2@test.com")
+                .description("Second issue")
+                .decisionStatus(DecisionStatus.APPROVED)
+                .build();
+
+        when(reportService.getAllReports()).thenReturn(List.of(report1, report2));
+
+        mockMvc.perform(get("/api/reports"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(10L))
+                .andExpect(jsonPath("$[0].description").value("First issue"))
+                .andExpect(jsonPath("$[1].id").value(20L));
     }
 }
