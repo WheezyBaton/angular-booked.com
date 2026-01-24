@@ -36,7 +36,7 @@ public class Report {
     private String description;
 
     @Enumerated(EnumType.STRING)
-    private ReportStatus status;
+    private DecisionStatus decisionStatus;
 
     private LocalDateTime createdAt;
 

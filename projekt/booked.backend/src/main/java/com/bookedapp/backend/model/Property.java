@@ -29,7 +29,7 @@ public class Property {
     private List<Room> rooms = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
-    private VerificationStatus verificationStatus = VerificationStatus.PENDING;
+    private DecisionStatus decisionStatus = DecisionStatus.PENDING;
 
     private Double averageRating;
     private Integer reviewCount;

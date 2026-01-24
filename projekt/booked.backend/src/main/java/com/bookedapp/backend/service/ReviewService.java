@@ -10,8 +10,10 @@ import com.bookedapp.backend.repository.BookingRepository;
 import com.bookedapp.backend.repository.PropertyRepository;
 import com.bookedapp.backend.repository.ReviewRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -28,24 +30,24 @@ public class ReviewService {
     @Transactional
     public ReviewResponse addReview(ReviewRequest request, Long userId) {
         Booking booking = bookingRepository.findById(request.getBookingId())
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         User user = booking.getUser();
 
         if (user.isBanned()) {
-            throw new RuntimeException("Twoje konto jest zablokowane. Nie możesz wystawiać opinii.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Twoje konto jest zablokowane. Nie możesz wystawiać opinii.");
         }
 
         if (!booking.getUser().getId().equals(userId)) {
-            throw new RuntimeException("Nie możesz ocenić cudzej rezerwacji.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie możesz ocenić cudzej rezerwacji.");
         }
 
         if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
-            throw new RuntimeException("Możesz dodać opinię dopiero po zakończeniu pobytu.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Możesz dodać opinię dopiero po zakończeniu pobytu.");
         }
 
         if (reviewRepository.findByBookingId(booking.getId()).isPresent()) {
-            throw new RuntimeException("Ta rezerwacja została już oceniona.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ta rezerwacja została już oceniona.");
         }
 
         Review review = Review.builder()
@@ -63,6 +65,7 @@ public class ReviewService {
 
         return ReviewResponse.builder()
                 .id(review.getId())
+                .bookingId(booking.getId())
                 .authorEmail(booking.getUser().getEmail())
                 .rating(review.getRating())
                 .comment(review.getComment())
@@ -72,23 +75,20 @@ public class ReviewService {
     }
 
     private void updatePropertyRating(Property property) {
-        List<Review> reviews = reviewRepository.findByPropertyId(property.getId());
-
-        double average = reviews.stream()
-                .mapToInt(Review::getRating)
-                .average()
-                .orElse(0.0);
+        Double average = reviewRepository.getAverageRating(property.getId());
+        Integer count = reviewRepository.countReviews(property.getId());
 
         property.setAverageRating(Math.round(average * 10.0) / 10.0);
-        property.setReviewCount(reviews.size());
+        property.setReviewCount(count);
 
         propertyRepository.save(property);
     }
 
     public List<ReviewResponse> getPropertyReviews(Long propertyId) {
-        return reviewRepository.findByPropertyId(propertyId).stream()
+        return reviewRepository.findAllByPropertyIdWithDetails(propertyId).stream()
                 .map(r -> ReviewResponse.builder()
                         .id(r.getId())
+                        .bookingId(r.getBooking().getId())
                         .authorEmail(r.getBooking().getUser().getEmail())
                         .rating(r.getRating())
                         .comment(r.getComment())

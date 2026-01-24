@@ -44,16 +44,17 @@ VALUES (7, 'cs@booked.com', '$2a$10$slYQmyNdGzTn7ZLBXBChFOC9f6kFjAqPhccnP6DxlWXx
 -- 3. OBIEKTY (PROPERTIES)
 -- =============================================
 
+-- Zmiana: verification_status -> decision_status
 -- Obiekt 1: Hotel w Warszawie
-INSERT INTO properties (id, name, description, city, address, owner_id, verification_status, average_rating, review_count)
+INSERT INTO properties (id, name, description, city, address, owner_id, decision_status, average_rating, review_count)
 VALUES (1, 'Grand Hotel Warszawa', 'Luksusowy hotel w centrum miasta.', 'Warszawa', 'ul. Złota 44', 2, 'APPROVED', 4.5, 2);
 
 -- Obiekt 2: Apartament w Gdańsku
-INSERT INTO properties (id, name, description, city, address, owner_id, verification_status, average_rating, review_count)
+INSERT INTO properties (id, name, description, city, address, owner_id, decision_status, average_rating, review_count)
 VALUES (2, 'Apartamenty Nadmorskie', 'Ciche apartamenty z widokiem na morze.', 'Gdańsk', 'ul. Morska 10', 3, 'APPROVED', 0.0, 0);
 
 -- Obiekt 3: Willa w Zakopanem
-INSERT INTO properties (id, name, description, city, address, owner_id, verification_status, average_rating, review_count)
+INSERT INTO properties (id, name, description, city, address, owner_id, decision_status, average_rating, review_count)
 VALUES (3, 'Górska Chata', 'Tradycyjna góralska chata z kominkiem.', 'Zakopane', 'ul. Krupówki 1', 2, 'PENDING', 0.0, 0);
 
 -- Powiązanie udogodnień
@@ -68,11 +69,10 @@ INSERT INTO property_photos (property_id, photo_url) VALUES (2, 'sea.jpg');
 
 
 -- =============================================
--- 4. POKOJE (ROOMS) - NOWA STRUKTURA
+-- 4. POKOJE (ROOMS)
 -- =============================================
 
 -- Pokoje w Warszawie (Prop ID 1)
--- 5 pokoi typu Standard (ID 1), 2 pokoje typu Apartament (ID 2)
 INSERT INTO rooms (id, name, quantity, capacity, price_per_night, property_id)
 VALUES (1, 'Pokój Standard', 5, 2, 350.00, 1);
 
@@ -127,7 +127,7 @@ VALUES (2, 4, 1, 4, 'Było w porządku, ale śniadanie zimne.', '2023-12-04 12:3
 -- 7. ZGŁOSZENIA (REPORTS)
 -- =============================================
 
-INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, description, status, created_at)
+INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, description, decision_status, created_at)
 VALUES (1, 4, 3, 2, 'POOR_CONDITIONS', 'W pokoju nie działa klimatyzacja.', 'PENDING', '2026-07-10 14:00:00');
 
 

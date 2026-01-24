@@ -1,7 +1,7 @@
 package com.bookedapp.backend.model;
 
-public enum ReportStatus {
+public enum DecisionStatus {
     PENDING,
-    RESOLVED,
+    APPROVED,
     REJECTED
 }

@@ -7,8 +7,10 @@ import com.bookedapp.backend.repository.BookingRepository;
 import com.bookedapp.backend.repository.ReportRepository;
 import com.bookedapp.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,10 +26,14 @@ public class ReportService {
     @Transactional
     public ReportResponse createReport(Long reporterId, ReportRequest request) {
         User reporter = userRepository.findById(reporterId)
-                .orElseThrow(() -> new RuntimeException("Reporter not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Reporter not found"));
+
+        if (reporter.isBanned()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Twoje konto jest zablokowane. Nie możesz wysyłać zgłoszeń.");
+        }
 
         Booking booking = bookingRepository.findById(request.getBookingId())
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         User reportedUser;
 
@@ -39,7 +45,7 @@ public class ReportService {
         } else if (reporterId.equals(ownerId)) {
             reportedUser = booking.getUser();
         } else {
-            throw new RuntimeException("Nie jesteś stroną tej rezerwacji, nie możesz dokonać zgłoszenia.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie jesteś stroną tej rezerwacji, nie możesz dokonać zgłoszenia.");
         }
 
         Report report = Report.builder()
@@ -49,7 +55,7 @@ public class ReportService {
                 .reason(request.getReason())
                 .description(request.getDescription())
                 .photoUrls(request.getPhotoUrls())
-                .status(ReportStatus.PENDING)
+                .decisionStatus(DecisionStatus.PENDING)
                 .createdAt(LocalDateTime.now())
                 .build();
 
@@ -62,16 +68,17 @@ public class ReportService {
     }
 
     public List<ReportResponse> getAllReports() {
-        return reportRepository.findAll().stream()
+        return reportRepository.findAllWithDetails().stream()
                 .map(this::mapToResponse)
                 .toList();
     }
 
-    public void updateReportStatus(Long reportId, ReportStatus status, Long adminId) {
+    @Transactional
+    public void updateReportStatus(Long reportId, DecisionStatus status, Long adminId) {
         Report report = reportRepository.findById(reportId)
-                .orElseThrow(() -> new RuntimeException("Zgłoszenie nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Zgłoszenie nie istnieje"));
 
-        report.setStatus(status);
+        report.setDecisionStatus(status);
         reportRepository.save(report);
 
         auditLogService.logAction("UPDATE_REPORT", adminId, "Report", reportId, "Status zmieniono na: " + status);
@@ -80,13 +87,14 @@ public class ReportService {
     private ReportResponse mapToResponse(Report report) {
         return ReportResponse.builder()
                 .id(report.getId())
+                .bookingId(report.getBooking().getId())
                 .reporterEmail(report.getReporter().getEmail())
                 .reportedUserEmail(report.getReportedUser().getEmail())
                 .reportedUserId(report.getReportedUser().getId())
-                .bookingRoomName(report.getBooking().getRoom().getName())
+                .roomName(report.getBooking().getRoom().getName())
                 .reason(report.getReason())
                 .description(report.getDescription())
-                .status(report.getStatus())
+                .decisionStatus(report.getDecisionStatus())
                 .photoUrls(report.getPhotoUrls())
                 .createdAt(report.getCreatedAt())
                 .build();

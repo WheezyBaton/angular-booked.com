@@ -9,6 +9,7 @@ import java.util.List;
 @Builder
 public class ReviewResponse {
     private Long id;
+    private Long bookingId;
     private String authorEmail;
     private int rating;
     private String comment;

@@ -6,14 +6,19 @@ import com.bookedapp.backend.dto.request.RegisterRequest;
 import com.bookedapp.backend.dto.request.UserUpdateRequest;
 import com.bookedapp.backend.dto.response.AuthResponse;
 import com.bookedapp.backend.dto.response.UserResponse;
+import com.bookedapp.backend.model.Role;
 import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.security.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -26,9 +31,15 @@ public class UserService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
+    @Transactional
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new RuntimeException("Email jest już zajęty.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email jest już zajęty.");
+        }
+
+        Role role = request.getRole();
+        if (role == null || role == Role.ADMIN) {
+            role = Role.CLIENT;
         }
 
         User user = User.builder()
@@ -36,7 +47,7 @@ public class UserService {
                 .lastName(request.getLastName())
                 .email(request.getEmail())
                 .password(passwordEncoder.encode(request.getPassword()))
-                .role(request.getRole())
+                .role(role)
                 .isBanned(false)
                 .build();
 
@@ -48,19 +59,23 @@ public class UserService {
     }
 
     public AuthResponse authenticate(LoginRequest request) {
-        authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
-        );
-
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Użytkownik nie znaleziony"));
-
-        if (user.isBanned()) {
-            throw new RuntimeException("Konto jest zablokowane.");
+        try {
+            authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
+            );
+        } catch (BadCredentialsException e) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Nieprawidłowy email lub hasło");
         }
 
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Użytkownik nie znaleziony"));
+
         String token = jwtService.generateToken(user);
-        return AuthResponse.builder().token(token).build();
+
+        return AuthResponse.builder()
+                .token(token)
+                .isBanned(user.isBanned())
+                .build();
     }
 
     public UserResponse getUserProfile(Long userId) {
@@ -68,12 +83,13 @@ public class UserService {
         return mapToResponse(user);
     }
 
+    @Transactional
     public UserResponse updateUser(Long userId, UserUpdateRequest request) {
         User user = getUserById(userId);
 
         if (request.getEmail() != null && !request.getEmail().isEmpty()) {
             if (!user.getEmail().equals(request.getEmail()) && userRepository.findByEmail(request.getEmail()).isPresent()) {
-                throw new RuntimeException("Ten email jest już zajęty!");
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Ten email jest już zajęty!");
             }
             user.setEmail(request.getEmail());
         }
@@ -86,15 +102,16 @@ public class UserService {
         return mapToResponse(savedUser);
     }
 
+    @Transactional
     public void changePassword(Long userId, ChangePasswordRequest request) {
         User user = getUserById(userId);
 
         if (!passwordEncoder.matches(request.getCurrentPassword(), user.getPassword())) {
-            throw new RuntimeException("Obecne hasło jest nieprawidłowe.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Obecne hasło jest nieprawidłowe.");
         }
 
         if (!request.getNewPassword().equals(request.getConfirmationPassword())) {
-            throw new RuntimeException("Nowe hasła nie są identyczne.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nowe hasła nie są identyczne.");
         }
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
@@ -103,26 +120,12 @@ public class UserService {
         auditLogService.logAction("CHANGE_PASSWORD", userId, "User", userId, "Zmieniono hasło");
     }
 
-    private User getUserById(Long id) {
-        return userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Użytkownik nie istnieje"));
-    }
-
-    private UserResponse mapToResponse(User user) {
-        return UserResponse.builder()
-                .id(user.getId())
-                .email(user.getEmail())
-                .role(user.getRole())
-                .firstName(user.getFirstName())
-                .lastName(user.getLastName())
-                .build();
-    }
-
+    @Transactional
     public void setBanStatus(Long userId, boolean isBanned) {
         User user = getUserById(userId);
 
-        if (user.getRole() == com.bookedapp.backend.model.Role.ADMIN) {
-            throw new RuntimeException("Nie można zbanować Administratora.");
+        if (user.getRole() == Role.ADMIN) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie można zbanować Administratora.");
         }
 
         user.setBanned(isBanned);
@@ -134,13 +137,22 @@ public class UserService {
 
     public List<UserResponse> getBannedUsers() {
         return userRepository.findByIsBannedTrue().stream()
-                .map(user -> UserResponse.builder()
-                        .id(user.getId())
-                        .email(user.getEmail())
-                        .firstName(user.getFirstName())
-                        .lastName(user.getLastName())
-                        .role(user.getRole())
-                        .build())
+                .map(this::mapToResponse)
                 .toList();
+    }
+
+    private User getUserById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Użytkownik nie istnieje"));
+    }
+
+    private UserResponse mapToResponse(User user) {
+        return UserResponse.builder()
+                .id(user.getId())
+                .email(user.getEmail())
+                .role(user.getRole())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .build();
     }
 }

@@ -5,17 +5,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
 public interface RoomRepository extends JpaRepository<Room, Long> {
-    List<Room> findByPropertyId(Long propertyId);
 
-    //
     @Query("SELECT r FROM Room r " +
             "JOIN r.property p " +
-            "WHERE p.verificationStatus = 'APPROVED' " +
+            "WHERE p.decisionStatus = 'APPROVED' " +
             "AND (:city IS NULL OR LOWER(p.city) = LOWER(:city)) " +
+            "AND (:minPrice IS NULL OR r.pricePerNight >= :minPrice) " +
+            "AND (:maxPrice IS NULL OR r.pricePerNight <= :maxPrice) " +
             "AND r.quantity >= :roomsNeeded " +
             "AND (" +
             "   (:checkInDate IS NULL OR :checkOutDate IS NULL) " +
@@ -38,7 +39,9 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             @Param("requiredAmenities") List<String> requiredAmenities,
             @Param("amenitiesSize") Long amenitiesSize,
             @Param("roomsNeeded") Long roomsNeeded,
-            @Param("guestsNeeded") Long guestsNeeded
+            @Param("guestsNeeded") Long guestsNeeded,
+            @Param("minPrice") BigDecimal minPrice,
+            @Param("maxPrice") BigDecimal maxPrice
     );
 
     @Query("SELECT r FROM Room r " +

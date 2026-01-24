@@ -10,7 +10,7 @@ public class PropertyRequest {
     private String city;
     private String address;
     private Long ownerId;
-    private List<String> amenityNames;
+    private List<String> amenities;
     private List<RoomRequest> rooms;
     private List<String> photoUrls;
 }

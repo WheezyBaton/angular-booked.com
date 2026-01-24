@@ -6,8 +6,10 @@ import com.bookedapp.backend.dto.response.PropertySummaryDto;
 import com.bookedapp.backend.model.*;
 import com.bookedapp.backend.repository.*;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -29,26 +31,27 @@ public class BookingService {
     public Booking createBooking(Long userId, Long roomId, LocalDate checkIn, LocalDate checkOut) {
 
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Nie znaleziono użytkownika o ID: " + userId));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono użytkownika o ID: " + userId));
 
         if (user.isBanned()) {
-            throw new RuntimeException("Twoje konto jest zablokowane. Nie możesz dokonywać nowych rezerwacji.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Twoje konto jest zablokowane. Nie możesz dokonywać nowych rezerwacji.");
         }
 
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RuntimeException("Nie znaleziono typu pokoju o ID: " + roomId));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Nie znaleziono typu pokoju o ID: " + roomId));
 
         if (room.getProperty().getOwner().isBanned()) {
-            throw new RuntimeException("Nie można dokonać rezerwacji w tym obiekcie (Właściciel zawieszony).");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie można dokonać rezerwacji w tym obiekcie (Właściciel zawieszony).");
         }
 
         Long currentBookings = bookingRepository.countOverlappingBookings(roomId, checkIn, checkOut);
         if (currentBookings >= room.getQuantity()) {
-            throw new RuntimeException("Wszystkie pokoje tego typu są zajęte w wybranym terminie.");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Wszystkie pokoje tego typu są zajęte w wybranym terminie.");
         }
 
         long days = ChronoUnit.DAYS.between(checkIn, checkOut);
-        if (days <= 0) throw new RuntimeException("Data wyjazdu musi być późniejska niż data przyjazdu.");
+        if (days <= 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Data wyjazdu musi być późniejska niż data przyjazdu.");
+
         BigDecimal totalPrice = room.getPricePerNight().multiply(BigDecimal.valueOf(days));
 
         Booking booking = Booking.builder()
@@ -74,7 +77,7 @@ public class BookingService {
     }
 
     public List<BookingResponse> getUserBookings(Long userId) {
-        List<Booking> bookings = bookingRepository.findByUserId(userId);
+        List<Booking> bookings = bookingRepository.findByUserIdWithDetails(userId);
 
         return bookings.stream()
                 .map(booking -> BookingResponse.builder()
@@ -94,14 +97,18 @@ public class BookingService {
 
     public void cancelBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         if (!booking.getUser().getId().equals(userId)) {
-            throw new RuntimeException("Nie możesz anulować cudzej rezerwacji!");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie możesz anulować cudzej rezerwacji!");
         }
 
         if (booking.getStatus() == BookingStatus.CANCELLED) {
-            throw new RuntimeException("Ta rezerwacja jest już anulowana.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ta rezerwacja jest już anulowana.");
+        }
+
+        if (booking.getCheckInDate().isBefore(LocalDate.now())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można anulować rozpoczętej lub zakończonej rezerwacji.");
         }
 
         booking.setStatus(BookingStatus.CANCELLED);
@@ -113,23 +120,23 @@ public class BookingService {
     @Transactional
     public void completeBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         Long ownerId = booking.getRoom().getProperty().getOwner().getId();
         if (!ownerId.equals(userId)) {
-            throw new RuntimeException("Tylko właściciel obiektu może zakończyć rezerwację.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Tylko właściciel obiektu może zakończyć rezerwację.");
         }
 
         if (booking.getStatus() == BookingStatus.CANCELLED) {
-            throw new RuntimeException("Nie można zakończyć anulowanej rezerwacji.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można zakończyć anulowanej rezerwacji.");
         }
 
         if (booking.getStatus() == BookingStatus.COMPLETED) {
-            throw new RuntimeException("Ta rezerwacja jest już zamknięta.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Ta rezerwacja jest już zamknięta.");
         }
 
         if (booking.getCheckOutDate().isAfter(LocalDate.now())) {
-            throw new RuntimeException("Nie można zamknąć rezerwacji przed datą wymeldowania.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można zamknąć rezerwacji przed datą wymeldowania.");
         }
 
         booking.setStatus(BookingStatus.COMPLETED);
@@ -141,14 +148,14 @@ public class BookingService {
     @Transactional
     public void confirmBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         if (!booking.getRoom().getProperty().getOwner().getId().equals(userId)) {
-            throw new RuntimeException("Nie masz uprawnień do potwierdzenia tej rezerwacji.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie masz uprawnień do potwierdzenia tej rezerwacji.");
         }
 
         if (booking.getStatus() != BookingStatus.PENDING) {
-            throw new RuntimeException("Można potwierdzić tylko rezerwacje o statusie PENDING.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Można potwierdzić tylko rezerwacje o statusie PENDING.");
         }
 
         booking.setStatus(BookingStatus.CONFIRMED);
@@ -160,18 +167,18 @@ public class BookingService {
     @Transactional
     public void payBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new RuntimeException("Rezerwacja nie istnieje"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
 
         if (!booking.getUser().getId().equals(userId)) {
-            throw new RuntimeException("Możesz opłacić tylko własną rezerwację.");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Możesz opłacić tylko własną rezerwację.");
         }
 
         if (booking.getStatus() == BookingStatus.CANCELLED || booking.getStatus() == BookingStatus.COMPLETED) {
-            throw new RuntimeException("Nie można opłacić anulowanej lub zakończonej rezerwacji.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można opłacić anulowanej lub zakończonej rezerwacji.");
         }
 
         if (booking.getStatus() == BookingStatus.PAID) {
-            throw new RuntimeException("Rezerwacja jest już opłacona.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rezerwacja jest już opłacona.");
         }
 
         booking.setStatus(BookingStatus.PAID);
@@ -181,7 +188,7 @@ public class BookingService {
     }
 
     public List<PropertyBookingsResponse> getOwnerBookings(Long ownerId) {
-        List<Booking> bookings = bookingRepository.findByRoom_Property_Owner_Id(ownerId);
+        List<Booking> bookings = bookingRepository.findByOwnerIdWithDetails(ownerId);
 
         Map<Property, List<Booking>> bookingsByProperty = bookings.stream()
                 .collect(Collectors.groupingBy(b -> b.getRoom().getProperty()));

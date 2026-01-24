@@ -8,7 +8,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
-    List<Booking> findByUserId(Long userId);
+
+    @Query("SELECT b FROM Booking b JOIN FETCH b.room r JOIN FETCH r.property p WHERE b.user.id = :userId")
+    List<Booking> findByUserIdWithDetails(@Param("userId") Long userId);
 
     @Query("SELECT COUNT(b) FROM Booking b " +
             "WHERE b.room.id = :roomId " +
@@ -18,5 +20,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                                   @Param("checkIn") LocalDate checkIn,
                                   @Param("checkOut") LocalDate checkOut);
 
-    List<Booking> findByRoom_Property_Owner_Id(Long ownerId);
+    @Query("SELECT b FROM Booking b JOIN FETCH b.room r JOIN FETCH r.property p WHERE p.owner.id = :ownerId")
+    List<Booking> findByOwnerIdWithDetails(@Param("ownerId") Long ownerId);
 }
