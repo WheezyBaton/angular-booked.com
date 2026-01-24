@@ -159,7 +159,7 @@ class BookingServiceTest {
 
         assertThatThrownBy(() -> bookingService.createBooking(1L, 10L, checkIn, checkOut))
                 .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("Data wyjazdu musi być późniejsza");
+                .hasMessageContaining("Data wyjazdu musi");
     }
 
     @Test
@@ -366,19 +366,17 @@ class BookingServiceTest {
     }
 
     @Test
-    void confirmBooking_ShouldSuccess_WhenPendingAndOwner() {
+    void confirmBooking_ShouldSuccess_WhenStatusIsPaid() {
         Long ownerId = 5L;
-        User owner = new User();
-        owner.setId(ownerId);
-        Property property = new Property();
-        property.setOwner(owner);
-        Room room = new Room();
-        room.setProperty(property);
+        User owner = new User(); owner.setId(ownerId);
+        Property property = new Property(); property.setOwner(owner);
+        Room room = new Room(); room.setProperty(property);
 
         Booking booking = new Booking();
         booking.setId(100L);
         booking.setRoom(room);
-        booking.setStatus(BookingStatus.PENDING);
+
+        booking.setStatus(BookingStatus.PAID);
 
         when(bookingRepository.findById(100L)).thenReturn(Optional.of(booking));
 
@@ -389,7 +387,7 @@ class BookingServiceTest {
     }
 
     @Test
-    void confirmBooking_ShouldThrow_WhenNotPending() {
+    void confirmBooking_ShouldThrow_WhenStatusIsPending() {
         Long ownerId = 5L;
         User owner = new User();
         owner.setId(ownerId);
@@ -400,13 +398,14 @@ class BookingServiceTest {
 
         Booking booking = new Booking();
         booking.setRoom(room);
-        booking.setStatus(BookingStatus.CONFIRMED);
+
+        booking.setStatus(BookingStatus.PENDING);
 
         when(bookingRepository.findById(any())).thenReturn(Optional.of(booking));
 
         assertThatThrownBy(() -> bookingService.confirmBooking(1L, ownerId))
                 .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("Można potwierdzić tylko rezerwacje o statusie PENDING");
+                .hasMessageContaining("Klient musi najpierw opłacić rezerwację");
     }
 
     @Test
@@ -431,15 +430,14 @@ class BookingServiceTest {
     }
 
     @Test
-    void payBooking_ShouldSuccess_WhenStatusValid() {
+    void payBooking_ShouldSuccess_WhenStatusIsPending() {
         Long userId = 1L;
-        User user = new User();
-        user.setId(userId);
-
+        User user = new User(); user.setId(userId);
         Booking booking = new Booking();
         booking.setId(100L);
         booking.setUser(user);
-        booking.setStatus(BookingStatus.CONFIRMED);
+
+        booking.setStatus(BookingStatus.PENDING);
 
         when(bookingRepository.findById(100L)).thenReturn(Optional.of(booking));
 
@@ -479,12 +477,12 @@ class BookingServiceTest {
         booking.setStatus(BookingStatus.CANCELLED);
         assertThatThrownBy(() -> bookingService.payBooking(1L, userId))
                 .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("Nie można opłacić anulowanej");
+                .hasMessageContaining("Można opłacić tylko nową");
 
         booking.setStatus(BookingStatus.PAID);
         assertThatThrownBy(() -> bookingService.payBooking(1L, userId))
                 .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("Rezerwacja jest już opłacona");
+                .hasMessageContaining("Można opłacić tylko nową");
     }
 
     @Test

@@ -146,25 +146,6 @@ public class BookingService {
     }
 
     @Transactional
-    public void confirmBooking(Long bookingId, Long userId) {
-        Booking booking = bookingRepository.findById(bookingId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
-
-        if (!booking.getRoom().getProperty().getOwner().getId().equals(userId)) {
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie masz uprawnień do potwierdzenia tej rezerwacji.");
-        }
-
-        if (booking.getStatus() != BookingStatus.PENDING) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Można potwierdzić tylko rezerwacje o statusie PENDING.");
-        }
-
-        booking.setStatus(BookingStatus.CONFIRMED);
-        bookingRepository.save(booking);
-
-        auditLogService.logAction("CONFIRM_BOOKING", userId, "Booking", bookingId, "Potwierdzono rezerwację");
-    }
-
-    @Transactional
     public void payBooking(Long bookingId, Long userId) {
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
@@ -173,18 +154,36 @@ public class BookingService {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Możesz opłacić tylko własną rezerwację.");
         }
 
-        if (booking.getStatus() == BookingStatus.CANCELLED || booking.getStatus() == BookingStatus.COMPLETED) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nie można opłacić anulowanej lub zakończonej rezerwacji.");
-        }
-
-        if (booking.getStatus() == BookingStatus.PAID) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rezerwacja jest już opłacona.");
+        if (booking.getStatus() != BookingStatus.PENDING) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Można opłacić tylko nową, niepotwierdzoną rezerwację.");
         }
 
         booking.setStatus(BookingStatus.PAID);
         bookingRepository.save(booking);
 
-        auditLogService.logAction("PAY_BOOKING", userId, "Booking", bookingId, "Opłacono rezerwację (symulacja)");
+        auditLogService.logAction("PAY_BOOKING", userId, "Booking", bookingId, "Opłacono rezerwację (przed potwierdzeniem).");
+    }
+
+    @Transactional
+    public void confirmBooking(Long bookingId, Long userId) {
+        Booking booking = bookingRepository.findById(bookingId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rezerwacja nie istnieje"));
+
+        if (!booking.getRoom().getProperty().getOwner().getId().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Nie masz uprawnień do potwierdzenia tej rezerwacji.");
+        }
+
+        if (booking.getStatus() != BookingStatus.PAID) {
+            if (booking.getStatus() == BookingStatus.PENDING) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Klient musi najpierw opłacić rezerwację.");
+            }
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nieprawidłowy status rezerwacji do potwierdzenia.");
+        }
+
+        booking.setStatus(BookingStatus.CONFIRMED);
+        bookingRepository.save(booking);
+
+        auditLogService.logAction("CONFIRM_BOOKING", userId, "Booking", bookingId, "Potwierdzono opłaconą rezerwację.");
     }
 
     public List<PropertyBookingsResponse> getOwnerBookings(Long ownerId) {
