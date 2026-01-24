@@ -1,0 +1,103 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.auth-wrapper {
+  align-items: center;
+  background-color: $bg-body; // Zmieniono z $bg-light
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 2rem 1rem;
+}
+
+.auth-container {
+  background: $bg-surface; // Zmieniono z $white
+  border: 1px solid $border-light; // Zmieniono z $border-color
+  border-radius: $radius-lg; // Ujednolicono zaokrąglenie (z 8px)
+  box-shadow: $shadow-lg; // Użyto systemowego cienia "uniesienia"
+  max-width: 450px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.auth-tabs {
+  background-color: $bg-surface;
+  border-bottom: 1px solid $border-light;
+  display: flex;
+
+  .auth-tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+
+    // Zastąpiono ręczne rozjaśnianie koloru tokenem semantycznym
+    color: $text-muted;
+    cursor: pointer;
+    flex: 1;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 1rem;
+    transition: all $transition; // Użyto globalnego czasu animacji
+
+    &.p-button {
+      background: transparent;
+      box-shadow: none;
+      color: $text-muted;
+
+      &:hover {
+        // Nowoczesny sposób na alpha w SCSS
+        background-color: $bg-hover;
+        color: $action;
+      }
+    }
+
+    &[aria-selected='true'] {
+      background-color: $bg-surface;
+      border-bottom-color: $action; // Zmieniono z $action-blue
+      color: $action;
+      font-weight: 700;
+    }
+
+    &:focus {
+      box-shadow: none;
+      outline: none;
+    }
+  }
+}
+
+.auth-form-content {
+  padding: 2rem;
+
+  ::ng-deep {
+    app-login-form,
+    app-register-form {
+      animation: fade-in 0.3s ease-in-out;
+      display: block;
+    }
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (width <= 480px) {
+  .auth-container {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .auth-form-content {
+    padding: 1.5rem 1rem;
+  }
+}

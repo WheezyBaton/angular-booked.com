@@ -93,7 +93,7 @@
       transition: background-color $transition, color $transition;
 
       &.p-highlight {
-        background-color: color.change($action, $alpha: 0.1); // Użyto koloru akcji z przezroczystością
+        background-color: $action-transparent; // Użyto koloru akcji z przezroczystością
         color: $action;
       }
     }

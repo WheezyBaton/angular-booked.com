@@ -35,7 +35,7 @@
 
   .error-code {
     // Dynamiczne rozjaśnienie głównego koloru marki
-    color: color.change($primary, $alpha: 0.2);
+    color: $text-main;
     display: block;
     font-size: 8rem;
     font-weight: 900;

@@ -1,5 +1,5 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { RecentSearchesComponent } from '../../components/recent-searches/recent-searches.component';
+import { RecentSearchesComponent } from '../../components/properties/search/recent-searches/recent-searches.component';
 
 @Component({
   selector: 'app-home',

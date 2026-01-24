@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
+import { SearchBarComponent } from '../../components/properties/search/search-bar/search-bar.component';
 import { AuthService } from '../../services/auth/auth.service';
 
 @Component({

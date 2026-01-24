@@ -86,7 +86,7 @@
   transition: color $transition, text-decoration $transition;
 
   &:hover {
-    color: color.adjust($action, $lightness: -15%);
+    color: $action-hover;
     text-decoration: underline;
   }
 

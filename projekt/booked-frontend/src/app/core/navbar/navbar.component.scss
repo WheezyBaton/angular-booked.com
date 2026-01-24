@@ -101,8 +101,8 @@
     font-weight: 600;
 
     &:hover {
-      background-color: color.adjust($white, $lightness: -5%);
-      color: color.adjust($action, $lightness: -10%);
+      background-color: $action-hover;
+      color: $action;
     }
   }
 
@@ -119,26 +119,26 @@
     color: $state-warn !important; // Zmieniono z $warning-color
 
     &:hover {
-      background-color: color.change($state-warn, $alpha: 0.1) !important;
+      background-color: $state-warn !important;
     }
   }
 
   .p-button-danger.p-button-text {
-    color: color.adjust($state-error, $lightness: 20%) !important; // Zmieniono z $danger-color
+    color: $state-error !important; // Zmieniono z $danger-color
 
     &:hover {
-      background-color: color.change($state-error, $alpha: 0.2) !important;
+      background-color: $state-error !important;
     }
   }
 
   .p-button-outlined.p-button-danger {
-    border-color: color.adjust($state-error, $lightness: 20%);
-    color: color.adjust($state-error, $lightness: 20%);
+    border-color: $state-error;
+    color: $state-error;
 
     &:hover {
-      background-color: color.change($state-error, $alpha: 0.1);
-      border-color: color.adjust($state-error, $lightness: 10%);
-      color: color.adjust($state-error, $lightness: 10%);
+      background-color: $state-error;
+      border-color: $state-error;
+      color: $state-error;
     }
   }
 }

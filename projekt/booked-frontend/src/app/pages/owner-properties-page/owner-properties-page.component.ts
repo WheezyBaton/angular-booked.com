@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { ButtonModule } from 'primeng/button';
 import { UserService } from '../../services/user/user.service';
 import { PropertyService } from '../../services/property/property.service';
-import { OwnerPropertyCardComponent } from '../../components/owner-property-card/owner-property-card.component';
+import { OwnerPropertyCardComponent } from '../../components/owner/dashboard/owner-property-card/owner-property-card.component';
 import { PropertyDto } from '../../interfaces/property/property-dto';
 
 @Component({

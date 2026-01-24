@@ -32,12 +32,12 @@
 
     // STANY HOVER
     .header-add-btn .p-button:hover {
-      background-color: color.adjust($action, $lightness: -10%);
-      border-color: color.adjust($action, $lightness: -10%);
+      background-color: $action-hover;   // Użyto gotowego wariantu hover
+      border-color: $action-hover;
     }
 
     .empty-state-btn .p-button:hover {
-      background-color: color.adjust($action, $lightness: -5%);
+      background-color: $action-hover;
     }
   }
 }

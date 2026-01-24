@@ -1,0 +1,145 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.registration-card {
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg; // Zmieniono z 12px
+  box-shadow: $shadow-lg;    // Zmieniono z niestandardowego cienia na systemowy "uniesiony"
+  margin: 2rem auto;
+  max-width: 550px;
+  padding: 2.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+
+  .form-label {
+    color: $text-main;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-input {
+    border: 1px solid $border-strong; // Użyto mocniejszego obramowania dla inputów
+    border-radius: $radius-sm;       // Zmieniono z 6px
+    font-size: 1rem;
+    padding: 0.75rem;
+    transition: border-color $transition;
+    width: 100%;
+
+    &:focus {
+      border-color: $action; // Zmieniono z $primary-blue na kolor akcji
+      box-shadow: 0 0 0 1px $action;
+      outline: none;
+    }
+  }
+
+  .error-text {
+    color: $state-error; // Zmieniono z $error-red
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  .form-field {
+    flex: 1;
+    margin-bottom: 0;
+  }
+}
+
+::ng-deep .password-full-width {
+  width: 100%;
+
+  .p-inputtext {
+    border-radius: $radius-sm;
+    padding: 0.75rem;
+    width: 100%;
+  }
+}
+
+.role-fieldset {
+  background-color: $bg-subtle; // Zmieniono z $bg-light
+  border: 1px solid $border-light;
+  border-radius: $radius-sm; // Zmieniono z 8px
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+
+  .role-legend {
+    color: $text-muted;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .role-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .role-option-item {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+
+    .role-label {
+      color: $text-main;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  }
+}
+
+::ng-deep .form-alert {
+  margin-bottom: 1.5rem;
+  width: 100%;
+}
+
+.form-actions {
+  margin-top: 1rem;
+
+  ::ng-deep .submit-btn {
+    width: 100%;
+
+    .p-button {
+      background-color: $action; // Użyto koloru akcji (Booking Blue)
+      border: none;
+      border-radius: $radius-sm; // Zmieniono z 8px
+      font-size: 1.1rem;
+      font-weight: 700;
+      padding: 0.85rem;
+      transition: background-color $transition;
+      width: 100%;
+
+      &:hover {
+        background-color: $action-hover;   // Użyto gotowego wariantu hover
+      }
+    }
+  }
+}
+
+@media (width <= 600px) {
+  .registration-card {
+    border-radius: 0;
+    box-shadow: none;
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}

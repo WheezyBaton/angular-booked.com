@@ -11,9 +11,9 @@ import { firstValueFrom } from 'rxjs';
 import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
-import { MyBookingsListComponent } from '../../components/my-bookings-list/my-bookings-list.component';
-import { ReportFormComponent } from '../../components/report-form/report-form.component';
-import { ReviewFormComponent } from '../../components/review-form/review-form.component';
+import { MyBookingsListComponent } from '../../components/user/bookings/my-bookings-list/my-bookings-list.component';
+import { ReportFormComponent } from '../../components/shared/forms/report-form/report-form.component';
+import { ReviewFormComponent } from '../../components/shared/forms/review-form/review-form.component';
 import { BookingResponse } from '../../interfaces/booking/booking-response';
 
 @Component({

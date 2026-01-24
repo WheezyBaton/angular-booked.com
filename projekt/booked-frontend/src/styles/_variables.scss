@@ -1,54 +1,75 @@
-// =============================================================================
-// 1. KOLORY MARKI I INTERFEJSU
-// =============================================================================
+// src/_variables.scss
 
-// Główne
-$primary: #003580; // Booking Navy
-$action: #006ce4; // Przyciski, Linki (Scalono z $accent-color)
-$brand-yellow: #febb02; // Ostrzeżenia, Border wyszukiwarki (Scalono z $search-border)
+// =============================================================================
+// 1. GŁÓWNE KOLORY
+// =============================================================================
+$primary: var(--p-primary-color);
+$action: var(--p-primary-color);
+$brand-yellow: var(--app-brand-yellow);
+
+// Zmienna statyczna (dla ikon/tekstów, które ZAWSZE muszą być białe, niezależnie od motywu)
 $white: #fff;
 
-// Tekst (Paleta Slate)
-$text-main: #1e293b; // Ciemny tekst (Slate 800)
-$text-muted: #64748b; // Pomocniczy (Slate 500)
-$text-inverse: $white;
+// =============================================================================
+// 2. TEKST
+// =============================================================================
+$text-main: var(--app-text-main);
+$text-muted: var(--app-text-muted);
+$text-inverse: var(--app-text-inverse);
 
 // =============================================================================
-// 2. TŁA I OBRAMOWANIA
+// 3. TŁA I POWIERZCHNIE
 // =============================================================================
-
-// Tła
-$bg-body: #f8fafc; // Główne tło (Slate 50)
-$bg-surface: $white;  // Karty, kontenery, sidebar
-$bg-subtle: #f1f5f9; // Hover, chipsy (Slate 100)
-$bg-overlay: rgb(0 0 0 / 5%);
-
-// Obramowania
-$border-light: #e2e8f0; // Linie podziału
-$border-strong: #cbd5e1; // Inputy, aktywne elementy
+$bg-body: var(--app-bg-body);
+$bg-surface: var(--app-bg-surface); // Używaj tego zamiast $white w kartach!
+$bg-subtle: var(--app-bg-subtle);
+$bg-overlay: var(--app-bg-overlay);
 
 // =============================================================================
-// 3. STATUSY (Feedback)
+// 4. OBRAMOWANIA
 // =============================================================================
-
-$state-success: #22c55e;
-$state-error: #d32f2f;
-$state-warn: $brand-yellow;
-$star-color: #f59e0b; // Musi być bardziej bursztynowy niż żółty warning
+$border-light: var(--app-border-light);
+$border-strong: var(--app-border-strong);
+$border-color: var(--app-border-light); // Alias
 
 // =============================================================================
-// 4. DESIGN TOKENY (Wymiary, Cienie, Animacje)
+// 5. STATUSY
 // =============================================================================
+$state-success: var(--p-green-500);
+$state-error: var(--p-red-500);
+$state-warn: var(--p-yellow-500);
+$star-color: var(--app-star-color);
 
-// Layout
+// =============================================================================
+// 6. GOTOWE WARIANTY (Użyj ich zamiast obliczeń!)
+// =============================================================================
+// Zamiast color.adjust($action, hover...)
+$action-hover: var(--app-action-hover);
+
+// Zamiast color.change($action, alpha...)
+$action-transparent: var(--app-action-transparent);
+
+// Zamiast color.adjust($error, tło...)
+$state-error-bg: var(--app-error-bg);
+
+// =============================================================================
+// 7. DESIGN TOKENY
+// =============================================================================
 $max-width: 1100px;
-$radius-sm: 6px;
-$radius-lg: 12px;
+$radius-sm: var(--p-border-radius-sm);
+$radius-lg: var(--p-border-radius-lg);
+$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%); // Cienie można zostawić statyczne na razie
+$shadow-md: var(--p-overlay-popover-shadow);
+$shadow-lg: var(--p-overlay-modal-shadow);
+$transition: 0.2s ease-in-out;
+$primary-hover: var(--p-primary-hover-color); // Naprawia błąd w search-bar
+$bg-hover: var(--app-bg-subtle);             // Naprawia błąd w banned-users, image-upload, booking-auth itd.
+$primary-hover: var(--p-primary-hover-color);
 
-// Cienie (Elevation)
-$shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
-$shadow-md: 0 4px 12px rgb(0 0 0 / 10%); // Domyślny dla kart
-$shadow-lg: 0 6px 16px rgb(0 0 0 / 12%); // Modale / Hover
+// 2. Naprawa list, uploadu i liczników ($bg-hover)
+// Mapujemy na delikatne tło systemowe (zdefiniowane w styles.scss)
+$bg-hover: var(--app-bg-subtle);
 
-// Animacje
-$transition: 0.2s cubic-bezier(0.2, 0, 0, 1);
+// 3. Naprawa listy zbanowanych użytkowników ($text-muted-hover)
+// Tekst "muted" po najechaniu staje się po prostu głównym tekstem (bardziej czytelnym)
+$text-muted-hover: var(--app-text-main);

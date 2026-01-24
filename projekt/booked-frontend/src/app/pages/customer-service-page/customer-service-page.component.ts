@@ -3,8 +3,8 @@ import { firstValueFrom } from 'rxjs';
 import { TabsModule } from 'primeng/tabs';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CustomerServiceService } from '../../services/customer-service/customer-service.service';
-import { ReportsTableComponent } from '../../components/reports-table/reports-table.component';
-import { PropertyVerificationTableComponent } from '../../components/property-verification-table/property-verification-table.component';
+import { ReportsTableComponent } from '../../components/admin/reports/reports-table/reports-table.component';
+import { PropertyVerificationTableComponent } from '../../components/admin/properties/property-verification-table/property-verification-table.component';
 import { DecisionEvent } from '../../interfaces/shared/decision-event';
 
 @Component({

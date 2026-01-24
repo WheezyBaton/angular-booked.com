@@ -1,0 +1,87 @@
+@import "primeicons/primeicons.css";
+
+/* ==========================================================================
+   DEFINICJA KOLORÓW (THEMING)
+   ========================================================================== */
+
+:root {
+  /* --- MOTYW JASNY (Domyślny) --- */
+
+  /* 1. Nadpisanie kolorów PrimeNG (Twoje Booking Navy) */
+  --p-primary-color: #003580;
+  --p-primary-hover-color: #002a66; /* Ciemniejszy na hover */
+  --p-primary-active-color: #001f4d;
+  --p-primary-contrast-color: #fff;
+
+  /* 2. Twoje kolory Layoutu */
+  --app-bg-body: #f8fafc;        /* Tło strony */
+  --app-bg-surface: #fff;     /* Tło kart/kontenerów */
+  --app-bg-subtle: #f1f5f9;      /* Tło elementów 'hover' lub tło podrzędne */
+  --app-bg-overlay: rgb(0 0 0 / 5%); /* Delikatne przyciemnienie */
+
+  /* 3. Teksty */
+  --app-text-main: #1e293b;      /* Ciemny tekst */
+  --app-text-muted: #64748b;     /* Szary tekst */
+  --app-text-inverse: #fff;   /* Tekst na przyciskach */
+
+  /* 4. Obramowania */
+  --app-border-light: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+
+  /* 5. Kolory Specjalne */
+  --app-brand-yellow: #febb02;
+  --app-star-color: #f59e0b;
+
+  /* 6. Gotowe warianty (zamiast color.adjust w kodzie) */
+
+  /* Kolor akcji po najechaniu (ciemniejszy niebieski) */
+  --app-action-hover: #002a66;
+
+  /* Tło półprzezroczyste (np. podświetlenie w tabeli) */
+  --app-action-transparent: rgb(0 53 128 / 10%);
+
+  /* Tło błędu (delikatne czerwone) */
+  --app-error-bg: #fef2f2;
+}
+
+/* --- MOTYW CIEMNY (Automatyczny) --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* W Dark Mode używamy jaśniejszego niebieskiego dla kontrastu */
+    --p-primary-color: #60a5fa;
+    --p-primary-hover-color: #93c5fd;
+    --p-primary-active-color: #3b82f6;
+    --p-primary-contrast-color: #0f172a;
+
+    /* Ciemne tła */
+    --app-bg-body: #09090b;        /* Prawie czarne */
+    --app-bg-surface: #18181b;     /* Ciemnoszare karty */
+    --app-bg-subtle: #27272a;      /* Jaśniejszy szary na hover */
+    --app-bg-overlay: rgb(255 255 255 / 5%);
+
+    /* Jasne teksty */
+    --app-text-main: #e2e8f0;
+    --app-text-muted: #94a3b8;
+    --app-text-inverse: #09090b;
+
+    /* Ciemne ramki */
+    --app-border-light: #3f3f46;
+    --app-border-strong: #52525b;
+    --app-brand-yellow: #ca8a04;   /* Przygaszony żółty */
+    --app-star-color: #fbbf24;
+
+    /* Gotowe warianty dla Dark Mode */
+    --app-action-hover: #93c5fd;   /* W dark mode hover jest JAŚNIEJSZY */
+    --app-action-transparent: rgb(96 165 250 / 15%);
+    --app-error-bg: rgb(239 68 68 / 10%);
+  }
+}
+
+/* Globalny reset i płynne przejście */
+html, body {
+  background-color: var(--app-bg-body);
+  color: var(--app-text-main);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

@@ -76,7 +76,7 @@ $white: #fff;
     text-decoration 0.2s ease;
 
   &:hover {
-    color: color.adjust($primary-blue, $lightness: -15%);
+    color: $primary-blue;
     text-decoration: underline;
   }
 

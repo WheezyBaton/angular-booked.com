@@ -1,0 +1,135 @@
+@use 'variables' as *;
+@use 'sass:color';
+
+.uploader-container {
+  margin: 1rem 0;
+  width: 100%;
+
+  // Dostosowanie komponentu PrimeNG
+  ::ng-deep .custom-file-upload {
+    .p-fileupload-buttonbar {
+      display: none; // Ukrywamy górny pasek, bo mamy własny drop-zone
+    }
+
+    .p-fileupload-content {
+      background-color: $bg-subtle; // Zmieniono z $bg-light
+      border: 2px dashed $border-strong; // Zmieniono z $border-color (użyto mocniejszego dla kontrastu)
+      border-radius: $radius-lg; // Zmieniono z 12px
+      padding: 0;
+
+      // Użyto globalnego tokenu animacji
+      transition: border-color $transition, background-color $transition;
+
+      &:hover {
+        background-color: $bg-hover; // Zmieniono z $bg-light-hover
+        border-color: $primary; // Zmieniono z $primary-blue
+      }
+    }
+  }
+}
+
+.upload-drop-zone {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  outline: none;
+  padding: 3rem 2rem;
+
+  .upload-icon {
+    color: $primary; // Zmieniono z $primary-blue
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .upload-text {
+    color: $text-main; // Zastąpiono #374151
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+    text-align: center;
+  }
+
+  .upload-hint {
+    color: $text-muted;
+    font-size: 0.85rem;
+  }
+
+  &:focus-visible {
+    border-radius: $radius-lg; // Zmieniono z 10px
+    box-shadow: 0 0 0 2px $primary;
+  }
+}
+
+// Galeria zdjęć
+.image-preview-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+
+  .image-item {
+    animation: image-fade-in 0.3s ease-out;
+
+    .image-wrapper {
+      aspect-ratio: 1 / 1;
+      background-color: $bg-subtle; // Zastąpiono #eee
+      border: 1px solid $border-light; // Zmieniono z $border-color
+      border-radius: $radius-lg; // Zmieniono z 8px (dla spójności z drop-zone)
+      overflow: hidden;
+      position: relative;
+
+      .preview-img {
+        display: block;
+        height: 100%;
+        object-fit: cover;
+        width: 100%;
+      }
+
+      .image-overlay {
+        align-items: center;
+        background-color: rgb(0 0 0 / 40%); // Pozostawiono overlay (brak odpowiednika w tokenach dla przezroczystości 40%)
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        left: 0;
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        transition: opacity $transition;
+        width: 100%;
+      }
+
+      &:hover .image-overlay {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+// Animacje
+@keyframes image-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Responsywność
+@media (width <= 480px) {
+  .image-preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .upload-drop-zone {
+    padding: 2rem 1rem;
+  }
+}

@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { PropertyFormComponent } from '../../components/property-form/property-form.component';
+import { PropertyFormComponent } from '../../components/owner/management/property-form/property-form.component';
 
 @Component({
   selector: 'app-property-form-page',

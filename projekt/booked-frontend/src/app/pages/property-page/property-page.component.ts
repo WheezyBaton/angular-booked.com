@@ -12,8 +12,8 @@ import { ViewportScroller } from '@angular/common';
 import { MenuItem } from 'primeng/api';
 import { Breadcrumb } from 'primeng/breadcrumb';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
-import { PropertyListComponent } from '../../components/property-list/property-list.component';
-import { PropertyFilterComponent } from '../../components/property-filter/property-filter.component';
+import { PropertyListComponent } from '../../components/properties/list/property-list/property-list.component';
+import { PropertyFilterComponent } from '../../components/properties/list/property-filter/property-filter.component';
 import { SearchService } from '../../services/search/search.service';
 
 @Component({

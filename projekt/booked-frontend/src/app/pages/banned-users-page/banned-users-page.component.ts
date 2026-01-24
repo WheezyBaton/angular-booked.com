@@ -4,7 +4,7 @@ import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { CustomerServiceService } from '../../services/customer-service/customer-service.service';
 import { UserDto } from '../../interfaces/user/user-dto';
-import { BannedUsersListComponent } from '../../components/banned-users-list/banned-users-list.component';
+import { BannedUsersListComponent } from '../../components/admin/users/banned-users-list/banned-users-list.component';
 
 @Component({
   selector: 'app-banned-users-page',

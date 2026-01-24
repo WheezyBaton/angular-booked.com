@@ -2,7 +2,7 @@ import { Component, inject, resource, ChangeDetectionStrategy, ResourceRef } fro
 import { firstValueFrom } from 'rxjs';
 import { MessageModule } from 'primeng/message';
 import { UserService } from '../../services/user/user.service';
-import { UserProfileDetailsComponent } from '../../components/user-profile-details/user-profile-details.component';
+import { UserProfileDetailsComponent } from '../../components/user/profile/user-profile-details/user-profile-details.component';
 import { UserDto } from '../../interfaces/user/user-dto';
 
 @Component({
