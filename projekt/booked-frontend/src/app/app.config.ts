@@ -9,6 +9,7 @@ import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { routes } from './app.routes';
 import { definePreset } from '@primeuix/themes';
+import { httpErrorInterceptor } from './core/interceptors/http-error.interceptor';
 
 const myPreset = definePreset(Aura, {
   semantic: {
@@ -45,7 +46,7 @@ export const appConfig: ApplicationConfig = {
         preset: myPreset,
       },
     }),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withInterceptors([authInterceptor, httpErrorInterceptor])),
     provideRouter(routes, withComponentInputBinding()),
     MessageService,
     ConfirmationService,
