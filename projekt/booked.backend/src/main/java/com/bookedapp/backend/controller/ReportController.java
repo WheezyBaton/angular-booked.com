@@ -7,8 +7,11 @@ import com.bookedapp.backend.model.User;
 import com.bookedapp.backend.repository.UserRepository;
 import com.bookedapp.backend.service.ReportService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,9 +32,15 @@ public class ReportController {
     private final UserRepository userRepository;
 
     @Operation(summary = "Utwórz zgłoszenie")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pomyślnie utworzono zgłoszenie"),
+            @ApiResponse(responseCode = "400", description = "Nieprawidłowe dane zgłoszenia (walidacja)"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "404", description = "Nie znaleziono zgłaszanego obiektu/rezerwacji lub użytkownika")
+    })
     @PostMapping
     public ResponseEntity<ReportResponse> createReport(
-            @RequestBody ReportRequest request,
+            @Valid @RequestBody ReportRequest request,
             Authentication authentication
     ) {
         User user = getUserByAuth(authentication);
@@ -39,12 +48,24 @@ public class ReportController {
     }
 
     @Operation(summary = "Pobierz wszystkie zgłoszenia")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pobrano listę zgłoszeń"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień (Tylko Admin/CS)")
+    })
     @GetMapping
     public ResponseEntity<List<ReportResponse>> getAllReports() {
         return ResponseEntity.ok(reportService.getAllReports());
     }
 
     @Operation(summary = "Zaktualizuj status zgłoszenia")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Pomyślnie zaktualizowano status"),
+            @ApiResponse(responseCode = "400", description = "Nieprawidłowy status lub brak parametru"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień do edycji zgłoszeń"),
+            @ApiResponse(responseCode = "404", description = "Nie znaleziono zgłoszenia")
+    })
     @PatchMapping("/{id}/status")
     public ResponseEntity<Void> updateStatus(
             @PathVariable Long id,

@@ -22,7 +22,9 @@ public class CustomerServiceController {
     @Operation(summary = "Zmień status blokady użytkownika")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Pomyślnie zmieniono status blokady"),
-            @ApiResponse(responseCode = "403", description = "Brak uprawnień"),
+            @ApiResponse(responseCode = "400", description = "Brak wymaganych parametrów (np. ?banned=true)"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień (Próba zbanowania admina lub brak roli CS)"),
             @ApiResponse(responseCode = "404", description = "Nie znaleziono użytkownika")
     })
     @PatchMapping("/users/{userId}/ban")

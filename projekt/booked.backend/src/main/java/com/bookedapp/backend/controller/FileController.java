@@ -33,8 +33,10 @@ public class FileController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Plik przesłany pomyślnie",
                     content = @Content(schema = @Schema(type = "string", example = "/uploads/abc-123.jpg"))),
-            @ApiResponse(responseCode = "400", description = "Błąd przesyłania pliku"),
-            @ApiResponse(responseCode = "403", description = "Brak dostępu")
+            @ApiResponse(responseCode = "400", description = "Błąd przesyłania pliku (brak pliku lub pusty plik)"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji (nieprawidłowy token)"),
+            @ApiResponse(responseCode = "403", description = "Brak dostępu"),
+            @ApiResponse(responseCode = "500", description = "Wewnętrzny błąd serwera (nieudany zapis pliku)")
     })
     @PostMapping(value = "/api/files/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> uploadFile(
@@ -45,14 +47,14 @@ public class FileController {
         return ResponseEntity.ok(fileUrl);
     }
 
-
     @Operation(
             summary = "Pobierz plik",
             description = "Publiczny endpoint do pobierania lub wyświetlania plików na podstawie nazwy. Nie wymaga autoryzacji."
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Znaleziono plik"),
-            @ApiResponse(responseCode = "404", description = "Plik nie istnieje")
+            @ApiResponse(responseCode = "404", description = "Plik nie istnieje (lub błąd ścieżki)"),
+            @ApiResponse(responseCode = "500", description = "Wewnętrzny błąd serwera (problem z odczytem pliku)")
     })
     @GetMapping("/api/uploads/{filename:.+}")
     public ResponseEntity<Resource> serveFile(
@@ -64,7 +66,8 @@ public class FileController {
         String contentType = "application/octet-stream";
         try {
             contentType = Files.probeContentType(resource.getFile().toPath());
-        } catch (IOException e) {}
+        } catch (IOException e) {
+        }
 
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(contentType))

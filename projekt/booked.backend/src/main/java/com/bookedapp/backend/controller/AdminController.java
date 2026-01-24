@@ -11,6 +11,8 @@ import com.bookedapp.backend.service.PropertyService;
 import com.bookedapp.backend.service.UserService;
 import com.bookedapp.backend.repository.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +37,12 @@ public class AdminController {
     private final UserRepository userRepository;
 
     @Operation(summary = "Zbanuj lub odbanuj użytkownika")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Pomyślnie zmieniono status bana użytkownika"),
+            @ApiResponse(responseCode = "404", description = "Użytkownik nie znaleziony"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji (nieprawidłowy token)"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień (Wymagana rola ADMIN)")
+    })
     @PatchMapping("/users/{id}/ban")
     public ResponseEntity<Void> banUser(
             @PathVariable Long id,
@@ -45,6 +53,12 @@ public class AdminController {
     }
 
     @Operation(summary = "Weryfikacja obiektu noclegowego")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "204", description = "Pomyślnie zweryfikowano obiekt"),
+            @ApiResponse(responseCode = "404", description = "Obiekt nie znaleziony"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji (nieprawidłowy token)"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień (Wymagana rola ADMIN)")
+    })
     @PatchMapping("/properties/{id}/verify")
     public ResponseEntity<Void> verifyProperty(
             @PathVariable Long id,
@@ -57,6 +71,11 @@ public class AdminController {
     }
 
     @Operation(summary = "Pobierz obiekty wg statusu")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pobrano listę obiektów"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień")
+    })
     @GetMapping("/properties")
     public ResponseEntity<List<PropertyResponse>> getPropertiesByStatus(
             @RequestParam DecisionStatus status
@@ -66,6 +85,11 @@ public class AdminController {
     }
 
     @Operation(summary = "Pobierz zbanowanych użytkowników")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Pobrano listę zbanowanych użytkowników"),
+            @ApiResponse(responseCode = "401", description = "Brak autoryzacji"),
+            @ApiResponse(responseCode = "403", description = "Brak uprawnień")
+    })
     @GetMapping("/users/banned")
     public ResponseEntity<List<UserResponse>> getBannedUsers() {
         return ResponseEntity.ok(userService.getBannedUsers());
