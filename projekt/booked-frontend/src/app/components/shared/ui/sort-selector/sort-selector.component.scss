@@ -1,0 +1,10 @@
+.sort-container {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+
+  .sort-label {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}

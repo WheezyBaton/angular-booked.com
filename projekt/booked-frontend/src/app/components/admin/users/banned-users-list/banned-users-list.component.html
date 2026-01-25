@@ -14,6 +14,15 @@
         />
       </p-iconfield>
 
+      <div class="sort-wrapper">
+        <app-sort-selector
+          [options]="sortOptions"
+          [(selectedSort)]="selectedSort"
+          placeholder="Sortowanie"
+          [label]="''"
+        ></app-sort-selector>
+      </div>
+
       <fieldset class="role-filters">
         <legend class="filters-legend">Filtrowanie ról</legend>
         <div class="checkbox-wrapper">

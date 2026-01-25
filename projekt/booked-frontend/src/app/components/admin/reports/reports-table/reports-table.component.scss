@@ -212,3 +212,15 @@
     }
   }
 }
+
+.reports-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: flex-end; // Sortowanie po prawej stronie, zgodnie z konwencją
+  margin-bottom: 0.5rem;
+}

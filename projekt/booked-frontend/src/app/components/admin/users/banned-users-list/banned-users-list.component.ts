@@ -22,6 +22,9 @@ import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { UserDto } from '../../../../interfaces/user/user-dto';
 import { SeverityPipe } from '../../../../shared/ui/severity/severity.pipe';
+import { SortSelectorComponent } from '../../../shared/ui/sort-selector/sort-selector.component';
+import { SortOption } from '../../../../interfaces/shared/sort-option';
+import { sortData } from '../../../../shared/utils/sort.utils';
 
 @Component({
   selector: 'app-banned-users-list',
@@ -37,6 +40,7 @@ import { SeverityPipe } from '../../../../shared/ui/severity/severity.pipe';
     InputIconModule,
     TooltipModule,
     SeverityPipe,
+    SortSelectorComponent,
   ],
   templateUrl: './banned-users-list.component.html',
   styleUrl: './banned-users-list.component.scss',
@@ -48,9 +52,18 @@ export class BannedUsersListComponent {
 
   public readonly reload: OutputEmitterRef<void> = output<void>();
   public readonly unbanAction: OutputEmitterRef<UserDto> = output<UserDto>();
+
   protected readonly searchText: WritableSignal<string> = signal<string>('');
   protected readonly filterClient: WritableSignal<boolean> = signal<boolean>(false);
   protected readonly filterOwner: WritableSignal<boolean> = signal<boolean>(false);
+  protected readonly selectedSort: WritableSignal<SortOption<UserDto> | null> = signal<SortOption<UserDto> | null>(null);
+
+  protected readonly sortOptions: SortOption<UserDto>[] = [
+    { label: 'Nazwisko (A-Z)', value: 'lastName_asc', field: 'lastName', order: 1 },
+    { label: 'Nazwisko (Z-A)', value: 'lastName_desc', field: 'lastName', order: -1 },
+    { label: 'Email (A-Z)', value: 'email_asc', field: 'email', order: 1 },
+    { label: 'Email (Z-A)', value: 'email_desc', field: 'email', order: -1 },
+  ];
 
   protected readonly filteredUsers: Signal<UserDto[]> = computed(() => {
     const rawUsers: UserDto[] = this.users();
@@ -58,8 +71,9 @@ export class BannedUsersListComponent {
     const showClients: boolean = this.filterClient();
     const showOwners: boolean = this.filterOwner();
     const showAllRoles: boolean = !showClients && !showOwners;
+    const sortOption: SortOption<UserDto> | null = this.selectedSort();
 
-    return rawUsers.filter((user: UserDto) => {
+    const filtered = rawUsers.filter((user: UserDto) => {
       const matchesText: boolean =
         user.firstName.toLowerCase().includes(text) ||
         user.lastName.toLowerCase().includes(text) ||
@@ -72,5 +86,7 @@ export class BannedUsersListComponent {
 
       return matchesText && matchesRole;
     });
+
+    return sortData(filtered, sortOption);
   });
 }

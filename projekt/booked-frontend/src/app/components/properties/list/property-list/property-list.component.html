@@ -1,7 +1,11 @@
 <div class="results-container" role="main" aria-labelledby="results-title">
   <div class="header-actions">
     <h2 class="results-title" id="results-title">Wyniki wyszukiwania noclegów</h2>
-    <app-property-sort (sortChange)="handleSort($event)"></app-property-sort>
+    <app-sort-selector
+      [options]="sortOptions"
+      [(selectedSort)]="currentSort"
+      placeholder="Wybierz sposób sortowania"
+    ></app-sort-selector>
   </div>
 
   @if (propertiesResource.isLoading()) {

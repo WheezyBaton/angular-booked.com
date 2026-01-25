@@ -1,8 +1,6 @@
-import { PropertyDto } from '../property/property-dto';
-
-export interface SortOption {
+export interface SortOption<T = Record<string, unknown>> {
   label: string;
   value: string;
-  field: keyof PropertyDto;
+  field: keyof T;
   order: number;
 }

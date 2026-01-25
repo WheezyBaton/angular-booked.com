@@ -1,0 +1,11 @@
+<div class="sort-container">
+  <label [for]="inputId" class="sort-label">{{ label() }}</label>
+  <p-select
+    [inputId]="inputId"
+    [options]="options()"
+    [(ngModel)]="selectedSort"
+    optionLabel="label"
+    [placeholder]="placeholder()"
+    styleClass="w-full"
+  ></p-select>
+</div>

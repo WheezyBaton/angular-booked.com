@@ -28,7 +28,7 @@ export class PropertyVerificationTableComponent {
 
   public readonly verify: OutputEmitterRef<DecisionEvent> = output<DecisionEvent>();
 
-  public onVerify({id, decisionStatus}: DecisionEvent): void {
+  public onVerify({ id, decisionStatus }: DecisionEvent): void {
     const event: DecisionEvent = { id, decisionStatus };
 
     this.verify.emit(event);

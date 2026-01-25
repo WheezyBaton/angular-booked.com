@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PropertySortComponent } from './property-sort.component';
+import { SortSelectorComponent } from './sort-selector.component';
 
-describe('PropertySortComponent', () => {
-  let component: PropertySortComponent;
-  let fixture: ComponentFixture<PropertySortComponent>;
+describe('SortSelectorComponent', () => {
+  let component: SortSelectorComponent;
+  let fixture: ComponentFixture<SortSelectorComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PropertySortComponent],
+      imports: [SortSelectorComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PropertySortComponent);
+    fixture = TestBed.createComponent(SortSelectorComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
