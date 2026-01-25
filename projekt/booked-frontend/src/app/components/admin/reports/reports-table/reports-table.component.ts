@@ -17,7 +17,6 @@ import { ReportResponse } from '../../../../interfaces/report/report-response';
 import { ReportLabelPipe } from '../../../../shared/ui/pipes/report-label.pipe';
 import { SeverityPipe } from '../../../../shared/ui/severity/severity.pipe';
 import { DecisionEvent } from '../../../../interfaces/shared/decision-event';
-import { DecisionStatus } from '../../../../interfaces/shared/decision-status';
 
 @Component({
   selector: 'app-reports-table',
@@ -47,10 +46,10 @@ export class ReportsTableComponent {
     return environment.url + `/uploads/` + photoUrl;
   }
 
-  protected onDecision(id: number, decisionStatus: DecisionStatus): void {
+  protected onDecision({id, decisionStatus}: DecisionEvent): void {
     this.statusChange.emit({
       id,
-      decisionStatus: decisionStatus,
+      decisionStatus,
     });
   }
 }

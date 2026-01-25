@@ -63,7 +63,7 @@
               icon="pi pi-check"
               label="Zatwierdź"
               severity="success"
-              (onClick)="onVerify(prop.id, 'APPROVED')"
+              (onClick)="onVerify({id: prop.id, decisionStatus: 'APPROVED'})"
             />
             <p-button
               class="btn-reject"
@@ -71,7 +71,7 @@
               icon="pi pi-times"
               label="Odrzuć"
               severity="danger"
-              (onClick)="onVerify(prop.id, 'REJECTED')"
+              (onClick)="onVerify({id: prop.id, decisionStatus: 'REJECTED'})"
             />
           </div>
         </td>

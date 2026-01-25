@@ -91,7 +91,7 @@
               icon="pi pi-check"
               severity="success"
               size="small"
-              (onClick)="onDecision(report.id, 'APPROVED')"
+              (onClick)="onDecision({id: report.id, decisionStatus: 'APPROVED'})"
             />
 
             <p-button
@@ -100,7 +100,7 @@
               severity="secondary"
               size="small"
               [outlined]="true"
-              (onClick)="onDecision(report.id, 'REJECTED')"
+              (onClick)="onDecision({id: report.id, decisionStatus: 'REJECTED'})"
             />
           } @else {
             <span class="archived-label">

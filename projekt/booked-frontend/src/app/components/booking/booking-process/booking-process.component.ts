@@ -128,7 +128,7 @@ export class BookingProcessComponent {
     this.isPaymentLoading.set(true);
 
     try {
-      await this.executePayment(user, d);
+      await this.executePayment(d);
     } finally {
       this.isPaymentLoading.set(false);
     }
@@ -154,7 +154,7 @@ export class BookingProcessComponent {
     });
   }
 
-  private async executePayment(user: UserDto, dates: Date[]): Promise<void> {
+  private async executePayment(dates: Date[]): Promise<void> {
     let booking: BookingResponse | null = this.bookingResult();
 
     if (!booking) {

@@ -9,7 +9,6 @@ import {
 } from '@angular/core';
 import {
   AbstractControl,
-  FormControl,
   FormGroup,
   NonNullableFormBuilder,
   ReactiveFormsModule,
@@ -23,6 +22,7 @@ import { PasswordModule } from 'primeng/password';
 import { firstValueFrom } from 'rxjs';
 import { LoginRequest } from '../../../interfaces/auth/login-request';
 import { AuthService } from '../../../services/auth/auth.service';
+import { LoginForm } from '../../../interfaces/auth/login-form';
 
 @Component({
   selector: 'app-login-form',
@@ -40,10 +40,7 @@ export class LoginFormComponent {
 
   protected readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
 
-  protected readonly form: FormGroup<{
-    email: FormControl<string>;
-    password: FormControl<string>;
-  }> = this.fb.group({
+  protected readonly form: FormGroup<LoginForm> = this.fb.group({
     email: [
       '',
       [(c: AbstractControl) => Validators.required(c), (c: AbstractControl) => Validators.email(c)],

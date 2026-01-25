@@ -42,16 +42,8 @@ export class ImageUploadComponent {
             detail: 'Dodano zdjęcie',
           });
         },
-        error: (): void => {
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Błąd',
-            detail: 'Nie udało się wgrać pliku',
-          });
-        },
       });
     }
-
     this.fileUpload().clear();
   }
 

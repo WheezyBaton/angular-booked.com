@@ -12,7 +12,6 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { AdminPropertyResponse } from '../../../../interfaces/property/admin-property-response';
 import { DecisionEvent } from '../../../../interfaces/shared/decision-event';
-import { DecisionStatus } from '../../../../interfaces/shared/decision-status';
 
 @Component({
   selector: 'app-property-verification-table',
@@ -29,7 +28,7 @@ export class PropertyVerificationTableComponent {
 
   public readonly verify: OutputEmitterRef<DecisionEvent> = output<DecisionEvent>();
 
-  public onVerify(id: number, decisionStatus: DecisionStatus): void {
+  public onVerify({id, decisionStatus}: DecisionEvent): void {
     const event: DecisionEvent = { id, decisionStatus };
 
     this.verify.emit(event);

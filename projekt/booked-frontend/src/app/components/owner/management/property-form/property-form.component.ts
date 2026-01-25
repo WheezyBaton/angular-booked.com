@@ -16,7 +16,6 @@ import {
   AbstractControl,
   FormArray,
   FormBuilder,
-  FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
@@ -36,6 +35,8 @@ import { UserService } from '../../../../services/user/user.service';
 import { ImageUploadComponent } from '../../../shared/ui/image-upload/image-upload.component';
 import { PropertyBasicInfoComponent } from '../property-basic-info/property-basic-info.component';
 import { PropertyRoomItemComponent } from '../../../properties/details/property-room-item/property-room-item.component';
+import { PropertyForm } from '../../../../interfaces/property/property-form';
+import { RoomForm } from '../../../../interfaces/property/room/room-form';
 
 @Component({
   selector: 'app-property-form',
@@ -83,35 +84,16 @@ export class PropertyFormComponent {
   protected readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
   protected readonly isEditMode: Signal<boolean> = computed(() => !!this.id());
 
-  protected readonly form: FormGroup<{
-    name: FormControl<string>;
-    description: FormControl<string>;
-    city: FormControl<string>;
-    address: FormControl<string>;
-    amenities: FormControl<string[]>;
-    rooms: FormArray<FormGroup>;
-  }> = this.fb.nonNullable.group({
-    name: [
-      '',
-      [
-        (c: AbstractControl) => Validators.required(c),
-        (c: AbstractControl) => Validators.minLength(3)(c),
-      ],
-    ],
-    description: [
-      '',
-      [
-        (c: AbstractControl) => Validators.required(c),
-        (c: AbstractControl) => Validators.minLength(10)(c),
-      ],
-    ],
-    city: ['', [(c: AbstractControl) => Validators.required(c)]],
-    address: ['', [(c: AbstractControl) => Validators.required(c)]],
+  protected readonly form: FormGroup<PropertyForm> = this.fb.nonNullable.group({
+    name: ['', [(c: AbstractControl) => Validators.required(c), Validators.minLength(3)]],
+    description: ['', [(c: AbstractControl) => Validators.required(c), Validators.minLength(10)]],
+    city: ['', (c: AbstractControl) => Validators.required(c)],
+    address: ['', (c: AbstractControl) => Validators.required(c)],
     amenities: this.fb.nonNullable.control<string[]>([]),
-    rooms: this.fb.array<FormGroup>([]),
-  });
+    rooms: this.fb.array<FormGroup<RoomForm>>([]),
+  }) as FormGroup<PropertyForm>;
 
-  protected get roomsArray(): FormArray<FormGroup> {
+  protected get roomsArray(): FormArray<FormGroup<RoomForm>> {
     return this.form.controls.rooms;
   }
 
@@ -126,8 +108,8 @@ export class PropertyFormComponent {
     });
   }
 
-  protected asFormGroup(control: AbstractControl): FormGroup {
-    return control as FormGroup;
+  protected asFormGroup(control: AbstractControl): FormGroup<RoomForm> {
+    return control as FormGroup<RoomForm>;
   }
 
   protected addRoom(): void {
@@ -181,7 +163,6 @@ export class PropertyFormComponent {
       city: formData.city,
       address: formData.address,
       amenities: formData.amenities,
-
       rooms: roomsData,
       ownerId: user.id,
       photoUrls: this.uploadedPhotoUrls(),
@@ -227,30 +208,12 @@ export class PropertyFormComponent {
     }
   }
 
-  private createRoomGroup(): FormGroup {
-    return this.fb.group({
-      name: ['', [(c: AbstractControl) => Validators.required(c)]],
-      quantity: [
-        1,
-        [
-          (c: AbstractControl) => Validators.required(c),
-          (c: AbstractControl) => Validators.min(1)(c),
-        ],
-      ],
-      capacity: [
-        2,
-        [
-          (c: AbstractControl) => Validators.required(c),
-          (c: AbstractControl) => Validators.min(1)(c),
-        ],
-      ],
-      pricePerNight: [
-        100,
-        [
-          (c: AbstractControl) => Validators.required(c),
-          (c: AbstractControl) => Validators.min(0)(c),
-        ],
-      ],
-    });
+  private createRoomGroup(): FormGroup<RoomForm> {
+    return this.fb.nonNullable.group({
+      name: ['', (c: AbstractControl) => Validators.required(c)],
+      quantity: [1, [(c: AbstractControl) => Validators.required(c), Validators.min(1)]],
+      capacity: [2, [(c: AbstractControl) => Validators.required(c), Validators.min(1)]],
+      pricePerNight: [100, [(c: AbstractControl) => Validators.required(c), Validators.min(0)]],
+    }) as FormGroup<RoomForm>;
   }
 }

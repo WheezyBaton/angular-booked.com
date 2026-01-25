@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,9 +11,11 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
+import { firstValueFrom } from 'rxjs';
 import { UpdateUserRequest } from '../../../../interfaces/user/update-user-request';
 import { UserDto } from '../../../../interfaces/user/user-dto';
 import { UserService } from '../../../../services/user/user.service';
@@ -28,6 +29,7 @@ import { UserService } from '../../../../services/user/user.service';
 })
 export class PersonalDataEditComponent {
   private readonly userService: UserService = inject(UserService);
+  private readonly messageService: MessageService = inject(MessageService);
 
   public readonly currentUser: InputSignal<UserDto> = input.required<UserDto>();
 
@@ -39,9 +41,8 @@ export class PersonalDataEditComponent {
   protected readonly email = linkedSignal(() => this.currentUser().email);
 
   protected readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
-  protected readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
-  protected onSubmit(form: NgForm): void {
+  protected async onSubmit(form: NgForm): Promise<void> {
     if (form.invalid) {
       Object.values(form.controls).forEach((control) => control.markAsTouched());
 
@@ -49,7 +50,6 @@ export class PersonalDataEditComponent {
     }
 
     this.isSaving.set(true);
-    this.errorMessage.set(null);
 
     const requestData: UpdateUserRequest = {
       firstName: this.firstName(),
@@ -57,20 +57,18 @@ export class PersonalDataEditComponent {
       email: this.email(),
     };
 
-    this.userService.updateMe(requestData).subscribe({
-      next: (): void => {
-        this.isSaving.set(false);
-        this.userUpdated.emit();
-      },
-      error: (err: HttpErrorResponse): void => {
-        this.isSaving.set(false);
-        if (err.status === 409) {
-          this.errorMessage.set('Ten adres email jest już zajęty.');
-        } else {
-          this.errorMessage.set('Wystąpił błąd podczas zapisywania zmian.');
-        }
-      },
-    });
+    try {
+      await firstValueFrom(this.userService.updateMe(requestData));
+
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Sukces',
+        detail: 'Dane zostały zaktualizowane.',
+      });
+      this.userUpdated.emit();
+    } finally {
+      this.isSaving.set(false);
+    }
   }
 
   protected onCancel(): void {
