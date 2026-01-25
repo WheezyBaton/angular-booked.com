@@ -17,7 +17,7 @@ import { PropertyService } from '../../services/property/property.service';
 import { ReviewDto } from '../../interfaces/review/review-dto';
 import { OwnerBookingResponse } from '../../interfaces/booking/owner-booking-response';
 import { OwnerBookingsTableComponent } from '../../components/owner/bookings/owner-bookings-table/owner-bookings-table.component';
-import { OwnerPropertyReviewsComponent } from '../../components/owner/reviews/owner-property-reviews/owner-property-reviews.component';
+import { PropertyReviewsComponent } from '../../components/properties/details/property-reviews/property-reviews.component';
 import { ReportFormComponent } from '../../components/shared/forms/report-form/report-form.component';
 
 @Component({
@@ -28,7 +28,7 @@ import { ReportFormComponent } from '../../components/shared/forms/report-form/r
     DividerModule,
     ButtonModule,
     OwnerBookingsTableComponent,
-    OwnerPropertyReviewsComponent,
+    PropertyReviewsComponent,
     ReportFormComponent,
   ],
   templateUrl: './owner-bookings-page.component.html',

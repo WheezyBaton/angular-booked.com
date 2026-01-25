@@ -21,7 +21,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { firstValueFrom } from 'rxjs'; // Zmiana importu
+import { firstValueFrom } from 'rxjs';
 import { RegisterRequest } from '../../../interfaces/auth/register-request';
 import { AuthService } from '../../../services/auth/auth.service';
 import { RegisterForm } from '../../../interfaces/auth/register-form';

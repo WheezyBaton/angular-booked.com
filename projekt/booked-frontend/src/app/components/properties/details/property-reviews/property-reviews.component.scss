@@ -1,83 +1,126 @@
-@use 'variables' as *;
-@use 'sass:color';
+:host {
+  display: block;
+  margin-bottom: 1.5rem;
+}
 
-.property-reviews {
-  margin: 2rem 0;
+.reviews-section {
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+}
 
-  .review-divider {
-    border: 0;
-    border-top: 1px solid $border-light; // Zmieniono z $border-color
-    margin: 2rem 0;
+.reviews-header {
+  align-items: center;
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
 
-    &:last-child {
-      display: none;
+  .reviews-title-wrapper {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+
+    .reviews-icon {
+      color: var(--primary-color, #3b82f6);
+      font-size: 1.25rem;
+    }
+
+    .reviews-title {
+      color: #1f2937;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .reviews-count {
+      color: #6b7280;
+      font-size: 0.9em;
+      font-weight: 400;
+    }
+  }
+
+  ::ng-deep .toggle-reviews-btn {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+
+    .p-button-label {
+      font-weight: 600;
     }
   }
 }
 
-.review-item {
-  animation: fade-in-up 0.4s ease-out;
+.reviews-content {
+  animation: fade-in 0.3s ease-in-out;
+  padding: 1.5rem;
+}
+
+.reviews-loading {
+  align-items: center;
+  color: #6b7280;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  justify-content: center;
+  padding: 2rem 0;
 
-  .review-header {
-    align-items: flex-start;
-    display: flex;
-    gap: 1rem;
-    justify-content: space-between;
+  .loading-spinner {
+    color: var(--primary-color, #3b82f6);
+    font-size: 2rem;
   }
 }
 
-.author-details {
+.reviews-list {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 1.5rem;
+}
 
-  .author-email {
-    color: $text-main;
-    font-size: 1rem;
-    font-weight: 700;
+.review-card {
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 1.5rem;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
-  .review-date {
-    color: $text-muted;
-    font-size: 0.875rem;
+  .review-card-header {
+    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+
+    .author-meta {
+      display: flex;
+      flex-direction: column;
+
+      .author-email {
+        color: #111827;
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+
+      .review-date {
+        color: #6b7280;
+        font-size: 0.8rem;
+        margin-top: 0.125rem;
+      }
+    }
   }
 }
 
-.rating-badge {
-  align-items: center;
-
-  // Użycie dynamicznej przezroczystości na tokenie systemowym
-  background-color: $star-color;
-  border: 1px solid $star-color;
-  border-radius: 20px;
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem 0.75rem;
-
-  .rating-text {
-    color: $white;
-    font-size: 0.9rem;
-    font-weight: 800;
-  }
-
-  .star-icon {
-    color: $star-color;
-    font-size: 0.8rem;
-  }
-}
-
-.review-quote {
+.review-body {
   margin: 0;
-  padding: 0;
 
   .review-comment {
-    color: $text-main; // Zrezygnowano z color.adjust dla lepszego kontrastu
-    font-size: 1.05rem;
+    color: #4b5563;
+    font-size: 0.95rem;
     line-height: 1.6;
     margin: 0;
+    white-space: pre-wrap;
   }
 }
 
@@ -85,73 +128,59 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
 
   .review-photo-thumbnail {
-    border: 1px solid $border-light;
-    border-radius: $radius-sm; // Zmieniono z 8px
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
     cursor: pointer;
+    height: 80px;
     object-fit: cover;
-    transition:
-      transform $transition,
-      box-shadow $transition; // Użyto globalnych animacji
+    transition: transform 0.2s;
+    width: 80px;
 
     &:hover {
-      box-shadow: $shadow-md; // Użyto systemowego cienia
-      transform: scale(1.03);
+      transform: scale(1.05);
     }
   }
 }
 
 .empty-reviews {
-  align-items: center;
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Użyto mocniejszego obramowania dla dashed
-  border-radius: $radius-lg; // Zmieniono z 12px
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 4rem 2rem;
+  color: #9ca3af;
+  padding: 2rem;
   text-align: center;
 
   .empty-icon {
-    color: $border-strong;
-    font-size: 3rem;
-    margin-bottom: 1rem;
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
   }
 
   .empty-text {
-    color: $text-muted;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     margin: 0;
-    max-width: 300px;
   }
 }
 
-@keyframes fade-in-up {
+::ng-deep .rating-container .p-rating {
+  .p-rating-icon {
+    color: #d1d5db;
+    font-size: 1rem;
+
+    &.pi-star-fill {
+      color: #f59e0b;
+    }
+  }
+}
+
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(-5px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@media (width <= 640px) {
-  .review-header {
-    align-items: flex-start !important;
-    flex-direction: column;
-
-    .rating-badge {
-      order: -1;
-    }
-  }
-
-  .review-photo-thumbnail {
-    height: 100px;
-    width: 100px;
   }
 }

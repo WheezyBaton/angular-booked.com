@@ -64,12 +64,12 @@
               <p-divider class="section-divider" aria-hidden="true"></p-divider>
 
               <section class="reviews-list-section" aria-label="Opinie o obiekcie">
-                <app-owner-property-reviews
+                <app-property-reviews
                   [reviews]="reviewsCache()[prop.propertyId] || []"
                   [isVisible]="reviewsVisible().has(prop.propertyId)"
                   [isLoading]="reviewsLoading().has(prop.propertyId)"
                   (toggleVisibility)="toggleReviews(prop.propertyId)"
-                ></app-owner-property-reviews>
+                ></app-property-reviews>
               </section>
             </p-accordion-content>
           </p-accordion-panel>

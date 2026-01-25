@@ -54,10 +54,12 @@
         </div>
       </section>
 
-      <section class="reviews-section" aria-labelledby="reviews-title">
-        <h2 class="section-title" id="reviews-title">Opinie gości</h2>
-        <app-property-reviews [reviews]="reviewsResource.value() || []"></app-property-reviews>
-      </section>
+      <app-property-reviews
+        [reviews]="reviewsResource.value() || []"
+        [isVisible]="isReviewsVisible()"
+        [isLoading]="reviewsResource.isLoading()"
+        (toggleVisibility)="toggleReviews()"
+      />
     </article>
   }
 </main>

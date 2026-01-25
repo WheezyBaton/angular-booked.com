@@ -46,6 +46,8 @@ export class PropertyDetailsPageComponent {
   private readonly searchService: SearchService = inject(SearchService);
   private readonly messageService: MessageService = inject(MessageService);
 
+  public readonly isReviewsVisible: WritableSignal<boolean> = signal<boolean>(true);
+
   public readonly id: InputSignalWithTransform<number, string | number> = input.required<
     number,
     string | number
@@ -90,6 +92,10 @@ export class PropertyDetailsPageComponent {
 
     return dates && dates[0] && dates[1] ? [dates[0], dates[1]] : [];
   });
+
+  public toggleReviews(): void {
+    this.isReviewsVisible.update((isVisible) => !isVisible);
+  }
 
   public initiateBooking(room: RoomDto): void {
     const dates: Date[] = this.selectedDates();

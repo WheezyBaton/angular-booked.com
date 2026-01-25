@@ -1,49 +1,77 @@
-<section class="property-reviews" aria-labelledby="reviews-heading">
-  <div class="reviews-list">
-    @for (review of reviews(); track review.id) {
-      <article class="review-item">
-        <header class="review-header">
-          <div class="author-details">
-            <strong class="author-email">{{ review.authorEmail }}</strong>
-            <time class="review-date" [attr.datetime]="review.createdAt">
-              {{ review.createdAt | date: 'mediumDate' }}
-            </time>
-          </div>
-
-          <div
-            class="rating-badge"
-            [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'"
-          >
-            <span class="rating-text" aria-hidden="true">{{ review.rating }}/5</span>
-            <i class="pi pi-star-fill star-icon" aria-hidden="true"></i>
-          </div>
-        </header>
-
-        <blockquote class="review-quote">
-          <p class="review-comment">{{ review.comment }}</p>
-        </blockquote>
-
-        @if (review.photoUrls.length > 0) {
-          <div class="review-gallery">
-            @for (photo of review.photoUrls; track photo) {
-              <img
-                class="review-photo-thumbnail"
-                [src]="getReviewImageUrl(photo)"
-                [alt]="'Zdjęcie do opinii użytkownika ' + review.authorEmail"
-                loading="lazy"
-                width="150"
-                height="150"
-              />
-            }
-          </div>
+<section class="reviews-section" aria-labelledby="reviews-heading">
+  <header class="reviews-header">
+    <div class="reviews-title-wrapper">
+      <i class="pi pi-comments reviews-icon" aria-hidden="true"></i>
+      <h4 id="reviews-heading" class="reviews-title">
+        Opinie gości
+        @if (reviews().length > 0) {
+          <span class="reviews-count">({{ reviews().length }})</span>
         }
-      </article>
-      <hr class="review-divider" />
-    } @empty {
-      <div class="empty-reviews" role="status">
-        <i class="pi pi-comment empty-icon" aria-hidden="true"></i>
-        <p class="empty-text">Ten obiekt nie ma jeszcze opinii. Bądź pierwszym, który ją doda!</p>
-      </div>
-    }
-  </div>
+      </h4>
+    </div>
+
+    <p-button
+      styleClass="p-button-text p-button-rounded toggle-reviews-btn"
+      [label]="isVisible() ? 'Ukryj' : 'Pokaż'"
+      [icon]="isVisible() ? 'pi pi-chevron-up' : 'pi pi-chevron-down'"
+      [attr.aria-expanded]="isVisible()"
+      aria-controls="reviews-content"
+      (onClick)="toggleVisibility.emit()"
+    />
+  </header>
+
+  @if (isVisible()) {
+    <div id="reviews-content" class="reviews-content" role="region" aria-live="polite">
+      @if (isLoading()) {
+        <div class="reviews-loading" role="status">
+          <i class="pi pi-spin pi-spinner loading-spinner" aria-hidden="true"></i>
+          <span class="loading-text">Ładowanie opinii...</span>
+        </div>
+      } @else if (reviews().length > 0) {
+        <div class="reviews-list">
+          @for (review of reviews(); track review.id) {
+            <article class="review-card">
+              <header class="review-card-header">
+                <div class="author-meta">
+                  <strong class="author-email">{{ review.authorEmail }}</strong>
+                  <time class="review-date" [attr.datetime]="review.createdAt">
+                    {{ review.createdAt | date: 'mediumDate' }}
+                  </time>
+                </div>
+
+                <div
+                  class="rating-container"
+                  [attr.aria-label]="'Ocena: ' + review.rating + ' na 5 gwiazdek'"
+                >
+                  <p-rating [ngModel]="review.rating" [readonly]="true" />
+                </div>
+              </header>
+
+              <blockquote class="review-body">
+                <p class="review-comment">{{ review.comment }}</p>
+              </blockquote>
+
+              @if (review.photoUrls.length > 0) {
+                <div class="review-gallery">
+                  @for (photo of review.photoUrls; track photo) {
+                    <img
+                      class="review-photo-thumbnail"
+                      [src]="getReviewImageUrl(photo)"
+                      [alt]="'Zdjęcie do opinii od ' + review.authorEmail"
+                      loading="lazy"
+                    />
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="empty-reviews" role="status">
+          <i class="pi pi-comment empty-icon" aria-hidden="true"></i>
+          <p class="empty-text">Ten obiekt nie ma jeszcze opinii. Bądź pierwszym, który ją doda!</p>
+        </div>
+      }
+    </div>
+  }
 </section>
