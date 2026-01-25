@@ -8,10 +8,6 @@
         <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
         <p class="loading-text">Ładowanie danych obiektu...</p>
       </div>
-    } @else if (propertyResource.error()) {
-      <div class="error-container" role="alert">
-        <p-message severity="error" text="Nie udało się załadować danych obiektu."></p-message>
-      </div>
     } @else {
       <form class="main-property-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
         <section class="form-section basic-info-section" aria-labelledby="basic-info-title">

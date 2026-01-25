@@ -35,7 +35,9 @@
   ::ng-deep {
     .p-button {
       justify-content: center;
-      transition: background-color $transition, border-color $transition;
+      transition:
+        background-color $transition,
+        border-color $transition;
     }
 
     .action-buttons-wrapper .p-button {
@@ -136,7 +138,9 @@
       img {
         border: 1px solid $border-light;
         border-radius: $radius-sm; // Zmieniono z 6px
-        transition: transform $transition, border-color $transition;
+        transition:
+          transform $transition,
+          border-color $transition;
 
         &:hover {
           border-color: $action; // Zastosowano Booking Blue na hover

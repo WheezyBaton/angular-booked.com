@@ -62,7 +62,9 @@
     height: 2.25rem;
 
     // Użyto globalnego tokenu animacji
-    transition: background-color $transition, color $transition;
+    transition:
+      background-color $transition,
+      color $transition;
     width: 2.25rem;
 
     &:hover {

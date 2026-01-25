@@ -42,25 +42,15 @@ export class BannedUsersPageComponent {
   }
 
   private async executeUnban(user: UserDto): Promise<void> {
-    try {
-      await firstValueFrom(this.csService.banUser(user.id, false));
+    await firstValueFrom(this.csService.banUser(user.id, false));
 
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Sukces',
-        detail: `Użytkownik ${user.firstName} został odblokowany.`,
-        life: 3000,
-      });
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Sukces',
+      detail: `Użytkownik ${user.firstName} został odblokowany.`,
+      life: 3000,
+    });
 
-      this.usersResource.reload();
-    } catch (err: unknown) {
-      console.error('Błąd podczas odblokowywania użytkownika:', err);
-
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd operacji',
-        detail: 'Nie udało się odblokować użytkownika. Spróbuj ponownie później.',
-      });
-    }
+    this.usersResource.reload();
   }
 }

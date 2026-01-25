@@ -40,8 +40,8 @@
 .step-content-region {
   animation: step-fade-in 0.4s ease-out;
   background-color: $bg-surface; // Zastąpiono $white
-  border-radius: $radius-lg;     // Zastąpiono 12px
-  box-shadow: $shadow-md;        // Użyto systemowego cienia dla kart
+  border-radius: $radius-lg; // Zastąpiono 12px
+  box-shadow: $shadow-md; // Użyto systemowego cienia dla kart
   min-height: 300px;
   padding: 2rem;
   position: relative;

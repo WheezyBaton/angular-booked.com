@@ -38,7 +38,9 @@
     border-radius: $radius-sm; // Zmieniono z 6px
     font-size: 1rem;
     padding: 0.75rem;
-    transition: border-color $transition, box-shadow $transition; // Użyto globalnego tokenu
+    transition:
+      border-color $transition,
+      box-shadow $transition; // Użyto globalnego tokenu
     width: 100%;
 
     &:focus {

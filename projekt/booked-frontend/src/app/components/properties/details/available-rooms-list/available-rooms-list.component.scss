@@ -29,7 +29,9 @@
     padding: 1.25rem;
 
     // Zastąpiono hardcodowane wartości tokenem animacji
-    transition: transform $transition, box-shadow $transition;
+    transition:
+      transform $transition,
+      box-shadow $transition;
 
     &:hover {
       border-color: $action; // Zastąpiono $action-blue

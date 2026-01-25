@@ -15,7 +15,9 @@
   ::ng-deep .p-dropdown {
     border-color: $border-strong;
     border-radius: $radius-sm;
-    transition: border-color $transition, box-shadow $transition;
+    transition:
+      border-color $transition,
+      box-shadow $transition;
 
     &:not(.p-disabled).p-focus {
       border-color: $action;

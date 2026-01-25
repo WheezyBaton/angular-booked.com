@@ -83,7 +83,9 @@
   font-weight: 700;
   margin-left: 0.25rem;
   text-decoration: none;
-  transition: color $transition, text-decoration $transition;
+  transition:
+    color $transition,
+    text-decoration $transition;
 
   &:hover {
     color: $action-hover;

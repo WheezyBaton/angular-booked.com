@@ -90,7 +90,9 @@
     }
 
     .p-paginator-pages .p-paginator-page {
-      transition: background-color $transition, color $transition;
+      transition:
+        background-color $transition,
+        color $transition;
 
       &.p-highlight {
         background-color: $action-transparent; // Użyto koloru akcji z przezroczystością

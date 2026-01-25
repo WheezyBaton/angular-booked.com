@@ -13,7 +13,9 @@
   ::ng-deep {
     .p-button {
       justify-content: center;
-      transition: background-color $transition, box-shadow $transition;
+      transition:
+        background-color $transition,
+        box-shadow $transition;
     }
 
     .p-datepicker-trigger {

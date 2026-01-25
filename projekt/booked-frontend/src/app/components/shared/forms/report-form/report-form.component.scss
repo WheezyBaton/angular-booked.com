@@ -4,7 +4,7 @@
 // Stylowanie ogólne p-dialog poprzez styleClass
 ::ng-deep .report-dialog {
   border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-lg;    // Zmieniono na systemowy "elevated" shadow
+  box-shadow: $shadow-lg; // Zmieniono na systemowy "elevated" shadow
   max-width: 500px;
 
   .p-dialog-header {
@@ -62,7 +62,9 @@
     border: 1px solid $border-strong;
     border-radius: $radius-sm; // Zmieniono z 6px
     padding: 0.75rem;
-    transition: border-color $transition, box-shadow $transition;
+    transition:
+      border-color $transition,
+      box-shadow $transition;
     width: 100%;
 
     &:focus {
@@ -79,7 +81,9 @@
   min-height: 120px;
   padding: 0.75rem;
   resize: vertical;
-  transition: border-color $transition, box-shadow $transition;
+  transition:
+    border-color $transition,
+    box-shadow $transition;
   width: 100%;
 
   &:focus {

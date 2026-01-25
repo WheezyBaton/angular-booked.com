@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,6 +20,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
+import { firstValueFrom } from 'rxjs';
 import { LoginRequest } from '../../../interfaces/auth/login-request';
 import { AuthService } from '../../../services/auth/auth.service';
 
@@ -39,7 +39,6 @@ export class LoginFormComponent {
   public readonly success: OutputEmitterRef<void> = output<void>();
 
   protected readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
-  protected readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
   protected readonly form: FormGroup<{
     email: FormControl<string>;
@@ -58,7 +57,7 @@ export class LoginFormComponent {
     return control.invalid && control.touched;
   }
 
-  protected onSubmit(): void {
+  protected async onSubmit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
 
@@ -66,14 +65,15 @@ export class LoginFormComponent {
     }
 
     this.isLoading.set(true);
-    this.errorMessage.set(null);
 
     const request: LoginRequest = this.form.getRawValue();
 
-    this.authService.login(request).subscribe({
-      next: () => this.handleLoginSuccess(),
-      error: (err: HttpErrorResponse) => this.handleLoginError(err),
-    });
+    try {
+      await firstValueFrom(this.authService.login(request));
+      this.handleLoginSuccess();
+    } finally {
+      this.isLoading.set(false);
+    }
   }
 
   private handleLoginSuccess(): void {
@@ -83,15 +83,5 @@ export class LoginFormComponent {
       detail: 'Zalogowano pomyślnie.',
     });
     this.success.emit();
-    this.isLoading.set(false);
-  }
-
-  private handleLoginError(err: HttpErrorResponse): void {
-    this.isLoading.set(false);
-    if (err.status === 401 || err.status === 403) {
-      this.errorMessage.set('Nieprawidłowy email lub hasło.');
-    } else {
-      this.errorMessage.set('Wystąpił błąd serwera.');
-    }
   }
 }

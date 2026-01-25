@@ -24,15 +24,15 @@ const myPreset = definePreset(Aura, {
       700: '#001f4d',
       800: '#075985',
       900: '#0c4a6e',
-      950: '#082f49'
+      950: '#082f49',
     },
     focusRing: {
       width: '2px',
       style: 'solid',
       color: '{primary.color}',
-      offset: '2px'
-    }
-  }
+      offset: '2px',
+    },
+  },
 });
 
 registerLocaleData(localePl);

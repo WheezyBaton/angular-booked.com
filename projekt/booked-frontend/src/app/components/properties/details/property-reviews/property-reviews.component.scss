@@ -92,7 +92,9 @@
     border-radius: $radius-sm; // Zmieniono z 8px
     cursor: pointer;
     object-fit: cover;
-    transition: transform $transition, box-shadow $transition; // Użyto globalnych animacji
+    transition:
+      transform $transition,
+      box-shadow $transition; // Użyto globalnych animacji
 
     &:hover {
       box-shadow: $shadow-md; // Użyto systemowego cienia

@@ -56,24 +56,15 @@ export class MyBookingsPageComponent {
       acceptLabel: 'Tak',
       rejectLabel: 'Nie',
       accept: async (): Promise<void> => {
-        try {
-          await firstValueFrom(this.bookingService.cancelBooking(bookingId));
+        await firstValueFrom(this.bookingService.cancelBooking(bookingId));
 
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Sukces',
-            detail: 'Rezerwacja została anulowana.',
-          });
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sukces',
+          detail: 'Rezerwacja została anulowana.',
+        });
 
-          this.bookingsResource.reload();
-        } catch (err: unknown) {
-          console.error(err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Błąd',
-            detail: 'Nie udało się anulować rezerwacji.',
-          });
-        }
+        this.bookingsResource.reload();
       },
     });
   }

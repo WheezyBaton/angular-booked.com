@@ -63,7 +63,9 @@
     padding: 0.85rem 2rem;
 
     // Użyto globalnego tokenu animacji
-    transition: background-color $transition, transform 0.1s;
+    transition:
+      background-color $transition,
+      transform 0.1s;
     width: 100%;
 
     &:hover {

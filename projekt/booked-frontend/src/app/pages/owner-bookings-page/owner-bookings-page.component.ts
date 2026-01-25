@@ -91,24 +91,15 @@ export class OwnerBookingsPageComponent {
       acceptButtonStyleClass: 'p-button-primary',
       rejectButtonStyleClass: 'p-button-text',
       accept: async () => {
-        try {
-          await firstValueFrom(config.action());
+        await firstValueFrom(config.action());
 
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Sukces',
-            detail: 'Status rezerwacji został zaktualizowany.',
-          });
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sukces',
+          detail: 'Status rezerwacji został zaktualizowany.',
+        });
 
-          this.bookingsResource.reload();
-        } catch (err) {
-          console.error(err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Błąd',
-            detail: 'Operacja nie powiodła się. Spróbuj ponownie.',
-          });
-        }
+        this.bookingsResource.reload();
       },
     });
   }
@@ -144,13 +135,6 @@ export class OwnerBookingsPageComponent {
         ...cache,
         [propertyId]: reviews,
       }));
-    } catch (err) {
-      console.error(err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd pobierania',
-        detail: 'Nie udało się pobrać opinii dla tego obiektu.',
-      });
     } finally {
       this.reviewsLoading.update((s) => {
         const n = new Set(s);

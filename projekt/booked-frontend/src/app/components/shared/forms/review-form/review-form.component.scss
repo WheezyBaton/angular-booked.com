@@ -4,7 +4,7 @@
 // 1. INTEGRACJA PRIME NG (Style ogólne dialogu)
 ::ng-deep .review-submit-dialog {
   border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-lg;    // Dodano systemowy cień dla warstwy overlay
+  box-shadow: $shadow-lg; // Dodano systemowy cień dla warstwy overlay
   max-width: 500px;
   width: 100%;
 
@@ -81,7 +81,9 @@
   font-size: 1rem;
   line-height: 1.5;
   padding: 0.75rem;
-  transition: border-color $transition, box-shadow $transition;
+  transition:
+    border-color $transition,
+    box-shadow $transition;
   width: 100%;
 
   &:focus {

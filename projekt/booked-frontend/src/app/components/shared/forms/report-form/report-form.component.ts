@@ -122,13 +122,6 @@ export class ReportFormComponent {
 
       this.reportSubmitted.emit();
       this.close();
-    } catch (err: unknown) {
-      console.error(err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd',
-        detail: 'Nie udało się wysłać zgłoszenia.',
-      });
     } finally {
       this.isLoading.set(false);
     }

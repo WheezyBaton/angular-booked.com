@@ -22,7 +22,9 @@
       border: 1px solid $border-strong; // Dodano explicite border z tokenem
       border-radius: $radius-sm; // Zmieniono z 4px
       padding: 0.75rem;
-      transition: border-color $transition, box-shadow $transition; // Użyto globalnego tokenu animacji
+      transition:
+        border-color $transition,
+        box-shadow $transition; // Użyto globalnego tokenu animacji
       width: 100%;
 
       &:focus {

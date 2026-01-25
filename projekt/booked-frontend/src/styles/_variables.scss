@@ -63,7 +63,7 @@ $shadow-md: var(--p-overlay-popover-shadow);
 $shadow-lg: var(--p-overlay-modal-shadow);
 $transition: 0.2s ease-in-out;
 $primary-hover: var(--p-primary-hover-color); // Naprawia błąd w search-bar
-$bg-hover: var(--app-bg-subtle);             // Naprawia błąd w banned-users, image-upload, booking-auth itd.
+$bg-hover: var(--app-bg-subtle); // Naprawia błąd w banned-users, image-upload, booking-auth itd.
 $primary-hover: var(--p-primary-hover-color);
 
 // 2. Naprawa list, uploadu i liczników ($bg-hover)

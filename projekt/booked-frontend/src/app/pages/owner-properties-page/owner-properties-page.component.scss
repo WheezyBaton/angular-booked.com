@@ -12,7 +12,9 @@
     .p-button {
       border-radius: $radius-sm;
       font-weight: 600;
-      transition: background-color $transition, border-color $transition;
+      transition:
+        background-color $transition,
+        border-color $transition;
     }
 
     // Specyficzny przycisk w nagłówku
@@ -32,7 +34,7 @@
 
     // STANY HOVER
     .header-add-btn .p-button:hover {
-      background-color: $action-hover;   // Użyto gotowego wariantu hover
+      background-color: $action-hover; // Użyto gotowego wariantu hover
       border-color: $action-hover;
     }
 

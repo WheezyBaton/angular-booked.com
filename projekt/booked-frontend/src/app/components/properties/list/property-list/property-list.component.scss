@@ -54,7 +54,9 @@
   border-radius: $radius-lg;
   display: flex;
   overflow: hidden;
-  transition: transform $transition, box-shadow $transition; // Użyto globalnego tokenu animacji
+  transition:
+    transform $transition,
+    box-shadow $transition; // Użyto globalnego tokenu animacji
 
   &:hover {
     box-shadow: $shadow-lg; // Zmieniono z hardcodowanej wartości

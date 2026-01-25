@@ -34,7 +34,9 @@
     border-radius: $radius-sm; // Zastosowano systemowy promień
     font-size: 1rem;
     padding: 0.75rem;
-    transition: border-color $transition, box-shadow $transition; // Użyto globalnego tokenu animacji
+    transition:
+      border-color $transition,
+      box-shadow $transition; // Użyto globalnego tokenu animacji
     width: 100%;
 
     &:focus {
@@ -82,7 +84,9 @@
       border: 1px solid $action;
       border-radius: $radius-sm;
       padding: 0.75rem 1.5rem;
-      transition: background-color $transition, border-color $transition;
+      transition:
+        background-color $transition,
+        border-color $transition;
 
       &:hover {
         background-color: $action-hover;

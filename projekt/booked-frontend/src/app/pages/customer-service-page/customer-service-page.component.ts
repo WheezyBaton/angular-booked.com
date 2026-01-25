@@ -39,24 +39,15 @@ export class CustomerServicePageComponent {
   });
 
   public async handleReportStatusChange(event: DecisionEvent): Promise<void> {
-    try {
-      await firstValueFrom(this.csService.updateReportStatus(event));
+    await firstValueFrom(this.csService.updateReportStatus(event));
 
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Sukces',
-        detail: `Status zgłoszenia zmieniony na ${event.decisionStatus}`,
-      });
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Sukces',
+      detail: `Status zgłoszenia zmieniony na ${event.decisionStatus}`,
+    });
 
-      this.reportsResource.reload();
-    } catch (err) {
-      console.error(err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd',
-        detail: 'Nie udało się zaktualizować statusu zgłoszenia.',
-      });
-    }
+    this.reportsResource.reload();
   }
 
   public handleBanUser(userId: number): void {
@@ -69,46 +60,28 @@ export class CustomerServicePageComponent {
       acceptButtonStyleClass: 'p-button-danger',
       rejectButtonStyleClass: 'p-button-text',
       accept: async () => {
-        try {
-          await firstValueFrom(this.csService.banUser(userId, true));
+        await firstValueFrom(this.csService.banUser(userId, true));
 
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Zbanowano',
-            detail: `Użytkownik ID: ${userId} został zablokowany.`,
-          });
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Zbanowano',
+          detail: `Użytkownik ID: ${userId} został zablokowany.`,
+        });
 
-          this.reportsResource.reload();
-        } catch (err) {
-          console.error(err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Błąd',
-            detail: 'Operacja banowania nie powiodła się.',
-          });
-        }
+        this.reportsResource.reload();
       },
     });
   }
 
   public async handlePropertyVerification(event: DecisionEvent): Promise<void> {
-    try {
-      await firstValueFrom(this.csService.verifyProperty(event));
+    await firstValueFrom(this.csService.verifyProperty(event));
 
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Weryfikacja zakończona',
-        detail: `Obiekt został oznaczony jako: ${event.decisionStatus}`,
-      });
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Weryfikacja zakończona',
+      detail: `Obiekt został oznaczony jako: ${event.decisionStatus}`,
+    });
 
-      this.propertiesResource.reload();
-    } catch (err) {
-      console.error(err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd',
-        detail: 'Nie udało się zapisać weryfikacji obiektu.',
-      });
-    }
+    this.propertiesResource.reload();
   }
 }

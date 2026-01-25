@@ -164,13 +164,6 @@ export class PropertyFormComponent {
 
     try {
       await this.saveProperty(this.id());
-    } catch (err) {
-      console.error(err);
-      this.messageService.add({
-        severity: 'error',
-        summary: 'Błąd',
-        detail: 'Wystąpił problem podczas zapisu.',
-      });
     } finally {
       this.isSaving.set(false);
     }

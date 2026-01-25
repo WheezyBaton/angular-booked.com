@@ -103,17 +103,32 @@ export class BookingProcessComponent {
       return;
     }
 
-    this.isPaymentLoading.set(true);
-
-    try {
-      await this.executePayment();
-    } catch (err: unknown) {
-      console.error('Payment error:', err);
+    const user = this.userResource.value();
+    if (!user) {
       this.messageService.add({
         severity: 'error',
         summary: 'Błąd',
-        detail: 'Wystąpił problem z przetwarzaniem rezerwacji.',
+        detail: 'Brak danych użytkownika. Odśwież stronę.',
       });
+
+      return;
+    }
+
+    const d: Date[] = this.dates();
+    if (!d[0] || !d[1]) {
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Błąd',
+        detail: 'Nieprawidłowe daty rezerwacji.',
+      });
+
+      return;
+    }
+
+    this.isPaymentLoading.set(true);
+
+    try {
+      await this.executePayment(user, d);
     } finally {
       this.isPaymentLoading.set(false);
     }
@@ -139,40 +154,29 @@ export class BookingProcessComponent {
     });
   }
 
-  private async executePayment(): Promise<void> {
-    const user: UserDto | null | undefined = this.userResource.value();
-    if (!user) {
-      throw new Error('Brak danych użytkownika');
-    }
-
+  private async executePayment(user: UserDto, dates: Date[]): Promise<void> {
     let booking: BookingResponse | null = this.bookingResult();
 
     if (!booking) {
-      const req: BookingRequest = this.createBookingRequest();
+      const req: BookingRequest = this.createBookingRequest(dates);
       booking = await firstValueFrom(this.bookingService.createBooking(req));
       this.bookingResult.set(booking);
     }
 
-    // Symulacja opóźnienia płatności
     await new Promise((resolve) => window.setTimeout(resolve, 800));
 
     await firstValueFrom(this.bookingService.payBooking(booking.id));
     this.finalizePayment();
   }
 
-  private createBookingRequest(): BookingRequest {
-    const d: Date[] = this.dates();
-    const checkIn = this.datePipe.transform(d[0], 'yyyy-MM-dd');
-    const checkOut = this.datePipe.transform(d[1], 'yyyy-MM-dd');
-
-    if (!checkIn || !checkOut) {
-      throw new Error('Nieprawidłowe daty');
-    }
+  private createBookingRequest(dates: Date[]): BookingRequest {
+    const checkIn = this.datePipe.transform(dates[0], 'yyyy-MM-dd');
+    const checkOut = this.datePipe.transform(dates[1], 'yyyy-MM-dd');
 
     return {
       roomId: this.room().id,
-      checkInDate: checkIn,
-      checkOutDate: checkOut,
+      checkInDate: checkIn!,
+      checkOutDate: checkOut!,
     };
   }
 

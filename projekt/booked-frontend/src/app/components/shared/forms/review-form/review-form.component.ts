@@ -108,14 +108,6 @@ export class ReviewFormComponent {
           this.reviewSubmitted.emit();
           this.close();
         },
-        error: (err: unknown): void => {
-          console.error(err);
-          this.messageService.add({
-            severity: 'error',
-            summary: 'Błąd',
-            detail: 'Nie udało się dodać opinii.',
-          });
-        },
       });
   }
 }

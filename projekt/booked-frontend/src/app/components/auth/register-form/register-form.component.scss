@@ -5,7 +5,7 @@
   background-color: $bg-surface;
   border: 1px solid $border-light;
   border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-lg;    // Zmieniono z niestandardowego cienia na systemowy "uniesiony"
+  box-shadow: $shadow-lg; // Zmieniono z niestandardowego cienia na systemowy "uniesiony"
   margin: 2rem auto;
   max-width: 550px;
   padding: 2.5rem;
@@ -25,7 +25,7 @@
 
   .form-input {
     border: 1px solid $border-strong; // Użyto mocniejszego obramowania dla inputów
-    border-radius: $radius-sm;       // Zmieniono z 6px
+    border-radius: $radius-sm; // Zmieniono z 6px
     font-size: 1rem;
     padding: 0.75rem;
     transition: border-color $transition;
@@ -124,7 +124,7 @@
       width: 100%;
 
       &:hover {
-        background-color: $action-hover;   // Użyto gotowego wariantu hover
+        background-color: $action-hover; // Użyto gotowego wariantu hover
       }
     }
   }

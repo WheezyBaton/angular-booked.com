@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,7 +21,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { finalize } from 'rxjs';
+import { firstValueFrom } from 'rxjs'; // Zmiana importu
 import { RegisterRequest } from '../../../interfaces/auth/register-request';
 import { AuthService } from '../../../services/auth/auth.service';
 import { RegisterForm } from '../../../interfaces/auth/register-form';
@@ -50,7 +49,6 @@ export class RegisterFormComponent {
   public readonly success: OutputEmitterRef<void> = output<void>();
 
   public readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
-  public readonly errorMessage: WritableSignal<string | null> = signal<string | null>(null);
 
   public readonly form: FormGroup<RegisterForm> = this.fb.group(
     {
@@ -103,7 +101,7 @@ export class RegisterFormComponent {
     return password === confirm ? null : { passwordMismatch: true };
   }
 
-  public onSubmit(): void {
+  public async onSubmit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
 
@@ -111,7 +109,6 @@ export class RegisterFormComponent {
     }
 
     this.isLoading.set(true);
-    this.errorMessage.set(null);
 
     const raw = this.form.getRawValue();
 
@@ -123,25 +120,16 @@ export class RegisterFormComponent {
       role: raw.role ?? 'CLIENT',
     };
 
-    this.authService
-      .register(request)
-      .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe({
-        next: (): void => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Sukces',
-            detail: 'Konto utworzone pomyślnie.',
-          });
-          this.success.emit();
-        },
-        error: (err: HttpErrorResponse): void => {
-          if (err.status === 409) {
-            this.errorMessage.set('Ten email jest już zajęty.');
-          } else {
-            this.errorMessage.set('Wystąpił błąd rejestracji.');
-          }
-        },
+    try {
+      await firstValueFrom(this.authService.register(request));
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Sukces',
+        detail: 'Konto utworzone pomyślnie.',
       });
+      this.success.emit();
+    } finally {
+      this.isLoading.set(false);
+    }
   }
 }

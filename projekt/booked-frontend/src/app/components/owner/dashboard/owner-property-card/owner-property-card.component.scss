@@ -3,7 +3,7 @@
 
 ::ng-deep .property-management-card {
   border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-md;    // Zmieniono z hardcodowanego cienia
+  box-shadow: $shadow-md; // Zmieniono z hardcodowanego cienia
   overflow: hidden;
 
   .p-card-header {
