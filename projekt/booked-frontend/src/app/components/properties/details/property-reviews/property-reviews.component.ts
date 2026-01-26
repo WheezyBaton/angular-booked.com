@@ -2,16 +2,19 @@ import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   input,
-  output,
+  signal,
+  WritableSignal,
   InputSignal,
-  OutputEmitterRef,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RatingModule } from 'primeng/rating';
+import { firstValueFrom } from 'rxjs';
 import { ReviewDto } from '../../../../interfaces/review/review-dto';
 import { environment } from '../../../../../environments/environment';
+import { PropertyService } from '../../../../services/property/property.service';
 
 @Component({
   selector: 'app-property-reviews',
@@ -21,13 +24,28 @@ import { environment } from '../../../../../environments/environment';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyReviewsComponent {
-  public readonly reviews: InputSignal<ReviewDto[]> = input<ReviewDto[]>([]);
-  public readonly isVisible: InputSignal<boolean> = input<boolean>(false);
-  public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
+  private readonly propertyService = inject(PropertyService);
+  public readonly propertyId: InputSignal<number> = input.required<number>();
 
-  public readonly toggleVisibility: OutputEmitterRef<void> = output<void>();
+  protected readonly reviews: WritableSignal<ReviewDto[] | undefined> = signal(undefined);
+  protected readonly isVisible: WritableSignal<boolean> = signal(false);
+  protected readonly isLoading: WritableSignal<boolean> = signal(false);
 
   protected getReviewImageUrl(photoUrl: string): string {
     return `${environment.url}/uploads/${photoUrl}`;
+  }
+
+  protected async toggleVisibility(): Promise<void> {
+    this.isVisible.update((val) => !val);
+
+    if (this.isVisible() && this.reviews() === undefined) {
+      this.isLoading.set(true);
+      try {
+        const reviews = await firstValueFrom(this.propertyService.getReviews(this.propertyId()));
+        this.reviews.set(reviews);
+      } finally {
+        this.isLoading.set(false);
+      }
+    }
   }
 }

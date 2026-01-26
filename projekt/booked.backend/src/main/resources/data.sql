@@ -111,6 +111,9 @@ VALUES (3, 5, 2, '2026-08-01', '2026-08-03', 760.00, 'CANCELLED');
 INSERT INTO bookings (id, user_id, room_id, check_in_date, check_out_date, total_price, status)
 VALUES (4, 5, 1, '2023-12-01', '2023-12-03', 700.00, 'CONFIRMED');
 
+-- Rezerwacja zakończona (COMPLETED) - do testowania wystawiania opinii
+INSERT INTO bookings (id, user_id, room_id, check_in_date, check_out_date, total_price, status)
+VALUES (5, 4, 3, '2024-01-10', '2024-01-15', 2250.00, 'COMPLETED');
 
 -- =============================================
 -- 6. OPINIE (REVIEWS)

@@ -26,7 +26,6 @@ import { AvailabilitySearchComponent } from '../../components/properties/search/
 import { BookingProcessComponent } from '../../components/booking/booking-process/booking-process.component';
 import { RoomDto } from '../../interfaces/property/room/room-dto';
 import { PropertyDto } from '../../interfaces/property/property-dto';
-import { ReviewDto } from '../../interfaces/review/review-dto';
 
 @Component({
   selector: 'app-property-details-page',
@@ -59,12 +58,6 @@ export class PropertyDetailsPageComponent {
     params: (): number => this.id(),
     loader: ({ params: id }): Promise<PropertyDto> =>
       firstValueFrom(this.propertyService.getProperty(id)),
-  });
-
-  public readonly reviewsResource: ResourceRef<ReviewDto[] | undefined> = resource({
-    params: (): number => this.id(),
-    loader: ({ params: id }): Promise<ReviewDto[]> =>
-      firstValueFrom(this.propertyService.getReviews(id)),
   });
 
   public readonly roomsResource: ResourceRef<RoomDto[] | undefined> = resource({

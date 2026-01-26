@@ -66,10 +66,7 @@
 
               <section class="reviews-list-section" aria-label="Opinie o obiekcie">
                 <app-property-reviews
-                  [reviews]="reviewsCache()[prop.propertyId] || []"
-                  [isVisible]="reviewsVisible().has(prop.propertyId)"
-                  [isLoading]="reviewsLoading().has(prop.propertyId)"
-                  (toggleVisibility)="toggleReviews(prop.propertyId)"
+                  [propertyId]="prop.propertyId"
                 ></app-property-reviews>
               </section>
             </p-accordion-content>

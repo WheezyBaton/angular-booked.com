@@ -55,9 +55,9 @@
         </div>
       </section>
 
-      <section class="reviews-section" aria-labelledby="reviews-title">
+<section class="reviews-section" aria-labelledby="reviews-title">
         <h2 class="section-title" id="reviews-title">Opinie gości</h2>
-        <app-property-reviews [reviews]="reviewsResource.value() || []"></app-property-reviews>
+        <app-property-reviews [propertyId]="property.id"></app-property-reviews>
       </section>
     </article>
   }

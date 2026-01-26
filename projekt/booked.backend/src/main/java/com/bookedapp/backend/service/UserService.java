@@ -153,6 +153,7 @@ public class UserService {
                 .role(user.getRole())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
+                .banned(user.isBanned())
                 .build();
     }
 }

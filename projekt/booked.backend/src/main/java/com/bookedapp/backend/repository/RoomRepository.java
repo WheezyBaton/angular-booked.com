@@ -14,6 +14,7 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     @Query("SELECT r FROM Room r " +
             "JOIN r.property p " +
             "WHERE p.decisionStatus = 'APPROVED' " +
+            "AND p.owner.isBanned = false " +
             "AND (:city IS NULL OR LOWER(p.city) = LOWER(:city)) " +
             "AND (:minPrice IS NULL OR r.pricePerNight >= :minPrice) " +
             "AND (:maxPrice IS NULL OR r.pricePerNight <= :maxPrice) " +

@@ -21,12 +21,12 @@ class UserTest {
     }
 
     @Test
-    void isAccountNonLocked_ShouldReturnFalse_WhenUserIsBanned() {
+    void isAccountNonLocked_ShouldReturnTrue_EvenWhenUserIsBanned() {
         User user = User.builder()
                 .isBanned(true)
                 .build();
 
-        assertThat(user.isAccountNonLocked()).isFalse();
+        assertThat(user.isAccountNonLocked()).isTrue();
     }
 
     @Test

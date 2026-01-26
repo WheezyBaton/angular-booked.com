@@ -13,9 +13,7 @@ import { DividerModule } from 'primeng/divider';
 import { ButtonModule } from 'primeng/button';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
-import { PropertyService } from '../../services/property/property.service';
 import { AuthService } from '../../services/auth/auth.service';
-import { ReviewDto } from '../../interfaces/review/review-dto';
 import { OwnerBookingResponse } from '../../interfaces/booking/owner-booking-response';
 import { OwnerBookingsTableComponent } from '../../components/owner/bookings/owner-bookings-table/owner-bookings-table.component';
 import { PropertyReviewsComponent } from '../../components/properties/details/property-reviews/property-reviews.component';
@@ -37,7 +35,6 @@ import { ReportFormComponent } from '../../components/shared/forms/report-form/r
 })
 export class OwnerBookingsPageComponent {
   private readonly bookingService = inject(BookingService);
-  private readonly propertyService = inject(PropertyService);
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
   protected readonly authService = inject(AuthService);
@@ -45,10 +42,6 @@ export class OwnerBookingsPageComponent {
   public readonly bookingsResource: ResourceRef<OwnerBookingResponse[] | undefined> = resource({
     loader: () => firstValueFrom(this.bookingService.getOwnerBookings()),
   });
-
-  public readonly reviewsCache = signal<Record<number, ReviewDto[] | undefined>>({});
-  public readonly reviewsVisible = signal<Set<number>>(new Set());
-  public readonly reviewsLoading = signal<Set<number>>(new Set());
 
   public readonly isReportDialogVisible = signal<boolean>(false);
   public readonly reportBookingId = signal<number | null>(null);
@@ -104,46 +97,5 @@ export class OwnerBookingsPageComponent {
         this.bookingsResource.reload();
       },
     });
-  }
-
-  public toggleReviews(propertyId: number): void {
-    this.reviewsVisible.update((currentSet) => {
-      const newSet = new Set(currentSet);
-      if (newSet.has(propertyId)) {
-        newSet.delete(propertyId);
-      } else {
-        newSet.add(propertyId);
-        if (!this.reviewsCache()[propertyId]) {
-          void this.loadReviews(propertyId);
-        }
-      }
-
-      return newSet;
-    });
-  }
-
-  private async loadReviews(propertyId: number): Promise<void> {
-    this.reviewsLoading.update((s) => {
-      const n = new Set(s);
-      n.add(propertyId);
-
-      return n;
-    });
-
-    try {
-      const reviews = await firstValueFrom(this.propertyService.getReviews(propertyId));
-
-      this.reviewsCache.update((cache) => ({
-        ...cache,
-        [propertyId]: reviews,
-      }));
-    } finally {
-      this.reviewsLoading.update((s) => {
-        const n = new Set(s);
-        n.delete(propertyId);
-
-        return n;
-      });
-    }
   }
 }
