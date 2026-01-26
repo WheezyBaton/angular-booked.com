@@ -85,18 +85,23 @@
               <div class="actions-wrapper">
                 @if (booking.status === 'COMPLETED') {
                   <p-button
-                    icon="pi pi-star"
+                    [icon]="isBanned() ? 'pi pi-ban' : 'pi pi-star'"
                     label="Oceń"
-                    severity="success"
-                    pTooltip="Dodaj opinię o pobycie"
+                    [severity]="isBanned() ? 'danger' : 'success'"
+                    [pTooltip]="
+                      isBanned()
+                        ? 'Funkcja niedostępna dla zawieszonych kont'
+                        : 'Dodaj opinię o pobycie'
+                    "
                     tooltipPosition="top"
+                    [disabled]="isBanned()"
                     (onClick)="review.emit(booking.id)"
                     styleClass="p-button-sm action-btn"
                   />
                 }
 
                 @if (booking.status !== 'CANCELLED') {
-                  @if (booking.status !== 'COMPLETED') {
+                  @if (booking.status !== 'COMPLETED' && booking.status !== 'CONFIRMED') {
                     <p-button
                       label="Anuluj"
                       icon="pi pi-times"
@@ -113,8 +118,11 @@
                     icon="pi pi-flag"
                     severity="secondary"
                     [outlined]="true"
-                    pTooltip="Zgłoś problem"
+                    [pTooltip]="
+                      isBanned() ? 'Funkcja niedostępna dla zawieszonych kont' : 'Zgłoś problem'
+                    "
                     tooltipPosition="top"
+                    [disabled]="isBanned()"
                     (onClick)="report.emit(booking.id)"
                     styleClass="p-button-sm action-btn"
                   />

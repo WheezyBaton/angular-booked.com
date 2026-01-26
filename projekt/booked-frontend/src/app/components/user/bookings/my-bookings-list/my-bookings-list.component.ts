@@ -38,6 +38,7 @@ import { SeverityPipe } from '../../../../shared/ui/severity/severity.pipe';
 export class MyBookingsListComponent {
   public readonly bookings: InputSignal<BookingResponse[]> = input.required<BookingResponse[]>();
   public readonly isLoading: InputSignal<boolean> = input<boolean>(false);
+  public readonly isBanned: InputSignal<boolean> = input<boolean>(false);
 
   public readonly cancelBooking: OutputEmitterRef<number> = output<number>();
   public readonly report: OutputEmitterRef<number> = output<number>();

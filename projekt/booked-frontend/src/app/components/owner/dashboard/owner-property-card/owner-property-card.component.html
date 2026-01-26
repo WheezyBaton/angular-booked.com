@@ -66,21 +66,29 @@
   <ng-template pTemplate="footer">
     <div class="management-toolbar" role="toolbar" aria-label="Opcje zarządzania obiektem">
       <p-button
-        label="Edytuj obiekt"
-        icon="pi pi-pencil"
-        severity="primary"
+        [label]="isOwnerBanned() ? 'Edycja zablokowana' : 'Edytuj obiekt'"
+        [icon]="isOwnerBanned() ? 'pi pi-ban' : 'pi pi-pencil'"
+        [severity]="isOwnerBanned() ? 'danger' : 'primary'"
         [outlined]="true"
-        (onClick)="edit.emit(property().id)"
+        [disabled]="isOwnerBanned()"
+        (onClick)="!isOwnerBanned() && edit.emit(property().id)"
         styleClass="p-button-sm action-btn"
+        [pTooltip]="
+          isOwnerBanned() ? 'Twoje konto jest zawieszone. Nie możesz edytować obiektów.' : ''
+        "
       />
 
       <p-button
-        label="Pokoje"
-        icon="pi pi-cog"
-        severity="secondary"
+        [label]="isOwnerBanned() ? 'Zarządzanie zablokowane' : 'Pokoje'"
+        [icon]="isOwnerBanned() ? 'pi pi-ban' : 'pi pi-cog'"
+        [severity]="isOwnerBanned() ? 'danger' : 'secondary'"
         [outlined]="true"
-        (onClick)="manageRooms.emit(property().id)"
+        [disabled]="isOwnerBanned()"
+        (onClick)="!isOwnerBanned() && manageRooms.emit(property().id)"
         styleClass="p-button-sm action-btn"
+        [pTooltip]="
+          isOwnerBanned() ? 'Twoje konto jest zawieszone. Nie możesz zarządzać pokojami.' : ''
+        "
       />
     </div>
   </ng-template>

@@ -12,9 +12,9 @@ export const STATUS_HANDLERS: Record<number, ErrorHandlerFn> = {
     summary: 'Błąd autoryzacji',
     detail: 'Twoja sesja wygasła lub dane logowania są błędne.',
   }),
-  [HttpStatusCode.Forbidden]: () => ({
+  [HttpStatusCode.Forbidden]: (msg) => ({
     summary: 'Odmowa dostępu',
-    detail: 'Nie masz uprawnień do wykonania tej akcji.',
+    detail: msg || 'Nie masz uprawnień do wykonania tej akcji.',
   }),
   [HttpStatusCode.NotFound]: () => ({
     summary: 'Nie znaleziono',

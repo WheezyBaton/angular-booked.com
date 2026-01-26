@@ -1,0 +1,22 @@
+.banned-banner {
+  background-color: #ef4444; /* red-500 */
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  color: white;
+  padding: 1rem;
+  position: relative;
+  text-align: center;
+  width: 100%;
+  z-index: 999;
+}
+
+.banner-content {
+  align-items: center;
+  display: flex;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.banner-icon {
+  font-size: 1.2rem;
+}

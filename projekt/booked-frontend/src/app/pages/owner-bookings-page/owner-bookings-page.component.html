@@ -55,6 +55,7 @@
               <section class="bookings-table-section" aria-label="Lista rezerwacji">
                 <app-owner-bookings-table
                   [bookings]="prop.bookings"
+                  [isOwnerBanned]="authService.isBanned()"
                   (confirm)="handleConfirm($event)"
                   (complete)="handleComplete($event)"
                   (report)="handleReport($event)"

@@ -92,6 +92,19 @@ export class BookingProcessComponent {
   });
 
   protected onAuthSuccess(): void {
+    if (this.authService.isBanned()) {
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Konto zawieszone',
+        detail: 'Nie możesz dokończyć rezerwacji, ponieważ Twoje konto zostało zawieszone.',
+        life: 5000,
+      });
+
+      this.completed.emit();
+      
+return;
+    }
+
     this.userResource.reload();
     this.currentStep.set(1);
   }

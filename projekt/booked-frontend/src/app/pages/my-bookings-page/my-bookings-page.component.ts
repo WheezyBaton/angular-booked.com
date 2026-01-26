@@ -11,6 +11,7 @@ import { firstValueFrom } from 'rxjs';
 import { MessageModule } from 'primeng/message';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { MyBookingsListComponent } from '../../components/user/bookings/my-bookings-list/my-bookings-list.component';
 import { ReportFormComponent } from '../../components/shared/forms/report-form/report-form.component';
 import { ReviewFormComponent } from '../../components/shared/forms/review-form/review-form.component';
@@ -26,6 +27,7 @@ export class MyBookingsPageComponent {
   private readonly bookingService: BookingService = inject(BookingService);
   private readonly messageService: MessageService = inject(MessageService);
   private readonly confirmationService: ConfirmationService = inject(ConfirmationService);
+  protected readonly authService: AuthService = inject(AuthService);
 
   public readonly bookingsResource: ResourceRef<BookingResponse[] | undefined> = resource({
     loader: async (): Promise<BookingResponse[]> =>

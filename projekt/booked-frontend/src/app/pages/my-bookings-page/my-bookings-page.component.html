@@ -19,6 +19,7 @@
       <app-my-bookings-list
         [bookings]="bookingsResource.value() || []"
         [isLoading]="bookingsResource.isLoading()"
+        [isBanned]="authService.isBanned()"
         (cancelBooking)="handleCancel($event)"
         (report)="handleReport($event)"
         (review)="handleReview($event)"

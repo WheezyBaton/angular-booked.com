@@ -1,4 +1,4 @@
-import { inject, Injectable, signal, WritableSignal, Signal } from '@angular/core';
+import { inject, Injectable, signal, WritableSignal, Signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, tap, catchError, switchMap, map, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -26,6 +26,8 @@ export class AuthService {
 
   public readonly isAuthenticated: Signal<boolean> = this.isAuthenticatedSignal.asReadonly();
   public readonly currentUser: Signal<UserDto | null> = this.currentUserSignal.asReadonly();
+
+  public readonly isBanned: Signal<boolean> = computed(() => !!this.currentUser()?.banned);
 
   public register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http

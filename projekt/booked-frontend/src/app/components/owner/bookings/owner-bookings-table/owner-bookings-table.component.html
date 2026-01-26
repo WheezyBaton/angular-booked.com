@@ -83,9 +83,12 @@
                 icon="pi pi-flag"
                 severity="secondary"
                 [outlined]="true"
-                pTooltip="Zgłoś problem"
+                [pTooltip]="
+                  isOwnerBanned() ? 'Funkcja niedostępna dla zawieszonych kont' : 'Zgłoś problem'
+                "
                 tooltipPosition="top"
                 aria-label="Zgłoś problem z tą rezerwacją"
+                [disabled]="isOwnerBanned()"
                 (onClick)="report.emit(booking.id)"
                 styleClass="p-button-sm action-btn"
               />

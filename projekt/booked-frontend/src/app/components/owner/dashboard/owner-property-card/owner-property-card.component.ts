@@ -10,6 +10,7 @@ import {
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
+import { TooltipModule } from 'primeng/tooltip';
 import { environment } from '../../../../../environments/environment';
 import { PropertyDto } from '../../../../interfaces/property/property-dto';
 import { PropertyLabelPipe } from '../../../../shared/ui/pipes/property-label.pipe';
@@ -22,6 +23,7 @@ import { OwnerPropertyRoomsListComponent } from '../../rooms/owner-property-room
     CardModule,
     TagModule,
     ButtonModule,
+    TooltipModule,
     SlicePipe,
     OwnerPropertyRoomsListComponent,
     SeverityPipe,
@@ -33,6 +35,7 @@ import { OwnerPropertyRoomsListComponent } from '../../rooms/owner-property-room
 })
 export class OwnerPropertyCardComponent {
   public readonly property: InputSignal<PropertyDto> = input.required<PropertyDto>();
+  public readonly isOwnerBanned: InputSignal<boolean> = input<boolean>(false);
 
   public readonly edit: OutputEmitterRef<number> = output<number>();
   public readonly manageRooms: OutputEmitterRef<number> = output<number>();

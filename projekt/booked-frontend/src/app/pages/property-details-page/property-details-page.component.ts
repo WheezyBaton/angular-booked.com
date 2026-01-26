@@ -15,6 +15,7 @@ import {
 import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../services/property/property.service';
 import { SearchService } from '../../services/search/search.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { DialogModule } from 'primeng/dialog';
 import { MessageService } from 'primeng/api';
 import { PropertyGalleryComponent } from '../../components/properties/details/property-gallery/property-gallery.component';
@@ -45,8 +46,7 @@ export class PropertyDetailsPageComponent {
   private readonly propertyService: PropertyService = inject(PropertyService);
   private readonly searchService: SearchService = inject(SearchService);
   private readonly messageService: MessageService = inject(MessageService);
-
-  public readonly isReviewsVisible: WritableSignal<boolean> = signal<boolean>(true);
+  protected readonly authService: AuthService = inject(AuthService);
 
   public readonly id: InputSignalWithTransform<number, string | number> = input.required<
     number,
@@ -92,10 +92,6 @@ export class PropertyDetailsPageComponent {
 
     return dates && dates[0] && dates[1] ? [dates[0], dates[1]] : [];
   });
-
-  public toggleReviews(): void {
-    this.isReviewsVisible.update((isVisible) => !isVisible);
-  }
 
   public initiateBooking(room: RoomDto): void {
     const dates: Date[] = this.selectedDates();

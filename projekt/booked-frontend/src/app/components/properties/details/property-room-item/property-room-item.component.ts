@@ -24,4 +24,5 @@ export class PropertyRoomItemComponent {
   public readonly form: InputSignal<FormGroup<RoomForm>> = input.required<FormGroup<RoomForm>>();
   public readonly index: InputSignal<number> = input.required<number>();
   public readonly remove: OutputEmitterRef<void> = output<void>();
+  public readonly isBanned: InputSignal<boolean> = input<boolean>(false);
 }

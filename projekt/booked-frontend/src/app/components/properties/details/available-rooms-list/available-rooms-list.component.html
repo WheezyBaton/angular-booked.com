@@ -21,7 +21,16 @@
               <span class="room-price-label"> / noc</span>
             </div>
 
-            <button class="book-button" type="button" (click)="book.emit(room)">Rezerwuj</button>
+            <p-button
+              [label]="'Rezerwuj'"
+              [icon]="isBanned() ? 'pi pi-ban' : 'pi pi-calendar-plus'"
+              [severity]="isBanned() ? 'danger' : 'primary'"
+              [disabled]="isBanned()"
+              [pTooltip]="isBanned() ? 'Funkcja niedostępna dla zawieszonych kont' : ''"
+              tooltipPosition="top"
+              styleClass="book-button"
+              (onClick)="book.emit(room)"
+            ></p-button>
           </footer>
         </article>
       }

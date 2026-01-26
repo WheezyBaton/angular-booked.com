@@ -56,7 +56,8 @@ export class BannedUsersListComponent {
   protected readonly searchText: WritableSignal<string> = signal<string>('');
   protected readonly filterClient: WritableSignal<boolean> = signal<boolean>(false);
   protected readonly filterOwner: WritableSignal<boolean> = signal<boolean>(false);
-  protected readonly selectedSort: WritableSignal<SortOption<UserDto> | null> = signal<SortOption<UserDto> | null>(null);
+  protected readonly selectedSort: WritableSignal<SortOption<UserDto> | null> =
+    signal<SortOption<UserDto> | null>(null);
 
   protected readonly sortOptions: SortOption<UserDto>[] = [
     { label: 'Nazwisko (A-Z)', value: 'lastName_asc', field: 'lastName', order: 1 },

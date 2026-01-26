@@ -49,17 +49,16 @@
         <div class="rooms-list-wrapper">
           <app-available-rooms-list
             [rooms]="roomsResource.value() || []"
+            [isBanned]="authService.isBanned()"
             (book)="initiateBooking($event)"
           ></app-available-rooms-list>
         </div>
       </section>
 
-      <app-property-reviews
-        [reviews]="reviewsResource.value() || []"
-        [isVisible]="isReviewsVisible()"
-        [isLoading]="reviewsResource.isLoading()"
-        (toggleVisibility)="toggleReviews()"
-      />
+      <section class="reviews-section" aria-labelledby="reviews-title">
+        <h2 class="section-title" id="reviews-title">Opinie gości</h2>
+        <app-property-reviews [reviews]="reviewsResource.value() || []"></app-property-reviews>
+      </section>
     </article>
   }
 </main>

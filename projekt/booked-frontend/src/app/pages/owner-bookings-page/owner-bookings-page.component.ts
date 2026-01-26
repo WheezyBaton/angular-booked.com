@@ -14,6 +14,7 @@ import { ButtonModule } from 'primeng/button';
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { BookingService } from '../../services/booking/booking.service';
 import { PropertyService } from '../../services/property/property.service';
+import { AuthService } from '../../services/auth/auth.service';
 import { ReviewDto } from '../../interfaces/review/review-dto';
 import { OwnerBookingResponse } from '../../interfaces/booking/owner-booking-response';
 import { OwnerBookingsTableComponent } from '../../components/owner/bookings/owner-bookings-table/owner-bookings-table.component';
@@ -39,6 +40,7 @@ export class OwnerBookingsPageComponent {
   private readonly propertyService = inject(PropertyService);
   private readonly messageService = inject(MessageService);
   private readonly confirmationService = inject(ConfirmationService);
+  protected readonly authService = inject(AuthService);
 
   public readonly bookingsResource: ResourceRef<OwnerBookingResponse[] | undefined> = resource({
     loader: () => firstValueFrom(this.bookingService.getOwnerBookings()),

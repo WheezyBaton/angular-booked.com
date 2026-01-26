@@ -33,6 +33,7 @@ import { SeverityPipe } from '../../../../shared/ui/severity/severity.pipe';
 })
 export class OwnerBookingsTableComponent {
   public readonly bookings: InputSignal<BookingResponse[]> = input.required<BookingResponse[]>();
+  public readonly isOwnerBanned: InputSignal<boolean> = input<boolean>(false);
 
   public readonly confirm: OutputEmitterRef<number> = output<number>();
   public readonly complete: OutputEmitterRef<number> = output<number>();

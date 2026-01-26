@@ -59,11 +59,26 @@ export class PropertyListComponent {
   protected readonly sortOptions: SortOption<PropertyDto>[] = [
     { label: 'Cena: od najniższej', value: 'minPrice_asc', field: 'minPrice', order: 1 },
     { label: 'Cena: od najwyższej', value: 'maxPrice_desc', field: 'maxPrice', order: -1 },
-    { label: 'Średnia ocen: malejąco', value: 'averageRating_desc', field: 'averageRating', order: -1 },
-    { label: 'Średnia ocen: rosnąco', value: 'averageRating_asc', field: 'averageRating', order: 1 },
+    {
+      label: 'Średnia ocen: malejąco',
+      value: 'averageRating_desc',
+      field: 'averageRating',
+      order: -1,
+    },
+    {
+      label: 'Średnia ocen: rosnąco',
+      value: 'averageRating_asc',
+      field: 'averageRating',
+      order: 1,
+    },
     { label: 'Liczba zdjęć: malejąco', value: 'photoCount_desc', field: 'photoCount', order: -1 },
     { label: 'Liczba zdjęć: rosnąco', value: 'photoCount_asc', field: 'photoCount', order: 1 },
-    { label: 'Liczba opinii: malejąco', value: 'reviewCount_desc', field: 'reviewCount', order: -1 },
+    {
+      label: 'Liczba opinii: malejąco',
+      value: 'reviewCount_desc',
+      field: 'reviewCount',
+      order: -1,
+    },
     { label: 'Liczba opinii: rosnąco', value: 'reviewCount_asc', field: 'reviewCount', order: 1 },
   ];
 
