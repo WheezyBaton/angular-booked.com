@@ -87,14 +87,14 @@
         <td class="cell-status">
           <span class="p-column-title">Status</span>
           <p-tag
-            [value]="report.status | reportLabel"
-            [severity]="report.status | severity: 'status'"
+            [value]="report.decisionStatus | reportLabel"
+            [severity]="report.decisionStatus | severity: 'status'"
           />
         </td>
         <td class="cell-actions">
           <span class="p-column-title">Decyzja</span>
           <div class="action-buttons-wrapper">
-            @if (report.status === 'PENDING') {
+            @if (report.decisionStatus === 'PENDING') {
               <p-button
                 label="Rozwiąż"
                 icon="pi pi-check"
