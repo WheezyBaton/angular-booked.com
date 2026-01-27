@@ -11,12 +11,13 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DatePicker } from 'primeng/datepicker';
 import { InputTextModule } from 'primeng/inputtext';
+import { TooltipModule } from 'primeng/tooltip';
 import { SearchService } from '../../../../services/search/search.service';
 import { PersonCounterComponent } from '../../../shared/ui/person-counter/person-counter.component';
 
 @Component({
   selector: 'app-availability-search',
-  imports: [FormsModule, DatePicker, ButtonModule, InputTextModule, PersonCounterComponent],
+  imports: [FormsModule, DatePicker, ButtonModule, InputTextModule, PersonCounterComponent, TooltipModule],
   templateUrl: './availability-search.component.html',
   styleUrl: './availability-search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,11 +42,20 @@ export class AvailabilitySearchComponent {
     () => `${this.guests()} gości, ${this.rooms()} pokój`,
   );
 
+  protected readonly isSearchDisabled = computed(() => {
+    const dates = this.rangeDates();
+    return !dates || dates.length < 2 || !dates[0] || !dates[1];
+  });
+
   protected togglePersonCounter(): void {
     this.isPersonCounterVisible.update((isVisible) => !isVisible);
   }
 
   protected updateSearch(): void {
+    if (this.isSearchDisabled()) {
+      return;
+    }
+
     this.searchService.updateSearch({
       dates: this.rangeDates(),
       guests: this.guests(),

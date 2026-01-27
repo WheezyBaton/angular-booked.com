@@ -64,12 +64,19 @@
 
   @if (!isCompact()) {
     <div class="search-item action-group">
-      <p-button
-        label="Sprawdź dostępność"
-        icon="pi pi-search"
-        (onClick)="updateSearch()"
-        styleClass="search-submit-btn"
-      />
+      <span
+        [pTooltip]="isSearchDisabled() ? 'Wybierz datę pobytu, aby sprawdzić dostępność' : undefined"
+        tooltipPosition="top"
+        class="action-btn-wrapper"
+      >
+        <p-button
+          label="Sprawdź dostępność"
+          icon="pi pi-search"
+          (onClick)="updateSearch()"
+          styleClass="search-submit-btn"
+          [disabled]="isSearchDisabled()"
+        />
+      </span>
     </div>
   }
 </div>
