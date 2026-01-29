@@ -2,12 +2,12 @@
 @use 'variables' as *;
 
 .main-header {
-  background-color: $primary; // Zmieniono z $primary-color
-  box-shadow: $shadow-sm; // Zmieniono z 0 2px 10px...
-  color: $text-inverse; // Zmieniono z $text-light
+  background-color: $primary;
+  box-shadow: $shadow-sm;
+  color: $text-inverse;
   display: flex;
   flex-direction: column;
-  font-family: inherit; // Zalecane użycie dziedziczenia z globalnego fontu
+  font-family: inherit;
   gap: 1.5rem;
   padding: 1rem 2rem;
 }
@@ -19,7 +19,7 @@
   gap: 1rem;
   justify-content: space-between;
   margin: 0 auto;
-  max-width: $max-width; // Zmieniono z 1200px
+  max-width: $max-width;
   width: 100%;
 }
 
@@ -32,7 +32,7 @@
     font-weight: 700;
     letter-spacing: -0.5px;
     text-decoration: none;
-    transition: opacity $transition; // Użyto systemowej animacji
+    transition: opacity $transition;
 
     &:hover {
       opacity: 0.8;
@@ -56,7 +56,7 @@
 
 .profile-link {
   align-items: center;
-  border-radius: $radius-sm; // Zmieniono z 4px
+  border-radius: $radius-sm;
   color: $text-inverse;
   display: flex;
   gap: 0.5rem;
@@ -97,7 +97,7 @@
   .p-button.p-button-raised {
     background-color: $text-inverse;
     border: 1px solid $text-inverse;
-    color: $action; // Zmieniono z $accent-color
+    color: $action;
     font-weight: 600;
 
     &:hover {
@@ -116,7 +116,7 @@
   }
 
   .p-button-warning.p-button-text {
-    color: $state-warn !important; // Zmieniono z $warning-color
+    color: $state-warn !important;
 
     &:hover {
       background-color: $state-warn !important;
@@ -124,7 +124,7 @@
   }
 
   .p-button-danger.p-button-text {
-    color: $state-error !important; // Zmieniono z $danger-color
+    color: $state-error !important;
 
     &:hover {
       background-color: $state-error !important;

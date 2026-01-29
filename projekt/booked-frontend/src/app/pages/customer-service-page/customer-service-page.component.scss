@@ -1,13 +1,4 @@
-@use 'sass:color';
-
-// Zmienne
-$primary-blue: #003580;
-$bg-body: #f8fafc;
-$text-main: #1e293b;
-$text-muted: #64748b;
-$border-color: #e2e8f0;
-$badge-bg: #eff6ff;
-$white: #fff;
+@use 'variables' as *;
 
 .admin-panel-main {
   background-color: $bg-body;
@@ -17,7 +8,7 @@ $white: #fff;
 
 .admin-panel-container {
   margin: 0 auto;
-  max-width: 1280px;
+  max-width: $max-width;
 }
 
 .admin-panel-header {
@@ -38,11 +29,10 @@ $white: #fff;
   }
 }
 
-// Integracja z PrimeNG Tabs
 ::ng-deep .admin-panel-tabs {
   .p-tablist-content {
     background-color: transparent;
-    border-bottom: 2px solid $border-color;
+    border-bottom: 2px solid $border-light;
     margin-bottom: 2rem;
   }
 
@@ -61,7 +51,7 @@ $white: #fff;
   gap: 0.75rem;
   padding: 1rem 0;
   position: relative;
-  transition: color 0.2s ease;
+  transition: color $transition;
 
   .tab-label {
     color: $text-muted;
@@ -70,23 +60,22 @@ $white: #fff;
   }
 
   .tab-count-badge {
-    background-color: $badge-bg;
+    background-color: $action-transparent;
     border-radius: 9999px;
-    color: $primary-blue;
+    color: $primary;
     font-size: 0.875rem;
     font-weight: 700;
     padding: 0.25rem 0.625rem;
-    transition: background-color 0.2s ease;
+    transition: background-color $transition;
   }
 
-  // Stan aktywny (używając klasy PrimeNG)
   &.p-tab-active {
     .tab-label {
-      color: $primary-blue;
+      color: $primary;
     }
 
     .tab-count-badge {
-      background-color: $primary-blue;
+      background-color: $primary;
       color: $white;
     }
   }
@@ -99,19 +88,18 @@ $white: #fff;
 }
 
 .admin-tab-panels {
-  background-color: $white;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   overflow: hidden;
 }
 
 .admin-tab-panel {
   animation: fade-in 0.3s ease-out;
-  padding: 0; // Tabela wewnątrz zajmie całą przestrzeń
+  padding: 0;
 }
 
-// Animacje
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -124,7 +112,6 @@ $white: #fff;
   }
 }
 
-// Responsywność
 @media (width <= 768px) {
   .admin-panel-main {
     padding: 1.5rem 0.75rem;

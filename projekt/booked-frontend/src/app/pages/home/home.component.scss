@@ -1,0 +1,105 @@
+@use 'variables' as *;
+
+:host {
+  background-color: $bg-body;
+  display: block;
+  min-height: 100vh;
+}
+
+.container {
+  margin: 0 auto;
+  max-width: $max-width;
+  padding: 0 1rem;
+}
+
+.hero-section {
+  background-color: $primary;
+  color: $white;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin: 0;
+  }
+}
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  color: $text-main;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: $text-muted;
+  margin-bottom: 1.5rem;
+  margin-top: 0;
+}
+
+.destinations-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.destination-card {
+  background: $bg-surface;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    transform $transition,
+    box-shadow $transition;
+
+  &:hover {
+    box-shadow: $shadow-md;
+    transform: translateY(-2px);
+  }
+
+  .image-wrapper {
+    height: 180px;
+    width: 100%;
+
+    img {
+      height: 100%;
+      object-fit: cover;
+      width: 100%;
+    }
+  }
+
+  .card-content {
+    padding: 1rem;
+
+    .city-name {
+      color: $text-main;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .property-count {
+      color: $text-muted;
+      display: block;
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+  }
+}

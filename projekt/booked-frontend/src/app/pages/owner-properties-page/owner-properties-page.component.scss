@@ -1,14 +1,12 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .owner-properties-wrapper {
   margin: 0 auto;
-  max-width: $max-width; // Ujednolicono do standardu 1100px
+  max-width: $max-width;
   min-height: 100vh;
   padding: 2rem 1rem;
 
   ::ng-deep {
-    // Styl bazowy dla wszystkich przycisków w tym komponencie
     .p-button {
       border-radius: $radius-sm;
       font-weight: 600;
@@ -17,14 +15,12 @@
         border-color $transition;
     }
 
-    // Specyficzny przycisk w nagłówku
     .header-add-btn .p-button {
-      background-color: $action; // Zmieniono z $primary-blue na kolor akcji
+      background-color: $action;
       border: 1px solid $action;
       padding: 0.75rem 1.5rem;
     }
 
-    // Specyficzny przycisk w stanie pustym
     .empty-state-btn .p-button {
       border-radius: $radius-lg;
       font-size: 1.1rem;
@@ -32,9 +28,8 @@
       padding: 1rem 2rem;
     }
 
-    // STANY HOVER
     .header-add-btn .p-button:hover {
-      background-color: $action-hover; // Użyto gotowego wariantu hover
+      background-color: $action-hover;
       border-color: $action-hover;
     }
 
@@ -44,7 +39,6 @@
   }
 }
 
-// 2. STRUKTURA STRONY
 .owner-properties-header {
   align-items: center;
   border-bottom: 1px solid $border-light;
@@ -64,7 +58,7 @@
 
 .loading-container {
   align-items: center;
-  color: $primary; // Zmieniono z $primary-blue
+  color: $primary;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -103,9 +97,9 @@
 .empty-state-container {
   align-items: center;
   background-color: $bg-surface;
-  border: 2px dashed $border-strong; // Użyto mocniejszego borderu dla dashed
+  border: 2px dashed $border-strong;
   border-radius: $radius-lg;
-  box-shadow: $shadow-sm; // Dodano systemowy cień
+  box-shadow: $shadow-sm;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -146,7 +140,6 @@
   }
 }
 
-// 3. RESPONSYWNOŚĆ
 @media (width <= 768px) {
   .owner-properties-header {
     align-items: flex-start;

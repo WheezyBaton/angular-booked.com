@@ -1,6 +1,6 @@
 <div class="results-container" role="main" aria-labelledby="results-title">
   <div class="header-actions">
-    <h2 class="results-title" id="results-title">Wyniki wyszukiwania noclegów</h2>
+    <h2 class="results-title" id="results-title">Wyniki wyszukiwania:</h2>
     <app-sort-selector
       [options]="sortOptions"
       [(selectedSort)]="currentSort"
@@ -14,15 +14,22 @@
       <p class="loading-text">Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
   } @else if (propertiesResource.error()) {
-    <p-message severity="error" styleClass="error-message"
-      >Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.</p-message
-    >
+    <p-message severity="error" styleClass="error-message">
+      Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.
+    </p-message>
   } @else {
     @if (paginatedProperties(); as properties) {
-      <p-dataview #dv [value]="properties" styleClass="properties-dataview">
-        <ng-template #list let-items>
+      @if (properties.length === 0) {
+        <div role="status" class="empty-state">
+          <i class="pi pi-search-minus empty-icon" aria-hidden="true"></i>
+          <p class="empty-text">
+            Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.
+          </p>
+        </div>
+      } @else {
+        <div class="properties-dataview">
           <div class="properties-grid">
-            @for (item of items; track item.id) {
+            @for (item of properties; track item.id) {
               <article class="property-card">
                 <div class="image-wrapper">
                   <img
@@ -84,17 +91,10 @@
                   </footer>
                 </div>
               </article>
-            } @empty {
-              <div role="status" class="empty-state">
-                <i class="pi pi-search-minus empty-icon" aria-hidden="true"></i>
-                <p class="empty-text">
-                  Brak ofert spełniających kryteria wyszukiwania. Spróbuj zmienić filtry.
-                </p>
-              </div>
             }
           </div>
-        </ng-template>
-      </p-dataview>
+        </div>
+      }
     }
   }
 </div>

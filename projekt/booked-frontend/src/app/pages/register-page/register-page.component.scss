@@ -1,33 +1,31 @@
-@use 'sass:color';
 @use 'variables' as *;
 
 .auth-layout-container {
   align-items: center;
-  background: $bg-body; // Zmieniono z gradientu na czysty systemowy Slate 50 dla lekkości
+  background: $bg-body;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 100%;
   padding: 2rem 1rem;
 }
 
-// 1. INTEGRACJA PRIME NG (Style ogólne karty)
 ::ng-deep .register-card {
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 16px
-  box-shadow: $shadow-lg; // Zastosowano systemowy cień dla elementów centralnych
-  max-width: 500px;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  max-width: 750px;
   overflow: hidden;
   width: 100%;
 
   .p-card-header {
-    background-color: $bg-subtle; // Delikatne wyróżnienie nagłówka
+    background-color: $bg-subtle;
     border-bottom: 1px solid $border-light;
     padding: 2.5rem 2rem 1.5rem;
   }
 
   .p-card-body {
     background-color: $bg-surface;
-    padding: 2rem;
+    padding: 2.5rem;
   }
 
   .p-card-footer {
@@ -36,7 +34,6 @@
   }
 }
 
-// 2. NAGŁÓWEK KARTY
 .register-header-group {
   align-items: center;
   display: flex;
@@ -44,7 +41,7 @@
   justify-content: center;
 
   .register-header-icon {
-    color: $primary; // Zmieniono z $primary-blue
+    color: $primary;
     font-size: 1.5rem;
   }
 
@@ -57,13 +54,11 @@
   }
 }
 
-// 3. TREŚĆ I FORMULARZ
 .register-form-content {
   display: block;
   width: 100%;
 }
 
-// 4. STOPKA I NAWIGACJA
 .auth-footer-navigation {
   border-top: 1px solid $border-light;
   display: flex;
@@ -79,7 +74,7 @@
 }
 
 .auth-redirect-link {
-  color: $action; // Zastosowano kolor akcji marki
+  color: $action;
   font-weight: 700;
   margin-left: 0.25rem;
   text-decoration: none;
@@ -99,16 +94,15 @@
   }
 }
 
-// 5. RESPONSYWNOŚĆ
-@media (width <= 480px) {
+@media (width <= 600px) {
   .auth-layout-container {
     align-items: flex-start;
     padding: 1rem;
   }
 
   ::ng-deep .register-card {
-    border-radius: $radius-sm; // Ujednolicenie na mobile
-    box-shadow: none; // Na mobile płaski design wygląda czyściej
+    border-radius: $radius-sm;
+    box-shadow: none;
 
     .p-card-header {
       padding: 2rem 1.5rem 1rem;
@@ -116,12 +110,6 @@
 
     .p-card-body {
       padding: 1.5rem;
-    }
-  }
-
-  .register-header-group {
-    .register-header-title {
-      font-size: 1.5rem;
     }
   }
 }

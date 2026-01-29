@@ -1,15 +1,14 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .property-form-fieldset {
-  background-color: $bg-subtle; // Zmieniono z color.adjust($input-bg)
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-sm; // Zmieniono z 8px
+  background-color: $bg-subtle;
+  border: 1px solid $border-light;
+  border-radius: $radius-sm;
   margin-bottom: 2rem;
   padding: 1.5rem;
 
   .property-form-legend {
-    color: $primary; // Zmieniono z $primary-blue
+    color: $primary;
     font-size: 1.1rem;
     font-weight: 700;
     padding: 0 0.5rem;
@@ -27,24 +26,24 @@
   }
 
   .form-field-label {
-    color: $text-main; // Zmieniono z $text-dark
+    color: $text-main;
     font-size: 0.9rem;
     font-weight: 600;
   }
 
   .form-field-control {
-    background-color: $bg-surface; // Zmieniono z $input-bg
-    border: 1px solid $border-strong; // Zmieniono z $border-color
-    border-radius: $radius-sm; // Zmieniono z 6px
+    background-color: $bg-surface;
+    border: 1px solid $border-strong;
+    border-radius: $radius-sm;
     font-size: 1rem;
     padding: 0.75rem;
     transition:
       border-color $transition,
-      box-shadow $transition; // Użyto globalnego tokenu
+      box-shadow $transition;
     width: 100%;
 
     &:focus {
-      border-color: $action; // Zmieniono z $primary-blue
+      border-color: $action;
       box-shadow: 0 0 0 1px $action;
       outline: none;
     }
@@ -56,7 +55,7 @@
   }
 
   .form-field-control[aria-invalid='true'] {
-    border-color: $state-error; // Zmieniono z $error-red
+    border-color: $state-error;
 
     &:focus {
       box-shadow: 0 0 0 1px $state-error;
@@ -71,7 +70,6 @@
   }
 }
 
-// Stylowanie MultiSelect PrimeNG
 ::ng-deep .form-field-multiselect {
   .p-multiselect {
     border-radius: $radius-sm;
@@ -91,7 +89,6 @@
     .p-multiselect-items {
       .p-multiselect-item {
         &.p-highlight {
-          // Użycie transparentności zamiast statycznego rozjaśniania dla lepszej spójności
           background-color: $action-transparent;
           color: $action;
         }

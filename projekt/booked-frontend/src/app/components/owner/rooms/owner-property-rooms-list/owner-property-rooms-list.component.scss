@@ -1,5 +1,4 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .rooms-display-section {
   background-color: $bg-surface;
@@ -42,7 +41,6 @@
     font-style: italic;
   }
 
-  // Definicje kolumn
   .col-name {
     width: 40%;
   }
@@ -59,7 +57,6 @@
     width: 20%;
   }
 
-  // Komórki
   .room-name-text {
     color: $text-main;
     font-size: 1rem;
@@ -113,7 +110,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 768px) {
   .rooms-display-section {
     border: none;

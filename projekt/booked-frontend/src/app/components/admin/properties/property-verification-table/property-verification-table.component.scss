@@ -1,14 +1,12 @@
 @use 'variables' as *;
-@use 'sass:color';
 
-// Stan pusty (wszystko zweryfikowane)
 .verify-empty-container {
   align-items: center;
   animation: fade-in-up 0.5s ease-out;
-  background-color: $bg-body; // Zmieniono z $bg-light
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zastosowano systemowy promień
-  box-shadow: $shadow-sm; // Dodano systemowy cień dla spójności
+  background-color: $bg-body;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,7 +14,7 @@
   text-align: center;
 
   .verify-empty-icon {
-    color: $state-success; // Zmieniono z $success-green
+    color: $state-success;
     font-size: 4rem;
     margin-bottom: 1.5rem;
   }
@@ -28,9 +26,7 @@
   }
 }
 
-// Tabela weryfikacji
 .verify-table {
-  // Rozbicie na osobne linie zgodnie z regułą Stylelint
   .col-property {
     width: 30%;
   }
@@ -109,7 +105,7 @@
 
       ::ng-deep .amenity-tag {
         .p-tag {
-          background-color: $bg-subtle; // Użyto systemowego tła dla chipsów
+          background-color: $bg-subtle;
           border: 1px solid $border-light;
           color: $text-muted;
           font-size: 0.75rem;
@@ -127,7 +123,7 @@
       ::ng-deep .p-button {
         font-size: 0.875rem;
         padding: 0.5rem 1rem;
-        transition: background-color $transition; // Użyto systemowej animacji
+        transition: background-color $transition;
 
         &.p-button-success:hover {
           background-color: $action-hover;

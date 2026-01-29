@@ -1,16 +1,15 @@
-@use 'sass:color';
 @use 'variables' as *;
 
 .bookings-page-wrapper {
-  animation: fade-in-up $transition ease-out; // Użyto systemowej animacji
-  background-color: $bg-body; // Zmieniono z $bg-page
+  animation: fade-in-up $transition ease-out;
+  background-color: $bg-body;
   min-height: 100vh;
   padding: 2.5rem 1rem;
 }
 
 .bookings-container {
   margin: 0 auto;
-  max-width: $max-width; // Ujednolicono do standardu 1100px
+  max-width: $max-width;
 }
 
 .bookings-header {
@@ -38,9 +37,8 @@
     width: 100%;
 
     .p-message {
-      // Zgodność z kolorem błędu w systemie
       border-left: 6px solid $state-error;
-      border-radius: $radius-sm; // Zmieniono z 8px
+      border-radius: $radius-sm;
       justify-content: flex-start;
     }
   }
@@ -51,13 +49,11 @@
   width: 100%;
 }
 
-// Globalne style dla dialogów
 .report-form-dialog,
 .review-form-dialog {
   display: block;
 }
 
-// Animacja wejścia strony (Timing zsynchronizowany z tokenem)
 @keyframes fade-in-up {
   from {
     opacity: 0;
@@ -70,7 +66,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 768px) {
   .bookings-page-wrapper {
     padding: 1.5rem 0.75rem;

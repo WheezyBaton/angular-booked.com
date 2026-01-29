@@ -1,9 +1,8 @@
-@use 'sass:color';
 @use 'variables' as *;
 
 .error-page-wrapper {
   align-items: center;
-  background-color: $bg-body; // Zmieniono z $bg-page
+  background-color: $bg-body;
   display: flex;
   justify-content: center;
   min-height: 100vh;
@@ -18,7 +17,7 @@
 
   ::ng-deep {
     .p-button {
-      border-radius: $radius-sm; // Zmieniono z 8px
+      border-radius: $radius-sm;
       font-weight: 600;
       padding: 0.75rem 1.5rem;
       transition:
@@ -36,7 +35,6 @@
   margin-bottom: 2rem;
 
   .error-code {
-    // Dynamiczne rozjaśnienie głównego koloru marki
     color: $text-main;
     display: block;
     font-size: 8rem;
@@ -67,10 +65,10 @@
 }
 
 .error-suggestions {
-  background-color: $bg-surface; // Zmieniono z $white
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-sm; // Dodano systemowy cień
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   display: inline-block;
   margin: 0 auto;
   padding: 1.5rem;
@@ -105,14 +103,14 @@
 
   ::ng-deep {
     .home-btn .p-button {
-      background-color: $action; // Zastosowano kolor akcji marki
+      background-color: $action;
       border: 1px solid $action;
       color: $text-inverse;
     }
 
     .search-btn .p-button {
       background-color: transparent;
-      border: 1px solid $border-strong; // Użyto mocniejszego obramowania
+      border: 1px solid $border-strong;
       color: $text-main;
 
       &:hover {

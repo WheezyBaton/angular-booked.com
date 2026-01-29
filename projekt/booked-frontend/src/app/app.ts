@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './core/navbar/navbar.component';
 import { FooterComponent } from './core/footer/footer.component';
@@ -17,8 +17,5 @@ import { BannedBannerComponent } from './components/shared/ui/banned-banner/bann
     BannedBannerComponent,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
 })
-export class AppComponent {
-  protected readonly title = signal('booked-frontend');
-}
+export class AppComponent {}

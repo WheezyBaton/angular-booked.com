@@ -101,8 +101,8 @@ export class BookingProcessComponent {
       });
 
       this.completed.emit();
-      
-return;
+
+      return;
     }
 
     this.userResource.reload();

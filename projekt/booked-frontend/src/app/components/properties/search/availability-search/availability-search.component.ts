@@ -17,7 +17,14 @@ import { PersonCounterComponent } from '../../../shared/ui/person-counter/person
 
 @Component({
   selector: 'app-availability-search',
-  imports: [FormsModule, DatePicker, ButtonModule, InputTextModule, PersonCounterComponent, TooltipModule],
+  imports: [
+    FormsModule,
+    DatePicker,
+    ButtonModule,
+    InputTextModule,
+    PersonCounterComponent,
+    TooltipModule,
+  ],
   templateUrl: './availability-search.component.html',
   styleUrl: './availability-search.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,6 +51,7 @@ export class AvailabilitySearchComponent {
 
   protected readonly isSearchDisabled = computed(() => {
     const dates = this.rangeDates();
+
     return !dates || dates.length < 2 || !dates[0] || !dates[1];
   });
 

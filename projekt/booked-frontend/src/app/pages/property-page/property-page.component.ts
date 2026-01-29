@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { ViewportScroller } from '@angular/common';
 import { MenuItem } from 'primeng/api';
-import { Breadcrumb } from 'primeng/breadcrumb';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { PropertyListComponent } from '../../components/properties/list/property-list/property-list.component';
 import { PropertyFilterComponent } from '../../components/properties/list/property-filter/property-filter.component';
@@ -18,7 +17,7 @@ import { SearchService } from '../../services/search/search.service';
 
 @Component({
   selector: 'app-property-page',
-  imports: [Breadcrumb, PropertyListComponent, PropertyFilterComponent, PaginatorModule],
+  imports: [PropertyListComponent, PropertyFilterComponent, PaginatorModule],
   templateUrl: './property-page.component.html',
   styleUrl: './property-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

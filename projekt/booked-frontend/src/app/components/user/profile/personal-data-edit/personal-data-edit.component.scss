@@ -1,8 +1,7 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .edit-profile-form {
-  background-color: $bg-surface; // Zmieniono z #fff
+  background-color: $bg-surface;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -11,7 +10,7 @@
   padding: 1.5rem;
 
   .form-title {
-    color: $text-main; // Zmieniono z $text-dark
+    color: $text-main;
     font-size: 1.25rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -30,24 +29,24 @@
   }
 
   .field-input {
-    border: 1px solid $border-strong; // Dodano explicite obramowanie z tokenu
-    border-radius: $radius-sm; // Zastosowano systemowy promień
+    border: 1px solid $border-strong;
+    border-radius: $radius-sm;
     font-size: 1rem;
     padding: 0.75rem;
     transition:
       border-color $transition,
-      box-shadow $transition; // Użyto globalnego tokenu animacji
+      box-shadow $transition;
     width: 100%;
 
     &:focus {
-      border-color: $action; // Zmieniono z $primary-blue
+      border-color: $action;
       box-shadow: 0 0 0 1px $action;
       outline: none;
     }
   }
 
   .error-text {
-    color: $state-error; // Zmieniono z $error-red
+    color: $state-error;
     font-size: 0.8rem;
     font-weight: 500;
   }
@@ -64,7 +63,7 @@
 
 .form-actions {
   align-items: center;
-  border-top: 1px solid $border-light; // Zmieniono z $bg-light
+  border-top: 1px solid $border-light;
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
@@ -80,7 +79,7 @@
 
   ::ng-deep .action-btn-submit {
     .p-button {
-      background-color: $action; // Zastosowano kolor akcji
+      background-color: $action;
       border: 1px solid $action;
       border-radius: $radius-sm;
       padding: 0.75rem 1.5rem;

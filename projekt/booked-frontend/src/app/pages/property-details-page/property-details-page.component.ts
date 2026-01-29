@@ -39,6 +39,7 @@ import { PropertyDto } from '../../interfaces/property/property-dto';
     PropertyReviewsComponent,
   ],
   templateUrl: './property-details-page.component.html',
+  styleUrl: './property-details-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyDetailsPageComponent {

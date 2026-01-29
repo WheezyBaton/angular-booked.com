@@ -1,16 +1,16 @@
 @use 'variables' as *;
 
 .filter-sidebar {
-  background-color: $bg-surface; // Zmieniono z $bg-sidebar
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 8px
-  box-shadow: $shadow-sm; // Użyto systemowego tokenu cienia
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   max-width: 300px;
   padding: 1.5rem;
   width: 100%;
 
   .filter-header {
-    border-bottom: 2px solid $bg-subtle; // Zmieniono z $bg-hover
+    border-bottom: 2px solid $bg-subtle;
     margin-bottom: 1.5rem;
     padding-bottom: 0.75rem;
 
@@ -23,6 +23,69 @@
   }
 }
 
+.price-filter-container {
+  padding: 0 0.5rem 0.5rem;
+
+  .price-labels {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .price-value {
+    color: $text-main;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  ::ng-deep .p-slider {
+    &.p-slider-horizontal {
+      background-color: $bg-subtle;
+      border-radius: $radius-sm;
+      height: 6px;
+
+      .p-slider-range {
+        background-color: $action;
+      }
+
+      .p-slider-handle {
+        background-color: $bg-surface;
+        border: 2px solid $action;
+        border-radius: 50%;
+        cursor: grab;
+        height: 1.25rem;
+        margin-top: -0.45rem;
+        transition:
+          background-color $transition,
+          box-shadow $transition,
+          transform $transition;
+        width: 1.25rem;
+
+        &:hover {
+          background-color: $bg-surface;
+          box-shadow: 0 0 0 5px $action-transparent;
+          transform: scale(1.1);
+        }
+
+        &:focus-visible {
+          box-shadow:
+            0 0 0 2px $bg-surface,
+            0 0 0 4px $action;
+          outline: none;
+        }
+      }
+    }
+  }
+}
+
+.filter-separator {
+  border-top: 1px solid $border-light;
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
 .filter-status {
   align-items: center;
   display: flex;
@@ -31,11 +94,11 @@
   padding: 1rem 0;
 
   &.loading {
-    color: $primary; // Zmieniono z $primary-blue
+    color: $primary;
   }
 
   &.error {
-    color: $state-error; // Zastąpiono hardcodowany #ef4444
+    color: $state-error;
   }
 }
 
@@ -63,42 +126,41 @@
 
   .filter-item {
     align-items: center;
-    border-radius: $radius-sm; // Zmieniono z 4px
+    border-radius: $radius-sm;
     display: flex;
     gap: 0.75rem;
     padding: 0.25rem 0.5rem;
-    transition: background-color $transition; // Użyto globalnego tokenu animacji
+    transition: background-color $transition;
 
     &:hover {
-      background-color: $bg-subtle; // Zmieniono z $bg-hover
+      background-color: $bg-subtle;
     }
 
     .filter-label {
-      color: $text-main; // Zastąpiono color.adjust gotowym tokenem
+      color: $text-main;
       cursor: pointer;
       flex: 1;
       font-size: 0.95rem;
       line-height: 1.4;
 
       &:hover {
-        color: $action; // Zmieniono z $primary-blue
+        color: $action;
       }
     }
   }
 }
 
-// Stylowanie checkboxów PrimeNG
 ::ng-deep .filter-checkbox {
   .p-checkbox {
     height: 1.25rem;
     width: 1.25rem;
 
     .p-checkbox-box {
-      border-color: $border-strong; // Użyto mocniejszego obramowania dla inputów
+      border-color: $border-strong;
       border-radius: $radius-sm;
 
       &.p-highlight {
-        background-color: $action; // Zmieniono z $primary-blue na kolor akcji
+        background-color: $action;
         border-color: $action;
       }
 

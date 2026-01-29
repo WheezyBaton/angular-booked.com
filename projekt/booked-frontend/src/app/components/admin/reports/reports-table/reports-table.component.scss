@@ -1,8 +1,6 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .reports-table {
-  // 1. Szerokości kolumn (Zgodne ze Stylelint)
   .col-id {
     width: 80px;
   }
@@ -31,7 +29,6 @@
     width: 160px;
   }
 
-  // 2. INTEGRACJA PRIME NG
   ::ng-deep {
     .p-button {
       justify-content: center;
@@ -51,9 +48,9 @@
     }
 
     .p-datatable-thead > tr > th {
-      background-color: $bg-subtle; // Zmieniono z $bg-admin
-      border-bottom: 2px solid $border-light; // Zmieniono z $border-color
-      color: $primary; // Zastosowano Booking Navy
+      background-color: $bg-subtle;
+      border-bottom: 2px solid $border-light;
+      color: $primary;
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.025em;
@@ -69,7 +66,6 @@
   }
 }
 
-// 3. Klasy pomocnicze
 .action-buttons-wrapper {
   display: flex;
   flex-direction: column;
@@ -112,8 +108,8 @@
 }
 
 .id-badge {
-  background-color: $bg-subtle; // Ujednolicono z tłem pomocniczym
-  border-radius: $radius-sm; // Zmieniono z 4px
+  background-color: $bg-subtle;
+  border-radius: $radius-sm;
   color: $text-muted;
   font-family: monospace;
   font-weight: 700;
@@ -137,13 +133,13 @@
     ::ng-deep .evidence-thumb {
       img {
         border: 1px solid $border-light;
-        border-radius: $radius-sm; // Zmieniono z 6px
+        border-radius: $radius-sm;
         transition:
           transform $transition,
           border-color $transition;
 
         &:hover {
-          border-color: $action; // Zastosowano Booking Blue na hover
+          border-color: $action;
           transform: scale(1.05);
         }
       }
@@ -171,7 +167,6 @@
   }
 }
 
-// 4. Responsywność
 @media screen and (width <= 960px) {
   .reports-table {
     ::ng-deep .p-datatable-tbody > tr > td {
@@ -221,6 +216,6 @@
 
 .table-toolbar {
   display: flex;
-  justify-content: flex-end; // Sortowanie po prawej stronie, zgodnie z konwencją
+  justify-content: flex-end;
   margin-bottom: 0.5rem;
 }

@@ -1,27 +1,19 @@
-@use 'sass:color';
-
-// Zmienne
-$danger-red: #dc2626;
-$text-main: #1e293b;
-$text-muted: #64748b;
-$bg-page: #f8fafc;
-$white: #fff;
-$border-color: #e2e8f0;
+@use 'variables' as *;
 
 .management-page-container {
   animation: fade-in-page 0.4s ease-out;
-  background-color: $bg-page;
+  background-color: $bg-body;
   min-height: 100vh;
   padding: 2rem 1rem;
 }
 
 .banned-users-section {
   margin: 0 auto;
-  max-width: 1200px;
+  max-width: $max-width;
 }
 
 .page-header {
-  border-bottom: 1px solid $border-color;
+  border-bottom: 1px solid $border-light;
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
 
@@ -36,7 +28,7 @@ $border-color: #e2e8f0;
     margin: 0 0 0.5rem;
 
     .title-icon {
-      color: $danger-red;
+      color: $state-error;
       font-size: 1.5rem;
     }
   }
@@ -55,21 +47,20 @@ $border-color: #e2e8f0;
     width: 100%;
 
     .p-message {
-      border-radius: 8px;
+      border-radius: $radius-sm;
       justify-content: flex-start;
     }
   }
 }
 
 .list-container {
-  background-color: $white;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   overflow: hidden;
 }
 
-// Animacje
 @keyframes fade-in-page {
   from {
     opacity: 0;
@@ -82,7 +73,6 @@ $border-color: #e2e8f0;
   }
 }
 
-// Responsywność
 @media (width <= 768px) {
   .management-page-container {
     padding: 1rem;

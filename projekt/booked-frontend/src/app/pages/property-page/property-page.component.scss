@@ -1,29 +1,27 @@
 @use 'variables' as *;
-@use 'sass:color';
 
-// 1. STYLE GLOBALNE DLA LAYOUTU
 .breadcrumb-wrapper {
   background-color: $bg-body;
-  border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+  border-bottom: 1px solid $border-light;
   padding: 1rem 2rem;
 }
 
 .search-main-layout {
+  align-items: start;
   background-color: $bg-body;
   display: grid;
   gap: 2rem;
   grid-template-columns: 300px 1fr;
   margin: 0 auto;
-  max-width: $max-width; // Zsynchronizowano z systemowym 1100px
+  max-width: $max-width;
   min-height: 100vh;
   padding: 2rem;
 }
 
-// 2. PASEK BOCZNY (Sidebar)
 .filter-sidebar {
-  background-color: $bg-surface; // Zmieniono z $white
+  background-color: $bg-surface;
   border: 1px solid $border-light;
-  border-radius: $radius-lg; // Zmieniono z 12px
+  border-radius: $radius-lg;
   box-shadow: $shadow-sm;
   height: fit-content;
   padding: 1.5rem;
@@ -31,11 +29,11 @@
   top: 1rem;
 }
 
-// 3. SEKCJA WYNIKÓW
 .results-content {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  margin: 0;
 
   .results-main-title {
     color: $text-main;
@@ -50,9 +48,7 @@
   width: 100%;
 }
 
-// 4. INTEGRACJA Z PRIMENG (Deep overrides)
 ::ng-deep {
-  // Breadcrumb
   .custom-breadcrumb {
     background: transparent;
     border: none;
@@ -75,11 +71,10 @@
     }
   }
 
-  // Paginator
   .custom-paginator {
     background-color: $bg-surface;
     border: 1px solid $border-light;
-    border-radius: $radius-sm; // Zmieniono z 8px
+    border-radius: $radius-sm;
     margin-top: 1rem;
     padding: 0.75rem;
 
@@ -95,7 +90,7 @@
         color $transition;
 
       &.p-highlight {
-        background-color: $action-transparent; // Użyto koloru akcji z przezroczystością
+        background-color: $action-transparent;
         color: $action;
       }
     }
@@ -108,7 +103,6 @@
   margin-top: 2rem;
 }
 
-// 5. RESPONSYWNOŚĆ
 @media (width <= 1024px) {
   .search-main-layout {
     grid-template-columns: 1fr;

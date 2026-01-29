@@ -26,22 +26,38 @@
     </div>
   } @else if (propertyResource.value(); as property) {
     <article class="property-content-article">
-      <header class="property-header">
+      <header class="property-header-title">
         <h1 class="property-main-title">{{ property.name }}</h1>
-        <div class="gallery-container">
+      </header>
+
+      <section class="property-hero-layout">
+        <div class="gallery-wrapper">
           <app-property-gallery
             [photoUrls]="property.photoUrls || []"
             [propertyName]="property.name"
           ></app-property-gallery>
         </div>
-      </header>
 
-      <section class="property-info-section" aria-label="Informacje o obiekcie">
-        <app-property-info [property]="property"></app-property-info>
+        <div class="info-wrapper" aria-label="Informacje o obiekcie">
+          <app-property-info [property]="property"></app-property-info>
+        </div>
       </section>
 
       <section class="availability-section" aria-labelledby="availability-title">
         <h2 class="section-title" id="availability-title">Sprawdź dostępność i zarezerwuj</h2>
+
+        @if (authService.isBanned()) {
+          <div class="booking-disabled-alert">
+            <div class="alert-content">
+              <i class="pi pi-exclamation-triangle alert-icon"></i>
+              <div class="alert-text">
+                <h3>Konto zablokowane</h3>
+                <p>Nie możesz dokonywać rezerwacji. Skontaktuj się z obsługą.</p>
+              </div>
+            </div>
+          </div>
+        }
+
         <div class="search-bar-wrapper">
           <app-availability-search></app-availability-search>
         </div>
@@ -55,7 +71,7 @@
         </div>
       </section>
 
-<section class="reviews-section" aria-labelledby="reviews-title">
+      <section class="reviews-section" aria-labelledby="reviews-title">
         <h2 class="section-title" id="reviews-title">Opinie gości</h2>
         <app-property-reviews [propertyId]="property.id"></app-property-reviews>
       </section>

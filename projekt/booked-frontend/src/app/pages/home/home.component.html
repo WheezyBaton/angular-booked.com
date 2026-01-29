@@ -1,1 +1,35 @@
-<app-recent-searches></app-recent-searches>
+<div class="hero-section">
+  <div class="container">
+    <h1 class="hero-title">Znajdź swoje następne miejsce na pobyt</h1>
+    <p class="hero-subtitle">Szukaj ofert hoteli, domów i nie tylko...</p>
+  </div>
+</div>
+
+<div class="content-container container">
+  <section class="section">
+    <app-recent-searches></app-recent-searches>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Odkryj Polskę</h2>
+    <p class="section-subtitle">Te popularne miejsca mają wiele do zaoferowania</p>
+
+    <div class="destinations-grid">
+      @for (destination of popularDestinations(); track destination.city) {
+        <a
+          [routerLink]="['/properties']"
+          [queryParams]="{ city: destination.city }"
+          class="destination-card"
+        >
+          <div class="image-wrapper">
+            <img [src]="destination.imageUrl" [alt]="destination.city" loading="lazy" />
+          </div>
+          <div class="card-content">
+            <h3 class="city-name">{{ destination.city }}</h3>
+            <span class="property-count">{{ destination.properties }} obiektów</span>
+          </div>
+        </a>
+      }
+    </div>
+  </section>
+</div>

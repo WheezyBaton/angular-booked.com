@@ -1,13 +1,9 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .room-item-fieldset {
-  animation: slide-in-right 0.3s ease-out;
-  background-color: $bg-surface; // Zmieniono z $bg-item
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 12px
-  // Opcjonalnie dodanie delikatnego cienia dla lepszego oddzielenia elementów listy
-  box-shadow: $shadow-sm;
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
   margin-bottom: 1.5rem;
   padding: 1.5rem;
   position: relative;
@@ -15,111 +11,81 @@
   .room-item-legend {
     color: $text-muted;
     font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    margin-left: 0.5rem;
     padding: 0 0.5rem;
-    text-transform: uppercase;
   }
 }
 
 .room-fields-grid {
-  align-items: flex-start;
+  align-items: start;
   display: grid;
   gap: 1rem;
-  grid-template-columns: 2fr 1.5fr 1fr 1.2fr;
-  padding-right: 3rem; // Miejsce na przycisk usuwania
+  grid-template-columns: 1fr;
 
-  .field-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-
-    .field-label {
-      color: $text-main;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .field-input {
-      width: 100%;
-    }
+  @media (width >= 768px) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
 }
 
-// Głęboka integracja z PrimeNG
-::ng-deep {
-  .field-input-number {
+.field-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+
+  .field-label {
+    color: $text-main;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .field-input {
+    background-color: $bg-body;
+    border-color: $border-light;
+    color: $text-main;
     width: 100%;
 
-    .p-inputtext {
-      border-color: $border-strong;
-      border-radius: $radius-sm;
-      width: 100%;
-
-      &:focus {
-        border-color: $action;
-        box-shadow: 0 0 0 1px $action;
-      }
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
     }
 
-    &.p-inputnumber-buttons-horizontal {
-      .p-button {
-        background-color: $bg-subtle;
-        border-color: $border-strong;
-        color: $text-main;
-        width: 2.5rem;
-
-        &:hover {
-          background-color: $bg-hover;
-        }
-      }
+    &[aria-invalid='true'] {
+      border-color: $state-error;
     }
   }
 
-  .delete-room-btn {
-    transition: background-color $transition;
+  ::ng-deep .p-inputnumber-input {
+    background-color: $bg-body;
+    border-color: $border-light;
+    color: $text-main;
+    min-width: 3rem;
+    text-align: center;
+    width: 100% !important;
 
-    &:hover {
-      // Dynamiczne tworzenie tła hover na bazie tokenu błędu
-      background-color: $state-error !important;
-      color: $state-error !important;
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 1px $primary;
     }
   }
 }
 
 .room-item-actions {
-  position: absolute;
-  right: 1rem;
-  top: 1rem;
-}
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
 
-@keyframes slide-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  @media (width >= 768px) {
+    background: $bg-surface;
+    margin-top: 0;
+    position: absolute;
+    right: 1rem;
+    top: -1.2rem;
   }
 }
 
-@media (width <= 992px) {
-  .room-fields-grid {
-    grid-template-columns: 1fr 1fr;
-    margin-top: 1.5rem;
-    padding-right: 0;
-  }
-
-  .room-item-actions {
-    right: 0.5rem;
-    top: 0.5rem;
-  }
-}
-
-@media (width <= 576px) {
-  .room-fields-grid {
-    grid-template-columns: 1fr;
-  }
+:host ::ng-deep .p-inputnumber {
+  width: 100%;
 }

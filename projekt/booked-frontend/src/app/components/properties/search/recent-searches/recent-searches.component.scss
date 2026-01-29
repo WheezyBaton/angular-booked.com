@@ -1,5 +1,4 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .recent-searches-section {
   animation: fade-in 0.4s ease-out;
@@ -23,9 +22,9 @@
 
 .search-item-card {
   align-items: center;
-  background-color: $bg-surface; // Zmieniono z $bg-card
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 12px
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
   cursor: pointer;
   display: flex;
   flex: 1 1 calc(33.333% - 1rem);
@@ -35,20 +34,20 @@
   text-align: left;
   transition:
     box-shadow $transition,
-    transform $transition; // Użyto systemowych animacji
+    transform $transition;
 
   &:hover {
-    box-shadow: $shadow-lg; // Zastosowano systemowy cień hover
+    box-shadow: $shadow-lg;
     transform: translateY(-2px);
   }
 
   &:focus-visible {
-    outline: 2px solid $primary; // Zmieniono z $text-main na kolor marki
+    outline: 2px solid $primary;
     outline-offset: 2px;
   }
 
   .item-image-wrapper {
-    border-radius: $radius-sm; // Zmieniono z 8px
+    border-radius: $radius-sm;
     flex-shrink: 0;
     height: 64px;
     overflow: hidden;
@@ -104,7 +103,7 @@
 
       &:hover {
         background: transparent;
-        color: $action; // Zmieniono z $text-main na kolor akcji
+        color: $action;
       }
     }
   }

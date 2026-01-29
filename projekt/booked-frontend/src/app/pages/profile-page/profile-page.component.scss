@@ -1,15 +1,13 @@
-@use 'sass:color';
 @use 'variables' as *;
 
 .profile-layout-wrapper {
-  background-color: $bg-body; // Zmieniono z #f8fafc
+  background-color: $bg-body;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   padding: 2rem 1rem;
 }
 
-// 1. STANY STATUSU (Ładowanie i Błąd)
 .status-container {
   align-items: center;
   display: flex;
@@ -21,7 +19,7 @@
   width: 100%;
 
   &.loading-state {
-    color: $primary; // Zmieniono z $primary-color
+    color: $primary;
 
     .loading-icon {
       font-size: 3rem;
@@ -40,23 +38,21 @@
       width: 100%;
 
       .p-message {
-        border-left: 6px solid $state-error; // Akcent koloru błędu
-        border-radius: $radius-lg; // Zmieniono z 12px
+        border-left: 6px solid $state-error;
+        border-radius: $radius-lg;
         justify-content: center;
       }
     }
   }
 }
 
-// 2. KONTENER GŁÓWNY (Po załadowaniu)
 .profile-content-container {
-  animation: profile-fade-in $transition ease-out; // Użyto systemowej animacji
+  animation: profile-fade-in $transition ease-out;
   margin: 0 auto;
   max-width: 800px;
   width: 100%;
 }
 
-// Animacje
 @keyframes profile-fade-in {
   from {
     opacity: 0;
@@ -69,7 +65,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 768px) {
   .profile-layout-wrapper {
     padding: 1rem 0.5rem;

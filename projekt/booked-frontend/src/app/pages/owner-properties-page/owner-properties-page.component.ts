@@ -36,8 +36,8 @@ export class OwnerPropertiesPageComponent {
   public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
     loader: async () => {
       const user = await firstValueFrom(this.userService.getMe());
-      
-return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
+
+      return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
     },
   });
 
@@ -49,8 +49,8 @@ return await firstValueFrom(this.propertyService.getOwnerProperties(user.id));
         detail: 'Twoje konto jest zablokowane. Nie możesz tworzyć nowych obiektów.',
         life: 5000,
       });
-      
-return;
+
+      return;
     }
 
     void this.router.navigate(['/add-property']);
@@ -59,8 +59,8 @@ return;
   public onEditProperty(id: number): void {
     if (this.isBanned()) {
       this.showBannedMessage();
-      
-return;
+
+      return;
     }
     void this.router.navigate(['/edit-property', id]);
   }
@@ -68,8 +68,8 @@ return;
   public onManageRooms(id: number): void {
     if (this.isBanned()) {
       this.showBannedMessage();
-      
-return;
+
+      return;
     }
     void this.router.navigate(['/property-rooms', id]);
   }

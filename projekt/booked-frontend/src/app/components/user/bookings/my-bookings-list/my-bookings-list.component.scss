@@ -1,10 +1,8 @@
 @use 'variables' as *;
-@use 'sass:color';
 
-// Stan ładowania
 .loading-state {
   align-items: center;
-  color: $primary; // Zmieniono z $primary-blue
+  color: $primary;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -21,17 +19,15 @@
   }
 }
 
-// Stan pusty
 .empty-state {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Użyto $border-strong dla lepszej widoczności dashed
-  border-radius: $radius-lg; // Zmieniono z 12px
+  background-color: $bg-subtle;
+  border: 2px dashed $border-strong;
+  border-radius: $radius-lg;
   margin: 2rem 0;
   padding: 5rem 2rem;
   text-align: center;
 
   .empty-icon {
-    // Zachowano logikę rozjaśniania, ale na bazie nowego tokenu
     color: $border-strong;
     font-size: 4rem;
     margin-bottom: 1.5rem;
@@ -49,7 +45,6 @@
   }
 }
 
-// Karta i Tabela
 ::ng-deep .bookings-card {
   .p-card-body {
     padding: 0;
@@ -79,7 +74,7 @@
 
   .property-cell {
     .property-link {
-      color: $primary; // Użyto głównego koloru marki dla tytułu
+      color: $primary;
       font-size: 1.05rem;
       font-weight: 700;
       text-decoration: none;
@@ -127,7 +122,7 @@
     gap: 0.5rem;
 
     .cancelled-label {
-      color: $state-error; // Zmieniono z $error-red
+      color: $state-error;
       font-size: 0.85rem;
       font-style: italic;
       font-weight: 600;
@@ -135,7 +130,6 @@
   }
 }
 
-// Responsywność tabeli PrimeNG
 @media (width <= 960px) {
   .bookings-table {
     ::ng-deep .p-datatable-tbody > tr > td {

@@ -17,7 +17,6 @@ import {
 import { NgOptimizedImage, CurrencyPipe, DecimalPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { DataViewModule } from 'primeng/dataview';
 import { TagModule } from 'primeng/tag';
 import { MessageModule } from 'primeng/message';
 import { firstValueFrom } from 'rxjs';
@@ -35,7 +34,6 @@ import { sortData } from '../../../../shared/utils/sort.utils';
     RouterModule,
     NgOptimizedImage,
     ButtonModule,
-    DataViewModule,
     TagModule,
     MessageModule,
     CurrencyPipe,

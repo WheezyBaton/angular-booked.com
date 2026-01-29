@@ -1,15 +1,13 @@
 @use 'variables' as *;
-@use 'sass:color';
 
-// Stylowanie ogólne p-dialog poprzez styleClass
 ::ng-deep .report-dialog {
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-lg; // Zmieniono na systemowy "elevated" shadow
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
   max-width: 500px;
 
   .p-dialog-header {
-    background-color: $bg-subtle; // Zmieniono z $bg-light
-    border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+    background-color: $bg-subtle;
+    border-bottom: 1px solid $border-light;
     padding: 1.5rem;
 
     .p-dialog-title {
@@ -44,13 +42,12 @@
   }
 
   .error-text {
-    color: $state-error; // Zmieniono z $error-red
+    color: $state-error;
     font-size: 0.8rem;
     margin-top: 0.25rem;
   }
 }
 
-// Integracja z PrimeNG Autocomplete
 ::ng-deep .report-autocomplete {
   width: 100%;
 
@@ -60,7 +57,7 @@
 
   .p-inputtext {
     border: 1px solid $border-strong;
-    border-radius: $radius-sm; // Zmieniono z 6px
+    border-radius: $radius-sm;
     padding: 0.75rem;
     transition:
       border-color $transition,
@@ -68,14 +65,14 @@
     width: 100%;
 
     &:focus {
-      border-color: $state-error; // Ujednolicono z kolorem błędu dla akcji "danger"
+      border-color: $state-error;
       box-shadow: 0 0 0 1px $state-error;
     }
   }
 }
 
 .report-textarea {
-  border: 1px solid $border-strong; // Zmieniono z $border-color
+  border: 1px solid $border-strong;
   border-radius: $radius-sm;
   font-family: inherit;
   min-height: 120px;
@@ -98,19 +95,19 @@
 }
 
 .evidence-upload-wrapper {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Użyto mocniejszego borderu dla przerywanej linii
+  background-color: $bg-subtle;
+  border: 2px dashed $border-strong;
   border-radius: $radius-sm;
   padding: 1rem;
   transition: border-color $transition;
 
   &:hover {
-    border-color: $action-hover; // Zmieniono na gotowy wariant hover);
+    border-color: $action-hover;
   }
 }
 
 .dialog-footer-actions {
-  border-top: 1px solid $border-light; // Zmieniono z $border-color
+  border-top: 1px solid $border-light;
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
@@ -126,15 +123,14 @@
     }
 
     .p-button-danger {
-      background-color: $state-error; // Zmieniono z $primary-danger
+      background-color: $state-error;
       border: 1px solid $state-error;
 
       &:hover {
-        background-color: $state-error; // Użyto gotowego wariantu hover
+        background-color: $state-error;
       }
     }
 
-    // Dla przycisku "Anuluj" (zazwyczaj p-button-text lub p-button-secondary)
     .p-button-secondary {
       background: transparent;
       border: 1px solid $border-light;

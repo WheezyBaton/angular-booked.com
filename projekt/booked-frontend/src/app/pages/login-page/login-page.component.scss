@@ -1,59 +1,66 @@
-@use 'sass:color';
-
-// Zmienne
-$primary-blue: #003580;
-$text-main: #1e293b;
-$text-muted: #64748b;
-$border-color: #e2e8f0;
-$bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-$white: #fff;
+@use 'variables' as *;
 
 .login-page-wrapper {
   align-items: center;
-  background: $bg-gradient;
+  background: $bg-body;
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 100%;
   padding: 1.5rem;
 }
 
-// Integracja z PrimeNG Card
 ::ng-deep .auth-card {
-  border: 1px solid $border-color;
-  border-radius: 16px;
-  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 10%);
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
   max-width: 450px;
   overflow: hidden;
   width: 100%;
 
   .p-card-header {
-    padding: 2rem 2rem 0;
-
-    .p-card-title {
-      color: $text-main;
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      text-align: center;
-    }
+    background-color: $bg-subtle;
+    border-bottom: 1px solid $border-light;
+    padding: 2.5rem 2rem 1.5rem;
   }
 
   .p-card-body {
-    padding: 2rem;
+    background-color: $bg-surface;
+    padding: 2.5rem;
   }
 
   .p-card-footer {
-    padding: 0 2rem 2rem;
+    background-color: $bg-surface;
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}
+
+.login-header-group {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+
+  .login-header-icon {
+    color: $primary;
+    font-size: 1.5rem;
+  }
+
+  .login-header-title {
+    color: $text-main;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0;
   }
 }
 
 .login-form-container {
   display: block;
-  margin-bottom: 1rem;
+  width: 100%;
 }
 
 .auth-footer-nav {
-  border-top: 1px solid $border-color;
+  border-top: 1px solid $border-light;
   display: flex;
   justify-content: center;
   padding-top: 1.5rem;
@@ -67,36 +74,47 @@ $white: #fff;
 }
 
 .auth-link {
-  color: $primary-blue;
+  color: $action;
   font-weight: 700;
   margin-left: 0.25rem;
   text-decoration: none;
   transition:
-    color 0.2s ease,
-    text-decoration 0.2s ease;
+    color $transition,
+    text-decoration $transition;
 
   &:hover {
-    color: $primary-blue;
+    color: $action-hover;
     text-decoration: underline;
   }
 
   &:focus-visible {
-    border-radius: 4px;
-    outline: 2px solid $primary-blue;
+    border-radius: $radius-sm;
+    outline: 2px solid $action;
     outline-offset: 4px;
   }
 }
 
-// Responsywność
 @media (width <= 480px) {
   .login-page-wrapper {
     align-items: flex-start;
     padding: 1rem;
-    padding-top: 10vh;
+    padding-top: 5rem;
   }
 
   ::ng-deep .auth-card {
-    border-radius: 12px;
+    border-radius: $radius-sm;
     box-shadow: none;
+
+    .p-card-header {
+      padding: 2rem 1.5rem 1rem;
+    }
+
+    .p-card-body {
+      padding: 1.5rem;
+    }
+
+    .login-header-title {
+      font-size: 1.5rem;
+    }
   }
 }

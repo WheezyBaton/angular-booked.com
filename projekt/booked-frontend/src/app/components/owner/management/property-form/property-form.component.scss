@@ -6,14 +6,14 @@
   padding: 0 1rem;
 
   ::ng-deep .property-card {
-    border-radius: $radius-lg; // Zmieniono z 12px
-    box-shadow: $shadow-lg; // Zmieniono z hardcodowanego cienia
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
 
     .p-card-header {
-      background-color: $bg-subtle; // Zmieniono z $bg-light
-      border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+      background-color: $bg-subtle;
+      border-bottom: 1px solid $border-light;
       border-radius: $radius-lg $radius-lg 0 0;
-      color: $primary; // Zmieniono z $primary-blue
+      color: $primary;
       font-size: 1.25rem;
       font-weight: 700;
       padding: 1.5rem;
@@ -27,7 +27,7 @@
 
 .loading-container {
   align-items: center;
-  color: $primary; // Zmieniono z $primary-blue
+  color: $primary;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -73,9 +73,9 @@
 }
 
 .empty-rooms-message {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Zmieniono z $border-color (użyto border-strong dla lepszej widoczności)
-  border-radius: $radius-sm; // Zmieniono z 8px
+  background-color: $bg-subtle;
+  border: 2px dashed $border-strong;
+  border-radius: $radius-sm;
   color: $text-muted;
   padding: 3rem;
   text-align: center;

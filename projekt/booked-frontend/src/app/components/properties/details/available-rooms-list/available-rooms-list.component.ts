@@ -15,6 +15,7 @@ import { RoomDto } from '../../../../interfaces/property/room/room-dto';
   selector: 'app-available-rooms-list',
   imports: [CurrencyPipe, ButtonModule, TooltipModule],
   templateUrl: './available-rooms-list.component.html',
+  styleUrl: './available-rooms-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AvailableRoomsListComponent {

@@ -1,5 +1,4 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .owner-bookings-table {
   .col-id {
@@ -28,13 +27,13 @@
 
   .booking-row {
     &:hover {
-      background-color: $bg-subtle !important; // Zastąpiono color.adjust
+      background-color: $bg-subtle !important;
     }
   }
 
   .id-badge {
-    background: $bg-subtle; // Użyto systemowego koloru pomocniczego
-    border-radius: $radius-sm; // Zmieniono z 4px
+    background: $bg-subtle;
+    border-radius: $radius-sm;
     color: $text-muted;
     font-family: monospace;
     font-weight: 700;
@@ -77,9 +76,9 @@
 
 .empty-bookings-box {
   align-items: center;
-  background-color: $bg-body; // Zmieniono z $bg-light
-  border: 1px dashed $border-strong; // Zmieniono z $border-color dla spójności z innymi empty-states
-  border-radius: $radius-lg; // Zmieniono z 8px
+  background-color: $bg-body;
+  border: 1px dashed $border-strong;
+  border-radius: $radius-lg;
   color: $text-muted;
   display: flex;
   flex-direction: column;

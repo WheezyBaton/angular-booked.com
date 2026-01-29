@@ -1,5 +1,4 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .person-counter-fieldset {
   border: none;
@@ -33,7 +32,6 @@
   }
 }
 
-// Głęboka integracja z komponentem PrimeNG InputNumber
 ::ng-deep .counter-input-style {
   align-items: center;
   display: flex;
@@ -44,7 +42,7 @@
     color: $text-main;
     font-size: 1rem;
     font-weight: 600;
-    order: 2; // Wartość w środku
+    order: 2;
     text-align: center;
     width: 3rem;
 
@@ -53,15 +51,12 @@
     }
   }
 
-  // Stylowanie przycisków plus/minus
   .p-button {
     background: transparent;
-    border: 1px solid $action; // Zmieniono z $accent-blue
+    border: 1px solid $action;
     border-radius: 50%;
     color: $action;
     height: 2.25rem;
-
-    // Użyto globalnego tokenu animacji
     transition:
       background-color $transition,
       color $transition;
@@ -89,10 +84,9 @@
     order: 3;
   }
 
-  // Obsługa stanu zablokowanego
   .p-button:disabled {
     background: transparent;
-    border-color: $border-strong; // Użyto tokenu mocniejszej ramki dla disabled
+    border-color: $border-strong;
     color: $text-muted;
     opacity: 0.3;
   }

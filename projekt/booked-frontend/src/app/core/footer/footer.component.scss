@@ -1,8 +1,8 @@
 @use 'variables' as *;
 
 .main-footer {
-  background-color: $bg-subtle; // Zmieniono z $footer-bg
-  color: $text-main; // Zmieniono z $footer-text-main
+  background-color: $bg-subtle;
+  color: $text-main;
   padding: 3rem 1.5rem 1.5rem;
 
   .footer-top {
@@ -14,14 +14,14 @@
 
     .footer-brand {
       .brand-name {
-        color: $primary; // Zmieniono na Booking Navy dla spójności logotypu
+        color: $primary;
         font-size: 1.5rem;
         font-weight: 700;
         margin-bottom: 1rem;
       }
 
       .brand-pitch {
-        color: $text-muted; // Zastosowano systemową paletę Slate
+        color: $text-muted;
         font-size: 0.95rem;
         line-height: 1.6;
       }
@@ -52,10 +52,10 @@
           color: $text-muted;
           font-size: 0.9rem;
           text-decoration: none;
-          transition: color $transition; // Użyto systemowej animacji
+          transition: color $transition;
 
           &:hover {
-            color: $action; // Użyto koloru akcji marki
+            color: $action;
             text-decoration: underline;
           }
         }
@@ -65,7 +65,7 @@
 
   .footer-divider {
     border: 0;
-    border-top: 1px solid $border-light; // Zmieniono z $divider-color
+    border-top: 1px solid $border-light;
     margin: 2.5rem auto;
     max-width: $max-width;
   }
@@ -89,7 +89,7 @@
         gap: 1rem;
 
         .social-link {
-          color: $action; // Ujednolicono z kolorem akcji
+          color: $action;
           font-weight: 500;
           text-decoration: none;
           transition: color $transition;
@@ -104,7 +104,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 900px) {
   .main-footer {
     .footer-top {

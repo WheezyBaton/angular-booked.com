@@ -1,17 +1,15 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .data-confirmation-container {
-  background-color: $bg-surface; // Zmieniono z #fff
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-md; // Zastąpiono niestandardowy cień systemowym
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
   margin: 2rem auto;
   max-width: 600px;
   padding: 2rem;
 
   .data-confirmation-title {
-    // Użyto $bg-subtle jako delikatnego separatora (zgodnie z oryginałem $bg-light)
     border-bottom: 2px solid $bg-subtle;
     color: $text-main;
     font-size: 1.25rem;
@@ -50,26 +48,24 @@
 }
 
 .navigation-footer {
-  border-top: 1px solid $border-light; // Zmieniono z $border-color
+  border-top: 1px solid $border-light;
   display: flex;
   justify-content: flex-end;
   padding-top: 1.5rem;
 
   ::ng-deep .payment-cta-button {
-    background-color: $action; // Zmieniono z $accent-blue
+    background-color: $action;
     border: none;
     font-size: 1.1rem;
     font-weight: 700;
     padding: 0.85rem 2rem;
-
-    // Użyto globalnego tokenu animacji
     transition:
       background-color $transition,
       transform 0.1s;
     width: 100%;
 
     &:hover {
-      background-color: $action-hover; // Użyto gotowego wariantu hover
+      background-color: $action-hover;
     }
 
     &:active {
@@ -94,7 +90,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 480px) {
   .data-confirmation-container {
     margin: 1rem;

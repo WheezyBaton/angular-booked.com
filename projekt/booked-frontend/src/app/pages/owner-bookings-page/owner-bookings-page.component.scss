@@ -1,5 +1,4 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .owner-panel-main {
   background-color: $bg-body;
@@ -9,7 +8,7 @@
 
 .owner-panel-section {
   margin: 0 auto;
-  max-width: $max-width; // Ujednolicono do systemowych 1100px
+  max-width: $max-width;
 }
 
 .owner-panel-header {
@@ -34,14 +33,13 @@
   }
 }
 
-// Stany ładowania i puste
 .loading-state-container,
 .empty-state-container {
   align-items: center;
-  background-color: $bg-surface; // Zmieniono z $white
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Zastosowano systemowy promień
-  box-shadow: $shadow-sm; // Dodano systemowy cień
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -51,7 +49,7 @@
 
 .loading-state-container {
   .loading-icon {
-    color: $primary; // Zmieniono z $primary-blue
+    color: $primary;
     font-size: 3rem;
     margin-bottom: 1.5rem;
   }
@@ -65,7 +63,7 @@
 
 .empty-state-container {
   .empty-icon {
-    color: $border-strong; // Zmieniono dla lepszej widoczności ikony
+    color: $border-strong;
     font-size: 4rem;
     margin-bottom: 1.5rem;
   }
@@ -83,12 +81,11 @@
   }
 }
 
-// Akordeon nieruchomości
 ::ng-deep .properties-accordion {
   .p-accordion-panel {
     background-color: $bg-surface;
     border: 1px solid $border-light;
-    border-radius: $radius-sm; // Zmieniono z 8px
+    border-radius: $radius-sm;
     margin-bottom: 1rem;
     overflow: hidden;
     transition: box-shadow $transition;
@@ -106,7 +103,7 @@
     transition: background-color $transition;
 
     &:hover {
-      background-color: $bg-subtle; // Użyto systemowego koloru hover
+      background-color: $bg-subtle;
     }
   }
 }

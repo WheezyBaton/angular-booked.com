@@ -1,61 +1,52 @@
-<div class="search-bar">
-  <div class="search-item date-picker-group">
+<div class="search-form">
+  <div class="search-form-field">
     @if (!isCompact()) {
-      <label class="search-label" for="calendar">Termin pobytu</label>
+      <label class="search-form-label" for="calendar">Termin pobytu</label>
     }
-
-    <p-datepicker
-      class="search-datepicker"
-      [(ngModel)]="rangeDates"
-      selectionMode="range"
-      [readonlyInput]="true"
-      [showIcon]="true"
-      placeholder="Zameldowanie - Wymeldowanie"
-      [minDate]="minDate"
-      inputId="calendar"
-    />
-  </div>
-
-  <div class="search-item guests-group">
-    @if (!isCompact()) {
-      <label class="search-label" for="guestsInput">Goście i pokoje</label>
-    }
-
-    <div
-      class="guests-trigger"
-      (click)="togglePersonCounter()"
-      (keydown.enter)="togglePersonCounter()"
-      tabindex="0"
-      role="button"
-      [attr.aria-expanded]="isPersonCounterVisible()"
-    >
-      <span class="icon-wrapper">
-        <i class="pi pi-users"></i>
-      </span>
-
-      <input
-        class="guests-input"
-        id="guestsInput"
-        pInputText
-        readonly
-        [value]="guestsSummary()"
-        placeholder="Goście"
-        tabindex="-1"
+    <div class="search-form-input-wrapper">
+      <p-datepicker
+        class="search-form-datepicker"
+        [(ngModel)]="rangeDates"
+        selectionMode="range"
+        [readonlyInput]="true"
+        [showIcon]="true"
+        iconDisplay="input"
+        placeholder="Zameldowanie - Wymeldowanie"
+        [minDate]="minDate"
+        inputId="calendar"
+        styleClass="search-form-datepicker"
+        inputStyleClass="search-form-input"
       />
     </div>
+  </div>
+
+  <div class="search-form-field search-form-guests-container">
+    @if (!isCompact()) {
+      <label class="search-form-label" for="guests-trigger">Goście i pokoje</label>
+    }
+
+    <button
+      type="button"
+      id="guests-trigger"
+      class="search-form-guests-trigger"
+      (click)="togglePersonCounter()"
+      [attr.aria-expanded]="isPersonCounterVisible()"
+      [attr.aria-label]="'Wybierz liczbę gości. Aktualnie: ' + guestsSummary()"
+    >
+      <i class="pi pi-users search-form-icon" aria-hidden="true"></i>
+      <span class="search-form-guests-text">{{ guestsSummary() || 'Goście' }}</span>
+    </button>
 
     @if (isPersonCounterVisible()) {
-      <div class="guests-dropdown">
-        <div class="dropdown-content">
-          <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
-        </div>
+      <div class="search-form-guests-dialog" role="dialog" aria-label="Wybór liczby osób">
+        <app-person-counter [(guests)]="guests" [(rooms)]="rooms" />
 
-        <div class="dropdown-actions">
+        <div class="search-form-guests-actions">
           <p-button
             label="Gotowe"
             size="small"
             (onClick)="togglePersonCounter()"
-            styleClass="p-button-primary"
+            styleClass="search-form-guests-close-btn"
           />
         </div>
       </div>
@@ -63,17 +54,19 @@
   </div>
 
   @if (!isCompact()) {
-    <div class="search-item action-group">
+    <div class="search-form-actions">
       <span
-        [pTooltip]="isSearchDisabled() ? 'Wybierz datę pobytu, aby sprawdzić dostępność' : undefined"
+        [pTooltip]="
+          isSearchDisabled() ? 'Wybierz datę pobytu, aby sprawdzić dostępność' : undefined
+        "
         tooltipPosition="top"
-        class="action-btn-wrapper"
+        style="width: 100%"
       >
         <p-button
           label="Sprawdź dostępność"
           icon="pi pi-search"
           (onClick)="updateSearch()"
-          styleClass="search-submit-btn"
+          styleClass="search-form-submit"
           [disabled]="isSearchDisabled()"
         />
       </span>

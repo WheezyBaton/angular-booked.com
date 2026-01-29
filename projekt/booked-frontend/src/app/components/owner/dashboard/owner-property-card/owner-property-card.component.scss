@@ -1,9 +1,8 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 ::ng-deep .property-management-card {
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-md; // Zmieniono z hardcodowanego cienia
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
   overflow: hidden;
 
   .p-card-header {
@@ -12,7 +11,7 @@
 }
 
 .property-gallery {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
+  background-color: $bg-subtle;
   height: 200px;
   position: relative;
 
@@ -80,7 +79,7 @@
   }
 
   .property-description {
-    color: $text-muted; // Zmieniono z #475569 dla spójności
+    color: $text-muted;
     font-size: 0.9375rem;
     line-height: 1.6;
     margin-bottom: 1.25rem;
@@ -94,8 +93,8 @@
   margin-bottom: 1.5rem;
 
   .amenity-chip {
-    background-color: $bg-subtle; // Zmieniono z color.adjust
-    border: 1px solid $border-light; // Zmieniono z $border-color
+    background-color: $bg-subtle;
+    border: 1px solid $border-light;
     border-radius: 16px;
     color: $text-main;
     font-size: 0.8rem;
@@ -105,7 +104,7 @@
 
   .amenity-more {
     align-self: center;
-    color: $action; // Zmieniono z $primary-blue
+    color: $action;
     font-size: 0.8rem;
     font-weight: 600;
   }

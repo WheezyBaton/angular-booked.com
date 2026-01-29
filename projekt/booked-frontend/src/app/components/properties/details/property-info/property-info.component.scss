@@ -1,62 +1,71 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .property-detail-card {
-  animation: fade-up-content 0.5s ease-out;
   background-color: $bg-surface;
-  border-radius: $radius-lg; // Zmieniono z 16px
-  box-shadow: $shadow-lg; // Zmieniono z niestandardowego cienia na systemowy "uniesiony"
-  margin: 2rem auto;
-  max-width: 850px;
-  padding: 2.5rem;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  height: 100%;
+  padding: 1.5rem;
+  position: relative;
+
+  @media (width >= 992px) {
+    position: sticky;
+    top: 2rem;
+  }
 }
 
 .property-header {
   border-bottom: 1px solid $border-light;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   padding-bottom: 1.5rem;
 
   .property-main-title {
     color: $text-main;
-    font-size: 2.25rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    margin: 0 0 0.75rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+}
+
+.property-address-info {
+  align-items: flex-start;
+  color: $text-muted;
+  display: flex;
+  font-style: normal;
+  gap: 0.75rem;
+
+  .address-icon {
+    color: $primary;
+    font-size: 1.25rem;
+    margin-top: 0.2rem;
   }
 
-  .property-address-info {
-    align-items: center;
-    color: $text-muted;
-    display: flex;
-    font-size: 1.1rem;
-    font-style: normal;
-    gap: 0.5rem;
-
-    .address-icon {
-      color: $primary; // Zmieniono z $primary-blue
-      font-size: 1.2rem;
-    }
+  .address-text {
+    font-size: 1rem;
+    line-height: 1.5;
   }
 }
 
 .property-info-section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 
   .section-title {
-    align-items: center;
     color: $text-main;
-    display: flex;
-    font-size: 1.4rem;
-    font-weight: 700;
-    margin-bottom: 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
   }
 
   .property-description-text {
-    color: $text-main; // Zrezygnowano z color.adjust na rzecz spójnego koloru głównego
-    font-size: 1.1rem;
-    line-height: 1.8;
+    color: $text-main;
+    font-size: 1rem;
+    line-height: 1.6;
     margin: 0;
-    text-align: justify;
+    white-space: pre-line;
   }
 }
 
@@ -64,59 +73,27 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
 
-  ::ng-deep .amenity-chip {
-    background-color: $bg-subtle; // Zmieniono z $bg-chips
-    border: 1px solid $border-strong; // Zmieniono z color.adjust
-    border-radius: $radius-sm; // Zmieniono z 8px
-    color: $text-main;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
+:host ::ng-deep .amenity-chip {
+  background-color: $bg-subtle;
+  border: 1px solid $border-light;
+  color: $text-main;
+  font-size: 0.9rem;
 
-    .p-chip-icon {
-      color: $state-success; // Zastąpiono hardcodowany #22c55e
-      font-size: 0.8rem;
-    }
+  .p-chip-icon {
+    color: $state-success;
   }
 }
 
 .property-detail-footer {
   border-top: 1px solid $border-light;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
   text-align: right;
 
   .property-id-label {
     color: $text-muted;
-    font-family: monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.05em;
-  }
-}
-
-@keyframes fade-up-content {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (width <= 768px) {
-  .property-detail-card {
-    border-radius: 0;
-    box-shadow: none;
-    margin: 1rem;
-    padding: 1.5rem;
-  }
-
-  .property-header {
-    .property-main-title {
-      font-size: 1.75rem;
-    }
+    font-size: 0.8rem;
   }
 }

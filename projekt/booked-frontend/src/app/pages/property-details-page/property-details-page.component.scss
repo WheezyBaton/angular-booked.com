@@ -1,161 +1,155 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .property-details-page {
-  background-color: $bg-surface; // Zmieniono z $bg-body (#fff) dla spójności kart
-  margin: 0 auto;
-  max-width: $max-width; // Zsynchronizowano z systemowym 1100px
-  min-height: 100vh;
+  background-color: $bg-body;
+  min-height: 100%;
   padding: 2rem 1rem;
 }
 
-// 1. STANY ŁADOWANIA
 .loading-state-wrapper {
   align-items: center;
-  color: $primary; // Zmieniono z $primary-blue
+  color: $text-muted;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   justify-content: center;
-  min-height: 60vh;
+  padding: 4rem 0;
 
   .loading-icon {
+    color: $primary;
     font-size: 3rem;
+    margin-bottom: 1rem;
   }
 
   .loading-text {
-    color: $text-muted;
     font-size: 1.1rem;
-    font-weight: 500;
   }
 }
 
-// 2. NAGŁÓWEK I TYTUŁY
-.property-header {
-  margin-bottom: 2.5rem;
+.property-content-article {
+  margin: 0 auto;
+  max-width: $max-width;
+}
+
+.property-header-title {
+  margin-bottom: 1.5rem;
 
   .property-main-title {
     color: $text-main;
-    font-size: 2.25rem;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
   }
 }
 
-.section-title {
-  border-top: 1px solid $border-light; // Zmieniono z $border-color
-  color: $text-main;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  padding-top: 2rem;
-}
-
-// 3. SEKCJE TREŚCI
-.property-info-section {
+.property-hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   margin-bottom: 3rem;
+
+  @media (width >= 992px) {
+    align-items: flex-start;
+    flex-direction: row;
+  }
+
+  .gallery-wrapper {
+    flex: 2;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .info-wrapper {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 .availability-section {
-  margin-bottom: 4rem;
-
-  .search-bar-wrapper {
-    background-color: $brand-yellow; // Zastosowano kolor akcentowy marki
-    border-radius: $radius-lg; // Zmieniono z 12px
-    box-shadow: $shadow-md; // Zastosowano systemowy cień dla pływającej sekcji
-    margin-bottom: 2rem;
-    padding: 1.5rem;
-  }
-}
-
-.reviews-section {
-  padding-bottom: 4rem;
-}
-
-// 4. INTEGRACJA Z PRIMENG (Dialog)
-::ng-deep .booking-process-dialog {
-  .p-dialog {
-    border-radius: $radius-lg; // Zmieniono z 16px
-    box-shadow: $shadow-lg; // Użyto najmocniejszego cienia systemowego
-    max-width: 600px;
-    width: 95vw;
-  }
-
-  .p-dialog-header {
-    background-color: $bg-subtle;
-    border-bottom: 1px solid $border-light;
-    border-top-left-radius: $radius-lg;
-    border-top-right-radius: $radius-lg;
-    padding: 1.5rem;
-
-    .p-dialog-title {
-      color: $text-main;
-      font-weight: 700;
-    }
-  }
-
-  .p-dialog-content {
-    background-color: $bg-surface;
-    padding: 2rem;
-    transition: background-color $transition;
-  }
-}
-
-// 5. RESPONSYWNOŚĆ
-@media (width <= 768px) {
-  .property-details-page {
-    padding: 1rem;
-  }
-
-  .property-header {
-    .property-main-title {
-      font-size: 1.75rem;
-    }
-  }
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  margin-bottom: 3rem;
+  padding: 2rem;
 
   .section-title {
-    font-size: 1.25rem;
+    border-bottom: 1px solid $border-light;
+    color: $text-main;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
   }
 }
 
 .booking-disabled-alert {
-  background-color: #f9fafb; /* Jasne tło, np. surface-50 */
-  border: 1px solid #e5e7eb;
-  border-left: 6px solid #f59e0b; /* Pomarańczowy pasek (warning) */
-  border-radius: 8px;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
-  margin: 2rem 0;
-  padding: 2rem;
+  background-color: $state-error-bg;
+  border: 1px solid $state-error;
+  border-radius: $radius-sm;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
 
   .alert-content {
-    align-items: center; // lub flex-start jeśli tekst długi
+    align-items: flex-start;
     display: flex;
-    gap: 1.5rem;
-
-    @media (width <= 768px) {
-      flex-direction: column;
-      text-align: center;
-    }
+    gap: 1rem;
   }
 
   .alert-icon {
-    color: #f59e0b; // amber-500
-    font-size: 3rem;
+    color: $state-error;
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
   }
 
   .alert-text {
     h3 {
-      color: #374151; // gray-700
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin: 0 0 0.5rem;
+      color: $state-error;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
     }
 
     p {
-      color: #6b7280; // gray-500
-      line-height: 1.5;
+      color: $text-main;
+      font-size: 0.9rem;
       margin: 0;
     }
+  }
+}
+
+.search-bar-wrapper {
+  margin-bottom: 2rem;
+}
+
+.reviews-section {
+  margin-top: 3rem;
+}
+
+.booking-dialog-content {
+  background-color: $bg-surface;
+  padding: 1rem;
+}
+
+::ng-deep .booking-process-dialog {
+  max-width: 1200px;
+  width: 90%;
+
+  @media (width <= 960px) {
+    width: 95vw;
+  }
+
+  @media (width <= 640px) {
+    margin: 0;
+    max-height: 100%;
+    width: 100vw;
+
+    .p-dialog-content,
+    .p-dialog-header {
+      border-radius: 0;
+    }
+  }
+
+  .p-dialog-content {
+    padding: 0;
   }
 }

@@ -2,11 +2,11 @@
 
 .success-card {
   animation: slide-up 0.4s ease-out;
-  background-color: $bg-surface; // Zmieniono z $white
-  border: 1px solid $border-light; // Zmieniono z $border-color
-  border-radius: $radius-lg; // Ujednolicono (z 16px na 12px)
-  box-shadow: $shadow-lg; // Użyto systemowego cienia "uniesienia"
-  margin: 3rem auto;
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  margin: 1rem auto;
   max-width: 450px;
   padding: 2.5rem;
   text-align: center;
@@ -17,7 +17,7 @@
 
   .success-icon {
     animation: scale-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    color: $state-success; // Zmieniono z $success-green
+    color: $state-success;
     font-size: 4.5rem;
   }
 }
@@ -30,8 +30,8 @@
 }
 
 .success-details {
-  background-color: $bg-subtle; // Zmieniono z $bg-light (#f8fafc -> #f1f5f9)
-  border-radius: $radius-lg; // Zmieniono z 12px (tożsame z tokenem)
+  background-color: $bg-subtle;
+  border-radius: $radius-lg;
   display: grid;
   gap: 1rem 1.5rem;
   grid-template-columns: auto 1fr;
@@ -60,13 +60,12 @@
   justify-content: center;
 
   ::ng-deep .p-button {
-    border-radius: $radius-sm; // Ujednolicono (z 8px na 6px)
+    border-radius: $radius-sm;
     font-weight: 600;
     padding: 0.75rem 3rem;
   }
 }
 
-// Animacje
 @keyframes scale-in {
   from {
     opacity: 0;
@@ -91,7 +90,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 500px) {
   .success-card {
     margin: 1rem;

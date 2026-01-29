@@ -1,16 +1,14 @@
 @use 'variables' as *;
-@use 'sass:color';
 
-// 1. INTEGRACJA PRIME NG (Style ogólne dialogu)
 ::ng-deep .review-submit-dialog {
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-lg; // Dodano systemowy cień dla warstwy overlay
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
   max-width: 500px;
   width: 100%;
 
   .p-dialog-header {
-    background-color: $bg-subtle; // Zmieniono z $bg-light
-    border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+    background-color: $bg-subtle;
+    border-bottom: 1px solid $border-light;
     padding: 1.5rem;
 
     .p-dialog-title {
@@ -31,7 +29,6 @@
   }
 }
 
-// 2. FORMULARZ I POLA
 .review-form {
   display: flex;
   flex-direction: column;
@@ -51,7 +48,7 @@
   }
 
   .error-message {
-    color: $state-error; // Zmieniono z $error-red
+    color: $state-error;
     font-size: 0.8rem;
     margin-top: 0.25rem;
   }
@@ -60,7 +57,6 @@
 ::ng-deep .review-rating-input {
   .p-rating-item {
     .pi {
-      // Wykorzystanie koloru muted dla pustych gwiazdek
       color: $border-strong;
       font-size: 1.5rem;
       transition: color $transition;
@@ -68,15 +64,15 @@
 
     &.p-rating-item-active {
       .pi {
-        color: $star-color; // Zmieniono z $star-gold
+        color: $star-color;
       }
     }
   }
 }
 
 .field-textarea {
-  border: 1px solid $border-strong; // Zmieniono z $border-color
-  border-radius: $radius-sm; // Zmieniono z 8px
+  border: 1px solid $border-strong;
+  border-radius: $radius-sm;
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.5;
@@ -87,7 +83,7 @@
   width: 100%;
 
   &:focus {
-    border-color: $action; // Zmieniono z $primary-blue
+    border-color: $action;
     box-shadow: 0 0 0 1px $action;
     outline: none;
   }
@@ -98,15 +94,14 @@
 }
 
 .upload-container {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Zmieniono z $border-color
+  background-color: $bg-subtle;
+  border: 2px dashed $border-strong;
   border-radius: $radius-sm;
   padding: 1rem;
 }
 
-// 3. STOPKA I PRZYCISKI
 .form-actions {
-  border-top: 1px solid $border-light; // Zmieniono z $border-color
+  border-top: 1px solid $border-light;
   display: flex;
   gap: 1rem;
   justify-content: flex-end;
@@ -121,7 +116,7 @@
     }
 
     .btn-submit .p-button {
-      background-color: $action; // Zastosowano kolor akcji marki
+      background-color: $action;
       border: 1px solid $action;
       color: $white;
     }
@@ -138,7 +133,6 @@
   }
 }
 
-// 4. RESPONSYWNOŚĆ
 @media screen and (width <= 480px) {
   .form-actions {
     flex-direction: column-reverse;

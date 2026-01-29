@@ -1,24 +1,31 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .results-container {
-  margin: 0 auto;
-  max-width: $max-width; // Ujednolicono do standardu 1100px
-  padding: 2rem 1rem;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+
+  .header-actions {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    min-height: 2rem;
+  }
 
   .results-title {
-    color: $text-main; // Zmieniono z $text-dark
+    color: $text-main;
     font-size: 1.75rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    margin-bottom: 2rem;
+    line-height: 1.2;
+    margin: 0;
   }
 }
 
-// Stany ładowania i błędu
 .loading-container {
   align-items: center;
-  color: $primary; // Zmieniono z $primary-blue
+  color: $primary;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -40,7 +47,6 @@
   width: 100%;
 }
 
-// Grid i Karty
 .properties-grid {
   animation: fade-in-up 0.4s ease-out;
   display: flex;
@@ -49,17 +55,17 @@
 }
 
 .property-card {
-  background-color: $bg-surface; // Zmieniono z $white
-  border: 1px solid $border-light; // Zmieniono z $border-color
+  background-color: $bg-surface;
+  border: 1px solid $border-light;
   border-radius: $radius-lg;
   display: flex;
   overflow: hidden;
   transition:
     transform $transition,
-    box-shadow $transition; // Użyto globalnego tokenu animacji
+    box-shadow $transition;
 
   &:hover {
-    box-shadow: $shadow-lg; // Zmieniono z hardcodowanej wartości
+    box-shadow: $shadow-lg;
     transform: translateY(-4px);
   }
 
@@ -72,7 +78,7 @@
     .property-image {
       height: 100%;
       object-fit: cover;
-      transition: transform 0.5s ease; // Zachowano specyficzny timing dla obrazu
+      transition: transform 0.5s ease;
       width: 100%;
     }
   }
@@ -107,14 +113,14 @@
       gap: 0.4rem;
 
       .address-icon {
-        color: $action; // Zmieniono z $primary-blue na kolor akcji
+        color: $action;
       }
     }
   }
 
   .description {
     -webkit-box-orient: vertical;
-    color: $text-main; // Zastąpiono color.adjust gotowym tokenem dla czytelności
+    color: $text-main;
     display: -webkit-box;
     font-size: 1rem;
     line-clamp: 2;
@@ -131,7 +137,7 @@
 
     ::ng-deep .amenity-tag {
       .p-tag {
-        background-color: $bg-subtle; // Zmieniono z $bg-light
+        background-color: $bg-subtle;
         border: 1px solid $border-light;
         color: $text-muted;
         font-weight: 500;
@@ -146,7 +152,7 @@
 
     ::ng-deep .details-button {
       .p-button {
-        background-color: $action; // Zastosowano kolor akcji (Booking Blue)
+        background-color: $action;
         border: none;
         border-radius: $radius-sm;
         font-weight: 600;
@@ -161,10 +167,9 @@
   }
 }
 
-// Stan pusty
 .empty-state {
-  background-color: $bg-subtle; // Zmieniono z $bg-light
-  border: 2px dashed $border-strong; // Zastosowano mocniejsze obramowanie dla dashed
+  background-color: $bg-subtle;
+  border: 2px dashed $border-strong;
   border-radius: $radius-lg;
   padding: 6rem 2rem;
   text-align: center;

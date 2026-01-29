@@ -1,30 +1,26 @@
 @use 'variables' as *;
-@use 'sass:color';
 
 .uploader-container {
   margin: 1rem 0;
   width: 100%;
 
-  // Dostosowanie komponentu PrimeNG
   ::ng-deep .custom-file-upload {
     .p-fileupload-buttonbar {
-      display: none; // Ukrywamy górny pasek, bo mamy własny drop-zone
+      display: none;
     }
 
     .p-fileupload-content {
-      background-color: $bg-subtle; // Zmieniono z $bg-light
-      border: 2px dashed $border-strong; // Zmieniono z $border-color (użyto mocniejszego dla kontrastu)
-      border-radius: $radius-lg; // Zmieniono z 12px
+      background-color: $bg-subtle;
+      border: 2px dashed $border-strong;
+      border-radius: $radius-lg;
       padding: 0;
-
-      // Użyto globalnego tokenu animacji
       transition:
         border-color $transition,
         background-color $transition;
 
       &:hover {
-        background-color: $bg-hover; // Zmieniono z $bg-light-hover
-        border-color: $primary; // Zmieniono z $primary-blue
+        background-color: $bg-hover;
+        border-color: $primary;
       }
     }
   }
@@ -40,13 +36,13 @@
   padding: 3rem 2rem;
 
   .upload-icon {
-    color: $primary; // Zmieniono z $primary-blue
+    color: $primary;
     font-size: 3rem;
     margin-bottom: 1rem;
   }
 
   .upload-text {
-    color: $text-main; // Zastąpiono #374151
+    color: $text-main;
     font-size: 1rem;
     font-weight: 500;
     margin: 0 0 0.5rem;
@@ -59,12 +55,11 @@
   }
 
   &:focus-visible {
-    border-radius: $radius-lg; // Zmieniono z 10px
+    border-radius: $radius-lg;
     box-shadow: 0 0 0 2px $primary;
   }
 }
 
-// Galeria zdjęć
 .image-preview-grid {
   display: grid;
   gap: 1rem;
@@ -78,9 +73,9 @@
 
     .image-wrapper {
       aspect-ratio: 1 / 1;
-      background-color: $bg-subtle; // Zastąpiono #eee
-      border: 1px solid $border-light; // Zmieniono z $border-color
-      border-radius: $radius-lg; // Zmieniono z 8px (dla spójności z drop-zone)
+      background-color: $bg-subtle;
+      border: 1px solid $border-light;
+      border-radius: $radius-lg;
       overflow: hidden;
       position: relative;
 
@@ -93,9 +88,7 @@
 
       .image-overlay {
         align-items: center;
-        background-color: rgb(
-          0 0 0 / 40%
-        ); // Pozostawiono overlay (brak odpowiednika w tokenach dla przezroczystości 40%)
+        background-color: rgb(0 0 0 / 40%);
         display: flex;
         height: 100%;
         justify-content: center;
@@ -114,7 +107,6 @@
   }
 }
 
-// Animacje
 @keyframes image-fade-in {
   from {
     opacity: 0;
@@ -127,7 +119,6 @@
   }
 }
 
-// Responsywność
 @media (width <= 480px) {
   .image-preview-grid {
     grid-template-columns: repeat(2, 1fr);

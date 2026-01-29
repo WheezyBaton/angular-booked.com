@@ -77,19 +77,6 @@
           isOwnerBanned() ? 'Twoje konto jest zawieszone. Nie możesz edytować obiektów.' : ''
         "
       />
-
-      <p-button
-        [label]="isOwnerBanned() ? 'Zarządzanie zablokowane' : 'Pokoje'"
-        [icon]="isOwnerBanned() ? 'pi pi-ban' : 'pi pi-cog'"
-        [severity]="isOwnerBanned() ? 'danger' : 'secondary'"
-        [outlined]="true"
-        [disabled]="isOwnerBanned()"
-        (onClick)="!isOwnerBanned() && manageRooms.emit(property().id)"
-        styleClass="p-button-sm action-btn"
-        [pTooltip]="
-          isOwnerBanned() ? 'Twoje konto jest zawieszone. Nie możesz zarządzać pokojami.' : ''
-        "
-      />
     </div>
   </ng-template>
 </p-card>

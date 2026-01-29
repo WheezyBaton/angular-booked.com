@@ -1,10 +1,9 @@
-@use 'sass:color';
 @use 'variables' as *;
 
 .profile-card {
   background-color: $bg-surface;
-  border-radius: $radius-lg; // Zmieniono z 12px
-  box-shadow: $shadow-md; // Zmieniono na systemowy elevation
+  border-radius: $radius-lg;
+  box-shadow: $shadow-md;
   margin: 2rem auto;
   max-width: 600px;
   overflow: hidden;
@@ -46,17 +45,17 @@
 
 .profile-header {
   align-items: center;
-  border-bottom: 1px solid $border-light; // Zmieniono z $border-color
+  border-bottom: 1px solid $border-light;
   display: flex;
   gap: 1.5rem;
   padding-bottom: 1.5rem;
 
   .profile-avatar {
     align-items: center;
-    background-color: $bg-subtle; // Zmieniono z $bg-avatar
+    background-color: $bg-subtle;
     border: 2px solid $border-light;
     border-radius: 50%;
-    color: $primary; // Zastosowano Booking Navy
+    color: $primary;
     display: flex;
     flex-shrink: 0;
     font-size: 1.75rem;
@@ -137,7 +136,7 @@
       padding: 0.75rem 1.5rem;
 
       &:hover {
-        background-color: $action-hover; // Użyto gotowego wariantu hover
+        background-color: $action-hover;
       }
     }
   }

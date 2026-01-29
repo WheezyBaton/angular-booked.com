@@ -1,16 +1,23 @@
-<main class="login-page-wrapper">
-  <p-card header="Zaloguj się" styleClass="auth-card">
-    <app-login-form class="login-form-container" (success)="onSuccess()"></app-login-form>
+<div class="login-page-wrapper">
+  <p-card styleClass="auth-card">
+    <ng-template pTemplate="header">
+      <div class="login-header-group">
+        <i class="pi pi-user login-header-icon" aria-hidden="true"></i>
+        <h2 class="login-header-title">Zaloguj się</h2>
+      </div>
+    </ng-template>
+
+    <div class="login-form-container">
+      <app-login-form (success)="onSuccess()"></app-login-form>
+    </div>
 
     <ng-template pTemplate="footer">
-      <nav class="auth-footer-nav" aria-label="Nawigacja rejestracji">
+      <nav class="auth-footer-nav">
         <p class="auth-footer-text">
           Nie masz konta?
-          <a class="auth-link" routerLink="/register" title="Przejdź do formularza rejestracji">
-            Zarejestruj się
-          </a>
+          <a class="auth-link" routerLink="/register">Zarejestruj się</a>
         </p>
       </nav>
     </ng-template>
   </p-card>
-</main>
+</div>
