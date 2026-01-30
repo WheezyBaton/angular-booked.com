@@ -54,7 +54,16 @@ export class PropertyFilterComponent {
 
   public constructor() {
     this.syncStateWithUrl();
+    this.setupUrlUpdater();
+  }
 
+  public onSliderChange(event: SliderSlideEndEvent): void {
+    if (Array.isArray(event.values)) {
+      this.priceRangeQuery.set([...event.values]);
+    }
+  }
+
+  private setupUrlUpdater(): void {
     effect((): void => {
       const amenities: string[] = this.selectedCategories();
       const [minPrice, maxPrice] = this.priceRangeQuery();
@@ -77,12 +86,6 @@ export class PropertyFilterComponent {
     });
   }
 
-  public onSliderChange(event: SliderSlideEndEvent): void {
-    if (Array.isArray(event.values)) {
-      this.priceRangeQuery.set([...event.values]);
-    }
-  }
-
   private syncStateWithUrl(): void {
     effect(
       (): void => {
@@ -90,24 +93,13 @@ export class PropertyFilterComponent {
         if (!params) return;
 
         untracked((): void => {
-          const amenitiesParam: unknown = params['amenities'];
-          let urlAmenities: string[] = [];
-
-          if (Array.isArray(amenitiesParam)) {
-            urlAmenities = amenitiesParam as string[];
-          } else if (typeof amenitiesParam === 'string') {
-            urlAmenities = [amenitiesParam];
-          }
+          const urlAmenities = this.parseAmenities(params['amenities']);
+          const min = this.parsePrice(params['minPrice'], this.minPriceLimit);
+          const max = this.parsePrice(params['maxPrice'], this.maxPriceLimit);
 
           if (JSON.stringify(urlAmenities) !== JSON.stringify(this.selectedCategories())) {
             this.selectedCategories.set(urlAmenities);
           }
-
-          const minParam: unknown = params['minPrice'];
-          const maxParam: unknown = params['maxPrice'];
-
-          const min: number = typeof minParam === 'string' ? Number(minParam) : this.minPriceLimit;
-          const max: number = typeof maxParam === 'string' ? Number(maxParam) : this.maxPriceLimit;
 
           if (min !== this.priceRangeValues[0] || max !== this.priceRangeValues[1]) {
             this.priceRangeValues = [min, max];
@@ -117,5 +109,28 @@ export class PropertyFilterComponent {
       },
       { allowSignalWrites: true },
     );
+  }
+
+  private parseAmenities(param: unknown): string[] {
+    if (typeof param === 'string') {
+      return [param];
+    }
+
+    if (!Array.isArray(param)) {
+      return [];
+    }
+
+    const result: string[] = [];
+    for (const item of param) {
+      if (typeof item === 'string') {
+        result.push(item);
+      }
+    }
+
+    return result;
+  }
+
+  private parsePrice(param: unknown, defaultValue: number): number {
+    return typeof param === 'string' ? Number(param) : defaultValue;
   }
 }

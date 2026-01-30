@@ -11,14 +11,14 @@
             <p-button
               label="Moje obiekty"
               routerLink="/owner/properties"
-              styleClass="p-button-text"
+              class="p-button-text"
             ></p-button>
           </li>
           <li class="nav-item">
             <p-button
               label="Rezerwacje"
               routerLink="/owner/bookings"
-              styleClass="p-button-text"
+              class="p-button-text"
             ></p-button>
           </li>
         }
@@ -28,7 +28,7 @@
             <p-button
               label="Panel CS"
               routerLink="/cs/dashboard"
-              styleClass="p-button-warning p-button-text"
+              class="p-button-warning p-button-text"
             ></p-button>
           </li>
         }
@@ -38,7 +38,7 @@
             <p-button
               label="Zbanowani"
               routerLink="/admin/users/banned"
-              styleClass="p-button-danger p-button-text"
+              class="p-button-danger p-button-text"
             ></p-button>
           </li>
         }
@@ -48,7 +48,7 @@
             <p-button
               label="Moje podróże"
               routerLink="/my-bookings"
-              styleClass="p-button-text"
+              class="p-button-text"
             ></p-button>
           </li>
         }
@@ -64,7 +64,7 @@
             label="Wyloguj"
             icon="pi pi-sign-out"
             (onClick)="logout()"
-            styleClass="p-button-outlined p-button-danger"
+            class="p-button-outlined p-button-danger"
           ></p-button>
         </li>
       } @else {
@@ -72,17 +72,17 @@
           <p-button
             label="Udostępnij obiekt"
             routerLink="/add-property"
-            styleClass="p-button-text"
+            class="p-button-text"
           ></p-button>
         </li>
         <li class="nav-item">
-          <p-button label="Zaloguj się" routerLink="/login" styleClass="p-button-text"></p-button>
+          <p-button label="Zaloguj się" routerLink="/login" class="p-button-text"></p-button>
         </li>
         <li class="nav-item">
           <p-button
             label="Zarejestruj się"
             routerLink="/register"
-            styleClass="p-button-raised"
+            class="p-button-raised"
           ></p-button>
         </li>
       }

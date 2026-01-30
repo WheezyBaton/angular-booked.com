@@ -8,7 +8,7 @@
       [severity]="isBanned() ? 'danger' : 'primary'"
       [disabled]="isBanned()"
       (onClick)="onAddProperty()"
-      styleClass="header-add-btn"
+      class="header-add-btn"
       [pTooltip]="
         isBanned() ? 'Twoje konto jest zawieszone. Nie możesz dodawać nowych obiektów.' : ''
       "
@@ -49,7 +49,7 @@
         [severity]="isBanned() ? 'danger' : 'primary'"
         [disabled]="isBanned()"
         (onClick)="onAddProperty()"
-        styleClass="empty-state-btn"
+        class="empty-state-btn"
       ></p-button>
     </section>
   }

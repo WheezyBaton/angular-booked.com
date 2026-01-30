@@ -1,8 +1,5 @@
 <div class="property-form-wrapper">
-  <p-card
-    styleClass="property-card"
-    [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'"
-  >
+  <p-card class="property-card" [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
     @if (propertyResource.isLoading()) {
       <div class="loading-container" role="status" aria-live="polite">
         <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
@@ -19,14 +16,14 @@
           />
         </section>
 
-        <p-divider styleClass="form-divider"></p-divider>
+        <p-divider class="form-divider"></p-divider>
 
         <section class="form-section gallery-section" aria-labelledby="gallery-title">
           <h3 class="section-title" id="gallery-title">Galeria zdjęć</h3>
           <app-image-upload [(images)]="uploadedPhotoUrls" />
         </section>
 
-        <p-divider styleClass="form-divider"></p-divider>
+        <p-divider class="form-divider"></p-divider>
 
         <section class="form-section rooms-section" aria-labelledby="rooms-title">
           <div class="section-header">
@@ -36,7 +33,7 @@
               icon="pi pi-plus"
               aria-controls="rooms-list"
               (onClick)="addRoom()"
-              styleClass="p-button-sm"
+              class="p-button-sm"
             />
           </div>
 
@@ -63,7 +60,7 @@
           </div>
         </section>
 
-        <p-divider styleClass="form-divider"></p-divider>
+        <p-divider class="form-divider"></p-divider>
 
         <footer class="form-footer">
           <p-button
@@ -71,7 +68,7 @@
             severity="secondary"
             [outlined]="true"
             [routerLink]="['/']"
-            styleClass="action-btn"
+            class="action-btn"
           />
 
           <p-button
@@ -80,7 +77,7 @@
             icon="pi pi-check"
             [loading]="isSaving()"
             [disabled]="form.invalid || isSaving()"
-            styleClass="action-btn"
+            class="action-btn"
           />
         </footer>
       </form>

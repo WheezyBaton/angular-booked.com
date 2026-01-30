@@ -26,6 +26,7 @@ import { AvailabilitySearchComponent } from '../../components/properties/search/
 import { BookingProcessComponent } from '../../components/booking/booking-process/booking-process.component';
 import { RoomDto } from '../../interfaces/property/room/room-dto';
 import { PropertyDto } from '../../interfaces/property/property-dto';
+import { BaseRoom } from '../../interfaces/property/room/base-room';
 
 @Component({
   selector: 'app-property-details-page',
@@ -69,9 +70,26 @@ export class PropertyDetailsPageComponent {
     loader: async ({ params }): Promise<RoomDto[]> => {
       const { id, dates } = params;
       if (dates && dates[0] && dates[1]) {
-        return (await firstValueFrom(
+        const baseRooms: BaseRoom[] = await firstValueFrom(
           this.propertyService.getAvailableRooms(id, new Date(dates[0]), new Date(dates[1])),
-        )) as RoomDto[];
+        );
+
+        return baseRooms.map((room: BaseRoom): RoomDto => {
+          const raw = room as unknown;
+          let roomId = 0;
+
+          if (typeof raw === 'object' && raw !== null && 'id' in raw) {
+            const withId = raw as { id: unknown };
+            if (typeof withId.id === 'number') {
+              roomId = withId.id;
+            }
+          }
+
+          return {
+            ...room,
+            id: roomId,
+          };
+        });
       }
 
       return [];

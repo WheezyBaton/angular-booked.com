@@ -17,7 +17,7 @@
     <div class="field-wrapper field-quantity">
       <label class="field-label" [for]="'quantity-' + index()">Ilość</label>
       <p-inputNumber
-        styleClass="field-input-number"
+        class="field-input-number"
         [inputId]="'quantity-' + index()"
         formControlName="quantity"
         [min]="1"
@@ -36,7 +36,7 @@
     <div class="field-wrapper field-capacity">
       <label class="field-label" [for]="'capacity-' + index()">Osoby</label>
       <p-inputNumber
-        styleClass="field-input-number"
+        class="field-input-number"
         [inputId]="'capacity-' + index()"
         formControlName="capacity"
         [min]="1"
@@ -47,7 +47,7 @@
     <div class="field-wrapper field-price">
       <label class="field-label" [for]="'price-' + index()">Cena/noc</label>
       <p-inputNumber
-        styleClass="field-input-number"
+        class="field-input-number"
         [inputId]="'price-' + index()"
         formControlName="pricePerNight"
         mode="currency"
@@ -68,7 +68,7 @@
       pTooltip="Usuń ten pokój"
       tooltipPosition="left"
       [ariaLabel]="'Usuń pokój ' + (form().controls.name.value || index() + 1)"
-      styleClass="delete-room-btn"
+      class="delete-room-btn"
     />
   </div>
 </fieldset>

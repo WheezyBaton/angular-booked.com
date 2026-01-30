@@ -9,20 +9,13 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  AbstractControl,
-  ValidationErrors,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { RatingModule } from 'primeng/rating';
-import { finalize } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { BaseReview } from '../../../../interfaces/review/base-review';
 import { ReviewService } from '../../../../services/review/review.service';
 import { ImageUploadComponent } from '../../ui/image-upload/image-upload.component';
@@ -59,14 +52,11 @@ export class ReviewFormComponent {
 
   public readonly form: FormGroup<ReviewForm> = this.fb.group({
     rating: this.fb.control<StarRating | null>(5, [
-      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-      (c: AbstractControl): ValidationErrors | null => Validators.min(1)(c),
-      (c: AbstractControl): ValidationErrors | null => Validators.max(5)(c),
+      Validators.required,
+      Validators.min(1),
+      Validators.max(5),
     ]),
-    comment: this.fb.control<string | null>('', [
-      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-      (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
-    ]),
+    comment: this.fb.control<string | null>('', [Validators.required, Validators.minLength(10)]),
   });
 
   public close(): void {
@@ -75,7 +65,7 @@ export class ReviewFormComponent {
     this.uploadedPhotos.set([]);
   }
 
-  public submit(): void {
+  public async submit(): Promise<void> {
     const bookingIdValue = this.bookingId();
 
     if (this.form.invalid || !bookingIdValue) {
@@ -90,24 +80,24 @@ export class ReviewFormComponent {
 
     const request: BaseReview = {
       bookingId: bookingIdValue,
-      rating: raw.rating as StarRating,
-      comment: raw.comment || '',
+      rating: raw.rating ?? 5,
+      comment: raw.comment ?? '',
       photoUrls: this.uploadedPhotos(),
     };
 
-    this.reviewService
-      .createReview(request)
-      .pipe(finalize(() => this.isLoading.set(false)))
-      .subscribe({
-        next: (): void => {
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Dziękujemy',
-            detail: 'Twoja opinia została dodana.',
-          });
-          this.reviewSubmitted.emit();
-          this.close();
-        },
+    try {
+      await firstValueFrom(this.reviewService.createReview(request));
+
+      this.messageService.add({
+        severity: 'success',
+        summary: 'Dziękujemy',
+        detail: 'Twoja opinia została dodana.',
       });
+
+      this.reviewSubmitted.emit();
+      this.close();
+    } finally {
+      this.isLoading.set(false);
+    }
   }
 }

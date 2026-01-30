@@ -1,4 +1,4 @@
-<p-card styleClass="property-management-card">
+<p-card class="property-management-card">
   <ng-template pTemplate="header">
     <div class="property-gallery" [attr.aria-label]="'Galeria zdjęć obiektu ' + property().name">
       @if (property().photoUrls.length > 0) {
@@ -36,7 +36,7 @@
       <p-tag
         [value]="property().decisionStatus | propertyLabel"
         [severity]="property().decisionStatus | severity: 'status'"
-        styleClass="status-badge"
+        class="status-badge"
       />
     </header>
 
@@ -72,7 +72,7 @@
         [outlined]="true"
         [disabled]="isOwnerBanned()"
         (onClick)="!isOwnerBanned() && edit.emit(property().id)"
-        styleClass="p-button-sm action-btn"
+        class="p-button-sm action-btn"
         [pTooltip]="
           isOwnerBanned() ? 'Twoje konto jest zawieszone. Nie możesz edytować obiektów.' : ''
         "

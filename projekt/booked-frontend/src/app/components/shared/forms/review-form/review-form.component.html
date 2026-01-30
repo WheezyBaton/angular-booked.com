@@ -6,7 +6,7 @@
   [draggable]="false"
   [resizable]="false"
   [closable]="!isLoading()"
-  styleClass="review-submit-dialog"
+  class="review-submit-dialog"
 >
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="review-form">
     <div class="field-group">
@@ -15,7 +15,7 @@
         formControlName="rating"
         [stars]="5"
         ariaLabelledBy="rating-label"
-        styleClass="review-rating-input"
+        class="review-rating-input"
       />
 
       @if (form.controls.rating.invalid && form.controls.rating.touched) {

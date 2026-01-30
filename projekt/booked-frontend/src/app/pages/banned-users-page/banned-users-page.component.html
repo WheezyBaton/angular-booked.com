@@ -10,11 +10,9 @@
 
     @if (usersResource.error()) {
       <div class="error-wrapper" role="alert">
-        <p-message
-          severity="error"
-          styleClass="full-width-error"
-          text="Nie udało się pobrać listy użytkowników. Spróbuj odświeżyć stronę."
-        ></p-message>
+        <p-message severity="error" class="full-width-error"
+          >Nie udało się pobrać listy użytkowników. Spróbuj odświeżyć stronę.</p-message
+        >
       </div>
     }
 

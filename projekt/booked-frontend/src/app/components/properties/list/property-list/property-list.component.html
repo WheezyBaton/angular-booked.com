@@ -64,11 +64,7 @@
 
                   <div class="amenities" aria-label="Udogodnienia">
                     @for (amenity of item.amenities; track amenity) {
-                      <p-tag
-                        [value]="amenity"
-                        severity="secondary"
-                        styleClass="amenity-tag"
-                      ></p-tag>
+                      <p-tag [value]="amenity" severity="secondary" class="amenity-tag"></p-tag>
                     }
                   </div>
 
@@ -86,7 +82,7 @@
                       iconPos="right"
                       [routerLink]="['/properties', item.id]"
                       [attr.aria-label]="'Zobacz szczegóły oferty: ' + item.name"
-                      styleClass="details-button"
+                      class="details-button"
                     ></p-button>
                   </footer>
                 </div>

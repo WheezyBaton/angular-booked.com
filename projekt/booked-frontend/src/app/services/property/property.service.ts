@@ -49,6 +49,7 @@ export class PropertyService {
     return this.httpClient.get<PropertyDto[]>(`${this.API_URL}/owner/${ownerId}`);
   }
 
+  //interfejs
   public searchProperties(
     city?: string,
     checkIn?: Date,

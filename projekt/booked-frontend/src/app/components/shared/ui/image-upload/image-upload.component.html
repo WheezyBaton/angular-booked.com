@@ -11,7 +11,7 @@
     chooseLabel="Wybierz zdjęcia"
     [showUploadButton]="false"
     [showCancelButton]="false"
-    styleClass="custom-file-upload"
+    class="custom-file-upload"
   >
     <ng-template pTemplate="content">
       <div
@@ -43,7 +43,7 @@
                 pTooltip="Usuń zdjęcie"
                 aria-label="Usuń zdjęcie"
                 (onClick)="removeImage($index)"
-                styleClass="p-button-rounded p-button-text delete-btn"
+                class="p-button-rounded p-button-text delete-btn"
               />
             </div>
           </div>

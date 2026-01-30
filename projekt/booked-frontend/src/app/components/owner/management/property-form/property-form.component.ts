@@ -12,14 +12,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import {
-  AbstractControl,
-  FormArray,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -29,7 +22,6 @@ import { MessageModule } from 'primeng/message';
 import { firstValueFrom } from 'rxjs';
 import { PropertyDto } from '../../../../interfaces/property/property-dto';
 import { PropertyRequest } from '../../../../interfaces/property/property-request';
-import { BaseRoom } from '../../../../interfaces/property/room/base-room';
 import { PropertyService } from '../../../../services/property/property.service';
 import { UserService } from '../../../../services/user/user.service';
 import { ImageUploadComponent } from '../../../shared/ui/image-upload/image-upload.component';
@@ -37,6 +29,7 @@ import { PropertyBasicInfoComponent } from '../property-basic-info/property-basi
 import { PropertyRoomItemComponent } from '../../../properties/details/property-room-item/property-room-item.component';
 import { PropertyForm } from '../../../../interfaces/property/property-form';
 import { RoomForm } from '../../../../interfaces/property/room/room-form';
+import { BaseRoom } from '../../../../interfaces/property/room/base-room';
 
 @Component({
   selector: 'app-property-form',
@@ -84,14 +77,14 @@ export class PropertyFormComponent {
   protected readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
   protected readonly isEditMode: Signal<boolean> = computed(() => !!this.id());
 
-  protected readonly form: FormGroup<PropertyForm> = this.fb.nonNullable.group({
-    name: ['', [(c: AbstractControl) => Validators.required(c), Validators.minLength(3)]],
-    description: ['', [(c: AbstractControl) => Validators.required(c), Validators.minLength(10)]],
-    city: ['', (c: AbstractControl) => Validators.required(c)],
-    address: ['', (c: AbstractControl) => Validators.required(c)],
+  protected readonly form: FormGroup<PropertyForm> = this.fb.nonNullable.group<PropertyForm>({
+    name: this.fb.nonNullable.control('', [Validators.required, Validators.minLength(3)]),
+    description: this.fb.nonNullable.control('', [Validators.required, Validators.minLength(10)]),
+    city: this.fb.nonNullable.control('', Validators.required),
+    address: this.fb.nonNullable.control('', Validators.required),
     amenities: this.fb.nonNullable.control<string[]>([]),
     rooms: this.fb.array<FormGroup<RoomForm>>([]),
-  }) as FormGroup<PropertyForm>;
+  });
 
   protected get roomsArray(): FormArray<FormGroup<RoomForm>> {
     return this.form.controls.rooms;
@@ -106,10 +99,6 @@ export class PropertyFormComponent {
         this.initializeNewForm();
       }
     });
-  }
-
-  protected asFormGroup(control: AbstractControl): FormGroup<RoomForm> {
-    return control as FormGroup<RoomForm>;
   }
 
   protected addRoom(): void {
@@ -155,7 +144,12 @@ export class PropertyFormComponent {
     const user = await firstValueFrom(this.userService.getMe());
     const formData = this.form.getRawValue();
 
-    const roomsData: BaseRoom[] = formData.rooms as BaseRoom[];
+    const roomsData: BaseRoom[] = formData.rooms.map((room) => ({
+      name: room.name ?? '',
+      quantity: room.quantity ?? 1,
+      capacity: room.capacity ?? 2,
+      pricePerNight: room.pricePerNight ?? 0,
+    }));
 
     const requestData: PropertyRequest = {
       name: formData.name,
@@ -191,14 +185,15 @@ export class PropertyFormComponent {
       this.addRoom();
     }
 
-    this.form.patchValue({
-      name: data.name,
-      description: data.description,
-      city: data.city,
-      address: data.address,
-      amenities: data.amenities,
-    });
-
+    const patchData: Pick<PropertyDto, 'name' | 'description' | 'city' | 'address' | 'amenities'> =
+      {
+        name: data.name,
+        description: data.description,
+        city: data.city,
+        address: data.address,
+        amenities: data.amenities,
+      };
+    this.form.patchValue(patchData);
     this.uploadedPhotoUrls.set(data.photoUrls);
   }
 
@@ -209,11 +204,11 @@ export class PropertyFormComponent {
   }
 
   private createRoomGroup(): FormGroup<RoomForm> {
-    return this.fb.nonNullable.group({
-      name: ['', (c: AbstractControl) => Validators.required(c)],
-      quantity: [1, [(c: AbstractControl) => Validators.required(c), Validators.min(1)]],
-      capacity: [2, [(c: AbstractControl) => Validators.required(c), Validators.min(1)]],
-      pricePerNight: [100, [(c: AbstractControl) => Validators.required(c), Validators.min(0)]],
-    }) as FormGroup<RoomForm>;
+    return this.fb.nonNullable.group<RoomForm>({
+      name: this.fb.nonNullable.control('', Validators.required),
+      quantity: this.fb.nonNullable.control(1, [Validators.required, Validators.min(1)]),
+      capacity: this.fb.nonNullable.control(2, [Validators.required, Validators.min(1)]),
+      pricePerNight: this.fb.nonNullable.control(100, [Validators.required, Validators.min(0)]),
+    });
   }
 }

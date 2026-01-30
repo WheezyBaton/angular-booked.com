@@ -6,7 +6,7 @@
   [draggable]="false"
   [resizable]="false"
   [closable]="!isLoading()"
-  styleClass="report-dialog"
+  class="report-dialog"
 >
   <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="report-issue-form">
     <div class="form-field-group">
@@ -22,7 +22,7 @@
         placeholder="Wybierz lub wyszukaj powód"
         [attr.aria-invalid]="form.get('reason')?.invalid && form.get('reason')?.touched"
         [attr.aria-describedby]="'reason-error'"
-        styleClass="report-autocomplete"
+        class="report-autocomplete"
       >
       </p-autocomplete>
       @if (form.get('reason')?.invalid && form.get('reason')?.touched) {

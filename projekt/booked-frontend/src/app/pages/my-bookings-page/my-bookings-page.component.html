@@ -7,11 +7,9 @@
 
     @if (bookingsResource.error()) {
       <div class="error-container">
-        <p-message
-          severity="error"
-          styleClass="bookings-error-message"
-          text="Nie udało się załadować Twoich rezerwacji. Spróbuj odświeżyć stronę."
-        ></p-message>
+        <p-message severity="error" class="bookings-error-message"
+          >Nie udało się załadować Twoich rezerwacji. Spróbuj odświeżyć stronę.</p-message
+        >
       </div>
     }
 

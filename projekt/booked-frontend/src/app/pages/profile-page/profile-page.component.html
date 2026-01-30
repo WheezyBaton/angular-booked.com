@@ -8,11 +8,9 @@
 
   @if (userResource.error()) {
     <div class="status-container error-state">
-      <p-message
-        severity="error"
-        styleClass="profile-error-msg"
-        text="Nie udało się pobrać danych użytkownika. Spróbuj odświeżyć stronę."
-      ></p-message>
+      <p-message severity="error" class="profile-error-msg"
+        >Nie udało się pobrać danych użytkownika. Spróbuj odświeżyć stronę.</p-message
+      >
     </div>
   }
 

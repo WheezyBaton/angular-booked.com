@@ -55,7 +55,7 @@
       weakLabel="Słabe"
       mediumLabel="Średnie"
       strongLabel="Mocne"
-      styleClass="password-full-width"
+      class="password-full-width"
     />
   </div>
 
@@ -67,7 +67,7 @@
       [feedback]="false"
       [toggleMask]="true"
       autocomplete="new-password"
-      styleClass="password-full-width"
+      class="password-full-width"
       [attr.aria-describedby]="form.hasError('passwordMismatch') ? 'mismatch-error' : null"
     />
     @if (form.hasError('passwordMismatch') && form.controls.confirmPassword.dirty) {

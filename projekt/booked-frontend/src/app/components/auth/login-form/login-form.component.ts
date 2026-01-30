@@ -7,13 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  AbstractControl,
-  FormGroup,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormGroup, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -41,11 +35,8 @@ export class LoginFormComponent {
   protected readonly isLoading: WritableSignal<boolean> = signal<boolean>(false);
 
   protected readonly form: FormGroup<LoginForm> = this.fb.group({
-    email: [
-      '',
-      [(c: AbstractControl) => Validators.required(c), (c: AbstractControl) => Validators.email(c)],
-    ],
-    password: ['', [(c: AbstractControl) => Validators.required(c)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required]],
   });
 
   protected get hasEmailError(): boolean {

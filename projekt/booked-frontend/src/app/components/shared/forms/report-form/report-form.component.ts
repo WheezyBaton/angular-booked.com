@@ -9,14 +9,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import {
-  AbstractControl,
-  ValidationErrors,
-  FormBuilder,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AutoCompleteCompleteEvent, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
@@ -28,7 +21,6 @@ import { ReasonOption } from '../../../../interfaces/report/reason-option';
 import { ReportService } from '../../../../services/report/report.service';
 import { ImageUploadComponent } from '../../ui/image-upload/image-upload.component';
 import { ReportForm } from '../../../../interfaces/report/report-form';
-import { ReportReason } from '../../../../interfaces/report/report-reason';
 
 @Component({
   selector: 'app-report-form',
@@ -62,19 +54,15 @@ export class ReportFormComponent {
   public readonly allReasons: ReasonOption[] = [
     { label: 'Oszustwo (Fraud)', value: 'FRAUD' },
     { label: 'Zniszczenia', value: 'DAMAGE' },
-    { label: 'Niestosowne zachowanie', value: 'BEHAVIOR' },
-    { label: 'Niepojawienie się (No-show)', value: 'NO_SHOW' },
+    { label: 'Niestosowne zachowanie', value: 'BAD_BEHAVIOR' },
     { label: 'Inne', value: 'OTHER' },
   ];
 
   public readonly form: FormGroup<ReportForm> = this.fb.group({
-    reason: this.fb.control<ReasonOption | null>(
-      null,
-      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-    ),
+    reason: this.fb.control<ReasonOption | null>(null, Validators.required),
     description: this.fb.control<string | null>('', [
-      (c: AbstractControl): ValidationErrors | null => Validators.required(c),
-      (c: AbstractControl): ValidationErrors | null => Validators.minLength(10)(c),
+      Validators.required,
+      Validators.minLength(10),
     ]),
   });
 
@@ -106,7 +94,7 @@ export class ReportFormComponent {
 
     const request: BaseReport = {
       bookingId: bookingIdValue,
-      reason: reason!.value as ReportReason,
+      reason: reason!.value,
       description: description || '',
       photoUrls: this.uploadedPhotos(),
     };

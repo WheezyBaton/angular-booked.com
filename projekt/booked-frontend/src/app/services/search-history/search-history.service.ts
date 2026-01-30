@@ -56,23 +56,32 @@ export class SearchHistoryService {
 
     try {
       const parsed: unknown = JSON.parse(rawData);
+      const items: SearchHistoryItem[] = this.processParsedData(parsed);
 
-      if (Array.isArray(parsed)) {
-        const rawItems: SearchHistoryItemJson[] = parsed as SearchHistoryItemJson[];
-
-        const hydrated: SearchHistoryItem[] = rawItems.map(
-          (item: SearchHistoryItemJson): SearchHistoryItem => ({
-            ...item,
-            dates: item.dates ? item.dates.map((d: string) => new Date(d)) : null,
-          }),
-        );
-
-        this.historySignal.set(hydrated);
-      }
+      this.historySignal.set(items);
     } catch (error) {
       console.error('Błąd parsowania historii wyszukiwania:', error);
       localStorage.removeItem(this.STORAGE_KEY);
     }
+  }
+
+  private processParsedData(parsed: unknown): SearchHistoryItem[] {
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    const hydrated: SearchHistoryItem[] = [];
+
+    for (const item of parsed) {
+      if (this.isValidItem(item)) {
+        hydrated.push({
+          ...item,
+          dates: Array.isArray(item.dates) ? item.dates.map((d: string) => new Date(d)) : null,
+        });
+      }
+    }
+
+    return hydrated;
   }
 
   private saveToStorage(items: SearchHistoryItem[]): void {
@@ -84,6 +93,17 @@ export class SearchHistoryService {
       item.location === search.location &&
       item.guests === search.guests &&
       item.roomCount === search.roomCount
+    );
+  }
+
+  private isValidItem(item: unknown): item is SearchHistoryItemJson {
+    return (
+      typeof item === 'object' &&
+      item !== null &&
+      'location' in item &&
+      typeof item.location === 'string' &&
+      'timestamp' in item &&
+      typeof item.timestamp === 'number'
     );
   }
 }

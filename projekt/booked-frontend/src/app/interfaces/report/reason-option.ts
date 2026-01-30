@@ -1,4 +1,6 @@
+import { ReportReason } from '../report/report-reason';
+
 export interface ReasonOption {
   readonly label: string;
-  readonly value: string;
+  readonly value: ReportReason;
 }

@@ -1,8 +1,8 @@
-<p-card styleClass="admin-users-card">
+<p-card class="admin-users-card">
   <div class="admin-toolbar">
     <div class="filters-group">
       <p-iconfield class="search-box">
-        <p-inputicon styleClass="pi pi-search" />
+        <p-inputicon class="pi pi-search" />
         <input
           type="text"
           pInputText
@@ -52,7 +52,7 @@
       label="Odśwież"
       (onClick)="reload.emit()"
       [loading]="isLoading()"
-      styleClass="p-button-outlined"
+      class="p-button-outlined"
     />
   </div>
 
@@ -61,7 +61,7 @@
     [loading]="isLoading()"
     [paginator]="true"
     [rows]="10"
-    styleClass="p-datatable-striped admin-table"
+    class="p-datatable-striped admin-table"
   >
     <ng-template pTemplate="header">
       <tr>
@@ -90,7 +90,7 @@
             pTooltip="Przywróć dostęp użytkownikowi"
             tooltipPosition="left"
             (onClick)="unbanAction.emit(user)"
-            styleClass="p-button-success p-button-sm"
+            class="p-button-success p-button-sm"
           />
         </td>
       </tr>

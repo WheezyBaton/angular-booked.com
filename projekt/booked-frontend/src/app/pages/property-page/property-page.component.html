@@ -15,7 +15,7 @@
     @if (totalRecords() > 0) {
       <nav class="pagination-wrapper" aria-label="Nawigacja stronami wyników">
         <p-paginator
-          styleClass="custom-paginator"
+          class="custom-paginator"
           (onPageChange)="onPageChange($event)"
           [first]="first()"
           [rows]="rows()"

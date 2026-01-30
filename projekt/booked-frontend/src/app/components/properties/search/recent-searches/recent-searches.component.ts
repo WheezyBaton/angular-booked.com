@@ -30,6 +30,7 @@ export class RecentSearchesComponent {
   public reuseSearch(item: SearchHistoryItem): void {
     const dates: Date[] | undefined = item.dates?.map((d) => new Date(d));
 
+    //otypowac
     this.searchService.updateSearch({
       location: item.location,
       dates: dates,

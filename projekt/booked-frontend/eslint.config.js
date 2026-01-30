@@ -140,6 +140,7 @@ module.exports = defineConfig([
       ],
       "@typescript-eslint/no-empty-interface": "warn",
       "@typescript-eslint/no-explicit-any": "warn",
+      //'@typescript-eslint/no-floating-promises': 'off', // można usunąć, wg preferencji
       "@typescript-eslint/no-inferrable-types": "off",
       "@typescript-eslint/no-var-requires": "error",
       "@typescript-eslint/no-unnecessary-condition": "error",
@@ -170,6 +171,7 @@ module.exports = defineConfig([
           variableDeclarationIgnoreFunction: true,
         },
       ],
+      "@typescript-eslint/unbound-method": ["error", { "ignoreStatic": true }], // można usunąć, wg preferencji
     },
   },
   {

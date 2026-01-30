@@ -13,6 +13,7 @@ import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fi
 import { TooltipModule } from 'primeng/tooltip';
 import { environment } from '../../../../../environments/environment';
 import { FileService } from '../../../../services/file/file.service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-image-upload',
@@ -29,21 +30,26 @@ export class ImageUploadComponent {
 
   protected readonly fileUpload: Signal<FileUpload> = viewChild.required<FileUpload>('fileUpload');
 
-  protected onFileUpload(event: FileUploadHandlerEvent): void {
+  protected async onFileUpload(event: FileUploadHandlerEvent): Promise<void> {
     const files: File[] = event.files;
 
-    for (const file of files) {
-      this.fileService.uploadFile(file).subscribe({
-        next: (fileName: string): void => {
-          this.images.update((current) => [...current, fileName]);
-          this.messageService.add({
-            severity: 'success',
-            summary: 'Sukces',
-            detail: 'Dodano zdjęcie',
-          });
-        },
-      });
+    if (files.length === 0) {
+      return;
     }
+
+    const uploadPromises: Promise<string>[] = files.map((file) =>
+      firstValueFrom(this.fileService.uploadFile(file)),
+    );
+
+    const newFileNames: string[] = await Promise.all(uploadPromises);
+
+    this.images.update((current) => [...current, ...newFileNames]);
+
+    this.messageService.add({
+      severity: 'success',
+      summary: 'Sukces',
+      detail: 'Pomyślnie dodano zdjęcia',
+    });
     this.fileUpload().clear();
   }
 

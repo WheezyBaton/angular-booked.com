@@ -23,18 +23,13 @@
       formControlName="password"
       [feedback]="false"
       [toggleMask]="true"
-      styleClass="password-wrapper"
+      class="password-wrapper"
       inputStyleClass="form-input"
       autocomplete="current-password"
     />
   </div>
 
   <div class="form-actions">
-    <p-button
-      label="Zaloguj się"
-      type="submit"
-      [loading]="isLoading()"
-      styleClass="submit-button"
-    />
+    <p-button label="Zaloguj się" type="submit" [loading]="isLoading()" class="submit-button" />
   </div>
 </form>

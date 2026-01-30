@@ -9,7 +9,7 @@
     [loading]="loading()"
     [rowHover]="true"
     aria-label="Tabela weryfikacji obiektów"
-    styleClass="verify-table"
+    class="verify-table"
   >
     <ng-template pTemplate="header">
       <tr>
@@ -51,7 +51,7 @@
         <td class="amenities-cell">
           <div class="amenities-list" aria-label="Lista udogodnień">
             @for (amenity of prop.amenities; track amenity) {
-              <p-tag [value]="amenity" severity="secondary" styleClass="amenity-tag" />
+              <p-tag [value]="amenity" severity="secondary" class="amenity-tag" />
             }
           </div>
         </td>

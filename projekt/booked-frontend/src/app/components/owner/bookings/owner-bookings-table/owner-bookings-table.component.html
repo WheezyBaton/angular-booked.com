@@ -3,7 +3,7 @@
     [value]="bookings()"
     [rowHover]="true"
     [breakpoint]="'960px'"
-    styleClass="p-datatable-sm owner-bookings-table"
+    class="p-datatable-sm owner-bookings-table"
   >
     <ng-template pTemplate="header">
       <tr>
@@ -42,7 +42,7 @@
           <p-tag
             [value]="booking.status | bookingLabel"
             [severity]="booking.status | severity: 'status'"
-            styleClass="status-tag"
+            class="status-tag"
           />
         </td>
 
@@ -62,7 +62,7 @@
                 tooltipPosition="top"
                 aria-label="Potwierdź rezerwację"
                 (onClick)="confirm.emit(booking.id)"
-                styleClass="p-button-sm action-btn"
+                class="p-button-sm action-btn"
               />
             }
 
@@ -74,7 +74,7 @@
                 tooltipPosition="top"
                 aria-label="Zakończ rezerwację i wymelduj gościa"
                 (onClick)="complete.emit(booking.id)"
-                styleClass="p-button-sm action-btn"
+                class="p-button-sm action-btn"
               />
             }
 
@@ -90,7 +90,7 @@
                 aria-label="Zgłoś problem z tą rezerwacją"
                 [disabled]="isOwnerBanned()"
                 (onClick)="report.emit(booking.id)"
-                styleClass="p-button-sm action-btn"
+                class="p-button-sm action-btn"
               />
             }
           </div>

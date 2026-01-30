@@ -16,16 +16,16 @@
         label="Szukaj noclegów"
         icon="pi pi-search"
         routerLink="/properties"
-        styleClass="empty-action-btn"
+        class="empty-action-btn"
       />
     </div>
   } @else {
-    <p-card styleClass="bookings-card">
+    <p-card class="bookings-card">
       <p-table
         [value]="bookings()"
         [rowHover]="true"
         [breakpoint]="'960px'"
-        styleClass="p-datatable-striped bookings-table"
+        class="p-datatable-striped bookings-table"
       >
         <ng-template pTemplate="header">
           <tr>
@@ -71,7 +71,7 @@
               <p-tag
                 [value]="booking.status | bookingLabel"
                 [severity]="booking.status | severity: 'status'"
-                styleClass="status-tag"
+                class="status-tag"
               />
             </td>
 
@@ -110,7 +110,7 @@
                       pTooltip="Anuluj rezerwację"
                       tooltipPosition="top"
                       (onClick)="cancelBooking.emit(booking.id)"
-                      styleClass="p-button-sm action-btn"
+                      class="p-button-sm action-btn"
                     />
                   }
 
@@ -124,7 +124,7 @@
                     tooltipPosition="top"
                     [disabled]="isBanned()"
                     (onClick)="report.emit(booking.id)"
-                    styleClass="p-button-sm action-btn"
+                    class="p-button-sm action-btn"
                   />
                 } @else {
                   <span class="cancelled-label">Rezerwacja anulowana</span>
