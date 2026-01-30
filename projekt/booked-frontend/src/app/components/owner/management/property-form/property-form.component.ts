@@ -12,7 +12,7 @@ import {
   resource,
   signal,
 } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators, AbstractControl } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
@@ -210,5 +210,17 @@ export class PropertyFormComponent {
       capacity: this.fb.nonNullable.control(2, [Validators.required, Validators.min(1)]),
       pricePerNight: this.fb.nonNullable.control(100, [Validators.required, Validators.min(0)]),
     });
+  }
+
+  private isRoomGroup(control: AbstractControl): control is FormGroup<RoomForm> {
+    return control instanceof FormGroup && control.contains('name');
+  }
+
+  protected resolveRoomGroup(control: AbstractControl): FormGroup<RoomForm> {
+    if (this.isRoomGroup(control)) {
+      return control;
+    }
+
+    throw new Error('Oczekiwano FormGroup w tablicy pokoi');
   }
 }

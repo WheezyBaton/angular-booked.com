@@ -46,7 +46,7 @@
             @for (roomGroup of roomsArray.controls; track $index) {
               <div class="room-item-wrapper">
                 <app-property-room-item
-                  [form]="asFormGroup(roomGroup)"
+                  [form]="resolveRoomGroup(roomGroup)"
                   [index]="$index"
                   (remove)="removeRoom($index)"
                 />
