@@ -124,11 +124,11 @@ INSERT INTO property_amenities (property_id, amenity_id) SELECT id, 1 FROM prope
 INSERT INTO property_amenities (property_id, amenity_id) SELECT id, 3 FROM properties WHERE id BETWEEN 21 AND 40;
 INSERT INTO property_amenities (property_id, amenity_id) VALUES (21, 10), (26, 4), (28, 4), (35, 10);
 
--- Zdjęcia obiektów
+-- Zdjęcia obiektów (TERAZ KILKA DLA KAŻDEGO)
 INSERT INTO property_photos (property_id, photo_url) VALUES
-                                                         (1, 'https://placehold.co/600x400?text=Grand+Hotel'),
-                                                         (3, 'https://placehold.co/600x400?text=Sea+View'),
-                                                         (9, 'https://placehold.co/600x400?text=Mountains');
+                                                         (1, 'photo.jpg'), (1, 'photo.jpg'), (1, 'photo.jpg'),
+                                                         (3, 'photo.jpg'), (3, 'photo.jpg'),
+                                                         (9, 'photo.jpg'), (9, 'photo.jpg'), (9, 'photo.jpg');
 
 -- =============================================
 -- 6. REZERWACJE (BOOKINGS)
@@ -167,12 +167,11 @@ INSERT INTO reviews (id, booking_id, property_id, rating, comment, created_at) V
                                                                                    (203, 306, 26, 5, 'Luksusowo i czysto.', '2024-02-15 09:30:00'),
                                                                                    (205, 309, 35, 3, 'Baseny super, ale pokój wymaga odświeżenia.', '2024-09-04 11:00:00');
 
--- Zdjęcia Opinii
+-- Zdjęcia Opinii (TERAZ KILKA DLA KAŻDEJ)
 INSERT INTO review_photos (review_id, photo_url) VALUES
-                                                     (201, 'https://placehold.co/600x400?text=Review+Grand+Lobby'),
-                                                     (201, 'https://placehold.co/600x400?text=Review+Breakfast'),
-                                                     (202, 'https://placehold.co/600x400?text=Review+Sopot+View'),
-                                                     (205, 'https://placehold.co/600x400?text=Review+Old+Carpet');
+                                                     (201, 'photo.jpg'), (201, 'photo.jpg'), (201, 'photo.jpg'),
+                                                     (202, 'photo.jpg'), (202, 'photo.jpg'),
+                                                     (205, 'photo.jpg'), (205, 'photo.jpg');
 
 -- Zgłoszenia
 INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, description, decision_status, created_at) VALUES
@@ -181,10 +180,10 @@ INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, desc
                                                                                                                           (201, 107, 50, 307, 'POOR_CONDITIONS', 'Grzyb na ścianie.', 'PENDING', '2024-03-01 18:00:00'),
                                                                                                                           (202, 106, 50, 306, 'OTHER', 'Klimatyzacja nie działała.', 'APPROVED', '2024-02-11 14:00:00');
 
--- Zdjęcia zgłoszeń
+-- Zdjęcia zgłoszeń (TERAZ KILKA DLA KAŻDEGO)
 INSERT INTO report_photos (report_id, photo_url) VALUES
-                                                     (201, 'https://placehold.co/600x400?text=Report+Moldy+Wall'),
-                                                     (202, 'https://placehold.co/600x400?text=Report+Broken+AC+Controller');
+                                                     (201, 'photo.jpg'), (201, 'photo.jpg'),
+                                                     (202, 'photo.jpg'), (202, 'photo.jpg'), (202, 'photo.jpg');
 
 -- Logi audytowe
 INSERT INTO audit_logs (id, action, performed_by_id, entity_name, entity_id, timestamp, details) VALUES

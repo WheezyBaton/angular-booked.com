@@ -1,4 +1,7 @@
 spring:
+  config:
+    activate:
+      on-profile: docker
   datasource:
     url: jdbc:postgresql://db:5432/my_database
     username: user
@@ -14,3 +17,5 @@ spring:
     init:
       mode: always
       data-locations: classpath:data-postgres.sql
+app:
+  upload-dir: /app/uploads

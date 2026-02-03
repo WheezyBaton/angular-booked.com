@@ -1,37 +1,44 @@
-<section class="property-galleria-section" aria-label="Galeria zdjęć">
-  <p-galleria
-    [value]="images()"
-    [responsiveOptions]="responsiveOptions"
-    [numVisible]="5"
-    [circular]="true"
-    [showItemNavigators]="true"
-    [showThumbnails]="true"
-    [showIndicators]="false"
-    class="custom-galleria"
-  >
-    <ng-template pTemplate="item" let-item>
-      <div class="main-image-wrapper">
-        <img
-          [ngSrc]="item.itemImageSrc"
-          [alt]="item.alt"
-          width="1200"
-          height="800"
-          priority
-          class="galleria-main-img"
-        />
-      </div>
-    </ng-template>
+<section class="custom-gallery" aria-label="Galeria zdjęć">
+  @if (images().length > 0) {
+    <div class="main-viewer">
+      <button type="button" class="nav-btn prev" (click)="prevImage()">&#10094;</button>
 
-    <ng-template pTemplate="thumbnail" let-item>
-      <div class="thumbnail-wrapper">
-        <img
-          [ngSrc]="item.thumbnailImageSrc"
-          [alt]="'Miniatura: ' + item.alt"
-          width="150"
-          height="100"
-          class="galleria-thumb-img"
-        />
+      <div class="image-wrapper">
+        @if (currentImage(); as item) {
+          <p-image
+            [src]="item.itemImageSrc"
+            [alt]="item.alt"
+            appendTo="body"
+            preview="true"
+            imageClass="main-img"
+          />
+        }
       </div>
-    </ng-template>
-  </p-galleria>
+
+      <button type="button" class="nav-btn next" (click)="nextImage()">&#10095;</button>
+
+      <div class="counter">{{ activeIndex() + 1 }} / {{ images().length }}</div>
+    </div>
+
+    <div class="thumbnails-track">
+      @for (item of images(); track $index) {
+        <button
+          type="button"
+          class="thumb-btn"
+          [class.active]="activeIndex() === $index"
+          (click)="selectImage($index)"
+        >
+          <img
+            [ngSrc]="item.thumbnailImageSrc"
+            [alt]="'Miniatura ' + $index"
+            width="150"
+            height="100"
+            class="thumb-img pointer-events-none"
+          />
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="no-images">Brak zdjęć</div>
+  }
 </section>

@@ -121,10 +121,10 @@ SELECT id, 1 FROM properties WHERE id BETWEEN 21 AND 40 ON CONFLICT DO NOTHING;
 INSERT INTO property_amenities (property_id, amenity_id)
 SELECT id, 3 FROM properties WHERE id BETWEEN 21 AND 40 ON CONFLICT DO NOTHING;
 
-INSERT INTO property_photos (property_id, photo_url) VALUES
-                                                         (1, 'https://placehold.co/600x400?text=Grand+Hotel'),
-                                                         (3, 'https://placehold.co/600x400?text=Sea+View'),
-                                                         (9, 'https://placehold.co/600x400?text=Mountains')
+INSERT INTO property_photos (property_id, photo_url)
+SELECT p.id, 'photo.jpg'
+FROM properties p
+CROSS JOIN generate_series(1, 5)
     ON CONFLICT DO NOTHING;
 
 -- =============================================
