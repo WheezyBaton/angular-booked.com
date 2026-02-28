@@ -5,6 +5,7 @@ import {
   signal,
   ChangeDetectionStrategy,
   ResourceRef,
+  WritableSignal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AccordionModule } from 'primeng/accordion';
@@ -43,8 +44,8 @@ export class OwnerBookingsPageComponent {
     loader: () => firstValueFrom(this.bookingService.getOwnerBookings()),
   });
 
-  public readonly isReportDialogVisible = signal<boolean>(false);
-  public readonly reportBookingId = signal<number | null>(null);
+  public readonly isReportDialogVisible: WritableSignal<boolean> = signal(false);
+  public readonly reportBookingId: WritableSignal<number | null> = signal(null);
 
   public handleReload(): void {
     this.bookingsResource.reload();

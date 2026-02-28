@@ -21,7 +21,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { firstValueFrom } from 'rxjs';
 import { RegisterRequest } from '../../../interfaces/auth/register-request';
 import { AuthService } from '../../../services/auth/auth.service';
 import { RegisterForm } from '../../../interfaces/auth/register-form';
@@ -73,7 +72,7 @@ export class RegisterFormComponent {
     return password === confirm ? null : { passwordMismatch: true };
   }
 
-  public async onSubmit(): Promise<void> {
+  public onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
 
@@ -92,16 +91,16 @@ export class RegisterFormComponent {
       role: raw.role ?? 'CLIENT',
     };
 
-    try {
-      await firstValueFrom(this.authService.register(request));
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Sukces',
-        detail: 'Konto utworzone pomyślnie.',
-      });
-      this.success.emit();
-    } finally {
-      this.isLoading.set(false);
-    }
+    this.authService.register(request).subscribe({
+      next: () => {
+        this.isLoading.set(false);
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sukces',
+          detail: 'Konto utworzone pomyślnie.',
+        });
+        this.success.emit();
+      },
+    });
   }
 }

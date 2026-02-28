@@ -4,19 +4,18 @@ import {
   Component,
   InputSignal,
   OutputEmitterRef,
-  ResourceRef,
   Signal,
   WritableSignal,
   computed,
   inject,
   input,
   output,
-  resource,
   signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MenuItem, MessageService } from 'primeng/api';
 import { StepsModule } from 'primeng/steps';
-import { firstValueFrom } from 'rxjs';
+import { Subject, switchMap, merge, delay, Observable, of, tap } from 'rxjs';
 import { BookingRequest } from '../../../interfaces/booking/booking-request';
 import { BookingResponse } from '../../../interfaces/booking/booking-response';
 import { UserDto } from '../../../interfaces/user/user-dto';
@@ -53,15 +52,20 @@ export class BookingProcessComponent {
   public readonly dates: InputSignal<Date[]> = input.required<Date[]>();
   public readonly completed: OutputEmitterRef<void> = output<void>();
 
-  protected readonly userResource: ResourceRef<UserDto | null | undefined> = resource({
-    loader: async (): Promise<UserDto | null> => {
-      if (!this.authService.isAuthenticated()) {
-        return null;
-      }
+  private readonly reloadUser$ = new Subject<void>();
 
-      return await firstValueFrom(this.userService.getMe());
-    },
-  });
+  protected readonly user: Signal<UserDto | null | undefined> = toSignal(
+    merge(of(null), this.reloadUser$).pipe(
+      switchMap((): Observable<UserDto | null> => {
+        if (!this.authService.isAuthenticated()) {
+          return of(null);
+        }
+
+        return this.userService.getMe();
+      }),
+    ),
+    { initialValue: undefined },
+  );
 
   protected readonly currentStep: WritableSignal<number> = signal<number>(
     this.authService.isAuthenticated() ? 1 : 0,
@@ -105,18 +109,18 @@ export class BookingProcessComponent {
       return;
     }
 
-    this.userResource.reload();
+    this.reloadUser();
     this.currentStep.set(1);
   }
 
-  protected async processPayment(success: boolean): Promise<void> {
+  protected processPayment(success: boolean): void {
     if (!success) {
       this.handlePaymentCancellation();
 
       return;
     }
 
-    const user = this.userResource.value();
+    const user = this.user();
     if (!user) {
       this.messageService.add({
         severity: 'error',
@@ -139,16 +143,11 @@ export class BookingProcessComponent {
     }
 
     this.isPaymentLoading.set(true);
-
-    try {
-      await this.executePayment(d);
-    } finally {
-      this.isPaymentLoading.set(false);
-    }
+    this.executePayment(d);
   }
 
   protected reloadUser(): void {
-    this.userResource.reload();
+    this.reloadUser$.next();
   }
 
   protected nextStep(): void {
@@ -167,19 +166,28 @@ export class BookingProcessComponent {
     });
   }
 
-  private async executePayment(dates: Date[]): Promise<void> {
-    let booking: BookingResponse | null = this.bookingResult();
+  private executePayment(dates: Date[]): void {
+    const currentBooking = this.bookingResult();
+    const booking$: Observable<BookingResponse> = currentBooking
+      ? of(currentBooking)
+      : this.bookingService
+          .createBooking(this.createBookingRequest(dates))
+          .pipe(tap((b: BookingResponse) => this.bookingResult.set(b)));
 
-    if (!booking) {
-      const req: BookingRequest = this.createBookingRequest(dates);
-      booking = await firstValueFrom(this.bookingService.createBooking(req));
-      this.bookingResult.set(booking);
-    }
-
-    await new Promise((resolve) => window.setTimeout(resolve, 800));
-
-    await firstValueFrom(this.bookingService.payBooking(booking.id));
-    this.finalizePayment();
+    booking$
+      .pipe(
+        delay(800),
+        switchMap((booking: BookingResponse) => this.bookingService.payBooking(booking.id)),
+      )
+      .subscribe({
+        next: () => {
+          this.finalizePayment();
+          this.isPaymentLoading.set(false);
+        },
+        error: () => {
+          this.isPaymentLoading.set(false);
+        },
+      });
   }
 
   private createBookingRequest(dates: Date[]): BookingRequest {

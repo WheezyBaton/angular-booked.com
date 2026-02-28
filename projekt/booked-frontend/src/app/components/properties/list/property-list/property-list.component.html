@@ -8,12 +8,12 @@
     ></app-sort-selector>
   </div>
 
-  @if (propertiesResource.isLoading()) {
+  @if (propertiesResource() === undefined) {
     <div role="status" class="loading-container">
       <i class="pi pi-spin pi-spinner loading-spinner" aria-hidden="true"></i>
       <p class="loading-text">Ładowanie najlepszych ofert dla Ciebie...</p>
     </div>
-  } @else if (propertiesResource.error()) {
+  } @else if (propertiesResource() === null) {
     <p-message severity="error" styleClass="error-message">
       Wystąpił błąd podczas pobierania ofert. Spróbuj odświeżyć stronę.
     </p-message>

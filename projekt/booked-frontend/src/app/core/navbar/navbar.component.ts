@@ -5,6 +5,7 @@ import {
   ChangeDetectionStrategy,
   Signal,
   signal,
+  WritableSignal
 } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
@@ -22,7 +23,7 @@ export class NavbarComponent {
   public readonly authService: AuthService = inject(AuthService);
   private readonly router: Router = inject(Router);
 
-  public isMobileMenuOpen = signal(false);
+  public isMobileMenuOpen: WritableSignal<boolean> = signal(false);
 
   public readonly isAdmin: Signal<boolean> = computed(
     () => this.authService.currentUser()?.role === 'ADMIN',

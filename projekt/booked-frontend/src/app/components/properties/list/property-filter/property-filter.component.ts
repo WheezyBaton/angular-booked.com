@@ -2,13 +2,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   ModelSignal,
-  ResourceRef,
   Signal,
   WritableSignal,
   effect,
   inject,
   model,
-  resource,
   signal,
   untracked,
 } from '@angular/core';
@@ -17,7 +15,6 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { CheckboxModule } from 'primeng/checkbox';
 import { SliderModule, SliderSlideEndEvent } from 'primeng/slider';
-import { firstValueFrom } from 'rxjs';
 import { PropertyService } from '../../../../services/property/property.service';
 import { SearchService } from '../../../../services/search/search.service';
 
@@ -47,10 +44,10 @@ export class PropertyFilterComponent {
 
   public priceRangeValues: number[] = [this.minPriceLimit, this.maxPriceLimit];
 
-  public readonly categories: ResourceRef<string[] | undefined> = resource({
-    loader: async (): Promise<string[]> =>
-      await firstValueFrom(this.propertyService.getAllAmenities()),
-  });
+  public readonly categories: Signal<string[] | undefined> = toSignal(
+    this.propertyService.getAllAmenities(),
+    { initialValue: undefined },
+  );
 
   public constructor() {
     this.syncStateWithUrl();

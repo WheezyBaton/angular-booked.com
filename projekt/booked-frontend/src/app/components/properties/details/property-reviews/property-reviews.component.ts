@@ -11,7 +11,6 @@ import {
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RatingModule } from 'primeng/rating';
-import { firstValueFrom } from 'rxjs';
 import { ReviewDto } from '../../../../interfaces/review/review-dto';
 import { environment } from '../../../../../environments/environment';
 import { PropertyService } from '../../../../services/property/property.service';
@@ -35,17 +34,18 @@ export class PropertyReviewsComponent {
     return `${environment.url}/uploads/${photoUrl}`;
   }
 
-  protected async toggleVisibility(): Promise<void> {
+  protected toggleVisibility(): void {
     this.isVisible.update((val) => !val);
 
     if (this.isVisible() && this.reviews() === undefined) {
       this.isLoading.set(true);
-      try {
-        const reviews = await firstValueFrom(this.propertyService.getReviews(this.propertyId()));
-        this.reviews.set(reviews);
-      } finally {
-        this.isLoading.set(false);
-      }
+
+      this.propertyService.getReviews(this.propertyId()).subscribe({
+        next: (reviews: ReviewDto[]) => {
+          this.reviews.set(reviews);
+          this.isLoading.set(false);
+        },
+      });
     }
   }
 }

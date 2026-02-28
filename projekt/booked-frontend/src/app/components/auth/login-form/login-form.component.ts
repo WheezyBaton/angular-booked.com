@@ -13,7 +13,6 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { PasswordModule } from 'primeng/password';
-import { firstValueFrom } from 'rxjs';
 import { LoginRequest } from '../../../interfaces/auth/login-request';
 import { AuthService } from '../../../services/auth/auth.service';
 import { LoginForm } from '../../../interfaces/auth/login-form';
@@ -45,7 +44,7 @@ export class LoginFormComponent {
     return control.invalid && control.touched;
   }
 
-  protected async onSubmit(): Promise<void> {
+  protected onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
 
@@ -56,12 +55,12 @@ export class LoginFormComponent {
 
     const request: LoginRequest = this.form.getRawValue();
 
-    try {
-      await firstValueFrom(this.authService.login(request));
-      this.handleLoginSuccess();
-    } finally {
-      this.isLoading.set(false);
-    }
+    this.authService.login(request).subscribe({
+      next: () => {
+        this.isLoading.set(false);
+        this.handleLoginSuccess();
+      },
+    });
   }
 
   private handleLoginSuccess(): void {

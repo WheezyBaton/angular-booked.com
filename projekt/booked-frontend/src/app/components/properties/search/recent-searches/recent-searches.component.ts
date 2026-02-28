@@ -7,6 +7,7 @@ import {
   SearchHistoryService,
 } from '../../../../services/search-history/search-history.service';
 import { SearchService } from '../../../../services/search/search.service';
+import { SearchState } from '../../../../interfaces/shared/search-state';
 
 @Component({
   selector: 'app-recent-searches',
@@ -30,29 +31,42 @@ export class RecentSearchesComponent {
   public reuseSearch(item: SearchHistoryItem): void {
     const dates: Date[] | undefined = item.dates?.map((d) => new Date(d));
 
-    //otypowac
-    this.searchService.updateSearch({
+    const searchParams: SearchState = {
       location: item.location,
-      dates: dates,
+      dates: dates ?? null,
       guests: item.guests,
       roomCount: item.roomCount,
       amenities: item.amenities,
-    });
+    };
 
-    const queryParams: Record<string, string | number | undefined> = {
+    this.searchService.updateSearch(searchParams);
+
+    const queryParams = this.buildQueryParams(item, dates);
+    void this.router.navigate(['/properties'], { queryParams });
+  }
+
+  private buildQueryParams(
+    item: SearchHistoryItem,
+    dates: Date[] | undefined
+  ): Record<string, string | number | undefined> {
+    const params: Record<string, string | number | undefined> = {
       city: item.location,
       guests: item.guests,
       roomCount: item.roomCount,
     };
 
     if (dates?.[0]) {
-      queryParams['start'] = this.datePipe.transform(dates[0], 'yyyy-MM-dd') ?? undefined;
+      params['start'] = this.formatDate(dates[0]);
     }
 
     if (dates?.[1]) {
-      queryParams['end'] = this.datePipe.transform(dates[1], 'yyyy-MM-dd') ?? undefined;
+      params['end'] = this.formatDate(dates[1]);
     }
 
-    void this.router.navigate(['/properties'], { queryParams });
+    return params;
+  }
+
+  private formatDate(date: Date): string | undefined {
+    return this.datePipe.transform(date, 'yyyy-MM-dd') ?? undefined;
   }
 }

@@ -15,7 +15,6 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageService } from 'primeng/api';
-import { firstValueFrom } from 'rxjs';
 import { BaseReport } from '../../../../interfaces/report/base-report';
 import { ReasonOption } from '../../../../interfaces/report/reason-option';
 import { ReportService } from '../../../../services/report/report.service';
@@ -79,7 +78,7 @@ export class ReportFormComponent {
     this.uploadedPhotos.set([]);
   }
 
-  public async submit(): Promise<void> {
+  public submit(): void {
     const bookingIdValue = this.bookingId();
 
     if (this.form.invalid || !bookingIdValue) {
@@ -99,19 +98,18 @@ export class ReportFormComponent {
       photoUrls: this.uploadedPhotos(),
     };
 
-    try {
-      await firstValueFrom(this.reportService.createReport(request));
+    this.reportService.createReport(request).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Zgłoszono',
+          detail: 'Twoje zgłoszenie zostało wysłane.',
+        });
 
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Zgłoszono',
-        detail: 'Twoje zgłoszenie zostało wysłane.',
-      });
-
-      this.reportSubmitted.emit();
-      this.close();
-    } finally {
-      this.isLoading.set(false);
-    }
+        this.reportSubmitted.emit();
+        this.close();
+        this.isLoading.set(false);
+      },
+    });
   }
 }

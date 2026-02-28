@@ -1,32 +1,31 @@
+import { CurrencyPipe, DecimalPipe, NgOptimizedImage } from '@angular/common';
 import {
-  Component,
-  inject,
-  computed,
-  input,
-  output,
-  effect,
-  resource,
   ChangeDetectionStrategy,
+  Component,
   InputSignal,
   OutputEmitterRef,
-  ResourceRef,
   Signal,
-  signal,
   WritableSignal,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
 } from '@angular/core';
-import { NgOptimizedImage, CurrencyPipe, DecimalPipe } from '@angular/common';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterModule } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
 import { MessageModule } from 'primeng/message';
-import { firstValueFrom } from 'rxjs';
+import { TagModule } from 'primeng/tag';
+import { Observable, switchMap } from 'rxjs';
+import { environment } from '../../../../../environments/environment';
+import { PropertyDto } from '../../../../interfaces/property/property-dto';
+import { SortOption } from '../../../../interfaces/shared/sort-option';
 import { PropertyService } from '../../../../services/property/property.service';
 import { SearchService } from '../../../../services/search/search.service';
-import { PropertyDto } from '../../../../interfaces/property/property-dto';
-import { environment } from '../../../../../environments/environment';
-import { SortOption } from '../../../../interfaces/shared/sort-option';
-import { SortSelectorComponent } from '../../../shared/ui/sort-selector/sort-selector.component';
 import { sortData } from '../../../../shared/utils/sort.utils';
+import { SortSelectorComponent } from '../../../shared/ui/sort-selector/sort-selector.component';
 
 @Component({
   selector: 'app-property-list',
@@ -45,8 +44,8 @@ import { sortData } from '../../../../shared/utils/sort.utils';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyListComponent {
-  private readonly propertyService = inject(PropertyService);
-  private readonly searchService = inject(SearchService);
+  private readonly propertyService: PropertyService = inject(PropertyService);
+  private readonly searchService: SearchService = inject(SearchService);
 
   public readonly first: InputSignal<number> = input<number>(0);
   public readonly rows: InputSignal<number> = input<number>(10);
@@ -80,14 +79,13 @@ export class PropertyListComponent {
     { label: 'Liczba opinii: rosnąco', value: 'reviewCount_asc', field: 'reviewCount', order: 1 },
   ];
 
-  public readonly propertiesResource: ResourceRef<PropertyDto[] | undefined> = resource({
-    params: () => this.searchService.searchState(),
-    loader: async ({ params: state }) => {
-      const { location, dates, amenities, guests, roomCount, minPrice, maxPrice } = state;
-      const [start, end] = dates || [];
+  public readonly propertiesResource: Signal<PropertyDto[] | undefined> = toSignal(
+    toObservable(computed(() => this.searchService.searchState())).pipe(
+      switchMap((state): Observable<PropertyDto[]> => {
+        const { location, dates, amenities, guests, roomCount, minPrice, maxPrice } = state;
+        const [start, end] = dates || [];
 
-      return firstValueFrom(
-        this.propertyService.searchProperties(
+        return this.propertyService.searchProperties(
           location,
           start,
           end,
@@ -96,23 +94,24 @@ export class PropertyListComponent {
           roomCount,
           minPrice,
           maxPrice,
-        ),
-      );
-    },
-  });
+        );
+      }),
+    ),
+    { initialValue: undefined },
+  );
 
-  public readonly paginatedProperties: Signal<PropertyDto[]> = computed(() => {
-    const items = [...(this.propertiesResource.value() ?? [])];
-    const sortedItems = sortData(items, this.currentSort());
-
-    const start = this.first();
+  public readonly paginatedProperties: Signal<PropertyDto[]> = computed((): PropertyDto[] => {
+    const items: PropertyDto[] = [...(this.propertiesResource() ?? [])];
+    const sortedItems: PropertyDto[] = sortData(items, this.currentSort());
+    const start: number = this.first();
 
     return sortedItems.slice(start, start + this.rows());
   });
 
   public constructor() {
-    effect(() => {
-      const properties = this.propertiesResource.value();
+    effect((): void => {
+      const properties: PropertyDto[] | undefined = this.propertiesResource();
+
       if (properties !== undefined) {
         this.totalRecordsChange.emit(properties.length);
       }
@@ -120,7 +119,7 @@ export class PropertyListComponent {
   }
 
   public getPropertyImageUrl(property: PropertyDto): string {
-    const mainPhoto = property.photoUrls[0];
+    const mainPhoto: string | undefined = property.photoUrls[0];
 
     return mainPhoto
       ? `${environment.url}/uploads/${mainPhoto}`

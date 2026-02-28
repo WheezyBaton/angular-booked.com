@@ -11,9 +11,9 @@ import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { TooltipModule } from 'primeng/tooltip';
+import { Observable, forkJoin } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { FileService } from '../../../../services/file/file.service';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-image-upload',
@@ -30,31 +30,34 @@ export class ImageUploadComponent {
 
   protected readonly fileUpload: Signal<FileUpload> = viewChild.required<FileUpload>('fileUpload');
 
-  protected async onFileUpload(event: FileUploadHandlerEvent): Promise<void> {
+  protected onFileUpload(event: FileUploadHandlerEvent): void {
     const files: File[] = event.files;
 
     if (files.length === 0) {
       return;
     }
 
-    const uploadPromises: Promise<string>[] = files.map((file) =>
-      firstValueFrom(this.fileService.uploadFile(file)),
+    const uploadObservables: Observable<string>[] = files.map((file: File) =>
+      this.fileService.uploadFile(file),
     );
 
-    const newFileNames: string[] = await Promise.all(uploadPromises);
+    forkJoin(uploadObservables).subscribe({
+      next: (newFileNames: string[]) => {
+        this.images.update((current: string[]) => [...current, ...newFileNames]);
 
-    this.images.update((current) => [...current, ...newFileNames]);
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sukces',
+          detail: 'Pomyślnie dodano zdjęcia',
+        });
 
-    this.messageService.add({
-      severity: 'success',
-      summary: 'Sukces',
-      detail: 'Pomyślnie dodano zdjęcia',
+        this.fileUpload().clear();
+      },
     });
-    this.fileUpload().clear();
   }
 
   protected removeImage(index: number): void {
-    this.images.update((current) => current.filter((_, i) => i !== index));
+    this.images.update((current: string[]) => current.filter((_, i: number) => i !== index));
   }
 
   protected getImageUrl(fileName: string): string {

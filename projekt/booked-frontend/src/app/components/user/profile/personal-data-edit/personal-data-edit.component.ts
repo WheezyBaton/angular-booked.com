@@ -15,7 +15,6 @@ import { MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
-import { firstValueFrom } from 'rxjs';
 import { UpdateUserRequest } from '../../../../interfaces/user/update-user-request';
 import { UserDto } from '../../../../interfaces/user/user-dto';
 import { UserService } from '../../../../services/user/user.service';
@@ -42,7 +41,7 @@ export class PersonalDataEditComponent {
 
   protected readonly isSaving: WritableSignal<boolean> = signal<boolean>(false);
 
-  protected async onSubmit(form: NgForm): Promise<void> {
+  protected onSubmit(form: NgForm): void {
     if (form.invalid) {
       Object.values(form.controls).forEach((control) => control.markAsTouched());
 
@@ -57,18 +56,17 @@ export class PersonalDataEditComponent {
       email: this.email(),
     };
 
-    try {
-      await firstValueFrom(this.userService.updateMe(requestData));
-
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Sukces',
-        detail: 'Dane zostały zaktualizowane.',
-      });
-      this.userUpdated.emit();
-    } finally {
-      this.isSaving.set(false);
-    }
+    this.userService.updateMe(requestData).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Sukces',
+          detail: 'Dane zostały zaktualizowane.',
+        });
+        this.userUpdated.emit();
+        this.isSaving.set(false);
+      },
+    });
   }
 
   protected onCancel(): void {

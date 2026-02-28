@@ -15,7 +15,6 @@ import { ButtonModule } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { RatingModule } from 'primeng/rating';
-import { firstValueFrom } from 'rxjs';
 import { BaseReview } from '../../../../interfaces/review/base-review';
 import { ReviewService } from '../../../../services/review/review.service';
 import { ImageUploadComponent } from '../../ui/image-upload/image-upload.component';
@@ -65,7 +64,7 @@ export class ReviewFormComponent {
     this.uploadedPhotos.set([]);
   }
 
-  public async submit(): Promise<void> {
+  public submit(): void {
     const bookingIdValue = this.bookingId();
 
     if (this.form.invalid || !bookingIdValue) {
@@ -85,19 +84,18 @@ export class ReviewFormComponent {
       photoUrls: this.uploadedPhotos(),
     };
 
-    try {
-      await firstValueFrom(this.reviewService.createReview(request));
+    this.reviewService.createReview(request).subscribe({
+      next: () => {
+        this.messageService.add({
+          severity: 'success',
+          summary: 'Dziękujemy',
+          detail: 'Twoja opinia została dodana.',
+        });
 
-      this.messageService.add({
-        severity: 'success',
-        summary: 'Dziękujemy',
-        detail: 'Twoja opinia została dodana.',
-      });
-
-      this.reviewSubmitted.emit();
-      this.close();
-    } finally {
-      this.isLoading.set(false);
-    }
+        this.reviewSubmitted.emit();
+        this.close();
+        this.isLoading.set(false);
+      },
+    });
   }
 }

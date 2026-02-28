@@ -180,7 +180,7 @@ INSERT INTO reports (id, reporter_id, reported_user_id, booking_id, reason, desc
                                                                                                                           (201, 107, 50, 307, 'POOR_CONDITIONS', 'Grzyb na ścianie.', 'PENDING', '2024-03-01 18:00:00'),
                                                                                                                           (202, 106, 50, 306, 'OTHER', 'Klimatyzacja nie działała.', 'APPROVED', '2024-02-11 14:00:00');
 
--- Zdjęcia zgłoszeń (TERAZ KILKA DLA KAŻDEGO)
+-- Zdjęcia zgłoszeń
 INSERT INTO report_photos (report_id, photo_url) VALUES
                                                      (201, 'photo.jpg'), (201, 'photo.jpg'),
                                                      (202, 'photo.jpg'), (202, 'photo.jpg'), (202, 'photo.jpg');

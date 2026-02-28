@@ -1,1 +1,86 @@
-<app-property-form [id]="id()" />
+<div class="property-form-wrapper">
+  <p-card class="property-card" [header]="isEditMode() ? 'Edytuj obiekt' : 'Dodaj nowy obiekt'">
+    @if (propertyResource.isLoading()) {
+      <div class="loading-container" role="status" aria-live="polite">
+        <i class="pi pi-spin pi-spinner loading-icon" aria-hidden="true"></i>
+        <p class="loading-text">Ładowanie danych obiektu...</p>
+      </div>
+    } @else {
+      <form class="main-property-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+        <section class="form-section basic-info-section" aria-labelledby="basic-info-title">
+          <h3 class="section-title" id="basic-info-title">Informacje podstawowe</h3>
+          <app-property-basic-info
+            [form]="form"
+            [amenitiesOptions]="amenitiesResource.value() || []"
+            [loadingAmenities]="amenitiesResource.isLoading()"
+          />
+        </section>
+
+        <p-divider class="form-divider"></p-divider>
+
+        <section class="form-section gallery-section" aria-labelledby="gallery-title">
+          <h3 class="section-title" id="gallery-title">Galeria zdjęć</h3>
+          <app-image-upload [(images)]="uploadedPhotoUrls" />
+        </section>
+
+        <p-divider class="form-divider"></p-divider>
+
+        <section class="form-section rooms-section" aria-labelledby="rooms-title">
+          <div class="section-header">
+            <h3 class="section-title m-0" id="rooms-title">Pokoje</h3>
+            <p-button
+              label="Dodaj pokój"
+              icon="pi pi-plus"
+              aria-controls="rooms-list"
+              (onClick)="addRoom()"
+              class="p-button-sm"
+            />
+          </div>
+
+          <div
+            id="rooms-list"
+            class="rooms-list-container"
+            role="region"
+            [attr.aria-label]="'Lista pokoi: ' + roomsArray.length"
+          >
+            @for (roomGroup of roomsArray.controls; track $index) {
+              <div class="room-item-wrapper">
+                <app-property-room-item
+                  [form]="resolveRoomGroup(roomGroup)"
+                  [index]="$index"
+                  (remove)="removeRoom($index)"
+                />
+              </div>
+            } @empty {
+              <div class="empty-rooms-message" role="status">
+                <i class="pi pi-info-circle mb-2" style="font-size: 2rem; opacity: 0.5"></i>
+                <p>Brak dodanych pokoi. Kliknij "Dodaj pokój", aby rozpocząć.</p>
+              </div>
+            }
+          </div>
+        </section>
+
+        <p-divider class="form-divider"></p-divider>
+
+        <footer class="form-footer">
+          <p-button
+            label="Anuluj"
+            severity="secondary"
+            [outlined]="true"
+            [routerLink]="['/']"
+            class="action-btn"
+          />
+
+          <p-button
+            type="submit"
+            [label]="isEditMode() ? 'Zapisz zmiany' : 'Dodaj obiekt'"
+            icon="pi pi-check"
+            [loading]="isSaving()"
+            [disabled]="form.invalid || isSaving()"
+            class="action-btn"
+          />
+        </footer>
+      </form>
+    }
+  </p-card>
+</div>
