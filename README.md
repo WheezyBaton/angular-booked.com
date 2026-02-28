@@ -49,7 +49,7 @@ The system supports three main user roles:
 
 ## 📂 Project Structure
 
-\`\`\`text
+```
 ├── booked.backend/       # API source code (Spring Boot)
 │   ├── src/main/java/    # Controllers, Services, Models, Repositories, Security
 │   ├── src/main/resources# Configuration files (application.yml, SQL scripts)
@@ -63,7 +63,7 @@ The system supports three main user roles:
 │   └── package.json      # NPM dependencies
 │
 └── docker-compose.yml    # Multi-container environment configuration
-\`\`\`
+```
 
 ---
 
@@ -73,14 +73,14 @@ The system supports three main user roles:
 The fastest way to run the entire application (Database + Backend + Frontend) is by using Docker.
 
 1. Ensure you have [Docker](https://www.docker.com/) installed and running.
-2. Navigate to the root folder of the project (where the `docker-compose.yml` file is located).
+2. Navigate to the root folder of the project.
 3. Run the following command:
-   \`\`\`bash
+   ```
    docker-compose up -d --build
-   \`\`\`
+   ```
 4. The application should now be available at:
-   * Frontend: `http://localhost:4200` (default)
-   * Backend API: `http://localhost:8080` (default)
+   * Frontend: `http://localhost:4200`
+   * Backend API: `http://localhost:8080`
 
 ### Method 2: Manual Setup (for developers)
 
@@ -89,24 +89,24 @@ Make sure you have a local instance of PostgreSQL running and update the credent
 
 **Backend (Spring Boot):**
 1. Navigate to the backend folder:
-   \`\`\`bash
+   ```
    cd booked.backend
-   \`\`\`
+   ```
 2. Run the application using Maven:
-   \`\`\`bash
+   ```
    ./mvnw spring-boot:run
-   \`\`\`
+   ```
 
 **Frontend (Angular):**
 1. Navigate to the frontend folder:
-   \`\`\`bash
+   ```
    cd booked-frontend
-   \`\`\`
+   ```
 2. Install dependencies:
-   \`\`\`bash
+   ```
    npm install
-   \`\`\`
+   ```
 3. Start the development server:
-   \`\`\`bash
+   ```
    npm start
-   \`\`\`
+   ```
